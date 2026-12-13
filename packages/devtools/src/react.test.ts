@@ -3,8 +3,8 @@ import type { RegisteredAnchor } from "@priemskiyyy/anchor-react";
 import { TanStackDevtools } from "@tanstack/react-devtools";
 import type { TanStackDevtoolsReactPlugin } from "@tanstack/react-devtools";
 import { fireEvent, waitFor, within } from "@testing-library/dom";
-import { cleanup, render } from "@testing-library/react";
-import { StrictMode, createElement } from "react";
+import { act, cleanup, render } from "@testing-library/react";
+import { Fragment, StrictMode, createElement } from "react";
 import { afterEach, expect, test, vi } from "vitest";
 
 import { createAnchor, signedIn } from "src/createAnchor.fixture";
@@ -289,4 +289,53 @@ test("closing the plugin's tab unmounts the panel, and reopening it mounts the p
   expect(reopened.host).not.toBe(host);
   expect(getPanelRowTypes(reopened.pane)).toEqual(RECORDED);
   expect(spy.live).toEqual({ diagnostics: 1, "diagnostics.events": 1 });
+}, 30_000);
+
+test("a plugin created again on every render keeps its panel and the events it recorded", async () => {
+  stubResizeObserver();
+
+  const { anchor } = createAnchor({ answer: signedIn("ada_lovelace") });
+  const spy = spyOnAnchor(anchor);
+
+  const renderPlugin = vi.fn();
+
+  const Shell = ({ title }: { title: string }) => {
+    const plugin = anchorDevtoolsPlugin({ anchor });
+
+    renderPlugin.mockImplementation(plugin.render);
+
+    return createElement(
+      Fragment,
+      null,
+      createElement("h1", null, title),
+      createElement(TanStackDevtools, {
+        config: { defaultOpen: true },
+        plugins: [{ ...plugin, defaultOpen: true, render: renderPlugin }],
+      }),
+    );
+  };
+
+  const view = render(createElement(Shell, { title: "Inbox" }));
+  const { pane, host } = await waitForPluginPane("anchor");
+
+  await anchor.start();
+
+  await waitFor(() => expect(getPanelRowTypes(pane)).toEqual(RECORDED));
+
+  renderPlugin.mockClear();
+  view.rerender(createElement(Shell, { title: "Settings" }));
+
+  await waitFor(() => expect(renderPlugin).toHaveBeenCalled(), {
+    timeout: SHELL_TIMEOUT,
+  });
+  await act(async () => {});
+
+  expect(host.isConnected).toBe(true);
+  expect((await waitForPluginPane("anchor")).host).toBe(host);
+  expect(getPanelRowTypes(pane)).toEqual(RECORDED);
+  expect(spy.live).toEqual({ diagnostics: 1, "diagnostics.events": 1 });
+
+  view.unmount();
+
+  expect(spy.live).toEqual({ diagnostics: 0, "diagnostics.events": 0 });
 }, 30_000);

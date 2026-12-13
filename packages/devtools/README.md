@@ -65,15 +65,15 @@ The inspector accepts any object with a `diagnostics` member, and its type names
 
 ## TanStack Devtools
 
-In an application that already uses [TanStack Devtools](https://tanstack.com/devtools), add the inspector as a plugin instead of mounting a second panel. The plugin renders it in a TanStack pane without the launcher, docking or resizing, and follows the shell's light or dark theme. It takes the Anchor itself, because the shell usually sits outside the `AnchorProvider`. Create it once, so a rerender keeps the inspector and its rows:
+In an application that already uses [TanStack Devtools](https://tanstack.com/devtools), add the inspector as a plugin instead of mounting a second panel. The plugin renders it in a TanStack pane without the launcher, docking or resizing, and follows the shell's light or dark theme. It takes the Anchor itself, because the shell usually sits outside the `AnchorProvider`, and a plugin created again for the same Anchor, on a rerender or through `setConfig`, reuses its inspector and rows:
 
 ```tsx
 import { anchorDevtoolsPlugin } from "@priemskiyyy/anchor-devtools/react";
 import { TanStackDevtools } from "@tanstack/react-devtools";
 
-const plugins = [anchorDevtoolsPlugin({ anchor })];
-
-export const Devtools = () => <TanStackDevtools plugins={plugins} />;
+export const Devtools = () => (
+  <TanStackDevtools plugins={[anchorDevtoolsPlugin({ anchor })]} />
+);
 ```
 
 `anchorDevtoolsPlugin` from the main entry does the same for `TanStackDevtoolsCore` in any other framework. Closing the plugin's tab unmounts the inspector, and the rows it recorded are still there when the tab opens again. `AnchorDevtoolsPanel` mounts the same inspector into an element of your own, with an optional `theme` of `"light"` or `"dark"`, and the React entry has it as a component that reads the Anchor from the provider.
@@ -101,7 +101,7 @@ The inspector subscribes to `diagnostics` and `diagnostics.events` when it mount
 
 ## Tests
 
-The tests render into a real shadow root in jsdom and query it by role, over a real Anchor on Anchor's mock adapter. They count live listeners on a spied `diagnostics` to prove that constructing the inspector subscribes to nothing and that pausing and unmounting release what it subscribed, and they check the mock's reads, token calls and endings to prove that mounting, opening, filtering, pausing and unmounting ask the provider for nothing. One test mints a token, fails a read, a token request and an ending with recognisable provider errors, and puts a cookie in the user, then asserts that none of them appears anywhere in the shadow root's markup, attributes included, with **Show values** on. Each wrapper is rendered through its own binding (React under Strict Mode). The embedded panel is tested for its theme, its move to another container and its cleanup, the core plugin inside a real `TanStackDevtoolsCore` and the React plugin inside a real `<TanStackDevtools>`, closing and reopening its tab included. A second project renders every wrapper on a server, with no `window` and each framework's server build, and asserts the exact markup and that nothing is subscribed. Resizing is tested with the keyboard and with pointer events in jsdom. In a real browser, the Session Lab's Playwright pass mounts the React wrapper in Chromium, checks the open shadow root, the timeline and the principal hidden until **Show values**, and opens the Vue, Solid and Svelte wrappers from their examples. Hydrating the Solid wrapper's server host was not tested.
+The tests render into a real shadow root in jsdom and query it by role, over a real Anchor on Anchor's mock adapter. They count live listeners on a spied `diagnostics` to prove that constructing the inspector subscribes to nothing and that pausing and unmounting release what it subscribed, and they check the mock's reads, token calls and endings to prove that mounting, opening, filtering, pausing and unmounting ask the provider for nothing. One test mints a token, fails a read, a token request and an ending with recognisable provider errors, and puts a cookie in the user, then asserts that none of them appears anywhere in the shadow root's markup, attributes included, with **Show values** on. Each wrapper is rendered through its own binding (React under Strict Mode). The embedded panel is tested for its theme, its move to another container and its cleanup, the core plugin inside a real `TanStackDevtoolsCore` and the React plugin inside a real `<TanStackDevtools>`, closing and reopening its tab and a plugin created again on every render included. A second project renders every wrapper on a server, with no `window` and each framework's server build, and asserts the exact markup and that nothing is subscribed. Resizing is tested with the keyboard and with pointer events in jsdom. In a real browser, the Session Lab's Playwright pass mounts the React wrapper in Chromium, checks the open shadow root, the timeline and the principal hidden until **Show values**, and opens the Vue, Solid and Svelte wrappers from their examples. Hydrating the Solid wrapper's server host was not tested.
 
 ## License
 

@@ -10,6 +10,7 @@ import type { AnchorDevtoolsPanelProps } from "src/types/AnchorDevtoolsPanelProp
 import type { AnchorDevtoolsProps } from "src/types/AnchorDevtoolsProps";
 import type { AnchorDevtoolsTheme } from "src/types/AnchorDevtoolsTheme";
 import { DEFAULT_MAX_EVENTS } from "src/utils/constants/defaults";
+import { getPluginPanel } from "src/utils/internal/tanstack/getPluginPanel";
 
 export type { AnchorDevtoolsPanelProps } from "src/types/AnchorDevtoolsPanelProps";
 export type { AnchorDevtoolsProps } from "src/types/AnchorDevtoolsProps";
@@ -62,7 +63,7 @@ export const AnchorDevtools = ({
 };
 
 type PanelHostProps = {
-  panel: DevtoolsPanel;
+  panel: Pick<DevtoolsPanel, "mount" | "unmount">;
   theme: AnchorDevtoolsTheme | undefined;
 };
 
@@ -129,7 +130,7 @@ export const AnchorDevtoolsPanel = ({
  * ```
  */
 export const anchorDevtoolsPlugin = (options: AnchorDevtoolsPanelOptions) => {
-  const panel = new DevtoolsPanel(options);
+  const panel = getPluginPanel(options, DevtoolsPanel);
 
   return {
     id: "anchor",

@@ -103,15 +103,15 @@ The inspector accepts any object with a `diagnostics` member, and its type names
 
 ## TanStack Devtools
 
-If the application already uses [TanStack Devtools](https://tanstack.com/devtools), add the inspector as a plugin instead of mounting a second panel. The plugin renders the inspector in a TanStack pane without the launcher, docking or resizing, and follows the shell's light or dark theme. It takes the Anchor itself, because the shell usually sits outside the `AnchorProvider`. Create it once, so a rerender keeps the inspector and its rows:
+If the application already uses [TanStack Devtools](https://tanstack.com/devtools), add the inspector as a plugin instead of mounting a second panel. The plugin renders the inspector in a TanStack pane without the launcher, docking or resizing, and follows the shell's light or dark theme. It takes the Anchor itself, because the shell usually sits outside the `AnchorProvider`, and a plugin created again for the same Anchor, on a rerender or through `setConfig`, reuses its inspector and rows:
 
 ```tsx
 import { anchorDevtoolsPlugin } from "@priemskiyyy/anchor-devtools/react";
 import { TanStackDevtools } from "@tanstack/react-devtools";
 
-const plugins = [anchorDevtoolsPlugin({ anchor })];
-
-export const Devtools = () => <TanStackDevtools plugins={plugins} />;
+export const Devtools = () => (
+  <TanStackDevtools plugins={[anchorDevtoolsPlugin({ anchor })]} />
+);
 ```
 
 In any other framework, pass the plugin from the main entry to `TanStackDevtoolsCore`:
