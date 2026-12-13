@@ -7,7 +7,11 @@ import * as svelte from "src/svelte";
 import * as vue from "src/vue";
 
 test("every entry exports exactly its public runtime names", () => {
-  expect(Object.keys(api)).toEqual(["AnchorDevtools", "AnchorDevtoolsPanel"]);
+  expect(Object.keys(api)).toEqual([
+    "AnchorDevtools",
+    "AnchorDevtoolsPanel",
+    "anchorDevtoolsPlugin",
+  ]);
   expect(Object.keys(react)).toEqual(["AnchorDevtools"]);
   expect(Object.keys(solid)).toEqual(["AnchorDevtools"]);
   expect(Object.keys(svelte)).toEqual(["createDevtoolsAttachment"]);

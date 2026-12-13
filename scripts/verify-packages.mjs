@@ -78,7 +78,11 @@ const SURFACES = {
   "@priemskiyyy/anchor/mock": ["createMockAdapter"],
   "@priemskiyyy/anchor/testing": ["testSessionAdapter"],
   "@priemskiyyy/anchor-browser": ["crossTab", "online", "visibility"],
-  "@priemskiyyy/anchor-devtools": ["AnchorDevtools", "AnchorDevtoolsPanel"],
+  "@priemskiyyy/anchor-devtools": [
+    "AnchorDevtools",
+    "AnchorDevtoolsPanel",
+    "anchorDevtoolsPlugin",
+  ],
   "@priemskiyyy/anchor-devtools/react": ["AnchorDevtools"],
   "@priemskiyyy/anchor-devtools/vue": ["AnchorDevtools"],
   "@priemskiyyy/anchor-devtools/solid": ["AnchorDevtools"],
