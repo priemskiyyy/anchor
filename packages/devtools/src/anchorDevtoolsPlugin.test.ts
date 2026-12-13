@@ -107,3 +107,43 @@ test("a plugin created again for the same Anchor keeps one inspector in the pane
 
   expect(spy.live).toEqual({ diagnostics: 0, "diagnostics.events": 0 });
 }, 30_000);
+
+test("a plugin for another Anchor replaces the inspector in the pane", async () => {
+  const { anchor } = createAnchor({ answer: signedIn("ada_lovelace") });
+
+  const { anchor: nextAnchor } = createAnchor({
+    answer: signedIn("grace_hopper"),
+  });
+
+  const spy = spyOnAnchor(anchor);
+
+  const shell = new TanStackDevtoolsCore({
+    config: { defaultOpen: true },
+    plugins: [{ ...anchorDevtoolsPlugin({ anchor }), defaultOpen: true }],
+  });
+
+  shell.mount(document.body.appendChild(document.createElement("div")));
+
+  const { host } = await waitForPluginPane("anchor");
+  const next = anchorDevtoolsPlugin({ anchor: nextAnchor });
+  const render = vi.spyOn(next, "render");
+
+  shell.setConfig({ plugins: [{ ...next, defaultOpen: true }] });
+
+  await waitFor(() => expect(render).toHaveBeenCalled(), {
+    timeout: SHELL_TIMEOUT,
+  });
+
+  const { pane } = await waitForPluginPane("anchor");
+
+  const hosts = Array.from(pane.querySelectorAll("div")).filter(
+    (element) => element.shadowRoot !== null,
+  );
+
+  expect(hosts).toHaveLength(1);
+  expect(hosts).not.toContain(host);
+  expect(host.isConnected).toBe(false);
+  expect(spy.live).toEqual({ diagnostics: 0, "diagnostics.events": 0 });
+
+  shell.unmount();
+}, 30_000);

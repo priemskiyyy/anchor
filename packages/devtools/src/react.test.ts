@@ -339,3 +339,45 @@ test("a plugin created again on every render keeps its panel and the events it r
 
   expect(spy.live).toEqual({ diagnostics: 0, "diagnostics.events": 0 });
 }, 30_000);
+
+test("a plugin for another Anchor replaces the panel", async () => {
+  stubResizeObserver();
+
+  const { anchor } = createAnchor({ answer: signedIn("ada_lovelace") });
+
+  const { anchor: nextAnchor } = createAnchor({
+    answer: signedIn("grace_hopper"),
+  });
+
+  const spy = spyOnAnchor(anchor);
+
+  const Shell = ({ observed }: { observed: RegisteredAnchor }) =>
+    createElement(TanStackDevtools, {
+      config: { defaultOpen: true },
+      plugins: [
+        { ...anchorDevtoolsPlugin({ anchor: observed }), defaultOpen: true },
+      ],
+    });
+
+  const view = render(createElement(Shell, { observed: anchor }));
+  const { host } = await waitForPluginPane("anchor");
+
+  view.rerender(createElement(Shell, { observed: nextAnchor }));
+
+  await waitFor(
+    async () => {
+      const { pane } = await waitForPluginPane("anchor");
+
+      expect(host.isConnected).toBe(false);
+      expect(
+        Array.from(pane.querySelectorAll("div")).filter(
+          (element) => element.shadowRoot !== null,
+        ),
+      ).toHaveLength(1);
+    },
+    { timeout: SHELL_TIMEOUT },
+  );
+  expect(spy.live).toEqual({ diagnostics: 0, "diagnostics.events": 0 });
+
+  view.unmount();
+}, 30_000);

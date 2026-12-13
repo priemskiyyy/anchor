@@ -2,6 +2,7 @@ import { AnchorDevtoolsPanel } from "src/AnchorDevtoolsPanel";
 import type { AnchorDevtoolsPanelOptions } from "src/types/AnchorDevtoolsPanelOptions";
 import type { AnchorDevtoolsTheme } from "src/types/AnchorDevtoolsTheme";
 import { getPluginPanel } from "src/utils/internal/tanstack/getPluginPanel";
+import { mountPluginPanel } from "src/utils/internal/tanstack/mountPluginPanel";
 
 /**
  * A TanStack Devtools plugin that renders `AnchorDevtoolsPanel` in its pane
@@ -23,7 +24,7 @@ export const anchorDevtoolsPlugin = (options: AnchorDevtoolsPanelOptions) => {
       element: HTMLElement,
       { theme }: { theme: AnchorDevtoolsTheme },
     ) => {
-      panel.mount(element, { theme });
+      mountPluginPanel(element, panel, theme);
     },
     destroy: () => {
       panel.unmount();
