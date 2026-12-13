@@ -68,6 +68,9 @@ importers:
       '@tanstack/devtools':
         specifier: 0.17.0
         version: 0.17.0(bufferutil@4.1.0)(csstype@3.2.3)(utf-8-validate@6.0.6)
+      '@tanstack/intent':
+        specifier: 0.5.7
+        version: 0.5.7
       '@tanstack/react-devtools':
         specifier: 0.10.15
         version: 0.10.15(@types/react-dom@19.2.7(@types/react@19.2.17))(@types/react@19.2.17)(bufferutil@4.1.0)(csstype@3.2.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(utf-8-validate@6.0.6)
@@ -3992,6 +3995,11 @@ packages:
   '@tanstack/devtools@0.17.0':
     resolution: {integrity: sha512-k0ElL62mtlJQ9hY8eSEBH67rG8my0a3WBEoYLH+RaKygqGrkuhtBVEf0WkgxooVsTY9inmBDrjDRL0VY5kUoYw==}
     engines: {node: '>=18'}
+
+  '@tanstack/intent@0.5.7':
+    resolution: {integrity: sha512-d20Ra+ejIe7VH4hYmxtPKpsODHVi96102spYwf87zVA5VxfVj9tFMik4EN6e5IJQNaQyLHRo+LBNxQa4BYt2Mw==}
+    engines: {node: '>=20.12.0'}
+    hasBin: true
 
   '@tanstack/query-core@5.103.2':
     resolution: {integrity: sha512-I8DkFXls5jXLqtm8+QpOhEmG07hIblhSZFzafg9wHsMSEvMzULy9hK17wU1T/ahfhMbtITJhbxutwwCoihkR7A==}
@@ -12399,6 +12407,8 @@ snapshots:
       - bufferutil
       - csstype
       - utf-8-validate
+
+  '@tanstack/intent@0.5.7': {}
 
   '@tanstack/query-core@5.103.2': {}
 
