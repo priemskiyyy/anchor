@@ -12,7 +12,7 @@ description: "Supabase Auth sessions for Anchor over the supabase-js client you 
 pnpm add @priemskiyyy/anchor @priemskiyyy/anchor-supabase @supabase/supabase-js
 ```
 
-The adapter supports supabase-js 2.
+The adapter supports supabase-js 2.27 or later within version 2.
 
 ## Create an Anchor
 

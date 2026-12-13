@@ -12,7 +12,7 @@ description: "Auth0 sessions for Anchor over auth0-spa-js: the cached ID token i
 pnpm add @priemskiyyy/anchor @priemskiyyy/anchor-auth0 @auth0/auth0-spa-js
 ```
 
-The adapter supports auth0-spa-js 2.
+The adapter supports auth0-spa-js 2.4 or later within version 2.
 
 ## Create an Anchor
 
@@ -76,7 +76,7 @@ After `loginWithPopup()` or any other native call that changes the session, call
 | `principal.authority` | `iss`, your Auth0 domain's issuer                                                  |
 | `principal.subject`   | `sub`, such as `auth0\|42` or `google-oauth2\|1234`                                |
 | `principal.tenant`    | `null`                                                                             |
-| context               | `org_id` and `sid`: another organization or a new login is a new session           |
+| context               | `org_id` and `sid`: another organization or a new Auth0 session is a new session   |
 | `user`                | `{ sub, name, nickname, picture, email, email_verified }`, or your mapper's result |
 | `guest`               | `false`                                                                            |
 | `impersonated`        | `true` when the token carries an `act` claim                                       |

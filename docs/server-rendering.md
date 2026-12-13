@@ -73,7 +73,7 @@ A request's session has no `key`, no `getToken` and no `end`: those belong to th
 
 ## Hydration
 
-`getSessionHydration(state, { select })` answers what of the session may go on the page: its status, the `kind` of a required action, and exactly what `select` picks. It never carries a token, a cookie, SDK state or a provider error, and an `unavailable` hydration carries no error at all. Render it while the client's Anchor is still `initializing`:
+`getSessionHydration(state, { select })` answers what of the session may go on the page: its status, the `kind` of a required action, and exactly what `select` picks. Beyond that selection it carries no token, cookie, SDK state or provider error, and an `unavailable` hydration carries no error at all; what `select` returns goes on the page as it is. Render it while the client's Anchor is still `initializing`:
 
 ```ts
 import type { SessionState } from "@priemskiyyy/anchor";

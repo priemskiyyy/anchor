@@ -31,7 +31,7 @@ Anchor sits between a provider SDK and the rest of the application, so it holds,
 ## Across tabs and to the page
 
 - The `crossTab()` hint posts the string `invalidate` and nothing else: no token, no key, no user and no state. A tab never takes another tab's word for who is signed in; it asks its own provider.
-- A server's hydration goes through an explicit allowlist: the status, a required action's `kind` and exactly what your `select` picks. It never carries a token, a cookie, SDK state or a provider error, and the client's Anchor never takes it for evidence of who is signed in.
+- A server's hydration goes through an explicit allowlist: the status, a required action's `kind` and exactly what your `select` picks. Beyond what `select` picks it carries no token, cookie, SDK state or provider error, and the client's Anchor never takes it for evidence of who is signed in.
 
 ## The supply chain
 

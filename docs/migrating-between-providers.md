@@ -49,7 +49,7 @@ Every adapter names its own authority, and every provider its own subjects: `htt
 
 - **What a profile mints changes.** Firebase's `idToken()` is an ID token; Auth0's `accessToken({ audience })` is an access token for your API's audience. Your API has to accept the new issuer's tokens before the switch. [Token profiles](token-profiles.md#the-profiles-of-each-adapter) lists each adapter's.
 - **The scheme can change.** Use `token.scheme` rather than assuming `Bearer`: Auth0, OpenID Connect and Okta can answer `DPoP`, and Amplify's ID token has no scheme.
-- **Cookie providers mint nothing.** Better Auth and Auth.js declare no profiles, so the types reject every `getToken` call on them; your API calls carry the session cookie instead.
+- **Cookie providers mint nothing.** Auth.js declares no profiles, and Better Auth none unless you opt in to `sessionToken()`, so the types reject every `getToken` call on them; your API calls carry the session cookie instead.
 - **Interaction.** Only some providers need the user before they mint. Handle `INTERACTION_REQUIRED` wherever the new adapter's page lists it.
 
 ## Observation

@@ -52,7 +52,7 @@ const stop = anchor.session.subscribe(() => {
 
 **`action-required` is a session the provider holds but blocks.** `action.kind` is the provider's own name for the step. The session cannot mint tokens (`getToken` rejects with `ACTION_REQUIRED`) and can be ended. A change between `action-required` and `signed-in` alone keeps the session's key; finishing a step that also changes the security context, such as choosing an organization, gives a new one.
 
-**`unavailable` means the first resolution failed**: the read threw (`READ_FAILED`), took longer than the timeout (`TIMEOUT`) or answered outside the contract (`INVALID_ANSWER`). The next successful read or push replaces it, so a retry is `anchor.sync()`. After the first resolution, a failed read leaves the state as it was and rejects the `sync()` that asked for it.
+**`unavailable` means the first resolution failed**: the read threw (`READ_FAILED`), took longer than the timeout (`TIMEOUT`) or answered outside the contract (`INVALID_ANSWER`). The next successful read or push replaces it, so a retry is `anchor.sync()`. After the first resolution, a failed read leaves the state as it was and rejects the `sync()` that asked for it, unless a newer push superseded the read.
 
 ## Observing it
 

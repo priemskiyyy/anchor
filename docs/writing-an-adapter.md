@@ -184,7 +184,7 @@ testSessionAdapter({
 });
 ```
 
-The suite registers one `describe` block and checks, through a real Anchor, that the factory is cold and the adapter names itself, that `native` is the SDK the fixture passed, that an initial signed-out and signed-in state resolve, that a sign-in and a sign-out after the start are observed, by push when `observes` is `true` and by `sync()` always, that every answer is within the contract, that each declared profile mints a token for the current session, that the adapter refuses to mint for a session its SDK no longer holds, that ending completes locally or says it cannot tell, and that `dispose()` removes every listener the adapter installed.
+The suite registers one `describe` block and checks, through a real Anchor, that the adapter names itself and creating it installs no listener, that `native` is the SDK the fixture passed, that an initial signed-out and signed-in state resolve, that a sign-in and a sign-out after the start are observed, by push when `observes` is `true` and by `sync()` always, that every answer is within the contract, that each declared profile mints a token for the current session, that the adapter refuses to mint for a session its SDK no longer holds, that ending completes locally or says it cannot tell, and that `dispose()` removes every listener the adapter installed.
 
 It cannot prove refresh, persistence, remote revocation or event ordering against a provider, nor how you map each field. Test those against the fake, and against the real SDK in Node or jsdom where it runs there, as every adapter in this repository does. See [testing](testing.md) and the [verification matrix](verification.md).
 

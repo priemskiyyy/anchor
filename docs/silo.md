@@ -15,7 +15,7 @@ Two Anchor values name who a stored value belongs to, and they last differently:
 | The principal | as long as the provider's user id                  | durable per-user values: preferences, a draft that should survive a restart            |
 | `session.key` | one session, never reused, new after every restart | per-session values that must never reach the next session: scratch state, unsent input |
 
-`session.key` is random and new after every sign-in, page load and app restart, so a durable store scoped by it would orphan its values on every restart. The principal is stable: `authority` names the issuer, `subject` the provider's user id and `tenant` its tenant or `null`. Encode each part, because Silo splits a scope path at `:` and a segment built from outside data could otherwise reach another scope's keys, and leave a `null` tenant out, because Silo refuses an empty segment:
+`session.key` is random and new after every sign-out and sign-in, page load and app restart, so a durable store scoped by it would orphan its values on every restart. The principal is stable: `authority` names the issuer, `subject` the provider's user id and `tenant` its tenant or `null`. Encode each part, because Silo splits a scope path at `:` and a segment built from outside data could otherwise reach another scope's keys, and leave a `null` tenant out, because Silo refuses an empty segment:
 
 ```ts
 import type { Principal, SessionState } from "@priemskiyyy/anchor";
