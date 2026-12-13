@@ -19,7 +19,8 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "skills/session-devtools"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -112,7 +113,8 @@
     "solid",
     "svelte",
     "typescript",
-    "anchor"
+    "anchor",
+    "tanstack-intent"
   ],
   "homepage": "https://priemskiyyy.github.io/anchor/"
 }
