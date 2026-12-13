@@ -1,17 +1,33 @@
 import { AnchorProvider } from "@priemskiyyy/anchor-react";
 import type { RegisteredAnchor } from "@priemskiyyy/anchor-react";
+import { TanStackDevtools } from "@tanstack/react-devtools";
+import type { TanStackDevtoolsReactPlugin } from "@tanstack/react-devtools";
 import { fireEvent, waitFor, within } from "@testing-library/dom";
 import { cleanup, render } from "@testing-library/react";
 import { StrictMode, createElement } from "react";
-import { afterEach, expect, test } from "vitest";
+import { afterEach, expect, test, vi } from "vitest";
 
 import { createAnchor, signedIn } from "src/createAnchor.fixture";
-import { AnchorDevtools } from "src/react";
+import { getPanelView } from "src/getPanelView.fixture";
+import {
+  AnchorDevtools,
+  AnchorDevtoolsPanel,
+  anchorDevtoolsPlugin,
+} from "src/react";
 import { spyOnAnchor } from "src/spyOnAnchor.fixture";
+import {
+  SHELL_TIMEOUT,
+  chooseShellTheme,
+  getShellButton,
+  stubResizeObserver,
+  waitForPluginPane,
+} from "src/tanstackShell.fixture";
+import type { AnchorDevtoolsPanelProps } from "src/types/AnchorDevtoolsPanelProps";
 import type { AnchorDevtoolsProps } from "src/types/AnchorDevtoolsProps";
 
 afterEach(() => {
   cleanup();
+  vi.unstubAllGlobals();
   localStorage.clear();
 });
 
@@ -132,3 +148,145 @@ test("without props the inspector starts closed and keeps more than one event", 
   );
   view.unmount();
 });
+
+const createPanelTree = (
+  anchor: RegisteredAnchor,
+  props: AnchorDevtoolsPanelProps,
+) =>
+  createElement(
+    StrictMode,
+    null,
+    createElement(
+      AnchorProvider,
+      { anchor },
+      createElement(AnchorDevtoolsPanel, props),
+    ),
+  );
+
+const getPanelRowTypes = (container: ParentNode) =>
+  Array.from(
+    getPanelView(container).root.querySelectorAll(".event-type"),
+    (type) => type.textContent,
+  );
+
+const RECORDED = [
+  "session accepted",
+  "read completed",
+  "read started",
+  "anchor started",
+];
+
+test("the panel mounts one host under Strict Mode, restyles it in place on a new theme, follows a replaced Anchor and a new event limit, and unmounting removes it", async () => {
+  const first = createAnchor();
+  const second = createAnchor({ name: "replacement" });
+  const firstSpy = spyOnAnchor(first.anchor);
+  const secondSpy = spyOnAnchor(second.anchor);
+  const view = render(createPanelTree(first.anchor, { theme: "dark" }));
+  const { host, root } = getPanelView(view.container);
+
+  expect(
+    Array.from(view.container.querySelectorAll("div")).filter(
+      (element) => element.shadowRoot !== null,
+    ),
+  ).toHaveLength(1);
+  expect(host.getAttribute("data-theme")).toBe("dark");
+  expect(firstSpy.live).toEqual({ diagnostics: 1, "diagnostics.events": 1 });
+
+  view.rerender(
+    createPanelTree(second.anchor, { theme: "light", maxEvents: 1 }),
+  );
+
+  expect(getPanelView(view.container).host).toBe(host);
+  expect(host.getAttribute("data-theme")).toBe("light");
+  expect(root.querySelector(".session")?.textContent).toBe(
+    "replacement · initializing · generation #0",
+  );
+  expect(firstSpy.live).toEqual({ diagnostics: 0, "diagnostics.events": 0 });
+  expect(secondSpy.live).toEqual({ diagnostics: 1, "diagnostics.events": 1 });
+
+  await second.anchor.start();
+
+  await waitFor(() =>
+    expect(getPanelRowTypes(view.container)).toEqual(["session signed out"]),
+  );
+
+  view.rerender(createPanelTree(second.anchor, { maxEvents: 1 }));
+
+  expect(host.hasAttribute("data-theme")).toBe(false);
+
+  view.unmount();
+
+  expect(host.isConnected).toBe(false);
+  expect(secondSpy.live).toEqual({ diagnostics: 0, "diagnostics.events": 0 });
+});
+
+test("the plugin renders the panel in a TanStack Devtools pane outside any provider, with the shell's theme, and unmounting the shell releases it", async () => {
+  stubResizeObserver();
+
+  const { anchor } = createAnchor({ answer: signedIn("ada_lovelace") });
+  const spy = spyOnAnchor(anchor);
+  const plugin: TanStackDevtoolsReactPlugin = anchorDevtoolsPlugin({ anchor });
+
+  const view = render(
+    createElement(TanStackDevtools, {
+      config: { defaultOpen: true, theme: "dark" },
+      plugins: [{ ...plugin, defaultOpen: true }],
+    }),
+  );
+
+  const { pane, host } = await waitForPluginPane("anchor");
+
+  expect([plugin.id, plugin.name]).toEqual(["anchor", "Anchor"]);
+  expect(host.getAttribute("data-theme")).toBe("dark");
+
+  await anchor.start();
+
+  await waitFor(() => expect(getPanelRowTypes(pane)).toEqual(RECORDED));
+
+  await chooseShellTheme("light");
+
+  await waitFor(() => expect(host.getAttribute("data-theme")).toBe("light"), {
+    timeout: SHELL_TIMEOUT,
+  });
+  expect(host.isConnected).toBe(true);
+
+  view.unmount();
+
+  expect(host.isConnected).toBe(false);
+  expect(spy.live).toEqual({ diagnostics: 0, "diagnostics.events": 0 });
+}, 30_000);
+
+test("closing the plugin's tab unmounts the panel, and reopening it mounts the panel again with the events it recorded", async () => {
+  stubResizeObserver();
+
+  const { anchor } = createAnchor({ answer: signedIn("ada_lovelace") });
+  const spy = spyOnAnchor(anchor);
+
+  render(
+    createElement(TanStackDevtools, {
+      config: { defaultOpen: true },
+      plugins: [{ ...anchorDevtoolsPlugin({ anchor }), defaultOpen: true }],
+    }),
+  );
+
+  const { pane, host } = await waitForPluginPane("anchor");
+
+  await anchor.start();
+
+  await waitFor(() => expect(getPanelRowTypes(pane)).toEqual(RECORDED));
+
+  fireEvent.click(getShellButton("Close Anchor"));
+
+  await waitFor(() => expect(host.isConnected).toBe(false), {
+    timeout: SHELL_TIMEOUT,
+  });
+  expect(spy.live).toEqual({ diagnostics: 0, "diagnostics.events": 0 });
+
+  fireEvent.click(getShellButton("Anchor"));
+
+  const reopened = await waitForPluginPane("anchor");
+
+  expect(reopened.host).not.toBe(host);
+  expect(getPanelRowTypes(reopened.pane)).toEqual(RECORDED);
+  expect(spy.live).toEqual({ diagnostics: 1, "diagnostics.events": 1 });
+}, 30_000);

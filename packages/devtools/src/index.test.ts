@@ -12,7 +12,11 @@ test("every entry exports exactly its public runtime names", () => {
     "AnchorDevtoolsPanel",
     "anchorDevtoolsPlugin",
   ]);
-  expect(Object.keys(react)).toEqual(["AnchorDevtools"]);
+  expect(Object.keys(react)).toEqual([
+    "AnchorDevtools",
+    "AnchorDevtoolsPanel",
+    "anchorDevtoolsPlugin",
+  ]);
   expect(Object.keys(solid)).toEqual(["AnchorDevtools"]);
   expect(Object.keys(svelte)).toEqual(["createDevtoolsAttachment"]);
   expect(Object.keys(vue)).toEqual(["AnchorDevtools"]);

@@ -83,7 +83,11 @@ const SURFACES = {
     "AnchorDevtoolsPanel",
     "anchorDevtoolsPlugin",
   ],
-  "@priemskiyyy/anchor-devtools/react": ["AnchorDevtools"],
+  "@priemskiyyy/anchor-devtools/react": [
+    "AnchorDevtools",
+    "AnchorDevtoolsPanel",
+    "anchorDevtoolsPlugin",
+  ],
   "@priemskiyyy/anchor-devtools/vue": ["AnchorDevtools"],
   "@priemskiyyy/anchor-devtools/solid": ["AnchorDevtools"],
   "@priemskiyyy/anchor-devtools/svelte": ["createDevtoolsAttachment"],
