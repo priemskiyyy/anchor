@@ -22,7 +22,8 @@
     "!dist/**/*.fixture.*",
     "!dist/**/*.contracts.*",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "skills/svelte-session"
   ],
   "types": "./dist/index.d.ts",
   "exports": {
@@ -50,7 +51,8 @@
     "session",
     "authentication",
     "typescript",
-    "anchor"
+    "anchor",
+    "tanstack-intent"
   ],
   "homepage": "https://priemskiyyy.github.io/anchor/",
   "svelte": "./dist/index.js"
