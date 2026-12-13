@@ -1,0 +1,559 @@
+library:
+  name: anchor-workspace
+generated_from:
+  domain_map: _artifacts/domain_map.yaml
+  skill_spec: _artifacts/skill_spec.md
+skills:
+  - name: anchor-runtime
+    slug: anchor-runtime
+    domain: session-runtime
+    package: packages/core
+    path: skills/anchor-runtime/SKILL.md
+    description: "Use when creating or driving an Anchor session runtime
+      (@priemskiyyy/anchor): new Anchor({ adapter, timeout, hints }), start,
+      sync, dispose, anchor.native for sign-in and other provider calls, reading
+      the five session states (initializing, signed-out, signed-in,
+      action-required, unavailable), observing anchor.session with get and
+      subscribe outside components, reading the session again on visibility,
+      online, other tabs or app foregrounding with hints from
+      @priemskiyyy/anchor-browser, or writing a hint of your own. Not for tokens
+      (session-tokens), sign-out (end-session) or components (the framework
+      skills)."
+    sources:
+      - src/utils/Anchor.ts
+      - src/types/SessionState.ts
+      - src/types/SyncHint.ts
+      - priemskiyyy/anchor:docs/session-state.md
+      - priemskiyyy/anchor:docs/getting-started.md
+      - priemskiyyy/anchor:docs/browser-lifecycle.md
+      - priemskiyyy/anchor:docs/errors.md
+      - priemskiyyy/anchor:packages/browser/src/crossTab.ts
+    requires: []
+    purpose:
+      "Teach the lifecycle of one Anchor: who creates, starts and disposes
+      it, how code outside components observes anchor.session through
+      subscriptions instead of copied values, what each session state proves,
+      and when the provider must be read again."
+  - name: session-tokens
+    slug: session-tokens
+    domain: session-work
+    package: packages/core
+    path: skills/session-tokens/SKILL.md
+    description: "Use when calling an API with a token from an Anchor session
+      (@priemskiyyy/anchor): declaring token profiles on the adapter,
+      session.getToken(profile, { signal, forceRefresh }), retrying a 401 with a
+      forced refresh, handling SESSION_CHANGED, INTERACTION_REQUIRED,
+      ACTION_REQUIRED and TOKEN_FAILED, giving an API client, a query or a
+      realtime connection the token of its own session, or scoping caches and
+      stored data by session.key or by the principal. Not for sign-out
+      (end-session) or for creating the Anchor (anchor-runtime)."
+    sources:
+      - src/types/AnchorSession.ts
+      - src/types/GetTokenOptions.ts
+      - src/types/Token.ts
+      - priemskiyyy/anchor:docs/token-profiles.md
+      - priemskiyyy/anchor:docs/session-identity.md
+      - priemskiyyy/anchor:docs/errors.md
+    requires:
+      - anchor-runtime
+    purpose:
+      Teach that tokens are asked of the session object they belong to, at
+      the moment a request needs one, so work started for one user can never
+      complete with another user's token, and that per-session caches are keyed
+      by session.key while durable per-user data is keyed by the principal.
+  - name: end-session
+    slug: end-session
+    domain: session-work
+    package: packages/core
+    path: skills/end-session/SKILL.md
+    description:
+      "Use when signing a user out with Anchor (@priemskiyyy/anchor): a
+      sign-out button or flow calling session.end(), reading its EndResult
+      (local, remote, navigation), opening the provider's logout page when the
+      result names one, clearing per-user data only after the ending completed,
+      handling END_FAILED and UNSUPPORTED, or signing out every device or the
+      identity provider through anchor.native. Not for tokens (session-tokens)
+      or disposing an Anchor (anchor-runtime)."
+    sources:
+      - src/types/EndResult.ts
+      - src/types/EndStep.ts
+      - priemskiyyy/anchor:docs/ending-a-session.md
+    requires:
+      - anchor-runtime
+    purpose:
+      Teach that session.end() ends exactly this session in this application
+      and reports what it proved, so sign-out flows read the result, finish
+      provider logout pages, and keep broader sign-outs as explicit provider
+      calls instead of SDK defaults that sign out every device.
+  - name: write-adapter
+    slug: write-adapter
+    domain: providers
+    package: packages/core
+    path: skills/write-adapter/SKILL.md
+    description: "Use when writing an Anchor adapter (@priemskiyyy/anchor) for a
+      provider SDK that has none: the SessionAdapter { name, native, tokens,
+      open } contract, mapping the SDK's user to a SessionAnswer with principal,
+      context, guest and impersonated, pushing with observer.session or
+      observer.invalidate, binding getToken and end to the session they name,
+      choosing the narrowest sign-out, error codes such as SESSION_CHANGED,
+      UNSUPPORTED and INTERACTION_REQUIRED, and passing testSessionAdapter from
+      @priemskiyyy/anchor/testing. For your own backend, check the HTTP adapter
+      (http-adapter) first; for request-scoped server reads, see
+      server-sessions."
+    sources:
+      - src/types/SessionAdapter.ts
+      - src/types/AdapterSession.ts
+      - src/types/SessionAnswer.ts
+      - src/testing/testSessionAdapter.ts
+      - priemskiyyy/anchor:docs/writing-an-adapter.md
+    requires:
+      - anchor-runtime
+    purpose:
+      "Teach how to translate one provider SDK onto Anchor's session contract
+      and nothing more: a cold factory over the SDK the application created,
+      answers built only from what the provider proves, and tokens and endings
+      that refuse to act for any session other than the one they name, verified
+      by the conformance suite."
+  - name: test-sessions
+    slug: test-sessions
+    domain: testing
+    package: packages/core
+    path: skills/test-sessions/SKILL.md
+    description: "Use when writing tests for code that reads an Anchor session,
+      mints tokens or signs users out (@priemskiyyy/anchor/mock):
+      createMockAdapter with answer, tokens and hold, settling and failing held
+      reads, token requests and endings, push, change and invalidate to change
+      the provider with or without telling Anchor, asserting on the recorded
+      requests, testing a sign-out or an account switch mid-request, and
+      disposing every Anchor. Component tests start here and continue in the
+      framework skills; adapter conformance tests are in write-adapter."
+    sources:
+      - src/mock/createMockAdapter.ts
+      - src/mock/types/MockAdapterOptions.ts
+      - src/mock/types/MockAdapter.ts
+      - priemskiyyy/anchor:docs/testing.md
+    requires:
+      - anchor-runtime
+    purpose: Teach how to test session-dependent code deterministically with the
+      core's mock adapter, by holding provider calls and settling them in the
+      order a race needs, instead of mocking SDK modules, sleeping or faking
+      timers.
+  - name: migrate-to-anchor
+    slug: migrate-to-anchor
+    domain: adoption
+    package: packages/core
+    path: skills/migrate-to-anchor/SKILL.md
+    description:
+      "Use when moving an application from reading an auth SDK directly
+      (auth.currentUser, onAuthStateChanged, onAuthStateChange, getIdToken,
+      getTokenSilently, signOut) to Anchor (@priemskiyyy/anchor), when choosing
+      which Anchor adapter package fits the SDK in use (Firebase, Supabase,
+      Auth0, Clerk, Better Auth, Microsoft Entra ID, Cognito, WorkOS, Auth.js,
+      OpenID Connect, Keycloak, Okta, React Native SDKs, your own backend), or
+      when switching an Anchor application from one provider to another:
+      principals, token profiles, observation, endings and the server side."
+    sources:
+      - priemskiyyy/anchor:docs/migrating-between-providers.md
+      - priemskiyyy/anchor:docs/adapters.md
+      - priemskiyyy/anchor:docs/index.md
+    requires:
+      - anchor-runtime
+      - session-tokens
+      - end-session
+    purpose:
+      Teach how to replace scattered provider SDK reads with one Anchor, pick
+      the adapter for the SDK the application already uses, and check what
+      really changes when the provider changes, so the result keeps one source
+      of truth for who is signed in.
+  - name: react-session
+    slug: react-session
+    domain: framework-bindings
+    package: packages/react
+    path: skills/react-session/SKILL.md
+    description:
+      "Use when reading an Anchor session in React or React Native with
+      @priemskiyyy/anchor-react: AnchorProvider, the Register augmentation,
+      useSession with or without a selector, useAnchor for sync() and native SDK
+      calls, branching a screen or route guard on the five session states,
+      passing a RegisteredSession to components that mint tokens or sign out,
+      server rendering and hydration, the appState() foreground hint and pull to
+      refresh on React Native, and component tests over the mock adapter."
+    sources:
+      - src/index.ts
+      - src/hooks/useSession.ts
+      - src/hooks/useAnchor.ts
+      - src/context/AnchorProvider.tsx
+      - priemskiyyy/anchor:docs/react.md
+      - priemskiyyy/anchor:docs/react-native.md
+    requires:
+      - "@priemskiyyy/anchor#anchor-runtime"
+      - "@priemskiyyy/anchor#session-tokens"
+    purpose:
+      Teach React and React Native components to observe the session through
+      useSession, which subscribes tear-free and renders again only for what it
+      selects, while the Anchor is created, started and disposed outside React,
+      instead of copying the state once or mirroring it into component state.
+  - name: vue-session
+    slug: vue-session
+    domain: framework-bindings
+    package: packages/vue
+    path: skills/vue-session/SKILL.md
+    description: "Use when reading an Anchor session in Vue 3.5 with
+      @priemskiyyy/anchor-vue: AnchorProvider, the Register augmentation,
+      useSession as a read-only computed ref with or without a selector,
+      useAnchor for sync() and native SDK calls, branching templates on the five
+      session states, watching the session to redirect or load data, passing a
+      RegisteredSession to components that mint tokens or sign out, server
+      rendering and hydration, and component tests with @vue/test-utils over the
+      mock adapter."
+    sources:
+      - src/index.ts
+      - src/composables/useSession.ts
+      - src/composables/useAnchor.ts
+      - src/composables/internal/useObservableValue.ts
+      - priemskiyyy/anchor:docs/vue.md
+    requires:
+      - "@priemskiyyy/anchor#anchor-runtime"
+      - "@priemskiyyy/anchor#session-tokens"
+    purpose:
+      Teach Vue components to keep the session as the computed ref useSession
+      returns and read .value only in templates, computed values, watchers and
+      handlers, since the ref subscribes only once mounted, while the Anchor is
+      created, started and disposed outside Vue.
+  - name: solid-session
+    slug: solid-session
+    domain: framework-bindings
+    package: packages/solid
+    path: skills/solid-session/SKILL.md
+    description: "Use when reading an Anchor session in Solid 1.9 with
+      @priemskiyyy/anchor-solid: AnchorProvider, the Register augmentation,
+      useSession as an accessor with or without a selector, useAnchor for sync()
+      and native SDK calls, branching JSX on the five session states with
+      Switch, Match and Show, reacting to the session in effects and resources,
+      passing a RegisteredSession to components that mint tokens or sign out,
+      server rendering and hydration, and component tests with
+      @solidjs/testing-library over the mock adapter."
+    sources:
+      - src/index.ts
+      - src/primitives/useSession.ts
+      - src/primitives/useAnchor.ts
+      - src/primitives/internal/useObservableValue.ts
+      - priemskiyyy/anchor:docs/solid.md
+    requires:
+      - "@priemskiyyy/anchor#anchor-runtime"
+      - "@priemskiyyy/anchor#session-tokens"
+    purpose:
+      Teach Solid components, which run once, to call the session accessor
+      inside JSX, memos, effects and resources instead of reading it once in the
+      component body, while the Anchor is created, started and disposed outside
+      Solid.
+  - name: svelte-session
+    slug: svelte-session
+    domain: framework-bindings
+    package: packages/svelte
+    path: skills/svelte-session/SKILL.md
+    description: "Use when reading an Anchor session in Svelte 5 with
+      @priemskiyyy/anchor-svelte: the AnchorProvider component, the Register
+      augmentation, useSession read through current with or without a selector,
+      useAnchor for sync() and native SDK calls, branching markup on the five
+      session states, loading data in $effect for the session it belongs to,
+      passing a RegisteredSession to components that mint tokens or sign out,
+      server rendering and hydration, and component tests with
+      @testing-library/svelte over the mock adapter."
+    sources:
+      - src/index.ts
+      - src/utilities/useSession.ts
+      - src/utilities/useAnchor.ts
+      - src/utilities/internal/useObservableValue.svelte.ts
+      - priemskiyyy/anchor:docs/svelte.md
+    requires:
+      - "@priemskiyyy/anchor#anchor-runtime"
+      - "@priemskiyyy/anchor#session-tokens"
+    purpose:
+      Teach Svelte components to keep the object useSession returns and read
+      .current where Svelte tracks it, since the value subscribes in an effect
+      after mount, while the Anchor is created, started and disposed outside
+      Svelte, instead of destructuring current or mirroring it into $state.
+  - name: server-sessions
+    slug: server-sessions
+    domain: server
+    package: packages/server
+    path: skills/server-sessions/SKILL.md
+    description: "Use when reading the session of one server request with
+      @priemskiyyy/anchor-server: getRequestSession(request, { adapter, timeout
+      }) in a route handler, middleware, loader or server component, passing its
+      response headers on in every branch, Clerk's handshake redirect
+      (INTERACTION_REQUIRED, 307), getSessionHydration with a select allowlist
+      for the page, the server adapters (better-auth-node, firebase-node,
+      supabase-node, clerk-node, workos-node), writing a ServerSessionAdapter,
+      and testServerSessionAdapter from @priemskiyyy/anchor-server/testing."
+    sources:
+      - src/getRequestSession.ts
+      - src/getSessionHydration.ts
+      - src/types/ServerSessionAdapter.ts
+      - src/testing/testServerSessionAdapter.ts
+      - priemskiyyy/anchor:docs/server-rendering.md
+    requires:
+      - "@priemskiyyy/anchor#anchor-runtime"
+    purpose:
+      "Teach request-scoped session reads on the server: one read per request
+      with its own response headers, unavailable kept apart from signed-out, an
+      explicit allowlist for what reaches the page, and never a browser Anchor
+      shared across requests."
+  - name: session-devtools
+    slug: session-devtools
+    domain: tooling
+    package: packages/devtools
+    path: skills/session-devtools/SKILL.md
+    description: "Use when inspecting an Anchor session during development:
+      anchor.diagnostics (get, subscribe, events.subscribe), the floating
+      AnchorDevtools inspector from @priemskiyyy/anchor-devtools in React, Vue,
+      Solid or Svelte or mounted into any element, the embedded
+      AnchorDevtoolsPanel, anchorDevtoolsPlugin for TanStack Devtools,
+      maxEvents, unmounting, and keeping the inspector out of production
+      bundles. For debugging lost sessions, stuck initializing states, token
+      requests in flight and session replacements without hand-written logging."
+    sources:
+      - src/index.ts
+      - src/react.tsx
+      - src/AnchorDevtools.ts
+      - src/anchorDevtoolsPlugin.ts
+      - priemskiyyy/anchor:docs/devtools.md
+    requires:
+      - "@priemskiyyy/anchor#anchor-runtime"
+    purpose:
+      Teach how to observe an Anchor's lifecycle, session key and generation,
+      work in flight and event timeline through anchor.diagnostics and the
+      devtools inspector, which only observe, instead of logging tokens or
+      wrapping the runtime.
+  - name: firebase-adapter
+    slug: firebase-adapter
+    domain: providers
+    package: packages/adapters/firebase
+    path: skills/firebase-adapter/SKILL.md
+    description:
+      "Use when connecting Firebase Auth (the modular firebase JS SDK) to
+      Anchor with @priemskiyyy/anchor-firebase: firebase({ sdk, user, tokens }),
+      idToken() profiles, signing in through anchor.native, what
+      onIdTokenChanged observes and what needs anchor.sync() (updateProfile),
+      anonymous users and linking, ID token errors (INTERACTION_REQUIRED for
+      auth/user-token-expired), ending with no remote step, and custom claims.
+      React Native Firebase has its own package, anchor-firebase-react-native."
+    sources:
+      - src/firebase.ts
+      - src/types/FirebaseSessionUser.ts
+      - priemskiyyy/anchor:docs/adapters/firebase.md
+    requires:
+      - "@priemskiyyy/anchor#anchor-runtime"
+    purpose:
+      "Teach how the Firebase adapter maps one Firebase Auth instance onto
+      Anchor: sign-in stays with the SDK through anchor.native, onIdTokenChanged
+      reports most changes but not profile edits, the ID token is minted per
+      session, and signing out has no remote step."
+  - name: supabase-adapter
+    slug: supabase-adapter
+    domain: providers
+    package: packages/adapters/supabase
+    path: skills/supabase-adapter/SKILL.md
+    description:
+      "Use when connecting Supabase Auth (supabase-js 2) to Anchor with
+      @priemskiyyy/anchor-supabase: supabase({ sdk, user, tokens }),
+      accessToken() profiles, signing in through anchor.native.auth, what
+      onAuthStateChange pushes, the access token's token_type scheme, forced
+      refresh, ending with the local sign-out scope instead of supabase-js's
+      global default, global sign-out on purpose, and auto refresh on React
+      Native. Server requests use anchor-supabase-node."
+    sources:
+      - src/supabase.ts
+      - priemskiyyy/anchor:docs/adapters/supabase.md
+    requires:
+      - "@priemskiyyy/anchor#anchor-runtime"
+    purpose: "Teach how the Supabase adapter maps one supabase-js client onto
+      Anchor: sign-in stays with the client through anchor.native, every auth
+      event is pushed, tokens come from the session that asked, and sign-out
+      ends only this session instead of the global default."
+  - name: auth0-adapter
+    slug: auth0-adapter
+    domain: providers
+    package: packages/adapters/auth0
+    path: skills/auth0-adapter/SKILL.md
+    description: "Use when connecting Auth0 in the browser (auth0-spa-js 2) to
+      Anchor with @priemskiyyy/anchor-auth0: auth0({ sdk, user, tokens, returnTo
+      }), accessToken({ audience, scope }) profiles, handleRedirectCallback and
+      loginWithPopup through anchor.native followed by anchor.sync(),
+      INTERACTION_REQUIRED from login_required or consent_required, Bearer or
+      DPoP schemes, organizations and the session context, opening Auth0's
+      logout page from result.navigation, and the crossTab() hint.
+      react-native-auth0 has its own package, anchor-auth0-react-native."
+    sources:
+      - src/auth0.ts
+      - priemskiyyy/anchor:docs/adapters/auth0.md
+    requires:
+      - "@priemskiyyy/anchor#anchor-runtime"
+    purpose: "Teach how the Auth0 adapter maps auth0-spa-js onto Anchor: the SDK
+      emits nothing so every native login is followed by anchor.sync(), tokens
+      are minted per audience for the session that asked, a required login
+      surfaces as INTERACTION_REQUIRED, and the Auth0 session ends only when the
+      browser opens the logout page."
+  - name: clerk-adapter
+    slug: clerk-adapter
+    domain: providers
+    package: packages/adapters/clerk
+    path: skills/clerk-adapter/SKILL.md
+    description: "Use when connecting Clerk (@clerk/clerk-js 6, or Clerk Expo
+      through getClerkInstance) to Anchor with @priemskiyyy/anchor-clerk:
+      clerk({ sdk, user, tokens }), sessionToken({ template }) profiles, load()
+      and start order, setActive() and organization switches as new sessions,
+      pending sessions as action-required with choose-organization,
+      reset-password or setup-mfa, impersonation, ending exactly one session
+      without navigating, multi-session sign-out, and offline endings. Server
+      requests use anchor-clerk-node."
+    sources:
+      - src/clerk.ts
+      - priemskiyyy/anchor:docs/adapters/clerk.md
+    requires:
+      - "@priemskiyyy/anchor#anchor-runtime"
+    purpose:
+      "Teach how the Clerk adapter maps a loaded Clerk instance onto Anchor:
+      every change is pushed, a pending session is action-required until its
+      task is done, organization switches replace the session, and ending signs
+      out exactly one session id without Clerk's navigation."
+  - name: http-adapter
+    slug: http-adapter
+    domain: providers
+    package: packages/adapters/http
+    path: skills/http-adapter/SKILL.md
+    description:
+      "Use when making your own backend the Anchor session provider with
+      @priemskiyyy/anchor-http: http({ authority, read, end, tokens }),
+      answering null only on a positive 401 and throwing otherwise, subject,
+      tenant, context, guest, impersonated and action fields, token functions
+      that return the subject they minted for, forceRefresh, ending exactly the
+      named session, calling anchor.sync() after your own sign-in and sign-out
+      flows, and the crossTab() hint for cookie sessions."
+    sources:
+      - src/http.ts
+      - src/types/HttpSessionAnswer.ts
+      - src/types/HttpToken.ts
+      - priemskiyyy/anchor:docs/adapters/http.md
+    requires:
+      - "@priemskiyyy/anchor#anchor-runtime"
+    purpose: "Teach how to wire a backend's own session endpoints into Anchor
+      through functions of your client: read proves or throws, every token names
+      who it was minted for so it can be refused for another session, end names
+      the session to end, and nothing is observed without anchor.sync()."
+  - name: amplify-adapter
+    slug: amplify-adapter
+    domain: providers
+    package: packages/adapters/amplify
+    path: skills/amplify-adapter/SKILL.md
+    status: planned
+    description: Amazon Cognito through Amplify Auth with @priemskiyyy/anchor-amplify.
+  - name: auth0-react-native-adapter
+    slug: auth0-react-native-adapter
+    domain: providers
+    package: packages/adapters/auth0-react-native
+    path: skills/auth0-react-native-adapter/SKILL.md
+    status: planned
+    description: Auth0 on React Native through react-native-auth0 with
+      @priemskiyyy/anchor-auth0-react-native.
+  - name: authjs-adapter
+    slug: authjs-adapter
+    domain: providers
+    package: packages/adapters/authjs
+    path: skills/authjs-adapter/SKILL.md
+    status: planned
+    description: Auth.js cookie sessions through next-auth/react with
+      @priemskiyyy/anchor-authjs.
+  - name: better-auth-adapter
+    slug: better-auth-adapter
+    domain: providers
+    package: packages/adapters/better-auth
+    path: skills/better-auth-adapter/SKILL.md
+    status: planned
+    description: Better Auth in the browser and on React Native with
+      @priemskiyyy/anchor-better-auth.
+  - name: better-auth-node-adapter
+    slug: better-auth-node-adapter
+    domain: server
+    package: packages/adapters/better-auth-node
+    path: skills/better-auth-node-adapter/SKILL.md
+    status: planned
+    description: Better Auth server reads with @priemskiyyy/anchor-better-auth-node.
+  - name: clerk-node-adapter
+    slug: clerk-node-adapter
+    domain: server
+    package: packages/adapters/clerk-node
+    path: skills/clerk-node-adapter/SKILL.md
+    status: planned
+    description: Clerk server reads through @clerk/backend with
+      @priemskiyyy/anchor-clerk-node.
+  - name: firebase-node-adapter
+    slug: firebase-node-adapter
+    domain: server
+    package: packages/adapters/firebase-node
+    path: skills/firebase-node-adapter/SKILL.md
+    status: planned
+    description: Firebase Auth server reads through firebase-admin with
+      @priemskiyyy/anchor-firebase-node.
+  - name: firebase-react-native-adapter
+    slug: firebase-react-native-adapter
+    domain: providers
+    package: packages/adapters/firebase-react-native
+    path: skills/firebase-react-native-adapter/SKILL.md
+    status: planned
+    description: Firebase Authentication on React Native with
+      @priemskiyyy/anchor-firebase-react-native.
+  - name: keycloak-adapter
+    slug: keycloak-adapter
+    domain: providers
+    package: packages/adapters/keycloak
+    path: skills/keycloak-adapter/SKILL.md
+    status: planned
+    description: Keycloak through keycloak-js with @priemskiyyy/anchor-keycloak.
+  - name: msal-adapter
+    slug: msal-adapter
+    domain: providers
+    package: packages/adapters/msal
+    path: skills/msal-adapter/SKILL.md
+    status: planned
+    description: Microsoft Entra ID through MSAL.js with @priemskiyyy/anchor-msal.
+  - name: oidc-adapter
+    slug: oidc-adapter
+    domain: providers
+    package: packages/adapters/oidc
+    path: skills/oidc-adapter/SKILL.md
+    status: planned
+    description: Any OpenID Connect provider through oidc-client-ts with
+      @priemskiyyy/anchor-oidc.
+  - name: okta-adapter
+    slug: okta-adapter
+    domain: providers
+    package: packages/adapters/okta
+    path: skills/okta-adapter/SKILL.md
+    status: planned
+    description: Okta through okta-auth-js with @priemskiyyy/anchor-okta.
+  - name: supabase-node-adapter
+    slug: supabase-node-adapter
+    domain: server
+    package: packages/adapters/supabase-node
+    path: skills/supabase-node-adapter/SKILL.md
+    status: planned
+    description: Supabase Auth server reads through @supabase/ssr with
+      @priemskiyyy/anchor-supabase-node.
+  - name: workos-adapter
+    slug: workos-adapter
+    domain: providers
+    package: packages/adapters/workos
+    path: skills/workos-adapter/SKILL.md
+    status: planned
+    description: WorkOS AuthKit in the browser with @priemskiyyy/anchor-workos.
+  - name: workos-node-adapter
+    slug: workos-node-adapter
+    domain: server
+    package: packages/adapters/workos-node
+    path: skills/workos-node-adapter/SKILL.md
+    status: planned
+    description: WorkOS sealed-session server reads with @priemskiyyy/anchor-workos-node.
+distribution:
+  mode: none

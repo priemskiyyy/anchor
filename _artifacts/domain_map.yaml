@@ -1,0 +1,1399 @@
+library:
+  name: anchor-workspace
+  version: 0.1.1
+  repository: https://github.com/priemskiyyy/anchor
+  description: One authentication session runtime over the provider SDK you
+    already use, with framework bindings, server reads, devtools and adapters
+    for each provider.
+  primary_framework: framework-agnostic
+domains:
+  - name: Running the session
+    slug: session-runtime
+    description:
+      Creating, starting, observing, syncing and disposing one Anchor,
+      and the five session states.
+  - name: Working with a session
+    slug: session-work
+    description:
+      Tokens, session keys and endings, each bound to the session object
+      they came from.
+  - name: Connecting providers
+    slug: providers
+    description:
+      Adapters that translate a provider SDK or your own endpoints onto
+      the session contract, existing or new.
+  - name: Testing sessions
+    slug: testing
+    description: The mock adapter, held calls for races, component tests and the
+      conformance suites.
+  - name: Adopting Anchor
+    slug: adoption
+    description:
+      Moving an application from direct provider SDK reads to Anchor, and
+      between providers.
+  - name: Reading the session in components
+    slug: framework-bindings
+    description: The React, Vue, Solid and Svelte bindings over one Anchor.
+  - name: Reading sessions on the server
+    slug: server
+    description: Per-request reads with server adapters, forwarded headers and
+      allowlisted hydration.
+  - name: Inspecting sessions
+    slug: tooling
+    description: The devtools inspector, the TanStack Devtools plugin and
+      anchor.diagnostics.
+skills:
+  - name: anchor-runtime
+    slug: anchor-runtime
+    domain: session-runtime
+    description: "Use when creating or driving an Anchor session runtime
+      (@priemskiyyy/anchor): new Anchor({ adapter, timeout, hints }), start,
+      sync, dispose, anchor.native for sign-in and other provider calls, reading
+      the five session states (initializing, signed-out, signed-in,
+      action-required, unavailable), observing anchor.session with get and
+      subscribe outside components, reading the session again on visibility,
+      online, other tabs or app foregrounding with hints from
+      @priemskiyyy/anchor-browser, or writing a hint of your own. Not for tokens
+      (session-tokens), sign-out (end-session) or components (the framework
+      skills)."
+    packages:
+      - "@priemskiyyy/anchor"
+      - "@priemskiyyy/anchor-browser"
+    tasks:
+      - Create, start, sync and dispose one Anchor
+      - Observe the session state outside components with subscriptions
+      - Read the provider again on browser events with hints
+      - Call the provider SDK through anchor.native and sync afterwards
+    covers: []
+    failure_modes:
+      - mistake: Treating `initializing` or `unavailable` as signed out
+        mechanism:
+          Right after `start()` the state is `initializing` while the SDK
+          restores a stored session, and a provider that cannot be reached is
+          `unavailable`. Redirecting or clearing user data on either signs real
+          users out on a slow network.
+        source: docs/session-state.md
+        priority: CRITICAL
+        status: active
+      - mistake: Copying the session once instead of subscribing
+        mechanism:
+          A value copied at module load is `initializing`'s and never changes
+          after a sign-in, sign-out or account switch. Read `get()` at the
+          moment of the decision, or subscribe when something must update.
+        source: docs/session-state.md#observing-it
+        priority: HIGH
+        status: active
+      - mistake: Expecting `subscribe` to replay
+        mechanism:
+          "`anchor.session.subscribe(listener)` never calls the listener with
+          the current state. Code that initializes only inside the listener
+          stays empty until the next change. Read `get()`, then subscribe."
+        source: src/types/ObservableValue.ts
+        priority: HIGH
+        status: active
+      - mistake: Forgetting `sync()` after a native call
+        mechanism:
+          With Auth0, react-native-auth0, the HTTP adapter or Auth.js in the
+          same tab, a login through `anchor.native` changes nothing in Anchor
+          until `await anchor.sync()`. Adding `sync()` after a native call on an
+          adapter that observes is harmless.
+        source: docs/getting-started.md#sign-in-with-your-sdk
+        priority: HIGH
+        status: active
+      - mistake: Disposing on sign-out or in a component
+        mechanism:
+          "`dispose()` signs nobody out, every later Anchor operation rejects
+          with `DISPOSED`, and the next user's sign-in through `anchor.native`
+          is never observed. React Strict Mode's simulated unmount would dispose
+          an Anchor disposed in an effect cleanup. Sign out with `session.end()`
+          (end-session skill) and leave disposal to the Anchor's owner."
+        source: docs/session-state.md#dispose
+        priority: HIGH
+        status: active
+      - mistake: Creating the Anchor inside a component or per call
+        mechanism:
+          A `new Anchor(...)` in a component body or a helper creates a new,
+          never-started Anchor each time and loses every subscription. Create it
+          once at module scope and hand it to the binding's provider.
+        source: docs/getting-started.md#create-an-anchor
+        priority: HIGH
+        status: active
+      - mistake: Blocking the page on `start()` or leaving it unhandled
+        mechanism:
+          "In a browser, render at once: the bindings render `initializing`
+          until the first state is known. Awaiting `start()` is right in a test,
+          a script or a CLI. A fire-and-forget `start()` needs a `catch`,
+          because it rejects with `START_FAILED`."
+        source: docs/react.md#set-it-up
+        priority: MEDIUM
+        status: active
+      - mistake: Polling `sync()` on a timer
+        mechanism:
+          "A `setInterval(() => anchor.sync())` adds provider reads without
+          adding evidence: the SDK refreshes its own tokens. Use `visibility()`,
+          `online()`, `crossTab()` or `appState()`, which read only at moments a
+          change could have happened."
+        source: docs/browser-lifecycle.md
+        priority: MEDIUM
+        status: active
+  - name: session-tokens
+    slug: session-tokens
+    domain: session-work
+    description: "Use when calling an API with a token from an Anchor session
+      (@priemskiyyy/anchor): declaring token profiles on the adapter,
+      session.getToken(profile, { signal, forceRefresh }), retrying a 401 with a
+      forced refresh, handling SESSION_CHANGED, INTERACTION_REQUIRED,
+      ACTION_REQUIRED and TOKEN_FAILED, giving an API client, a query or a
+      realtime connection the token of its own session, or scoping caches and
+      stored data by session.key or by the principal. Not for sign-out
+      (end-session) or for creating the Anchor (anchor-runtime)."
+    packages:
+      - "@priemskiyyy/anchor"
+    tasks:
+      - Call an API with a token of the current session
+      - Scope caches, queries and connections by session.key or the principal
+      - Handle token rejections such as SESSION_CHANGED and INTERACTION_REQUIRED
+    covers: []
+    failure_modes:
+      - mistake: A token callback that reads the current session when it runs
+        mechanism:
+          A callback handed to a realtime client or a retrying API client runs
+          later. Reading `anchor.session.get()` at that moment mints for whoever
+          is signed in by then, so a connection opened for Ada authenticates as
+          Grace.
+        source: docs/simulcast.md, docs/session-identity.md#the-security-context
+        priority: CRITICAL
+        status: active
+      - mistake: Storing or caching tokens
+        mechanism:
+          Do not keep a token in `localStorage`, a store, a module variable or
+          a cache entry. It can outlive its session and reach the next user. Ask
+          the session for a token each time a request needs one; the SDK caches.
+        source: docs/security.md#tokens-and-credentials
+        priority: CRITICAL
+        status: active
+      - mistake: Caching data without the session's key
+        mechanism:
+          A query cache keyed by `["projects"]`, or by an email, serves one
+          user's data to the next after an account or organization switch. Key
+          per-session data by `session.key`, and drop entries for other keys.
+        source: docs/session-identity.md#the-key
+        priority: HIGH
+        status: active
+      - mistake: Reporting `SESSION_CHANGED` as a failure
+        mechanism:
+          "`SESSION_CHANGED` means the work belonged to a session that is gone;
+          retrying it would act for the wrong user. Drop it silently."
+        source: docs/errors.md#recovering
+        priority: HIGH
+        status: active
+      - mistake: Assuming a bearer JWT
+        mechanism:
+          Hard-coding `Bearer`, or decoding `token.value` to decide anything,
+          breaks on providers that answer otherwise. Auth0, OpenID Connect and
+          Okta can answer `DPoP`, Amplify's ID token has no scheme, and Anchor
+          never decodes tokens. Use `token.scheme ?? "Bearer"` and let your
+          backend verify the token.
+        source: docs/token-profiles.md#asking-for-a-token
+        priority: HIGH
+        status: active
+      - mistake: Using `session.key` for durable per-user storage
+        mechanism:
+          A store scoped by `session.key` orphans its values on every restart
+          and sign-in. Scope durable values by the principal.
+        source: docs/session-identity.md#the-key
+        priority: MEDIUM
+        status: active
+      - mistake: Minting while rendering
+        mechanism:
+          "`getToken` belongs in event handlers, effects, loaders and query
+          functions. Calling it during render starts or joins a token request on
+          every render, and every render after that request settles starts
+          another."
+        source: docs/react.md#use-the-session
+        priority: MEDIUM
+        status: active
+  - name: end-session
+    slug: end-session
+    domain: session-work
+    description:
+      "Use when signing a user out with Anchor (@priemskiyyy/anchor): a
+      sign-out button or flow calling session.end(), reading its EndResult
+      (local, remote, navigation), opening the provider's logout page when the
+      result names one, clearing per-user data only after the ending completed,
+      handling END_FAILED and UNSUPPORTED, or signing out every device or the
+      identity provider through anchor.native. Not for tokens (session-tokens)
+      or disposing an Anchor (anchor-runtime)."
+    packages:
+      - "@priemskiyyy/anchor"
+    tasks:
+      - Sign the user out of this session
+      - Open the provider's logout page when the result names one
+      - Clear per-user data after the ending completed locally
+    covers: []
+    failure_modes:
+      - mistake: Calling the SDK's default sign-out for an ordinary sign-out
+        mechanism:
+          "Several SDK defaults reach further than this session: supabase-js's
+          `signOut()` defaults to the `global` scope and signs the user out on
+          every device, Clerk's `signOut()` ends every session of a
+          multi-session app and navigates, and Keycloak's `logout()` navigates
+          away. `session.end()` uses each SDK's narrowest call."
+        source: docs/ending-a-session.md#what-each-adapter-answers
+        priority: CRITICAL
+        status: active
+      - mistake: Ignoring `result.navigation`
+        mechanism:
+          With Auth0, OpenID Connect, Keycloak and Okta the provider's session
+          survives until the browser opens `result.navigation.url`, so the next
+          login silently signs the same user back in. Open the page when it is
+          not `null`.
+        source: docs/ending-a-session.md#the-result
+        priority: HIGH
+        status: active
+      - mistake: Clearing data before the ending, or regardless of its result
+        mechanism:
+          Clearing caches or stored values before `end()` resolves, or after it
+          rejected, leaves a signed-in user with no data, and reading the
+          principal from `anchor.session.get()` after the ending finds
+          `signed-out`. Capture the principal, await `end()`, then clear when
+          `local` is `completed`.
+        source: docs/silo.md#signing-out
+        priority: HIGH
+        status: active
+      - mistake: Disposing the Anchor to sign out
+        mechanism:
+          "`anchor.dispose()` signs nobody out and leaves the Anchor unusable;
+          the next sign-in is never observed. Use `session.end()`."
+        source: docs/ending-a-session.md#what-happens
+        priority: HIGH
+        status: active
+      - mistake: 'Treating `remote: "unknown"` as a failure'
+        mechanism:
+          'Firebase answers `remote: "not-applicable"` and several adapters
+          answer `remote: "unknown"` by design. When `local` is `completed` the
+          device is signed out; do not show an error or retry. Only `local`
+          speaks for the device: Amplify answers `local: "unknown"` when its
+          `signOut()` returned without signing the device out.'
+        source: docs/ending-a-session.md#the-result
+        priority: MEDIUM
+        status: active
+      - mistake: An unhandled `end()` in a click handler
+        mechanism: "`end()` can reject with `END_FAILED`. Catch it and show that
+          sign-out did not complete, rather than leaving an unhandled rejection
+          and a user who believes they signed out."
+        source: docs/errors.md
+        priority: MEDIUM
+        status: active
+  - name: write-adapter
+    slug: write-adapter
+    domain: providers
+    description: "Use when writing an Anchor adapter (@priemskiyyy/anchor) for a
+      provider SDK that has none: the SessionAdapter { name, native, tokens,
+      open } contract, mapping the SDK's user to a SessionAnswer with principal,
+      context, guest and impersonated, pushing with observer.session or
+      observer.invalidate, binding getToken and end to the session they name,
+      choosing the narrowest sign-out, error codes such as SESSION_CHANGED,
+      UNSUPPORTED and INTERACTION_REQUIRED, and passing testSessionAdapter from
+      @priemskiyyy/anchor/testing. For your own backend, check the HTTP adapter
+      (http-adapter) first; for request-scoped server reads, see
+      server-sessions."
+    packages:
+      - "@priemskiyyy/anchor"
+    tasks:
+      - Translate a provider SDK onto the session contract
+      - Bind tokens and endings to the session they name
+      - Pass the conformance suite
+    covers: []
+    failure_modes:
+      - mistake: Answering `signed-out` when the provider cannot tell
+        mechanism:
+          A caught failure answered as `signed-out` signs every user out on a
+          network blip; a thrown one makes the first state `unavailable` and
+          leaves an established session in place.
+        source: docs/writing-an-adapter.md#the-rules (rule 4)
+        priority: CRITICAL
+        status: active
+      - mistake: Minting or ending without checking the request's session
+        mechanism:
+          An adapter that calls `sdk.getAccessToken()` or `sdk.signOut()`
+          without comparing the SDK's current user with
+          `request.session.principal` mints the next user's token for the
+          previous user's request, or signs out a user who signed in meanwhile.
+          The SDK can switch before Anchor hears of it.
+        source: docs/race-conditions.md (invariant 3)
+        priority: CRITICAL
+        status: active
+      - mistake: Using the SDK's broadest sign-out
+        mechanism:
+          "`end` that calls a default sign-out which revokes every device's
+          session, or navigates the page, does more than end this session. Pick
+          the narrowest call explicitly and leave global sign-out to
+          `anchor.native`."
+        source: docs/writing-an-adapter.md#the-rules (rule 9)
+        priority: HIGH
+        status: active
+      - mistake: Work in the factory or an asynchronous `open`
+        mechanism:
+          Calling the SDK, subscribing or awaiting in the factory breaks
+          coldness. The conformance suite catches a listener installed by the
+          factory, not a read or another call, so test those yourself. An `async
+          open` returns a promise where the core expects the session. Install
+          listeners in `open` and await readiness inside `read`.
+        source: src/types/SessionAdapter.ts
+        priority: HIGH
+        status: active
+      - mistake: Handing the core an SDK object as the user
+        mechanism:
+          An SDK user instance is not plain data, so it is kept by reference
+          instead of copied and frozen, and it changes under the application.
+          Map to a plain snapshot, and leave out values that differ on every
+          read, such as `Date` objects, or every read publishes an update.
+        source: docs/writing-an-adapter.md#the-rules (rule 5),
+          docs/adapters/better-auth.md
+        priority: HIGH
+        status: active
+      - mistake: A volatile `context`
+        mechanism:
+          A context built from token expiry, a refresh counter or a timestamp
+          changes on every refresh, so each refresh replaces the session,
+          rejects pending tokens and gives a new key. Fingerprint only what
+          changes permissions.
+        source: docs/session-identity.md#the-security-context
+        priority: MEDIUM
+        status: active
+      - mistake: Swallowing an unsupported `forceRefresh`
+        mechanism:
+          Returning a cached token when `forceRefresh` is `true` and the SDK
+          cannot refresh makes a 401 retry loop with the same token. Throw
+          `AnchorError` `UNSUPPORTED`.
+        source: docs/writing-an-adapter.md#the-rules (rule 10)
+        priority: MEDIUM
+        status: active
+  - name: test-sessions
+    slug: test-sessions
+    domain: testing
+    description: "Use when writing tests for code that reads an Anchor session,
+      mints tokens or signs users out (@priemskiyyy/anchor/mock):
+      createMockAdapter with answer, tokens and hold, settling and failing held
+      reads, token requests and endings, push, change and invalidate to change
+      the provider with or without telling Anchor, asserting on the recorded
+      requests, testing a sign-out or an account switch mid-request, and
+      disposing every Anchor. Component tests start here and continue in the
+      framework skills; adapter conformance tests are in write-adapter."
+    packages:
+      - "@priemskiyyy/anchor"
+    tasks:
+      - Drive races and failures with held calls
+      - Render components over an Anchor on the mock adapter
+    covers: []
+    failure_modes:
+      - mistake: Mocking the provider SDK or the Anchor module
+        mechanism:
+          '`vi.mock("firebase/auth")` or a hand-written `{ session: { get: ()
+          => ... } }` object tests a fake of your own, without the commit rule,
+          session binding, frozen snapshots or error codes. An Anchor over
+          `createMockAdapter` is a real Anchor.'
+        source: docs/testing.md
+        priority: HIGH
+        status: active
+      - mistake: Sleeping or faking timers to order events
+        mechanism:
+          "`await new Promise((resolve) => setTimeout(resolve, 50))` between a
+          token request and a sign-in passes or fails by timing. Hold the call,
+          change the provider, then settle: the order is exactly the one you
+          wrote. Fake timers belong only to tests of time-based rules such as
+          the timeout."
+        source: CONTRIBUTING.md#code, docs/testing.md#drive-a-race
+        priority: HIGH
+        status: active
+      - mistake: Leaving an Anchor undisposed
+        mechanism:
+          A held call that the test never settles runs into the Anchor's
+          `timeout`, and an Anchor left running keeps its listeners into the
+          next test. Dispose every Anchor at the end of its test.
+        source: docs/testing.md#the-mock
+        priority: HIGH
+        status: active
+      - mistake: Pushing for an adapter that observes nothing
+        mechanism:
+          "`mock.push(...)` for code written against Auth0 or the HTTP adapter
+          passes even when the code forgets `anchor.sync()` after a native
+          sign-in. Model that provider with `change(...)` and assert that the
+          code syncs."
+        source: src/mock/types/MockAdapter.ts
+        priority: MEDIUM
+        status: active
+      - mistake: Asserting that a call happened instead of what it carried
+        mechanism:
+          "`expect(mock.tokens.length).toBe(1)` misses a token minted for the
+          wrong session. Assert the recorded `request.session.principal`,
+          `profile` and `forceRefresh`."
+        source: CONTRIBUTING.md#testing
+        priority: MEDIUM
+        status: active
+  - name: migrate-to-anchor
+    slug: migrate-to-anchor
+    domain: adoption
+    description:
+      "Use when moving an application from reading an auth SDK directly
+      (auth.currentUser, onAuthStateChanged, onAuthStateChange, getIdToken,
+      getTokenSilently, signOut) to Anchor (@priemskiyyy/anchor), when choosing
+      which Anchor adapter package fits the SDK in use (Firebase, Supabase,
+      Auth0, Clerk, Better Auth, Microsoft Entra ID, Cognito, WorkOS, Auth.js,
+      OpenID Connect, Keycloak, Okta, React Native SDKs, your own backend), or
+      when switching an Anchor application from one provider to another:
+      principals, token profiles, observation, endings and the server side."
+    packages:
+      - "@priemskiyyy/anchor"
+    tasks:
+      - Replace direct provider SDK reads with Anchor
+      - Choose an adapter for the SDK in use
+      - Switch an application from one provider to another
+    covers: []
+    failure_modes:
+      - mistake: Keeping direct SDK reads beside Anchor
+        mechanism:
+          A route guard that still checks `auth.currentUser` while components
+          read `useSession()` has two sources of truth that disagree during a
+          restore, an account switch or an outage. After the migration, the grep
+          above should only find sign-in flows through `anchor.native`.
+        source: docs/index.md#what-anchor-is
+        priority: HIGH
+        status: active
+      - mistake: Collapsing the state to a boolean
+        mechanism:
+          '`const isSignedIn = state.status === "signed-in"` used as "not
+          signed in, show the login page" treats `initializing`, `unavailable`
+          and `action-required` as signed out. Branch on all five.'
+        source: docs/session-state.md#the-five-states
+        priority: HIGH
+        status: active
+      - mistake: Keeping an SDK token getter in the API client
+        mechanism:
+          "`auth.currentUser.getIdToken()` or `client.getTokenSilently()`
+          inside a shared API client mints for whoever is signed in when the
+          request runs. Pass the session and call `session.getToken(profile)`."
+        source: docs/token-profiles.md
+        priority: HIGH
+        status: active
+      - mistake: Assuming the old provider's token shape
+        mechanism:
+          After a switch, `Bearer` may become `DPoP` (Auth0, OIDC, Okta) or no
+          scheme (Amplify's ID token), and an ID token may become an access
+          token for an audience. Use `token.scheme ?? "Bearer"` and update the
+          backend's verification.
+        source: docs/migrating-between-providers.md#tokens
+        priority: MEDIUM
+        status: active
+      - mistake: Forgetting that principals change with the provider
+        mechanism:
+          Preferences stored under `authority`/`subject` from Firebase are not
+          found under Auth0's issuer and `sub`. Your backend owns the mapping;
+          Anchor links no accounts.
+        source: docs/migrating-between-providers.md#principals
+        priority: MEDIUM
+        status: active
+  - name: react-session
+    slug: react-session
+    domain: framework-bindings
+    description:
+      "Use when reading an Anchor session in React or React Native with
+      @priemskiyyy/anchor-react: AnchorProvider, the Register augmentation,
+      useSession with or without a selector, useAnchor for sync() and native SDK
+      calls, branching a screen or route guard on the five session states,
+      passing a RegisteredSession to components that mint tokens or sign out,
+      server rendering and hydration, the appState() foreground hint and pull to
+      refresh on React Native, and component tests over the mock adapter."
+    packages:
+      - "@priemskiyyy/anchor-react"
+      - "@priemskiyyy/anchor-react-native"
+    tasks:
+      - Publish one Anchor with AnchorProvider and the Register augmentation
+      - Read the session or a selection of it reactively
+      - Use the session's tokens and ending from components
+    covers: []
+    failure_modes:
+      - mistake: Reading the state once instead of subscribing
+        mechanism:
+          "`session.get()` during render copies the state without subscribing,
+          so the component keeps showing `initializing` or the previous user
+          until something else renders it."
+        source: src/hooks/useSession.ts
+        priority: CRITICAL
+        status: active
+      - mistake: Mirroring the session into component state
+        mechanism:
+          The copy misses a change between render and the effect (subscribe
+          never replays) and breaks hydration by reading the client state during
+          the first render.
+        source: docs/react.md#usesession
+        priority: HIGH
+        status: active
+      - mistake: Starting or disposing the Anchor in a component
+        mechanism:
+          Strict Mode runs the effect's cleanup once in development, and a
+          disposed Anchor rejects every later operation with `DISPOSED` and
+          never publishes again. The provider deliberately starts and disposes
+          nothing.
+        source: src/context/AnchorProvider.tsx, docs/react.md#anchorprovider
+        priority: HIGH
+        status: active
+      - mistake: Treating `initializing` as signed out in a route guard
+        mechanism:
+          '`if (state.status !== "signed-in") return <Navigate to="/login" />`
+          sends every visitor to the login page while the SDK restores the
+          session, during hydration, and during an outage. Redirect only on
+          `signed-out`; render a placeholder for `initializing` and a retry for
+          `unavailable`.'
+        source: docs/session-state.md#the-five-states
+        priority: HIGH
+        status: active
+      - mistake: Leaving out the `Register` augmentation
+        mechanism:
+          Without it the hooks return `unknown` users and any string profile,
+          and `<AnchorProvider anchor={anchor}>` is a type error for an Anchor
+          that declares token profiles. Augment `@priemskiyyy/anchor-react`, not
+          the core package, once next to the Anchor.
+        source: src/types/Register.ts
+        priority: HIGH
+        status: active
+      - mistake: Minting during render
+        mechanism:
+          '`const token = use(session.getToken("api"))` or a `getToken` call in
+          the component body starts or joins a token request on every render,
+          and every render after it settles starts another. Mint in effects,
+          event handlers, loaders or query functions.'
+        source: docs/react.md#use-the-session
+        priority: MEDIUM
+        status: active
+      - mistake: Using the hooks outside the provider
+        mechanism:
+          "`useSession()` and `useAnchor()` outside an `AnchorProvider`, for
+          example in a portal root or a test that renders the component alone,
+          throw an `AnchorError` with `INVALID_CONFIGURATION`. Render the
+          provider above every reader."
+        source: src/hooks/useAnchor.ts
+        priority: MEDIUM
+        status: active
+  - name: vue-session
+    slug: vue-session
+    domain: framework-bindings
+    description: "Use when reading an Anchor session in Vue 3.5 with
+      @priemskiyyy/anchor-vue: AnchorProvider, the Register augmentation,
+      useSession as a read-only computed ref with or without a selector,
+      useAnchor for sync() and native SDK calls, branching templates on the five
+      session states, watching the session to redirect or load data, passing a
+      RegisteredSession to components that mint tokens or sign out, server
+      rendering and hydration, and component tests with @vue/test-utils over the
+      mock adapter."
+    packages:
+      - "@priemskiyyy/anchor-vue"
+    tasks:
+      - Publish one Anchor with AnchorProvider and the Register augmentation
+      - Read the session or a selection of it reactively
+      - Use the session's tokens and ending from components
+    covers: []
+    failure_modes:
+      - mistake: Reading `.value` once in `setup`
+        mechanism:
+          The ref subscribes only once the component is mounted, so during
+          `setup` its value is always `initializing`, even when the Anchor has
+          already resolved. A value read there, or destructured out of the ref,
+          never changes. Keep the ref and read `.value` in templates,
+          `computed`, watchers and handlers.
+        source: src/composables/internal/useObservableValue.ts
+        priority: CRITICAL
+        status: active
+      - mistake: Copying the state with `anchor.session.get()` or a manual subscription
+        mechanism:
+          "`useAnchor().session.get()` in `setup` or a render function copies
+          once, and a hand-written `anchor.session.subscribe` in `onMounted`
+          repeats what `useSession()` does while missing changes between setup
+          and mount and breaking hydration. Use `useSession()`."
+        source: docs/vue.md#read-the-session
+        priority: HIGH
+        status: active
+      - mistake: Starting or disposing the Anchor in a component
+        mechanism: "`onMounted(() => anchor.start())` with `onUnmounted(() =>
+          anchor.dispose())` disposes the Anchor the first time that component
+          unmounts, and a disposed Anchor never publishes again and rejects
+          every operation with `DISPOSED`. Create and start it in a module;
+          dispose it only on hot module replacement or shutdown."
+        source: src/context/AnchorProvider.ts
+        priority: HIGH
+        status: active
+      - mistake: Leaving out the `Register` augmentation
+        mechanism:
+          Without it, `session.user` is `unknown`, any string passes as a
+          profile, and `anchor.native` is `unknown`. Augment
+          `@priemskiyyy/anchor-vue` once, next to the Anchor.
+        source: src/types/Register.ts
+        priority: HIGH
+        status: active
+      - mistake: Expecting `useAnchor()` to follow a new Anchor
+        mechanism: "`useAnchor()` returns the provider's Anchor at setup time. A
+          provider later given another Anchor (tests, a provider switch) moves
+          `useSession()` but not values captured from `useAnchor()`."
+        source: docs/vue.md#api
+        priority: MEDIUM
+        status: active
+      - mistake: Calling the composables outside `setup` or outside a provider
+        mechanism:
+          They use `inject`, so they belong in `setup` or in composables called
+          from it. Outside an `AnchorProvider` they throw an `AnchorError` with
+          `INVALID_CONFIGURATION`.
+        source: src/composables/internal/useProvidedAnchorRef.ts
+        priority: MEDIUM
+        status: active
+  - name: solid-session
+    slug: solid-session
+    domain: framework-bindings
+    description: "Use when reading an Anchor session in Solid 1.9 with
+      @priemskiyyy/anchor-solid: AnchorProvider, the Register augmentation,
+      useSession as an accessor with or without a selector, useAnchor for sync()
+      and native SDK calls, branching JSX on the five session states with
+      Switch, Match and Show, reacting to the session in effects and resources,
+      passing a RegisteredSession to components that mint tokens or sign out,
+      server rendering and hydration, and component tests with
+      @solidjs/testing-library over the mock adapter."
+    packages:
+      - "@priemskiyyy/anchor-solid"
+    tasks:
+      - Publish one Anchor with AnchorProvider and the Register augmentation
+      - Read the session or a selection of it reactively
+      - Use the session's tokens and ending from components
+    covers: []
+    failure_modes:
+      - mistake: Reading the accessor once in the component body
+        mechanism:
+          The component body runs once, and the accessor reads `initializing`
+          until the component mounts, so a value read there, and an early return
+          based on it, never change. Call the accessor inside JSX, memos,
+          effects or resources.
+        source: src/primitives/internal/useObservableValue.ts
+        priority: CRITICAL
+        status: active
+      - mistake: Destructuring props that carry the session
+        mechanism:
+          "`const Projects = ({ session }: { session: RegisteredSession }) =>
+          ...` reads the prop once, so the component keeps the first session
+          after a replacement and mints for a session that is gone
+          (`SESSION_CHANGED`). Read `props.session`."
+        source: docs/solid.md#use-the-session
+        priority: HIGH
+        status: active
+      - mistake: Starting or disposing the Anchor in a component
+        mechanism: "`onMount(() => anchor.start())` with `onCleanup(() =>
+          anchor.dispose())` disposes the Anchor when that component is removed,
+          and a disposed Anchor never publishes again. Create and start it in a
+          module; dispose it only on hot module replacement or shutdown."
+        source: src/context/AnchorProvider.ts
+        priority: HIGH
+        status: active
+      - mistake: Leaving out the `Register` augmentation
+        mechanism:
+          Without it the session's user is `unknown`, any string passes as a
+          profile, and the provider refuses an Anchor that declares token
+          profiles. Augment `@priemskiyyy/anchor-solid` once, next to the
+          Anchor.
+        source: src/types/Register.ts
+        priority: HIGH
+        status: active
+      - mistake: Using the primitives outside a provider or the component's owner
+        mechanism: They read context through Solid's owner, so call them while a
+          component is created, under an `AnchorProvider`, or in a computation
+          created there, as the Solid devtools reads `useAnchor()` in an effect.
+          Where no provider is found, such as in an event handler, a timer or a
+          tree without the provider, they throw an `AnchorError` with
+          `INVALID_CONFIGURATION`. Values captured from `useAnchor()` do not
+          follow a provider given another Anchor.
+        source: src/primitives/internal/useProvidedAnchorAccessor.ts
+        priority: MEDIUM
+        status: active
+  - name: svelte-session
+    slug: svelte-session
+    domain: framework-bindings
+    description: "Use when reading an Anchor session in Svelte 5 with
+      @priemskiyyy/anchor-svelte: the AnchorProvider component, the Register
+      augmentation, useSession read through current with or without a selector,
+      useAnchor for sync() and native SDK calls, branching markup on the five
+      session states, loading data in $effect for the session it belongs to,
+      passing a RegisteredSession to components that mint tokens or sign out,
+      server rendering and hydration, and component tests with
+      @testing-library/svelte over the mock adapter."
+    packages:
+      - "@priemskiyyy/anchor-svelte"
+    tasks:
+      - Publish one Anchor with AnchorProvider and the Register augmentation
+      - Read the session or a selection of it reactively
+      - Use the session's tokens and ending from components
+    covers: []
+    failure_modes:
+      - mistake: Destructuring `current` or reading it once
+        mechanism:
+          "`current` is a getter. Destructuring it, or reading it in the script
+          body, takes the value once, and that value is always `initializing`
+          because the subscription starts in an effect after mount. Keep the
+          object and read `.current` in markup, `$derived` or `$effect`."
+        source: src/utilities/internal/useObservableValue.svelte.ts
+        priority: CRITICAL
+        status: active
+      - mistake: Calling `useSession` inside `$derived` or a handler
+        mechanism:
+          "`$derived(useSession().current.status)` creates a new reader, with
+          its own effect, on every evaluation, and each new reader starts at
+          `initializing`, so the value does not follow the session. A
+          `useSession()` call in a click handler reads context outside component
+          initialization, and Svelte throws `lifecycle_outside_component`. Call
+          the utilities once at the top of the script and derive from the
+          result: `const status = $derived(state.current.status)`."
+        source: src/utilities/internal/useObservableValue.svelte.ts,
+          src/utilities/internal/useProvidedAnchorValue.ts
+        priority: HIGH
+        status: active
+      - mistake: Mirroring the session into `$state`
+        mechanism:
+          "`let state = $state(anchor.session.get())` with a hand-written
+          `anchor.session.subscribe` in `$effect` or `onMount` repeats what
+          `useSession()` does, misses changes before the effect runs, and reads
+          the client state during hydration. Use `useSession()`."
+        source: docs/svelte.md#read-the-session
+        priority: HIGH
+        status: active
+      - mistake: Disposing the Anchor in a component
+        mechanism:
+          "`onDestroy(() => anchor.dispose())`, or an `$effect` cleanup that
+          disposes, kills the Anchor when that component unmounts; a disposed
+          Anchor never publishes again and rejects every operation with
+          `DISPOSED`. Dispose only on hot module replacement or shutdown."
+        source: src/context/AnchorProvider.svelte
+        priority: HIGH
+        status: active
+      - mistake: Leaving out the `Register` augmentation
+        mechanism:
+          Without it the session's user is `unknown`, any string passes as a
+          profile, and the provider refuses an Anchor that declares token
+          profiles. Augment `@priemskiyyy/anchor-svelte` once, next to the
+          Anchor.
+        source: src/types/Register.ts
+        priority: HIGH
+        status: active
+      - mistake: Expecting `useAnchor()` to follow a new Anchor
+        mechanism:
+          "`useAnchor()` returns the provider's Anchor at creation time;
+          `useSession()` follows a provider given another Anchor, values
+          captured from `useAnchor()` do not. Outside an `AnchorProvider` both
+          throw an `AnchorError` with `INVALID_CONFIGURATION`."
+        source: docs/svelte.md#api
+        priority: MEDIUM
+        status: active
+  - name: server-sessions
+    slug: server-sessions
+    domain: server
+    description: "Use when reading the session of one server request with
+      @priemskiyyy/anchor-server: getRequestSession(request, { adapter, timeout
+      }) in a route handler, middleware, loader or server component, passing its
+      response headers on in every branch, Clerk's handshake redirect
+      (INTERACTION_REQUIRED, 307), getSessionHydration with a select allowlist
+      for the page, the server adapters (better-auth-node, firebase-node,
+      supabase-node, clerk-node, workos-node), writing a ServerSessionAdapter,
+      and testServerSessionAdapter from @priemskiyyy/anchor-server/testing."
+    packages:
+      - "@priemskiyyy/anchor-server"
+    tasks:
+      - Read a request's session with a server adapter and pass its headers on
+      - Hydrate the page with an allowlisted snapshot
+      - Write and test a server adapter
+    covers: []
+    failure_modes:
+      - mistake: Reading a browser Anchor on the server
+        mechanism:
+          "A module-level Anchor on the server is one object for every request:
+          it holds whichever user the SDK last saw, so one visitor's page
+          renders another visitor's session, and it reads no cookies of the
+          request at all."
+        source: docs/server-rendering.md#constructing-is-inert
+        priority: CRITICAL
+        status: active
+      - mistake: Dropping `headers` in some branches
+        mechanism:
+          'Returning `new Response("Try again shortly.", { status: 503 })`
+          without `headers`, or a redirect built from scratch, loses the rotated
+          or deleted session cookie and Clerk''s handshake, so the browser keeps
+          a stale cookie and the next request fails again.'
+        source: docs/server-rendering.md#read-a-request
+        priority: HIGH
+        status: active
+      - mistake: Treating `unavailable` as signed out
+        mechanism:
+          Redirecting to sign-in on `unavailable` signs users out during a
+          provider outage and breaks Clerk's handshake, which arrives as
+          `unavailable` with `INTERACTION_REQUIRED`. Answer the handshake with a
+          307 and other failures with an error page.
+        source: src/types/RequestSessionState.ts
+        priority: HIGH
+        status: active
+      - mistake: Serializing the session or the state into the page
+        mechanism:
+          "`JSON.stringify(state)` puts the full mapped user and principal on
+          the page, every field the adapter or your mapper kept. Hydrate through
+          `getSessionHydration` with a `select` that names each field."
+        source: src/getSessionHydration.ts
+        priority: HIGH
+        status: active
+      - mistake: Starting the browser Anchor from the hydration
+        mechanism:
+          The hydration is a hint for the first paint, not evidence of who is
+          signed in. Render it only while the client state is `initializing`;
+          there is no option to seed an Anchor with it.
+        source: docs/server-rendering.md#hydration
+        priority: MEDIUM
+        status: active
+  - name: session-devtools
+    slug: session-devtools
+    domain: tooling
+    description: "Use when inspecting an Anchor session during development:
+      anchor.diagnostics (get, subscribe, events.subscribe), the floating
+      AnchorDevtools inspector from @priemskiyyy/anchor-devtools in React, Vue,
+      Solid or Svelte or mounted into any element, the embedded
+      AnchorDevtoolsPanel, anchorDevtoolsPlugin for TanStack Devtools,
+      maxEvents, unmounting, and keeping the inspector out of production
+      bundles. For debugging lost sessions, stuck initializing states, token
+      requests in flight and session replacements without hand-written logging."
+    packages:
+      - "@priemskiyyy/anchor-devtools"
+    tasks:
+      - Mount the inspector in a framework or a plain element
+      - Add the TanStack Devtools plugin
+      - Read anchor.diagnostics for logging
+    covers: []
+    failure_modes:
+      - mistake: Shipping the inspector in production
+        mechanism:
+          Rendering `<AnchorDevtools />` unconditionally ships the inspector
+          and its UI runtime to every user and shows session keys and, with
+          **Show values**, principals. Guard it with `import.meta.env.DEV` or
+          your bundler's equivalent.
+        source: docs/devtools.md#the-devtools
+        priority: HIGH
+        status: active
+      - mistake: Rendering the React wrapper outside `AnchorProvider`
+        mechanism:
+          "`<AnchorDevtools />` reads the Anchor with `useAnchor()`, so outside
+          the provider it throws an `AnchorError` with `INVALID_CONFIGURATION`.
+          Render it inside the provider, or use `anchorDevtoolsPlugin({ anchor
+          })` where the shell lives outside it."
+        source: src/react.tsx
+        priority: HIGH
+        status: active
+      - mistake: Mounting one inspector twice
+        mechanism:
+          Calling `devtools.mount(element)` again without `unmount()`, for
+          example from an effect that runs twice, throws
+          `INVALID_CONFIGURATION`. Unmount in the cleanup, as the framework
+          wrappers do.
+        source: src/AnchorDevtools.ts
+        priority: MEDIUM
+        status: active
+      - mistake: Logging tokens to debug token problems
+        mechanism:
+          '`console.log(await session.getToken("api"))` writes a credential to
+          the console and to any log collector. The timeline already shows
+          `token requested`, `token joined`, `token received`, `token failed`
+          and `token discarded` with the profile, session key and error code.'
+        source: docs/security.md#tokens-and-credentials
+        priority: MEDIUM
+        status: active
+      - mistake: Expecting the inspector to change the session
+        mechanism:
+          The inspector accepts any object with a `diagnostics` member and
+          cannot call `start`, `sync`, `getToken`, `end` or `dispose`; Pause and
+          Clear touch only the timeline. Use `anchor.sync()` or the SDK through
+          `anchor.native` to change what it shows.
+        source: docs/devtools.md#the-devtools
+        priority: MEDIUM
+        status: active
+  - name: firebase-adapter
+    slug: firebase-adapter
+    domain: providers
+    description:
+      "Use when connecting Firebase Auth (the modular firebase JS SDK) to
+      Anchor with @priemskiyyy/anchor-firebase: firebase({ sdk, user, tokens }),
+      idToken() profiles, signing in through anchor.native, what
+      onIdTokenChanged observes and what needs anchor.sync() (updateProfile),
+      anonymous users and linking, ID token errors (INTERACTION_REQUIRED for
+      auth/user-token-expired), ending with no remote step, and custom claims.
+      React Native Firebase has its own package, anchor-firebase-react-native."
+    packages:
+      - "@priemskiyyy/anchor-firebase"
+    tasks:
+      - Create an Anchor over the Firebase Auth instance
+      - Mint ID tokens and end the session on this device
+      - Handle profile edits and guest upgrades
+    covers: []
+    failure_modes:
+      - mistake: Returning the Firebase `User` from the mapper
+        mechanism:
+          The `User` is a live SDK object, not plain data, so the session keeps
+          that mutable reference instead of a frozen copy, and its fields can
+          change without Anchor publishing a new state.
+        source: docs/adapters/firebase.md#options
+        priority: HIGH
+        status: active
+      - mistake: Expecting a profile edit to appear on its own
+        mechanism:
+          After `updateProfile`, `session.user.displayName` stays the old value
+          until a token change. Call `anchor.sync()` after the edit.
+        source: docs/adapters/firebase.md#behavior
+        priority: HIGH
+        status: active
+      - mistake: Reading claims from `currentUser` for a session
+        mechanism:
+          "`anchor.native.currentUser?.getIdTokenResult()` reads whoever is
+          signed in when it runs. For work tied to a session, mint with
+          `session.getToken(profile)` and let your backend verify the claims, or
+          check that `anchor.native.currentUser` matches the session on both
+          `uid === session.principal.subject` and `tenantId ===
+          session.principal.tenant` before using the result."
+        source: docs/adapters/firebase.md#what-anchor-does-not-normalize
+        priority: MEDIUM
+        status: active
+      - mistake: 'Reporting `remote: "not-applicable"` as a failed sign-out'
+        mechanism:
+          'Firebase''s client has no remote sign-out, so every completed ending
+          answers `remote: "not-applicable"`. The device is signed out; use
+          `revokeRefreshTokens` on the server when other devices must be signed
+          out.'
+        source: docs/adapters/firebase.md#ending-the-session
+        priority: MEDIUM
+        status: active
+      - mistake: Using this package with `@react-native-firebase/auth`
+        mechanism: React Native Firebase has its own API and its own adapter,
+          `@priemskiyyy/anchor-firebase-react-native`. This package serves the
+          Firebase JS SDK, in browsers and on React Native.
+        source: docs/adapters.md#client-adapters
+        priority: MEDIUM
+        status: active
+  - name: supabase-adapter
+    slug: supabase-adapter
+    domain: providers
+    description:
+      "Use when connecting Supabase Auth (supabase-js 2) to Anchor with
+      @priemskiyyy/anchor-supabase: supabase({ sdk, user, tokens }),
+      accessToken() profiles, signing in through anchor.native.auth, what
+      onAuthStateChange pushes, the access token's token_type scheme, forced
+      refresh, ending with the local sign-out scope instead of supabase-js's
+      global default, global sign-out on purpose, and auto refresh on React
+      Native. Server requests use anchor-supabase-node."
+    packages:
+      - "@priemskiyyy/anchor-supabase"
+    tasks:
+      - Create an Anchor over the supabase-js client
+      - Mint access tokens refreshed only for the session's user
+      - End this device's session and sign out globally on purpose
+    covers: []
+    failure_modes:
+      - mistake: Calling `auth.signOut()` with its default scope
+        mechanism:
+          supabase-js's `signOut()` defaults to the `global` scope and revokes
+          every session of the user on every device.
+        source: docs/adapters/supabase.md#ending-the-session
+        priority: CRITICAL
+        status: active
+      - mistake: Reading `auth.getSession()` for API calls
+        mechanism:
+          A helper that calls `client.auth.getSession()` before each request
+          sends whoever holds the client at that moment, including a user who
+          signed in after the request started. Mint with
+          `session.getToken(profile)` on the session the work belongs to.
+        source: docs/adapters/supabase.md#tokens
+        priority: HIGH
+        status: active
+      - mistake: Hard-coding `Bearer`
+        mechanism:
+          The token's `scheme` is the session's `token_type`. Build the header
+          from `token.scheme ?? "Bearer"`.
+        source: docs/adapters/supabase.md#tokens
+        priority: MEDIUM
+        status: active
+      - mistake: Expecting the adapter to manage auto refresh on React Native
+        mechanism:
+          Supabase's React Native setup starts and stops auto refresh with
+          `AppState`, so tokens refresh while the app is in the foreground.
+          Anchor's `appState()` hint only reads again; it never calls
+          `startAutoRefresh` or `stopAutoRefresh`, so keep those calls in the
+          application.
+        source: docs/adapters/supabase.md#behavior
+        priority: MEDIUM
+        status: active
+  - name: auth0-adapter
+    slug: auth0-adapter
+    domain: providers
+    description: "Use when connecting Auth0 in the browser (auth0-spa-js 2) to
+      Anchor with @priemskiyyy/anchor-auth0: auth0({ sdk, user, tokens, returnTo
+      }), accessToken({ audience, scope }) profiles, handleRedirectCallback and
+      loginWithPopup through anchor.native followed by anchor.sync(),
+      INTERACTION_REQUIRED from login_required or consent_required, Bearer or
+      DPoP schemes, organizations and the session context, opening Auth0's
+      logout page from result.navigation, and the crossTab() hint.
+      react-native-auth0 has its own package, anchor-auth0-react-native."
+    packages:
+      - "@priemskiyyy/anchor-auth0"
+    tasks:
+      - Create an Anchor over the auth0-spa-js client and sync after native calls
+      - Mint access tokens per audience and scope
+      - Open Auth0's logout page from the ending
+    covers: []
+    failure_modes:
+      - mistake: Logging in without `anchor.sync()`
+        mechanism:
+          auth0-spa-js emits nothing, so the state stays `signed-out` until
+          something reads again.
+        source: docs/adapters/auth0.md#capabilities
+        priority: CRITICAL
+        status: active
+      - mistake: Ignoring `result.navigation`
+        mechanism:
+          Without opening the logout page, the Auth0 session cookie survives
+          and the next silent login signs the same user straight back in.
+        source: docs/adapters/auth0.md#ending-the-session
+        priority: HIGH
+        status: active
+      - mistake: Calling `client.logout()` for an ordinary sign-out
+        mechanism:
+          "`anchor.native.logout()` navigates away with no answer and logs out
+          whichever user the cache holds. `session.end()` checks the session
+          first and hands the page back. Keep `logout()` for federated logout."
+        source: docs/adapters/auth0.md#ending-the-session
+        priority: HIGH
+        status: active
+      - mistake: Calling `getTokenSilently` directly for API requests
+        mechanism:
+          A direct `getTokenSilently()` mints for whoever Auth0's cookie names
+          when it runs, so a login in another tab can hand the previous user's
+          request a token of the new user. `session.getToken(profile)` checks
+          the session before and after.
+        source: docs/adapters/auth0.md#tokens
+        priority: HIGH
+        status: active
+      - mistake: One `accessToken()` for several APIs
+        mechanism:
+          'Each audience is a separate profile: `tokens: { api: accessToken({
+          audience: "https://api.example.com" }), billing: accessToken({
+          audience: "https://billing.example.com" }) }`. A token for one
+          audience is refused by the other API.'
+        source: docs/token-profiles.md
+        priority: MEDIUM
+        status: active
+  - name: clerk-adapter
+    slug: clerk-adapter
+    domain: providers
+    description: "Use when connecting Clerk (@clerk/clerk-js 6, or Clerk Expo
+      through getClerkInstance) to Anchor with @priemskiyyy/anchor-clerk:
+      clerk({ sdk, user, tokens }), sessionToken({ template }) profiles, load()
+      and start order, setActive() and organization switches as new sessions,
+      pending sessions as action-required with choose-organization,
+      reset-password or setup-mfa, impersonation, ending exactly one session
+      without navigating, multi-session sign-out, and offline endings. Server
+      requests use anchor-clerk-node."
+    packages:
+      - "@priemskiyyy/anchor-clerk"
+    tasks:
+      - Create an Anchor over a loaded clerk-js instance
+      - Route pending session tasks from action-required
+      - Mint session tokens and end one session without navigation
+    covers: []
+    failure_modes:
+      - mistake: Calling Clerk's `signOut()` for an ordinary sign-out
+        mechanism:
+          "`anchor.native.signOut()` without arguments ends every session of a
+          multi-session app, and without a callback it navigates to the
+          after-sign-out URL before your code can react. Call `session.end()`
+          and route from its result."
+        source: docs/adapters/clerk.md#ending-the-session
+        priority: HIGH
+        status: active
+      - mistake: Treating `action-required` as signed in or signed out
+        mechanism:
+          "A pending Clerk session is neither: sending it to the app makes
+          every token request reject with `ACTION_REQUIRED`, and sending it to
+          sign-in loops. Render the task for `state.action.kind`."
+        source: docs/adapters/clerk.md#how-a-session-is-mapped
+        priority: HIGH
+        status: active
+      - mistake: Keeping data across an organization switch
+        mechanism:
+          Caches or connections keyed by the user id survive `setActive({
+          organization })` and show the previous organization's data. Key them
+          by `session.key`, which changes on every organization switch.
+        source: docs/session-identity.md#the-security-context
+        priority: HIGH
+        status: active
+      - mistake: Reading the token from `instance.session` directly
+        mechanism:
+          "`anchor.native.session?.getToken()` mints for whichever session and
+          organization are active when it runs. Use `session.getToken(profile)`,
+          which refuses after a switch."
+        source: docs/adapters/clerk.md#tokens
+        priority: MEDIUM
+        status: active
+      - mistake: Expecting the user mapper's metadata by default
+        mechanism:
+          The default user leaves out metadata, dates and other resources. Pass
+          a `user` mapper that returns the plain fields you need, such as
+          `publicMetadata`.
+        source: docs/adapters/clerk.md#how-a-session-is-mapped
+        priority: MEDIUM
+        status: active
+  - name: http-adapter
+    slug: http-adapter
+    domain: providers
+    description:
+      "Use when making your own backend the Anchor session provider with
+      @priemskiyyy/anchor-http: http({ authority, read, end, tokens }),
+      answering null only on a positive 401 and throwing otherwise, subject,
+      tenant, context, guest, impersonated and action fields, token functions
+      that return the subject they minted for, forceRefresh, ending exactly the
+      named session, calling anchor.sync() after your own sign-in and sign-out
+      flows, and the crossTab() hint for cookie sessions."
+    packages:
+      - "@priemskiyyy/anchor-http"
+    tasks:
+      - Describe your own session endpoints as an adapter
+      - Mint tokens bound to the subject and context your server names
+      - End exactly the named session and sync after client calls
+    covers: []
+    failure_modes:
+      - mistake: Returning `null` when the read fails
+        mechanism:
+          A failed fetch or a 503 answered as `null` signs every user out
+          during an outage.
+        source: docs/adapters/http.md#how-a-session-is-mapped
+        priority: CRITICAL
+        status: active
+      - mistake: Token functions that leave out `subject`
+        mechanism:
+          A token function that answers only `{ value }` cannot be checked, and
+          the types require `subject`. Return the user id your server minted the
+          token for, from the token endpoint's own response rather than from a
+          value read earlier, and `context` when a new login or organization
+          switch must be told apart.
+        source: src/types/HttpToken.ts
+        priority: HIGH
+        status: active
+      - mistake: Forgetting `anchor.sync()` after a sign-in or sign-out
+        mechanism:
+          The state stays as it was until something reads again; a visibility
+          or online hint only reads at those moments. Call `await anchor.sync()`
+          after every flow of your own that changes the session.
+        source: docs/adapters/http.md#capabilities
+        priority: HIGH
+        status: active
+      - mistake: A volatile `context`
+        mechanism:
+          A context that includes a timestamp or a rotating token changes on
+          every read, so each read replaces the session, gives it a new key and
+          rejects its pending tokens. Use the server session id and the
+          organization.
+        source: docs/session-identity.md#the-security-context
+        priority: MEDIUM
+        status: active
+      - mistake: An `end` that ends whatever the cookie names
+        mechanism:
+          An endpoint that logs out the cookie's session ends the session of a
+          user who signed in in another tab meanwhile. Send `session.context`
+          (or the principal) and let the server end exactly that session.
+        source: docs/adapters/http.md#ending-the-session
+        priority: MEDIUM
+        status: active
+gaps:
+  - skill: amplify-adapter
+    question: Write the amplify adapter skill.
+    context: Planned in skill_tree.yaml; agents use the adapter docs and README
+      until then.
+    status: open
+  - skill: auth0-react-native-adapter
+    question: Write the auth0-react-native adapter skill.
+    context: Planned in skill_tree.yaml; agents use the adapter docs and README
+      until then.
+    status: open
+  - skill: authjs-adapter
+    question: Write the authjs adapter skill.
+    context: Planned in skill_tree.yaml; agents use the adapter docs and README
+      until then.
+    status: open
+  - skill: better-auth-adapter
+    question: Write the better-auth adapter skill.
+    context: Planned in skill_tree.yaml; agents use the adapter docs and README
+      until then.
+    status: open
+  - skill: better-auth-node-adapter
+    question: Write the better-auth-node adapter skill.
+    context: Planned in skill_tree.yaml; agents use the adapter docs and README
+      until then.
+    status: open
+  - skill: clerk-node-adapter
+    question: Write the clerk-node adapter skill.
+    context: Planned in skill_tree.yaml; agents use the adapter docs and README
+      until then.
+    status: open
+  - skill: firebase-node-adapter
+    question: Write the firebase-node adapter skill.
+    context: Planned in skill_tree.yaml; agents use the adapter docs and README
+      until then.
+    status: open
+  - skill: firebase-react-native-adapter
+    question: Write the firebase-react-native adapter skill.
+    context: Planned in skill_tree.yaml; agents use the adapter docs and README
+      until then.
+    status: open
+  - skill: keycloak-adapter
+    question: Write the keycloak adapter skill.
+    context: Planned in skill_tree.yaml; agents use the adapter docs and README
+      until then.
+    status: open
+  - skill: msal-adapter
+    question: Write the msal adapter skill.
+    context: Planned in skill_tree.yaml; agents use the adapter docs and README
+      until then.
+    status: open
+  - skill: oidc-adapter
+    question: Write the oidc adapter skill.
+    context: Planned in skill_tree.yaml; agents use the adapter docs and README
+      until then.
+    status: open
+  - skill: okta-adapter
+    question: Write the okta adapter skill.
+    context: Planned in skill_tree.yaml; agents use the adapter docs and README
+      until then.
+    status: open
+  - skill: supabase-node-adapter
+    question: Write the supabase-node adapter skill.
+    context: Planned in skill_tree.yaml; agents use the adapter docs and README
+      until then.
+    status: open
+  - skill: workos-adapter
+    question: Write the workos adapter skill.
+    context: Planned in skill_tree.yaml; agents use the adapter docs and README
+      until then.
+    status: open
+  - skill: workos-node-adapter
+    question: Write the workos-node adapter skill.
+    context: Planned in skill_tree.yaml; agents use the adapter docs and README
+      until then.
+    status: open
+  - skill: anchor-runtime
+    question: Give @priemskiyyy/anchor-browser its own skill if its hints grow
+      beyond the three in anchor-runtime.
+    context: visibility(), online() and crossTab() are taught in anchor-runtime;
+      appState() from @priemskiyyy/anchor-react-native is taught in
+      react-session.
+    status: open
+  - skill: vue-session
+    question: Check Vue and Svelte single-file component examples through Intent.
+    context: Intent checks ts and tsx fences only; the vue and svelte fences of
+      vue-session and svelte-session were checked with vue-tsc and svelte-check
+      outside Intent.
+    status: open
+  - skill: auth0-adapter
+    question: Confirm that crossTab() propagates a sign-out between tabs under
+      auth0-spa-js's memory cache.
+    context:
+      getIdTokenClaims reads the tab's own cache, so another tab's read may
+      still find the old user; the skill only says crossTab() makes the other
+      tabs read their own client again.
+    status: open
+tensions:
+  - name: Pushed versus read observation
+    skills:
+      - anchor-runtime
+      - auth0-adapter
+      - http-adapter
+      - firebase-adapter
+      - supabase-adapter
+      - clerk-adapter
+    description:
+      Firebase, Supabase and Clerk push every change, while Auth0 and the
+      HTTP adapter observe nothing and need anchor.sync() after each native
+      call.
+    implication:
+      An agent that carries the pushing adapters' habit to Auth0 or HTTP
+      leaves the state stale after a login, an organization switch or a sign-out
+      until something else reads.
+  - name: Narrow endings versus SDK sign-outs
+    skills:
+      - end-session
+      - supabase-adapter
+      - migrate-to-anchor
+    description:
+      session.end() ends exactly one session on this device, while the
+      SDKs' default sign-outs revoke every device or navigate.
+    implication: Replacing an SDK sign-out with end() silently drops a global
+      sign-out the product relied on; keeping the SDK call bypasses the
+      session's identity check.
+  - name: Hydration versus the initializing first render
+    skills:
+      - server-sessions
+      - react-session
+      - vue-session
+      - solid-session
+      - svelte-session
+    description: Every binding renders initializing on the server and until it
+      subscribes, while a server read knows the request's session.
+    implication: Seeding the client from the hydration or reading
+      anchor.session.get() during render breaks hydration; render the hydration
+      only while the client state is initializing.
+  - name: Following another Anchor
+    skills:
+      - react-session
+      - vue-session
+      - solid-session
+      - svelte-session
+      - session-devtools
+    description: useSession follows a provider given another Anchor in every
+      binding, but useAnchor values captured in Vue setup, Solid or Svelte do
+      not, and the devtools wrappers replace their inspector.
+    implication:
+      Code that keeps a captured Anchor after hot module replacement or a
+      test swap talks to a disposed instance.
+  - name: Session key versus principal
+    skills:
+      - session-tokens
+      - end-session
+    description: session.key is random per session and per page load, while the
+      principal is stable for the user.
+    implication:
+      Durable stores keyed by session.key orphan their values on every
+      reload; in-memory caches keyed by the principal leak across a
+      security-context change.
+cross_references:
+  - from: write-adapter
+    to: test-sessions
+    reason:
+      A new adapter is verified with the conformance suite over a fake of its
+      SDK.
+  - from: server-sessions
+    to: react-session
+    reason:
+      The hydration a server read produces is rendered by a binding while the
+      client is initializing.
+  - from: end-session
+    to: session-tokens
+    reason:
+      Clearing data after an ending uses the same session-key and principal
+      scopes the token skill sets up.
+  - from: migrate-to-anchor
+    to: server-sessions
+    reason: Server code that read the provider directly moves to a server adapter.
+  - from: anchor-runtime
+    to: session-devtools
+    reason: The runtime's diagnostics are what the inspector shows.
+  - from: auth0-adapter
+    to: end-session
+    reason: Auth0's ending hands back a logout page the application must open.
+  - from: http-adapter
+    to: write-adapter
+    reason:
+      Endpoints that do not fit the HTTP adapter's shape call for an adapter
+      of your own.
