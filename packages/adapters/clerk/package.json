@@ -19,7 +19,8 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "skills/clerk-adapter"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -55,7 +56,8 @@
     "react-native",
     "typescript",
     "anchor",
-    "adapter"
+    "adapter",
+    "tanstack-intent"
   ],
   "homepage": "https://priemskiyyy.github.io/anchor/"
 }
