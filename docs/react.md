@@ -171,4 +171,4 @@ On the server and during hydration every hook reads `initializing`, so the serve
 | `Register`                                                                                                    | The interface to augment with `anchor: typeof anchor`.                  |
 | `RegisteredAnchor`, `RegisteredSessionState`, `RegisteredSession`, `RegisteredUser`, `RegisteredTokenProfile` | The types the registration resolves to.                                 |
 
-A hook outside a provider throws an `AnchorError` with the code `INVALID_CONFIGURATION`. The package needs `react` 19.2 or newer, below 20. The inspector's React wrapper is in [diagnostics and devtools](devtools.md), and the [package README](https://github.com/priemskiyyy/anchor/tree/main/packages/react#readme) is the reference.
+A hook outside a provider throws an `AnchorError` with the code `INVALID_CONFIGURATION`. The package needs `react` 19.2 or newer, below 20. The inspector's React wrapper, its embedded panel and its TanStack Devtools plugin are in [diagnostics and devtools](devtools.md), and the [package README](https://github.com/priemskiyyy/anchor/tree/main/packages/react#readme) is the reference.

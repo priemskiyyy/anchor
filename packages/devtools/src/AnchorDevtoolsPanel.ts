@@ -23,7 +23,7 @@ type MountedPanel = {
  * ```ts
  * const panel = new AnchorDevtoolsPanel({ anchor });
  *
- * panel.mount(document.querySelector("#devtools") ?? document.body, { theme: "dark" });
+ * panel.mount(document.body.appendChild(document.createElement("div")), { theme: "dark" });
  * ```
  */
 export class AnchorDevtoolsPanel {

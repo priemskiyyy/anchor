@@ -1,5 +1,5 @@
 ---
-description: "Read anchor.diagnostics, a passive snapshot and event timeline, and mount the Anchor devtools to see the lifecycle, the session's key and generation, the work in flight and every event, with the principal hidden until you ask."
+description: "Read anchor.diagnostics, a passive snapshot and event timeline, and mount the Anchor devtools, on their own or as a TanStack Devtools plugin, to see the lifecycle, the session's key and generation, the work in flight and every event, with the principal hidden until you ask."
 ---
 
 # Diagnostics and devtools
@@ -101,6 +101,34 @@ The element must be one that can host a shadow root, such as a `div`. Keep the i
 
 The inspector accepts any object with a `diagnostics` member, and its type names nothing else, so it has no way to call `start`, `sync`, `getToken`, `end` or `dispose`. The class also has `unmount()`, `setAnchor(anchor)` and `setMaxEvents(count)`. Mounting twice throws an `AnchorError` with the code `INVALID_CONFIGURATION`; unmounting twice does nothing. Recorded rows survive an unmount, so the timeline is still there when the inspector is mounted again.
 
+## TanStack Devtools
+
+If the application already uses [TanStack Devtools](https://tanstack.com/devtools), add the inspector as a plugin instead of mounting a second panel. The plugin renders the inspector in a TanStack pane without the launcher, docking or resizing, and follows the shell's light or dark theme. It takes the Anchor itself, because the shell usually sits outside the `AnchorProvider`. Create it once, so a rerender keeps the inspector and its rows:
+
+```tsx
+import { anchorDevtoolsPlugin } from "@priemskiyyy/anchor-devtools/react";
+import { TanStackDevtools } from "@tanstack/react-devtools";
+
+const plugins = [anchorDevtoolsPlugin({ anchor })];
+
+export const Devtools = () => <TanStackDevtools plugins={plugins} />;
+```
+
+In any other framework, pass the plugin from the main entry to `TanStackDevtoolsCore`:
+
+```ts
+import { anchorDevtoolsPlugin } from "@priemskiyyy/anchor-devtools";
+import { TanStackDevtoolsCore } from "@tanstack/devtools";
+
+new TanStackDevtoolsCore({
+  plugins: [anchorDevtoolsPlugin({ anchor })],
+}).mount(document.body.appendChild(document.createElement("div")));
+```
+
+The plugin's id is `anchor` and its tab reads **Anchor**; spread it and add `defaultOpen: true` to open that tab first. Closing the tab unmounts the inspector and releases its subscriptions, and the rows it recorded are still there when the tab opens again.
+
+To place the inspector in an element of your own, mount `AnchorDevtoolsPanel`. It takes the options of `AnchorDevtools` without `initialIsOpen`, fills its container and takes an optional `theme`, `"light"` or `"dark"`, following the system without one. Calling `mount(container, { theme })` again on the same container restyles the panel in place and keeps its state, and calling it with another container moves the panel there. In React, the `AnchorDevtoolsPanel` component does the same inside your `AnchorProvider`, with `maxEvents` and `theme` as props.
+
 ## What the panel shows
 
 - **Launcher**: a pill with a status dot that follows the session: grey while `initializing`, blue when `signed-out`, green when `signed-in`, amber when `action-required` and red when `unavailable`.
@@ -111,3 +139,18 @@ The inspector accepts any object with a `diagnostics` member, and its type names
 The inspector renders in a shadow root and carries its own small UI runtime, so your application needs nothing installed for it and neither side's styles reach the other. It subscribes to `diagnostics` and `diagnostics.events` when it mounts and releases both when it unmounts; pause releases the event stream only, because observing the snapshot creates no demand. After `anchor.dispose()` the panel keeps the last snapshot and the `anchor disposed` row. The open state, the dock, the size and **Show values** are remembered in `localStorage` under `@priemskiyyy/anchor-devtools`; a stored value that does not parse is forgotten.
 
 The launcher and every control are native buttons or inputs with a visible focus ring, the panel is a labelled complementary landmark, Escape closes it and returns focus to the launcher, and motion is removed for people who ask for less of it. See the [package README](https://github.com/priemskiyyy/anchor/tree/main/packages/devtools#readme) for the rest.
+
+## API
+
+| Entry                                 | Export                                                                       | What it is                                                                                                     |
+| ------------------------------------- | ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `@priemskiyyy/anchor-devtools`        | `AnchorDevtools`                                                             | The inspector with its launcher: `mount(element)`, `unmount()`, `setAnchor(anchor)` and `setMaxEvents(count)`. |
+|                                       | `AnchorDevtoolsPanel`                                                        | The inspector filling a container: `mount(container, { theme })` and the same other members.                   |
+|                                       | `anchorDevtoolsPlugin(options)`                                              | The plugin for `TanStackDevtoolsCore`.                                                                         |
+|                                       | `AnchorDevtoolsOptions`, `AnchorDevtoolsPanelOptions`, `AnchorDevtoolsTheme` | The options of the two classes, and the panel's theme, `"light"` or `"dark"`.                                  |
+| `@priemskiyyy/anchor-devtools/react`  | `AnchorDevtools`, `AnchorDevtoolsPanel`                                      | The two inspectors as components that read the Anchor from the provider.                                       |
+|                                       | `anchorDevtoolsPlugin(options)`                                              | The plugin for `<TanStackDevtools>` from `@tanstack/react-devtools`.                                           |
+|                                       | `AnchorDevtoolsProps`, `AnchorDevtoolsPanelProps`                            | Their props.                                                                                                   |
+| `@priemskiyyy/anchor-devtools/vue`    | `AnchorDevtools`                                                             | The inspector with its launcher as a component.                                                                |
+| `@priemskiyyy/anchor-devtools/solid`  | `AnchorDevtools`                                                             | The inspector with its launcher as a component.                                                                |
+| `@priemskiyyy/anchor-devtools/svelte` | `createDevtoolsAttachment()`                                                 | The inspector with its launcher as an attachment.                                                              |
