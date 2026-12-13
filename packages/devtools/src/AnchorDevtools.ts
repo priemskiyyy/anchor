@@ -1,13 +1,11 @@
 import { AnchorError } from "@priemskiyyy/anchor";
-import { createComponent, createSignal } from "solid-js";
-import type { Accessor, Setter } from "solid-js";
-import { render } from "solid-js/web";
+import { createComponent } from "solid-js";
 
 import { Devtools } from "src/components/Devtools";
 import type { AnchorDevtoolsOptions } from "src/types/AnchorDevtoolsOptions";
 import type { ObservedAnchor } from "src/types/internal/ObservedAnchor";
 import { DEFAULT_MAX_EVENTS } from "src/utils/constants/defaults";
-import { EventLog } from "src/utils/EventLog";
+import { Inspector } from "src/utils/Inspector";
 
 // attachShadow throws a DOMException for an element that cannot host a shadow root, or holds a closed one, which must not reach the host.
 const attachShadowRoot = (element: HTMLElement) => {
@@ -37,12 +35,8 @@ const attachShadowRoot = (element: HTMLElement) => {
  * ```
  */
 export class AnchorDevtools {
-  #anchor: Accessor<ObservedAnchor>;
-  #setAnchor: Setter<ObservedAnchor>;
-  #maxEvents: Accessor<number>;
-  #setMaxEvents: Setter<number>;
+  #inspector: Inspector;
   #initialIsOpen: boolean;
-  #log = new EventLog();
   #dispose: (() => void) | null = null;
 
   constructor({
@@ -50,13 +44,7 @@ export class AnchorDevtools {
     initialIsOpen = false,
     maxEvents = DEFAULT_MAX_EVENTS,
   }: AnchorDevtoolsOptions) {
-    const [currentAnchor, setAnchor] = createSignal(anchor);
-    const [currentMaxEvents, setMaxEvents] = createSignal(maxEvents);
-
-    this.#anchor = currentAnchor;
-    this.#setAnchor = setAnchor;
-    this.#maxEvents = currentMaxEvents;
-    this.#setMaxEvents = setMaxEvents;
+    this.#inspector = new Inspector({ anchor, maxEvents });
     this.#initialIsOpen = initialIsOpen;
   }
 
@@ -81,15 +69,11 @@ export class AnchorDevtools {
 
     const root = element.shadowRoot ?? attachShadowRoot(element);
 
-    this.#dispose = render(
-      () =>
-        createComponent(Devtools, {
-          anchor: this.#anchor,
-          maxEvents: this.#maxEvents,
-          initialIsOpen: this.#initialIsOpen,
-          log: this.#log,
-        }),
-      root,
+    this.#dispose = this.#inspector.renderInto(root, (props) =>
+      createComponent(Devtools, {
+        ...props,
+        initialIsOpen: this.#initialIsOpen,
+      }),
     );
   };
 
@@ -121,7 +105,7 @@ export class AnchorDevtools {
    * ```
    */
   setAnchor = (anchor: ObservedAnchor) => {
-    this.#setAnchor(() => anchor);
+    this.#inspector.setAnchor(anchor);
   };
 
   /**
@@ -134,6 +118,6 @@ export class AnchorDevtools {
    * ```
    */
   setMaxEvents = (maxEvents: number) => {
-    this.#setMaxEvents(maxEvents);
+    this.#inspector.setMaxEvents(maxEvents);
   };
 }

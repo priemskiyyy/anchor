@@ -1,55 +1,36 @@
-import {
-  createEffect,
-  createMemo,
-  createSignal,
-  onCleanup,
-  untrack,
-} from "solid-js";
-import type { Accessor } from "solid-js";
+import { createEffect, createMemo, createSignal, untrack } from "solid-js";
 
 import { Launcher } from "src/components/Launcher";
 import { DevtoolsPanel } from "src/components/Panel/DevtoolsPanel";
-import { useObservableValue } from "src/hooks/useObservableValue";
-import { useStoredValue } from "src/hooks/useStoredValue";
+import { usePreferences } from "src/hooks/usePreferences";
+import { useRecordedDiagnostics } from "src/hooks/useRecordedDiagnostics";
 import { styles } from "src/styles";
 import type { DevtoolsAction } from "src/types/internal/DevtoolsAction";
-import type { ObservedAnchor } from "src/types/internal/ObservedAnchor";
+import type { InspectorProps } from "src/types/internal/InspectorProps";
 import type { PanelPosition } from "src/types/internal/PanelPosition";
 import { assertUnreachable } from "src/utils/assertUnreachable";
 import { devtoolsReducer } from "src/utils/devtoolsReducer";
-import type { EventLog } from "src/utils/EventLog";
 import { getInitialDevtoolsState } from "src/utils/getInitialDevtoolsState";
-import { parsePreferences } from "src/utils/parsePreferences";
 
 const DEFAULT_SIZE = { bottom: 420, right: 520 } satisfies Record<
   PanelPosition,
   number
 >;
 
-const PREFERENCES_KEY = "@priemskiyyy/anchor-devtools";
-
-type DevtoolsProps = {
-  anchor: Accessor<ObservedAnchor>;
-  maxEvents: Accessor<number>;
+type DevtoolsProps = InspectorProps & {
   initialIsOpen: boolean;
-  log: EventLog;
 };
 
 export const Devtools = (props: DevtoolsProps) => {
-  const [preferences, setPreferences] = useStoredValue(
-    PREFERENCES_KEY,
-    parsePreferences,
-    {},
-  );
+  const [preferences, setPreferences] = usePreferences();
 
   const [state, setState] = createSignal(
     getInitialDevtoolsState(preferences().isOpen ?? props.initialIsOpen),
   );
 
-  const snapshot = useObservableValue(() => props.anchor().diagnostics);
-  const events = useObservableValue(() => props.log);
   const panel = createMemo(() => state().panel);
   const isPaused = createMemo(() => state().isPaused);
+  const { snapshot, events } = useRecordedDiagnostics(props, isPaused);
   const position = createMemo(() => preferences().position ?? "bottom");
   const showValues = createMemo(() => preferences().showValues ?? false);
 
@@ -111,18 +92,6 @@ export const Devtools = (props: DevtoolsProps) => {
   const handleShowValuesChange = (next: boolean) => {
     setPreferences({ ...preferences(), showValues: next });
   };
-
-  createEffect(() => {
-    props.log.setLimit(props.maxEvents());
-  });
-
-  createEffect(() => {
-    if (isPaused()) {
-      return;
-    }
-
-    onCleanup(props.anchor().diagnostics.events.subscribe(props.log.add));
-  });
 
   // Only the panel state is tracked here; reading the preferences would re-run this on its own write.
   createEffect(() => {
