@@ -244,6 +244,18 @@ const getTemplateProblems = ({ group, name, directory, manifest }) => {
   const expectedName = name === "core" ? CORE : `${CORE}-${name}`;
   const isAdapter = group === "packages/adapters";
   const expectedFiles = manifest.name === SVELTE ? SVELTE_FILES : FILES;
+  const skillsDirectory = path.join(directory, "skills");
+
+  // TanStack Intent's sync appends each skill directory to files in its own order.
+  const expectedSkills = existsSync(skillsDirectory)
+    ? readdirSync(skillsDirectory, { withFileTypes: true })
+        .filter((entry) => entry.isDirectory())
+        .map((entry) => `skills/${entry.name}`)
+        .toSorted()
+    : [];
+
+  const files = manifest.files ?? [];
+  const skills = files.filter((file) => file.startsWith("skills/"));
 
   const repository = {
     type: "git",
@@ -252,7 +264,11 @@ const getTemplateProblems = ({ group, name, directory, manifest }) => {
   };
 
   const description = getDescriptionTemplate({ group, name });
-  const keywords = manifest.keywords ?? [];
+
+  const keywords = (manifest.keywords ?? []).filter(
+    (keyword) => keyword !== "tanstack-intent",
+  );
+
   const readme = readTextIfExists(path.join(directory, "README.md"));
   const headings = readme.match(/^## .+$/gm) ?? [];
 
@@ -303,8 +319,11 @@ const getTemplateProblems = ({ group, name, directory, manifest }) => {
       `has sideEffects ${manifest.sideEffects}, not false`,
     ],
     [
-      !isDeepStrictEqual(manifest.files, expectedFiles),
-      `publishes the files ${JSON.stringify(manifest.files)}, not ${JSON.stringify(expectedFiles)}`,
+      !isDeepStrictEqual(
+        files.filter((file) => !file.startsWith("skills/")),
+        expectedFiles,
+      ) || !isDeepStrictEqual(skills.toSorted(), expectedSkills),
+      `publishes the files ${JSON.stringify(manifest.files)}, not ${JSON.stringify([...expectedFiles, ...expectedSkills])}`,
     ],
     [
       "dependencies" in manifest,
