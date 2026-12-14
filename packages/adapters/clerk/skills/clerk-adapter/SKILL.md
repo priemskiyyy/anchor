@@ -132,7 +132,7 @@ export const getTaskScreen = () => {
 };
 ```
 
-- A Clerk session that is `pending` is `action-required` with `currentTask.key` as `action.kind`: `choose-organization`, `reset-password` or `setup-mfa`.
+- A Clerk session that is `pending` is `action-required` with `currentTask.key` as `action.kind`: `choose-organization`, `reset-password` or `setup-mfa`. `action.kind` is a plain string, so the last `/onboarding` catches a task Clerk adds later.
 - It cannot mint tokens (`ACTION_REQUIRED`) and can be ended.
 - The task's screens and calls stay with Clerk through `anchor.native`. Completing the task is pushed like any other change.
 
@@ -257,6 +257,7 @@ Correct:
 
 ```ts
 import { anchor } from "src/anchor";
+import { assertNever } from "src/assertNever";
 
 export const getStartScreen = () => {
   const state = anchor.session.get();
@@ -277,11 +278,15 @@ export const getStartScreen = () => {
     return `/onboarding/${state.action.kind}`;
   }
 
-  return "/projects";
+  if (state.status === "signed-in") {
+    return "/projects";
+  }
+
+  return assertNever(state);
 };
 ```
 
-A pending Clerk session is neither. Sending it to the app makes every token request reject with `ACTION_REQUIRED`, and sending it to sign-in loops. Source: docs/adapters/clerk.md#how-a-session-is-mapped.
+A pending Clerk session is neither. Sending it to the app makes every token request reject with `ACTION_REQUIRED`, and sending it to sign-in loops. `assertNever`, the helper from anchor-runtime's Setup, makes a state added later fail the build until it gets its own screen. Source: docs/adapters/clerk.md#how-a-session-is-mapped.
 
 ### HIGH: Keeping data across an organization switch
 
