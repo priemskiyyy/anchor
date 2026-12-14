@@ -4,12 +4,12 @@ description: "Use when reading an Anchor session in Solid 1.9 with
   @priemskiyyy/anchor-solid: AnchorProvider, the Register augmentation,
   useSession as an accessor with or without a selector, useAnchor for sync()
   and native SDK calls, branching JSX on the five session states with Switch,
-  Match and Show, reacting to the session in effects and resources, passing a
-  RegisteredSession to components that mint tokens or sign out, server
+  Match and Show, loading data with TanStack Query keyed by the session,
+  passing a RegisteredSession to components that mint tokens or sign out, server
   rendering and hydration, and component tests with @solidjs/testing-library
   over the mock adapter."
 metadata:
-  purpose: "Teach Solid components, which run once, to call the session accessor inside JSX, memos, effects and resources instead of reading it once in the component body, while the Anchor is created, started and disposed outside Solid."
+  purpose: "Teach Solid components, which run once, to call the session accessor inside JSX, memos and query options instead of reading it once in the component body, while the Anchor is created, started and disposed outside Solid."
   type: framework
   framework: solid
   library: "@priemskiyyy/anchor-solid"
@@ -61,9 +61,12 @@ declare module "@priemskiyyy/anchor-solid" {
 /** @jsxImportSource solid-js */
 // src/index.tsx
 import { AnchorProvider } from "@priemskiyyy/anchor-solid";
+import { QueryClient, QueryClientProvider } from "@tanstack/solid-query";
 import { render } from "solid-js/web";
 import { anchor } from "src/anchor";
 import { Account } from "src/Account";
+
+const queryClient = new QueryClient();
 
 anchor.start().catch(reportError);
 
@@ -72,9 +75,11 @@ const root = document.getElementById("root");
 if (root !== null) {
   render(
     () => (
-      <AnchorProvider anchor={anchor}>
-        <Account />
-      </AnchorProvider>
+      <QueryClientProvider client={queryClient}>
+        <AnchorProvider anchor={anchor}>
+          <Account />
+        </AnchorProvider>
+      </QueryClientProvider>
     ),
     root,
   );
@@ -125,7 +130,7 @@ export const Account = () => {
 };
 ```
 
-`useSession()` returns an `Accessor`. A component body runs once, so the accessor is called where Solid tracks it: in JSX, `createMemo`, `createEffect` and `createResource`. A selector returning the session or `null` lets `<Match>` and `<Show>` hand a narrowed accessor to their children. Only `signed-out` means nobody is signed in.
+`useSession()` returns an `Accessor`. A component body runs once, so the accessor is called where Solid tracks it: in JSX, `createMemo` and the options function of a query. A selector returning the session or `null` lets `<Match>` and `<Show>` hand a narrowed accessor to their children. Only `signed-out` means nobody is signed in.
 
 ### Select one value
 
@@ -150,34 +155,44 @@ A selector's accessor is a memo compared by `Object.is`, so it notifies only whe
 /** @jsxImportSource solid-js */
 // src/Projects.tsx
 import type { RegisteredSession } from "@priemskiyyy/anchor-solid";
-import { For, createResource } from "solid-js";
+import { useQuery } from "@tanstack/solid-query";
+import { For } from "solid-js";
+import { z } from "zod";
 
-type Project = { id: string; name: string };
+const projectsSchema = z.array(z.object({ id: z.string(), name: z.string() }));
 
-const getProjects = async (session: RegisteredSession): Promise<Project[]> => {
-  const token = await session.getToken("api");
-  const response = await fetch("https://api.example.com/projects", {
-    headers: { authorization: `${token.scheme ?? "Bearer"} ${token.value}` },
-  });
+type ProjectsProps = { session: RegisteredSession };
 
-  return response.json();
-};
+export const Projects = (props: ProjectsProps) => {
+  const projects = useQuery(() => ({
+    queryKey: ["projects", props.session.key],
+    queryFn: async ({ signal }) => {
+      const token = await props.session.getToken("api", { signal });
+      const response = await fetch("https://api.example.com/projects", {
+        headers: {
+          authorization: `${token.scheme ?? "Bearer"} ${token.value}`,
+        },
+        signal,
+      });
 
-export const Projects = (props: { session: RegisteredSession }) => {
-  const [projects] = createResource(() => props.session, getProjects);
+      return projectsSchema.parse(await response.json());
+    },
+  }));
 
-  const handleSignOutClick = async () => {
-    const result = await props.session.end();
-
-    if (result.navigation !== null) {
-      location.assign(result.navigation.url);
-    }
-  };
+  const handleSignOutClick = () =>
+    props.session
+      .end()
+      .then((result) => {
+        if (result.navigation !== null) {
+          location.assign(result.navigation.url);
+        }
+      })
+      .catch(reportError);
 
   return (
     <section>
       <ul>
-        <For each={projects() ?? []}>
+        <For each={projects.data ?? []}>
           {(project) => <li>{project.name}</li>}
         </For>
       </ul>
@@ -187,7 +202,7 @@ export const Projects = (props: { session: RegisteredSession }) => {
 };
 ```
 
-Read the session through `props.session`, never a destructured copy, so the resource refetches when the session is replaced. With a query library, key the query by `props.session.key` and ask the session for the token inside the query function. A request from a replaced session rejects with `SESSION_CHANGED`.
+Read the session through `props.session`, never a destructured copy, so the query options follow a replaced session: a new `key` starts its own query, and the token is asked of that session inside the query function. A request from a replaced session rejects with `SESSION_CHANGED`. `end()` rejects with `END_FAILED` when the provider refused, so the handler reports the failure instead of leaving it unhandled (end-session covers telling the user).
 
 ### Call the SDK and read again with `useAnchor`
 
@@ -199,9 +214,8 @@ import { GoogleAuthProvider, signInWithPopup } from "firebase/auth";
 export const SignInButton = () => {
   const anchor = useAnchor();
 
-  const handleSignInClick = async () => {
-    await signInWithPopup(anchor.native, new GoogleAuthProvider());
-  };
+  const handleSignInClick = () =>
+    signInWithPopup(anchor.native, new GoogleAuthProvider()).catch(reportError);
 
   return <button onClick={handleSignInClick}>Sign in with Google</button>;
 };
@@ -268,7 +282,7 @@ test("a signed-in provider greets the user by name", async () => {
 
   await anchor.start();
 
-  expect(screen.getByText("Ada")).toBeDefined();
+  expect(screen.getByRole("paragraph").textContent).toBe("Ada");
 
   view.unmount();
   anchor.dispose();
@@ -318,11 +332,11 @@ export const Account = () => {
 };
 ```
 
-The component body runs once, and the accessor reads `initializing` until the component mounts, so a value read there, and an early return based on it, never change. Call the accessor inside JSX, memos, effects or resources. Source: src/primitives/internal/useObservableValue.ts.
+The component body runs once, and the accessor reads `initializing` until the component mounts, so a value read there, and an early return based on it, never change. Call the accessor inside JSX, memos or query options. Source: src/primitives/internal/useObservableValue.ts.
 
 ### HIGH: Destructuring props that carry the session
 
-`const Projects = ({ session }: { session: RegisteredSession }) => ...` reads the prop once, so the component keeps the first session after a replacement and mints for a session that is gone (`SESSION_CHANGED`). Read `props.session`. Source: docs/solid.md#use-the-session.
+`const Projects = ({ session }: ProjectsProps) => ...` reads the prop once, so the component keeps the first session after a replacement and mints for a session that is gone (`SESSION_CHANGED`). Read `props.session`. Source: docs/solid.md#use-the-session.
 
 ### HIGH: Starting or disposing the Anchor in a component
 
@@ -340,6 +354,6 @@ They read context through Solid's owner, so call them while a component is creat
 
 - One Anchor, created and started in a module, published once with `AnchorProvider`; no component starts or disposes it.
 - `Register` is augmented on `@priemskiyyy/anchor-solid`.
-- Accessors are called only inside JSX, memos, effects and resources; no component branches on a value read in its body.
+- Accessors are called only inside JSX, memos and query options; no component branches on a value read in its body.
 - JSX branches on all five states; only `signed-out` leads to sign-in.
-- Components read the session as `props.session` and mint from it inside resources or handlers.
+- Components read the session as `props.session` and mint from it inside query functions keyed by `props.session.key`, or in handlers.
