@@ -1,14 +1,13 @@
 ---
 name: vue-session
-description: "Use when reading an Anchor session in Vue 3.5 with
-  @priemskiyyy/anchor-vue: AnchorProvider, the Register augmentation,
-  useSession as a read-only computed ref with or without a selector,
-  useAnchor for sync() and native SDK calls, branching templates on the five
-  session states, reacting to a sign-out once at the app entry, loading
-  data with TanStack Query keyed by the session, passing a
-  RegisteredSession to components that mint tokens or sign out, server
-  rendering and hydration, and component tests with @vue/test-utils over the
-  mock adapter."
+description: "Use when adding Anchor to a Vue 3.5 app with
+  @priemskiyyy/anchor-vue: providing the Anchor, typing it with Register,
+  showing a screen for each session state, reading one value with useSession,
+  loading data with the session's token, signing in through the SDK, clearing
+  cached data on sign-out, and testing components over the mock adapter. Not
+  for creating or starting the Anchor (anchor-runtime), minting tokens
+  (session-tokens), ending a session (end-session) or reading the session on
+  the server (server-sessions)."
 metadata:
   purpose: "Teach Vue components to keep the session as the computed ref useSession returns and read .value only in templates, computed values, watchers and handlers, since the ref subscribes only once mounted, while the Anchor is created, started and disposed outside Vue."
   type: framework
@@ -28,7 +27,16 @@ requires:
 
 # Anchor in Vue
 
-Read anchor-runtime and session-tokens first: this skill covers the component side. The Anchor is created, started and disposed outside Vue; the provider publishes it and the composables observe it. They never start the Anchor, read the provider, mint a token or end a session. The package needs Vue 3.5 or newer.
+Read anchor-runtime and session-tokens first: this skill covers the component side. The Anchor is created, started and disposed outside Vue. The composables only observe it: they never start the Anchor, read the identity provider, mint a token or end a session.
+
+## Rules
+
+- Create and start the Anchor in a module, publish it once with `AnchorProvider`, and never start or dispose it in a component. [Setup](#setup).
+- Keep the ref `useSession()` returns and read `.value` only in templates, `computed`, watchers and handlers. [Select one value with a selector](#select-one-value-with-a-selector).
+- Branch on all five states, and send only `signed-out` to sign-in. [Show a screen for each session state](#show-a-screen-for-each-session-state).
+- Mint tokens from the session prop inside a query function keyed by `session.key`, or in a handler. [Load data for the signed-in session](#load-data-for-the-signed-in-session).
+- React to a session change app-wide by subscribing to `anchor.session` once at the app entry, never in a watcher on `useSession()`. [Clear cached data on sign-out at the app entry](#clear-cached-data-on-sign-out-at-the-app-entry).
+- After a provider SDK call the adapter does not observe, await `anchor.sync()`. [Sign in through the SDK and retry a read](#sign-in-through-the-sdk-and-retry-a-read).
 
 ## Setup
 
@@ -76,11 +84,17 @@ createApp({
   .mount("#app");
 ```
 
-An `App.vue` that wraps its tree in `<AnchorProvider :anchor="anchor">` does the same. The `Register` augmentation types every composable and every `Registered*` type with this Anchor: its user, its token profiles and its SDK. The provider neither starts nor disposes the Anchor, so remounts leave it alone. Importing `.vue` files from TypeScript needs your project's usual `*.vue` module declaration or Volar.
+- The package needs Vue 3.5 or newer.
+- An `App.vue` that wraps its tree in `<AnchorProvider :anchor="anchor">` does the same.
+- The `Register` augmentation types every composable and every `Registered*` type with this Anchor: its user, its token profiles and its SDK.
+- `AnchorProvider` publishes the Anchor to the composables. It neither starts nor disposes the Anchor, so remounts leave it alone.
+- Importing `.vue` files from TypeScript needs your project's usual `*.vue` module declaration or Volar.
 
 ## Core Patterns
 
-### Branch the template on the five states
+### Show a screen for each session state
+
+Use this when a component renders something different for each session state.
 
 ```vue
 <!-- src/Account.vue -->
@@ -104,9 +118,14 @@ const state = useSession();
 </template>
 ```
 
-`useSession()` returns a read-only `ComputedRef`. Templates unwrap it, so `state.status` narrows across the `v-if` chain. Only `signed-out` means nobody is signed in.
+- `useSession()` returns a read-only `ComputedRef`. Templates unwrap it, so `state.status` narrows across the `v-if` chain.
+- Only `signed-out` means nobody is signed in.
+- On the server and until a component is mounted, `useSession()` reads `initializing`, so the server markup and the hydrating client's first render agree.
+- Request-scoped state on the server comes from `@priemskiyyy/anchor-server` (server-sessions skill).
 
-### Select one value in a composable
+### Select one value with a selector
+
+Use this when a component or composable needs one value of the state, such as the user's name.
 
 ```ts
 // src/useDisplayName.ts
@@ -122,9 +141,12 @@ export const useDisplayName = () => {
 };
 ```
 
-A selector's ref changes only when its selection changes by `Object.is`. Select a primitive or a reference the state already holds; a selector that builds a new object changes on every state update.
+- A selector's ref changes only when its selection changes by `Object.is`.
+- Select a primitive or a reference the state already holds. A selector that builds a new object changes on every state update.
 
-### React to a sign-out once, outside components
+### Clear cached data on sign-out at the app entry
+
+Use this when a reaction concerns the whole application, such as dropping the previous user's cached data, a redirect or the analytics identity.
 
 ```ts
 // src/queryClient.ts
@@ -140,9 +162,14 @@ anchor.session.subscribe(() => {
 });
 ```
 
-A reaction that concerns the whole application, such as dropping the previous user's cached data, a redirect or the analytics identity, subscribes to `anchor.session` once at the entry. A watcher on `useSession()` would act only once a component has mounted, once per mounted copy, and never after that component unmounts. `subscribe` calls its listener after each later change and never at once, so the module subscribes before `start()` runs in `src/main.ts`. Act on `signed-out`, never on "not signed in".
+- Subscribe to `anchor.session` once at the app entry.
+- A watcher on `useSession()` would act only once a component has mounted, once per mounted copy, and never after that component unmounts.
+- `subscribe` calls its listener after each later change and never at once. So this module subscribes before `start()` runs in `src/main.ts`.
+- Act on `signed-out`, never on "not signed in".
 
-### Load data for the session it belongs to
+### Load data for the signed-in session
+
+Use this when a component fetches data with the session's token or signs the user out.
 
 ```vue
 <!-- src/Projects.vue -->
@@ -192,9 +219,13 @@ const handleSignOutClick = () =>
 </template>
 ```
 
-Key the query by `props.session.key` and ask `props.session` for the token inside the query function, so a replaced session starts its own query. A request from a replaced session rejects with `SESSION_CHANGED`. `end()` rejects with `END_FAILED` when the provider refused, so the handler reports the failure instead of leaving it unhandled (end-session covers telling the user).
+- Key the query by `props.session.key` and ask `props.session` for the token inside the query function, so a replaced session starts its own query.
+- A request from a replaced session rejects with `SESSION_CHANGED`.
+- `end()` rejects with `END_FAILED` when the identity provider refused, so the handler reports the failure instead of leaving it unhandled. The end-session skill covers telling the user.
 
-### Call the SDK and read again with `useAnchor`
+### Sign in through the SDK and retry a read
+
+Use this when a component calls the provider SDK directly or offers a retry after `unavailable`.
 
 ```vue
 <!-- src/SignInButtons.vue -->
@@ -216,13 +247,13 @@ const handleRetryClick = () => anchor.sync().catch(reportError);
 </template>
 ```
 
-`useAnchor()` returns the Anchor the provider held when the component was set up, for `anchor.native` and `anchor.sync()`; `useSession()` follows a provider given another Anchor. After a native call on an adapter that observes nothing (Auth0, HTTP, Auth.js in the same tab), await `anchor.sync()`.
-
-### Server rendering and hydration
-
-On the server and until a component is mounted, `useSession()` reads `initializing`, so the server markup and the hydrating client's first render agree. Request-scoped state on the server comes from `@priemskiyyy/anchor-server` (server-sessions skill).
+- `useAnchor()` returns the Anchor the provider held when the component was set up. Use it for `anchor.native` and `anchor.sync()`.
+- `useSession()` follows a provider given another Anchor.
+- After a native call on an adapter that observes nothing, await `anchor.sync()`. Those adapters are Auth0, HTTP, and Auth.js in the same tab.
 
 ### Test a component over the mock adapter
+
+Use this when a component test needs a signed-in user without the real SDK.
 
 ```ts
 // src/Greeting.test.ts
@@ -281,7 +312,9 @@ test("a signed-in provider greets the user by name", async () => {
 });
 ```
 
-The provider takes the registered Anchor type, and the mock adapter's own `native` is `{ name }`, so the test gives it the application's SDK object as `native`. test-sessions covers `push`, `change` and held calls.
+- The provider takes the registered Anchor type.
+- The mock adapter's own `native` is `{ name }`, so the test gives it the application's SDK object as `native`.
+- The test-sessions skill covers `push`, `change` and held calls.
 
 ## Common Mistakes
 
@@ -312,19 +345,112 @@ The ref subscribes only once the component is mounted, so during `setup` its val
 
 ### HIGH: Copying the state with `anchor.session.get()` or a manual subscription
 
-`useAnchor().session.get()` in `setup` or a render function copies once, and a hand-written `anchor.session.subscribe` in `onMounted` repeats what `useSession()` does while missing changes between setup and mount and breaking hydration. Use `useSession()`. Source: docs/vue.md#read-the-session.
+Wrong:
+
+```vue
+<script setup lang="ts">
+import { useAnchor } from "@priemskiyyy/anchor-vue";
+import { onMounted, shallowRef } from "vue";
+
+const anchor = useAnchor();
+const state = shallowRef(anchor.session.get());
+
+onMounted(() => {
+  anchor.session.subscribe(() => {
+    state.value = anchor.session.get();
+  });
+});
+</script>
+
+<template>
+  <p>{{ state.status }}</p>
+</template>
+```
+
+Correct:
+
+```vue
+<script setup lang="ts">
+import { useSession } from "@priemskiyyy/anchor-vue";
+
+const state = useSession();
+</script>
+
+<template>
+  <p>{{ state.status }}</p>
+</template>
+```
+
+`anchor.session.get()` in `setup` or a render function copies the state once. A hand-written subscription in `onMounted` repeats what `useSession()` does, misses changes between setup and mount, and breaks hydration. Source: docs/vue.md#read-the-session.
 
 ### HIGH: Starting or disposing the Anchor in a component
 
-`onMounted(() => anchor.start())` with `onUnmounted(() => anchor.dispose())` disposes the Anchor the first time that component unmounts, and a disposed Anchor never publishes again and rejects every operation with `DISPOSED`. Create and start it in a module; dispose it only on hot module replacement or shutdown. Source: src/context/AnchorProvider.ts.
+Wrong:
+
+```vue
+<script setup lang="ts">
+import { onMounted, onUnmounted } from "vue";
+import { anchor } from "src/anchor";
+
+onMounted(() => anchor.start().catch(reportError));
+onUnmounted(() => anchor.dispose());
+</script>
+```
+
+Correct:
+
+```ts
+/// <reference types="vite/client" />
+import { anchor } from "src/anchor";
+
+anchor.start().catch(reportError);
+
+if (import.meta.hot !== undefined) {
+  import.meta.hot.dispose(() => {
+    anchor.dispose();
+  });
+}
+```
+
+The Wrong component disposes the Anchor the first time it unmounts. A disposed Anchor never publishes again and rejects every operation with `DISPOSED`, so create and start it in a module and dispose it only on hot module replacement or shutdown. Source: src/context/AnchorProvider.ts.
 
 ### HIGH: Leaving out the `Register` augmentation
 
-Without it, `session.user` is `unknown`, any string passes as a profile, and `anchor.native` is `unknown`. Augment `@priemskiyyy/anchor-vue` once, next to the Anchor. Source: src/types/Register.ts.
+Wrong:
+
+```ts
+import { Anchor } from "@priemskiyyy/anchor";
+import { firebase, idToken } from "@priemskiyyy/anchor-firebase";
+import { getAuth } from "firebase/auth";
+
+export const anchor = new Anchor({
+  adapter: firebase({ sdk: getAuth(), tokens: { api: idToken() } }),
+});
+```
+
+Correct:
+
+```ts
+import { Anchor } from "@priemskiyyy/anchor";
+import { firebase, idToken } from "@priemskiyyy/anchor-firebase";
+import { getAuth } from "firebase/auth";
+
+export const anchor = new Anchor({
+  adapter: firebase({ sdk: getAuth(), tokens: { api: idToken() } }),
+});
+
+declare module "@priemskiyyy/anchor-vue" {
+  interface Register {
+    anchor: typeof anchor;
+  }
+}
+```
+
+Without the augmentation, `session.user` is `unknown`, any string passes as a profile, and `anchor.native` is `unknown`. Augment `@priemskiyyy/anchor-vue` once, next to the Anchor. Source: src/types/Register.ts.
 
 ### MEDIUM: Expecting `useAnchor()` to follow a new Anchor
 
-`useAnchor()` returns the provider's Anchor at setup time. A provider later given another Anchor (tests, a provider switch) moves `useSession()` but not values captured from `useAnchor()`. Source: docs/vue.md#api.
+`useAnchor()` returns the provider's Anchor at setup time. A provider later given another Anchor, in a test or a provider switch, moves `useSession()` but not values captured from `useAnchor()`. Source: docs/vue.md#api.
 
 ### MEDIUM: Calling the composables outside `setup` or outside a provider
 
@@ -332,9 +458,9 @@ They use `inject`, so they belong in `setup` or in composables called from it. O
 
 ## Completion
 
-- One Anchor, created and started in a module, published once with `AnchorProvider`; no component starts or disposes it.
-- `Register` is augmented on `@priemskiyyy/anchor-vue`.
-- The session is kept as a ref and read through `.value` only in templates, `computed`, watchers and handlers.
-- Templates branch on all five states; only `signed-out` leads to sign-in.
-- Tokens are minted from the session prop inside query functions keyed by `session.key`, or in handlers.
-- App-wide reactions to a session change subscribe to `anchor.session` once at the entry, never in a watcher on `useSession()`.
+- `grep -rnE "anchor\.(start|dispose)\(" src --include="*.vue"` prints nothing, and `AnchorProvider` appears once. If it fails, move `start()` to the app entry and dispose only on hot module replacement or shutdown.
+- `grep -rn 'declare module "@priemskiyyy/anchor-vue"' src` finds the `Register` augmentation once, and `vue-tsc --noEmit` passes. If it fails, add the augmentation next to the Anchor as in Setup.
+- `grep -rn "useSession(.*).value" src` prints nothing. If it fails, keep the ref and read `.value` in a template, `computed`, watcher or handler.
+- Rendering the account screen under the mock adapter shows a different screen for each of the five states, and only `signed-out` offers sign-in. If it fails, add the missing `v-else-if` branch.
+- `grep -rn "getToken(" src` matches only inside query functions keyed by `session.key` or inside handlers. If it fails, move the call into the query function.
+- `grep -rn "watch(" src` finds no watcher on `useSession()` that clears caches, redirects or sets the analytics identity. If it fails, move that reaction into an `anchor.session.subscribe` at the app entry, as in `src/queryClient.ts`.
