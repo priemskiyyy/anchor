@@ -475,6 +475,54 @@
       "evidence": [
         "Changed: CONTRIBUTING.md at 7209415dabf4d4b6095cd4e0810a2bb8046f61a0"
       ]
+    },
+    "source:pnpm-workspace.yaml": {
+      "fingerprint": "4343f9d7ad1864caf97d0099a7178ea47f693970fcc6b238353da18540135c9d",
+      "snapshot": {
+        "pnpm-workspace.yaml": "57abba7f26068ab631331f6aa3c11b3af5fc747b6ccbd8a04be5f2248058e1b3"
+      },
+      "head": "5d620f8e1b97418f7c17b8745f4b52eafbf717ec",
+      "outcome": "no-change",
+      "reason": "Tooling only: verify-snippets now type-checks the skill fences against the built packages, and the TanStack Query adapters the skills import are installed for it; no skill content changes",
+      "evidence": [
+        "Changed: pnpm-workspace.yaml at 5d620f8e1b97418f7c17b8745f4b52eafbf717ec"
+      ]
+    },
+    "source:scripts/snippets.modules.d.ts": {
+      "fingerprint": "6c182507562d251abfa489ac6d67891dd46c7f3b8e5de8bae930cf50038c0bca",
+      "snapshot": {
+        "scripts/snippets.modules.d.ts": "b5544172e485979dbe0f4a493c6ab475a5955ffc48adf52f0ec4555e3ff96253"
+      },
+      "head": "5d620f8e1b97418f7c17b8745f4b52eafbf717ec",
+      "outcome": "no-change",
+      "reason": "Tooling only: verify-snippets now type-checks the skill fences against the built packages, and the TanStack Query adapters the skills import are installed for it; no skill content changes",
+      "evidence": [
+        "Changed: scripts/snippets.modules.d.ts at 5d620f8e1b97418f7c17b8745f4b52eafbf717ec"
+      ]
+    },
+    "source:scripts/snippets.skills.d.ts": {
+      "fingerprint": "781a287005858ec271b7871eeeff095b551a9206e880355708ea952d98aae550",
+      "snapshot": {
+        "scripts/snippets.skills.d.ts": "1c20c2348a97e3c598abc7ad8e4d2c133e9bc36a69e921ba7211e8ce69b81d92"
+      },
+      "head": "5d620f8e1b97418f7c17b8745f4b52eafbf717ec",
+      "outcome": "no-change",
+      "reason": "Tooling only: verify-snippets now type-checks the skill fences against the built packages, and the TanStack Query adapters the skills import are installed for it; no skill content changes",
+      "evidence": [
+        "Changed: scripts/snippets.skills.d.ts at 5d620f8e1b97418f7c17b8745f4b52eafbf717ec"
+      ]
+    },
+    "source:scripts/verify-snippets.mjs": {
+      "fingerprint": "1b76997a3ab1f66098c4e6ea8222d5b8697716469aba92cb46f67baec937a0cf",
+      "snapshot": {
+        "scripts/verify-snippets.mjs": "2a638029cb788a7dc879693cd3203aa6bcbbc08e2f2f8d1e6773696dbce4c578"
+      },
+      "head": "5d620f8e1b97418f7c17b8745f4b52eafbf717ec",
+      "outcome": "no-change",
+      "reason": "Tooling only: verify-snippets now type-checks the skill fences against the built packages, and the TanStack Query adapters the skills import are installed for it; no skill content changes",
+      "evidence": [
+        "Changed: scripts/verify-snippets.mjs at 5d620f8e1b97418f7c17b8745f4b52eafbf717ec"
+      ]
     }
   }
 }

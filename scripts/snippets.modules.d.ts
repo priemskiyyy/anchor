@@ -12,13 +12,6 @@ declare module "@clerk/expo" {
   }) => Clerk;
 }
 
-declare module "@tanstack/react-query" {
-  export const useQuery: <TData>(options: {
-    queryKey: unknown[];
-    queryFn: (context: { signal: AbortSignal }) => Promise<TData>;
-  }) => { data: TData | undefined; error: Error | null };
-}
-
 // The adapter docs/writing-an-adapter.md builds, for the test that imports it.
 declare module "*/acme" {
   import type { SessionAdapter } from "@priemskiyyy/anchor";
