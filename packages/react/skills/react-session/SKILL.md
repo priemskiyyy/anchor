@@ -114,6 +114,7 @@ Use this when a screen or a route guard renders something different for each ses
 ```tsx
 // src/Account.tsx
 import { useSession } from "@priemskiyyy/anchor-react";
+import { assertNever } from "src/assertNever";
 import { Projects } from "src/Projects";
 
 export const Account = () => {
@@ -135,11 +136,15 @@ export const Account = () => {
     return <p>Finish {state.action.kind} to continue.</p>;
   }
 
-  return <Projects session={state.session} />;
+  if (state.status === "signed-in") {
+    return <Projects session={state.session} />;
+  }
+
+  return assertNever(state);
 };
 ```
 
-- `useSession()` subscribes through `useSyncExternalStore` and renders again when the state changes.
+- `useSession()` subscribes through `useSyncExternalStore` and renders again when the state changes. `assertNever`, the helper from anchor-runtime's Setup, fails the build for a state added later.
 - A route guard sends the user to sign in only on `signed-out`. It renders a placeholder for `initializing` and a retry for `unavailable`, because neither says whether anyone is signed in.
 
 ### Select one value
@@ -264,7 +269,7 @@ export const Avatar = () => {
 
   return (
     <p>
-      {state.status === "signed-in" ? state.session.user.displayName : "Guest"}
+      {state.status === "signed-in" ? state.session.user.displayName : "Hello"}
     </p>
   );
 };
@@ -280,7 +285,7 @@ export const Avatar = () => {
     state.status === "signed-in" ? state.session.user.displayName : null,
   );
 
-  return <p>{name ?? "Guest"}</p>;
+  return <p>{name ?? "Hello"}</p>;
 };
 ```
 
@@ -424,22 +429,17 @@ Correct:
 import { useSession } from "@priemskiyyy/anchor-react";
 import type { ReactNode } from "react";
 import { Account } from "src/Account";
-import { SignInButton } from "src/SignInButton";
 
 type RequireSignInProps = { children: ReactNode };
 
 export const RequireSignIn = ({ children }: RequireSignInProps) => {
-  const status = useSession((state) => state.status);
+  const isSignedIn = useSession((state) => state.status === "signed-in");
 
-  if (status === "signed-in") {
-    return children;
-  }
-
-  return status === "signed-out" ? <SignInButton /> : <Account />;
+  return isSignedIn ? children : <Account />;
 };
 ```
 
-The Wrong guard sends every visitor to sign in while the SDK restores the session, during hydration, and during an outage. `Account` renders the placeholder for `initializing` and the outage message for `unavailable` instead. Source: docs/session-state.md#the-five-states.
+The Wrong guard sends every visitor to sign in while the SDK restores the session, during hydration, and during an outage. `Account` gives each other state its own screen instead: the placeholder for `initializing`, the outage message for `unavailable`, the step for `action-required` and the signed-out screen for `signed-out`. Source: docs/session-state.md#the-five-states.
 
 ### HIGH: Leaving out the `Register` augmentation
 
