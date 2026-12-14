@@ -276,32 +276,21 @@ export const getScreen = () => {
 Correct:
 
 ```ts
+import type { SessionState } from "@priemskiyyy/anchor";
 import { anchor } from "src/anchor";
 
-export const getScreen = () => {
-  const { status } = anchor.session.get();
+const screens = {
+  initializing: "loading",
+  "signed-out": "sign-in",
+  "signed-in": "dashboard",
+  "action-required": "finish-sign-in",
+  unavailable: "retry",
+} satisfies Record<SessionState<unknown, string>["status"], string>;
 
-  if (status === "signed-in") {
-    return "dashboard";
-  }
-
-  if (status === "signed-out") {
-    return "sign-in";
-  }
-
-  if (status === "action-required") {
-    return "finish-sign-in";
-  }
-
-  if (status === "unavailable") {
-    return "retry";
-  }
-
-  return "loading";
-};
+export const getScreen = () => screens[anchor.session.get().status];
 ```
 
-A boolean used as "not signed in, show the login page" treats `initializing`, `unavailable` and `action-required` as signed out. Source: docs/session-state.md#the-five-states.
+A boolean used as "not signed in, show the login page" treats `initializing`, `unavailable` and `action-required` as signed out. The `satisfies Record` lookup names a screen for every state, so a state added later fails the build. Source: docs/session-state.md#the-five-states.
 
 ### HIGH: Keeping an SDK token getter in the API client
 

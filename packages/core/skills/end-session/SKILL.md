@@ -67,20 +67,30 @@ export const handleSignOutPress = () => {
 Use this when the UI tells the user what a sign-out achieved.
 
 ```ts
-import type { EndResult } from "@priemskiyyy/anchor";
+import type { EndResult, EndStep } from "@priemskiyyy/anchor";
+
+const unfinishedEndings = {
+  "not-applicable":
+    "This session was no longer current, so nobody was signed out.",
+  unknown: "This device may still be signed in.",
+} satisfies Record<Exclude<EndStep, "completed">, string>;
+
+const serverEndings = {
+  completed: "Signed out here and on the server.",
+  "not-applicable": "Signed out here. The provider keeps no server session.",
+  unknown: "Signed out here. The server's session may last until it expires.",
+} satisfies Record<EndStep, string>;
 
 export const describeEnding = ({ local, remote, navigation }: EndResult) => {
   if (local !== "completed") {
-    return "This device may still be signed in.";
+    return unfinishedEndings[local];
   }
 
   if (navigation !== null) {
     return "Signed out here. Finishing with your identity provider.";
   }
 
-  return remote === "completed"
-    ? "Signed out here and on the server."
-    : "Signed out on this device.";
+  return serverEndings[remote];
 };
 ```
 
@@ -208,7 +218,7 @@ import { anchor } from "src/anchor";
 
 const state = anchor.session.get();
 
-if (state.status === "signed-in") {
+if (state.status === "signed-in" || state.status === "action-required") {
   const result = await state.session.end();
 
   if (result.navigation !== null) {
@@ -313,7 +323,7 @@ import { anchor } from "src/anchor";
 export const handleSignOutPress = () => {
   const state = anchor.session.get();
 
-  if (state.status !== "signed-in") {
+  if (state.status !== "signed-in" && state.status !== "action-required") {
     return;
   }
 

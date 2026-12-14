@@ -184,6 +184,8 @@ export const getApiToken = async <TUser>(
 };
 ```
 
+Every other code is rethrown on purpose, for the caller to handle as the table says.
+
 | Code                    | Meaning                                                                                    | Do                                                       |
 | ----------------------- | ------------------------------------------------------------------------------------------ | -------------------------------------------------------- |
 | `SESSION_CHANGED`       | The session was replaced, ended or is ending, or the SDK already holds someone else        | Drop the work; the new session starts its own            |
@@ -271,7 +273,10 @@ const projectsBySession = new Map<string, Promise<Response>>();
 
 anchor.session.subscribe(() => {
   const state = anchor.session.get();
-  const key = state.status === "signed-in" ? state.session.key : null;
+  const key =
+    state.status === "signed-in" || state.status === "action-required"
+      ? state.session.key
+      : null;
 
   for (const cachedKey of projectsBySession.keys()) {
     if (cachedKey !== key) {

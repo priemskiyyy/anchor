@@ -32,7 +32,7 @@ requires: []
 ## Rules
 
 - Create one Anchor at module scope, and start it at the app entry without awaiting it. See [Setup](#setup).
-- Branch on all five states, and send the user to sign in only on `signed-out`. See [Branch on all five states](#branch-on-all-five-states).
+- Branch on all five states, end with `assertNever`, and send the user to sign in only on `signed-out`. See [Branch on all five states](#branch-on-all-five-states).
 - Outside components, read `anchor.session.get()` first and then subscribe; inside components, use the binding. See [Observe the session outside components](#observe-the-session-outside-components).
 - Run sign-in and every other provider flow through `anchor.native`, then `await anchor.sync()` when the adapter observes nothing. See [Read again after a native call the adapter cannot hear](#read-again-after-a-native-call-the-adapter-cannot-hear).
 - Read the provider again at wake-up moments with hints, never on a timer. See [Read again when the page wakes up](#read-again-when-the-page-wakes-up).
@@ -65,6 +65,15 @@ import { anchor } from "src/anchor";
 anchor.start().catch(reportError);
 ```
 
+Code that renders or acts per state covers every state and ends with `assertNever`, so a state added later fails the build until it gets its own branch:
+
+```ts
+// src/assertNever.ts
+export const assertNever = (value: never): never => {
+  throw new Error(`Unhandled: ${JSON.stringify(value)}`);
+};
+```
+
 - Constructing an Anchor and its adapter reads nothing, subscribes to nothing and touches no SDK. So it is safe at module scope, and in a module a server imports.
 - `start()` opens the adapter and resolves once the first state is known, whatever it is. Concurrent and later calls return the same promise.
 - `start()` rejects only with `START_FAILED` or `DISPOSED`. `START_FAILED` means the adapter or a hint could not open, and a later `start()` tries again.
@@ -84,6 +93,7 @@ Use this when code outside a component decides what to show or do for the curren
 
 ```ts
 import { anchor } from "src/anchor";
+import { assertNever } from "src/assertNever";
 
 const describeSession = () => {
   const state = anchor.session.get();
@@ -104,7 +114,11 @@ const describeSession = () => {
     return `One more step: ${state.action.kind}`;
   }
 
-  return `Signed in as ${state.session.principal.subject}`;
+  if (state.status === "signed-in") {
+    return `Signed in as ${state.session.principal.subject}`;
+  }
+
+  return assertNever(state);
 };
 ```
 
@@ -389,7 +403,7 @@ import { anchor } from "src/anchor";
 export const handleSignOutPress = () => {
   const state = anchor.session.get();
 
-  if (state.status !== "signed-in") {
+  if (state.status !== "signed-in" && state.status !== "action-required") {
     return;
   }
 
