@@ -1,14 +1,13 @@
 ---
 name: migrate-to-anchor
-description: "Use when moving an application from reading an auth SDK
-  directly (auth.currentUser, onAuthStateChanged, onAuthStateChange,
-  getIdToken, getTokenSilently, signOut) to Anchor (@priemskiyyy/anchor),
-  when choosing which Anchor adapter package fits the SDK in use (Firebase,
-  Supabase, Auth0, Clerk, Better Auth, Microsoft Entra ID, Cognito, WorkOS,
-  Auth.js, OpenID Connect, Keycloak, Okta, React Native SDKs, your own
-  backend), or when switching an Anchor application from one provider to
-  another: principals, token profiles, observation, endings and the server
-  side."
+description: "Use when moving an application from reading its auth SDK
+  directly to @priemskiyyy/anchor: replacing auth listeners such as
+  onAuthStateChanged, token getters such as getIdToken or getTokenSilently,
+  and SDK sign-out calls, choosing the Anchor adapter for the SDK in use
+  (Firebase, Supabase, Auth0, Clerk, Better Auth, Microsoft Entra ID, Cognito,
+  WorkOS, Auth.js, OpenID Connect, Keycloak, Okta, React Native SDKs or your
+  own backend), or switching an Anchor application to another identity
+  provider. Not for writing a new adapter (write-adapter)."
 metadata:
   purpose: "Teach how to replace scattered provider SDK reads with one Anchor, pick the adapter for the SDK the application already uses, and check what really changes when the provider changes, so the result keeps one source of truth for who is signed in."
   type: lifecycle
@@ -27,6 +26,15 @@ requires:
 # Moving to Anchor
 
 Read anchor-runtime, session-tokens and end-session first. Anchor does not replace the auth SDK: the SDK still signs users in, through `anchor.native`. What moves to Anchor is every place that asks who is signed in, gets a token, or signs out.
+
+## Rules
+
+- Keep the SDK for sign-in and other provider flows, called through `anchor.native`. See [Setup](#setup).
+- Replace every auth listener with the session state, and map the old `null` only to `signed-out`. See [Replace an auth listener with the session state](#replace-an-auth-listener-with-the-session-state).
+- Take every token from the session that asked, never from the SDK's current user. See [Replace token getters with session tokens](#replace-token-getters-with-session-tokens).
+- Sign out with `session.end()` and open the page its result names. See [Replace sign-out calls with an ending](#replace-sign-out-calls-with-an-ending).
+- Pick the adapter for the SDK the application already uses. See [Choose the adapter for the SDK you already use](#choose-the-adapter-for-the-sdk-you-already-use).
+- When switching providers, work through all seven steps. See [Switch an Anchor application to another provider](#switch-an-anchor-application-to-another-provider).
 
 ## Setup
 
@@ -64,6 +72,8 @@ anchor.start().catch(reportError);
 
 ### Replace an auth listener with the session state
 
+Use this when code calls `onAuthStateChanged`, `onAuthStateChange` or a similar SDK listener.
+
 Before:
 
 ```ts
@@ -91,9 +101,13 @@ export const watchSession = (render: (status: string) => void) => {
 };
 ```
 
-`user | null` has two values; the session state has five. Map the old `null` branch to `signed-out` only, and give `initializing` and `unavailable` their own UI, or a slow restore or an outage reads as a sign-out. In components, replace the listener with the binding's `useSession()`.
+- `user | null` has two values, and the session state has five. Map the old `null` branch to `signed-out` only.
+- Give `initializing` and `unavailable` their own UI, or a slow restore or an outage reads as a sign-out.
+- In components, replace the listener with the binding's `useSession()`.
 
-### Replace token getters with the session's
+### Replace token getters with session tokens
+
+Use this when code calls `getIdToken`, `getTokenSilently` or another SDK token getter.
 
 Before:
 
@@ -122,13 +136,54 @@ export const getAuthorization = async <TUser>(
 };
 ```
 
-The old getter mints for whoever `currentUser` is when it runs. The session's `getToken` mints only for the session that asked and rejects with `SESSION_CHANGED` after a switch.
+- The old getter mints for whoever `currentUser` is when it runs.
+- The session's `getToken` mints only for the session that asked, and rejects with `SESSION_CHANGED` after a switch.
 
-### Replace sign-out calls with `session.end()`
+### Replace sign-out calls with an ending
 
-Every `signOut(auth)`, `supabase.auth.signOut()` or `client.logout()` in a sign-out flow becomes `state.session.end()`, followed by opening `result.navigation.url` when it is not `null`. Keep the SDK's broader sign-outs only where the product means them (end-session).
+Use this when a sign-out flow calls the SDK's own sign-out.
+
+Before:
+
+```ts
+import { auth } from "src/anchor";
+import { signOut } from "firebase/auth";
+
+export const handleSignOutPress = () => {
+  signOut(auth).catch(reportError);
+};
+```
+
+After:
+
+```ts
+import { anchor } from "src/anchor";
+
+export const handleSignOutPress = () => {
+  const state = anchor.session.get();
+
+  if (state.status !== "signed-in" && state.status !== "action-required") {
+    return;
+  }
+
+  state.session
+    .end()
+    .then((result) => {
+      if (result.navigation !== null) {
+        location.assign(result.navigation.url);
+      }
+    })
+    .catch(reportError);
+};
+```
+
+- Every SDK sign-out in a sign-out flow becomes `state.session.end()`: `signOut(auth)`, `supabase.auth.signOut()` and `client.logout()` alike.
+- Open `result.navigation.url` when it is not `null`.
+- Keep the SDK's broader sign-outs only where the product means them (end-session skill).
 
 ### Choose the adapter for the SDK you already use
+
+Use this when picking the Anchor package for an application's SDK.
 
 | SDK                               | Package                                     | Observes                             | Profiles                               | Ending opens a page |
 | --------------------------------- | ------------------------------------------- | ------------------------------------ | -------------------------------------- | ------------------- |
@@ -148,45 +203,153 @@ Every `signOut(auth)`, `supabase.auth.signOut()` or `client.logout()` in a sign-
 | `@okta/okta-auth-js`              | `@priemskiyyy/anchor-okta`                  | push                                 | `accessToken()`                        | yes                 |
 | your own backend client           | `@priemskiyyy/anchor-http`                  | nothing: `sync()` after a flow       | one function per profile               | no                  |
 
-A provider that speaks OpenID Connect (Zitadel, Authentik, Cognito's hosted UI) is served by the OIDC adapter. Server-side request reads use `@priemskiyyy/anchor-server` with `anchor-better-auth-node`, `anchor-firebase-node`, `anchor-supabase-node`, `anchor-clerk-node` or `anchor-workos-node` (server-sessions skill); Auth.js has none.
+- A provider that speaks OpenID Connect, such as Zitadel, Authentik or Cognito's hosted UI, is served by the OIDC adapter.
+- Server-side request reads use `@priemskiyyy/anchor-server` with the server adapter below (server-sessions skill).
+
+| Client adapter                    | Server adapter            |
+| --------------------------------- | ------------------------- |
+| `@priemskiyyy/anchor-better-auth` | `anchor-better-auth-node` |
+| `@priemskiyyy/anchor-firebase`    | `anchor-firebase-node`    |
+| `@priemskiyyy/anchor-supabase`    | `anchor-supabase-node`    |
+| `@priemskiyyy/anchor-clerk`       | `anchor-clerk-node`       |
+| `@priemskiyyy/anchor-workos`      | `anchor-workos-node`      |
+| `@priemskiyyy/anchor-authjs`      | none                      |
 
 ### Switch an Anchor application to another provider
 
-Code above the adapter (`anchor.session`, `getToken(profile)`, `end()`, `useSession()`) does not change. Check what does:
+Use this when an application that already runs on Anchor moves to another identity provider.
+
+Code above the adapter does not change: the session state, `getToken(profile)`, `end()` and `useSession()` stay as they are. Check what does:
 
 1. Install the new adapter and SDK, create the SDK as its page shows, and give the new adapter the profile names the code already uses.
-2. Make the API accept the new provider's tokens (or the session cookie for Auth.js, and for Better Auth without its opt-in `sessionToken()` profile: with no profile declared, the types reject every `getToken` call).
+2. Make the API accept the new provider's tokens. Auth.js sends the session cookie instead, and so does Better Auth without its opt-in `sessionToken()` profile: with no profile declared, the types reject every `getToken` call.
 3. Map stored per-principal data: the authority and subject change, so the same person is a new principal. `session.key` needs nothing.
-4. Add `anchor.sync()` after native sign-in and sign-out calls when moving to an adapter that observes nothing (Auth0, react-native-auth0, HTTP, Auth.js in the same tab).
-5. Handle `result.navigation` (Auth0, OIDC, Keycloak, Okta) and `INTERACTION_REQUIRED` where the new adapter's page lists it.
-6. Render `action-required` if the new provider blocks sessions (Clerk session tasks, an HTTP backend's `action`).
+4. Add `anchor.sync()` after native sign-in and sign-out calls when moving to an adapter that observes nothing: Auth0, react-native-auth0, HTTP, or Auth.js in the same tab.
+5. Handle `result.navigation` for Auth0, OIDC, Keycloak and Okta, and `INTERACTION_REQUIRED` where the new adapter's page lists it.
+6. Render `action-required` if the new provider blocks sessions, such as Clerk session tasks or an HTTP backend's `action`.
 7. Swap the server adapter, so the principal on the page and in the browser still agree.
 
 ## Common Mistakes
 
 ### HIGH: Keeping direct SDK reads beside Anchor
 
-A route guard that still checks `auth.currentUser` while components read `useSession()` has two sources of truth that disagree during a restore, an account switch or an outage. After the migration, the grep above should only find sign-in flows through `anchor.native`. Source: docs/index.md#what-anchor-is.
+Wrong:
+
+```ts
+import { auth } from "src/anchor";
+
+export const guardDashboard = () => {
+  if (auth.currentUser === null) {
+    location.assign("/sign-in");
+  }
+};
+```
+
+Correct:
+
+```ts
+import { anchor } from "src/anchor";
+
+export const guardDashboard = () => {
+  if (anchor.session.get().status === "signed-out") {
+    location.assign("/sign-in");
+  }
+};
+```
+
+A route guard that still checks `auth.currentUser` while components read `useSession()` has two sources of truth. They disagree during a restore, an account switch or an outage. Source: docs/index.md#what-anchor-is.
 
 ### HIGH: Collapsing the state to a boolean
 
-`const isSignedIn = state.status === "signed-in"` used as "not signed in, show the login page" treats `initializing`, `unavailable` and `action-required` as signed out. Branch on all five. Source: docs/session-state.md#the-five-states.
+Wrong:
+
+```ts
+import { anchor } from "src/anchor";
+
+export const getScreen = () => {
+  const isSignedIn = anchor.session.get().status === "signed-in";
+
+  return isSignedIn ? "dashboard" : "sign-in";
+};
+```
+
+Correct:
+
+```ts
+import { anchor } from "src/anchor";
+
+export const getScreen = () => {
+  const { status } = anchor.session.get();
+
+  if (status === "signed-in") {
+    return "dashboard";
+  }
+
+  if (status === "signed-out") {
+    return "sign-in";
+  }
+
+  if (status === "action-required") {
+    return "finish-sign-in";
+  }
+
+  if (status === "unavailable") {
+    return "retry";
+  }
+
+  return "loading";
+};
+```
+
+A boolean used as "not signed in, show the login page" treats `initializing`, `unavailable` and `action-required` as signed out. Source: docs/session-state.md#the-five-states.
 
 ### HIGH: Keeping an SDK token getter in the API client
 
-`auth.currentUser.getIdToken()` or `client.getTokenSilently()` inside a shared API client mints for whoever is signed in when the request runs. Pass the session and call `session.getToken(profile)`. Source: docs/token-profiles.md.
+Wrong:
+
+```ts
+import { auth } from "src/anchor";
+
+export const getProjects = async () => {
+  const token = await auth.currentUser?.getIdToken();
+
+  return fetch("https://api.example.com/projects", {
+    headers: { authorization: `Bearer ${token}` },
+  });
+};
+```
+
+Correct:
+
+```ts
+import type { AnchorSession } from "@priemskiyyy/anchor";
+
+export const getProjects = async <TUser>(
+  session: AnchorSession<TUser, "api">,
+  signal: AbortSignal,
+) => {
+  const token = await session.getToken("api", { signal });
+
+  return fetch("https://api.example.com/projects", {
+    headers: { authorization: `${token.scheme ?? "Bearer"} ${token.value}` },
+    signal,
+  });
+};
+```
+
+`auth.currentUser.getIdToken()` or `client.getTokenSilently()` inside a shared API client mints for whoever is signed in when the request runs. Source: docs/token-profiles.md.
 
 ### MEDIUM: Assuming the old provider's token shape
 
-After a switch, `Bearer` may become `DPoP` (Auth0, OIDC, Okta) or no scheme (Amplify's ID token), and an ID token may become an access token for an audience. Use `token.scheme ?? "Bearer"` and update the backend's verification. Source: docs/migrating-between-providers.md#tokens.
+After a switch, `Bearer` may become `DPoP` (Auth0, OIDC, Okta) or no scheme at all (Amplify's ID token). An ID token may become an access token for an audience. Use `token.scheme ?? "Bearer"` and update the backend's verification. Source: docs/migrating-between-providers.md#tokens.
 
 ### MEDIUM: Forgetting that principals change with the provider
 
-Preferences stored under `authority`/`subject` from Firebase are not found under Auth0's issuer and `sub`. Your backend owns the mapping; Anchor links no accounts. Source: docs/migrating-between-providers.md#principals.
+Preferences stored under the `authority` and `subject` from Firebase are not found under Auth0's issuer and `sub`. Your backend owns the mapping: Anchor links no accounts. Source: docs/migrating-between-providers.md#principals.
 
 ## Completion
 
-- The grep finds provider calls only in sign-in and other flows Anchor does not normalize, through `anchor.native`.
-- Every screen branches on the five states; only `signed-out` shows sign-in.
-- Every API call takes its token from a session object.
-- After a provider switch, the checklist's seven steps are done and the server adapter matches the client's.
+- Rerun the Setup grep: provider calls remain only in sign-in and other flows Anchor does not normalize, through `anchor.native`. If a read, a token getter or a sign-out remains, replace it with the matching pattern above.
+- Load the app offline, then on a throttled network: it shows a loading state and then a retry, never the sign-in screen. If it shows sign-in, branch on all five states and send only `signed-out` to sign in.
+- Run `grep -rnE "getIdToken|getTokenSilently" src`: nothing matches. If something does, pass the session and call `session.getToken(profile)`.
+- After a provider switch, tick off the seven steps, sign in, and compare the principal on a server-rendered page with the one in the browser. If they differ, swap the server adapter to match the client's.

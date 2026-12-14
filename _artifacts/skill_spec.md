@@ -107,17 +107,18 @@ Anchor keeps one authentication session runtime over the provider SDK an applica
 | 4   | Assuming the old provider's token shape             | MEDIUM   | docs/migrating-between-providers.md#tokens     |
 | 5   | Forgetting that principals change with the provider | MEDIUM   | docs/migrating-between-providers.md#principals |
 
-### react-session (7 failure modes)
+### react-session (8 failure modes)
 
 | #   | Mistake                                                | Priority | Source                                                       |
 | --- | ------------------------------------------------------ | -------- | ------------------------------------------------------------ |
 | 1   | Reading the state once instead of subscribing          | CRITICAL | src/hooks/useSession.ts                                      |
 | 2   | Mirroring the session into component state             | HIGH     | docs/react.md#usesession                                     |
-| 3   | Starting or disposing the Anchor in a component        | HIGH     | src/context/AnchorProvider.tsx, docs/react.md#anchorprovider |
-| 4   | Treating `initializing` as signed out in a route guard | HIGH     | docs/session-state.md#the-five-states                        |
-| 5   | Leaving out the `Register` augmentation                | HIGH     | src/types/Register.ts                                        |
-| 6   | Minting during render                                  | MEDIUM   | docs/react.md#use-the-session                                |
-| 7   | Using the hooks outside the provider                   | MEDIUM   | src/hooks/useAnchor.ts                                       |
+| 3   | Reacting to a session change in an effect              | HIGH     | docs/session-state.md#observing-it                           |
+| 4   | Starting or disposing the Anchor in a component        | HIGH     | src/context/AnchorProvider.tsx, docs/react.md#anchorprovider |
+| 5   | Treating `initializing` as signed out in a route guard | HIGH     | docs/session-state.md#the-five-states                        |
+| 6   | Leaving out the `Register` augmentation                | HIGH     | src/types/Register.ts                                        |
+| 7   | Minting during render                                  | MEDIUM   | docs/react.md#use-the-session                                |
+| 8   | Using the hooks outside the provider                   | MEDIUM   | src/hooks/useAnchor.ts                                       |
 
 ### vue-session (6 failure modes)
 
@@ -215,7 +216,7 @@ Anchor keeps one authentication session runtime over the provider SDK an applica
 | #   | Mistake                                                | Priority | Source                                        |
 | --- | ------------------------------------------------------ | -------- | --------------------------------------------- |
 | 1   | Returning `null` when the read fails                   | CRITICAL | docs/adapters/http.md#how-a-session-is-mapped |
-| 2   | Token functions that leave out `subject`               | HIGH     | src/types/HttpToken.ts                        |
+| 2   | Token functions that do not name their own subject     | HIGH     | src/types/HttpToken.ts                        |
 | 3   | Forgetting `anchor.sync()` after a sign-in or sign-out | HIGH     | docs/adapters/http.md#capabilities            |
 | 4   | A volatile `context`                                   | MEDIUM   | docs/session-identity.md#the-security-context |
 | 5   | An `end` that ends whatever the cookie names           | MEDIUM   | docs/adapters/http.md#ending-the-session      |
@@ -279,3 +280,28 @@ Anchor keeps one authentication session runtime over the provider SDK an applica
   - the 15 planned adapter skills;
   - Intent checks of Vue and Svelte single-file component examples;
   - confirming that `crossTab()` propagates a sign-out between auth0-spa-js tabs that use the memory cache.
+
+### Batch 2: 2026-12-14, all packages 0.1.1, source revision e06c2f5
+
+- **Scope:** every example and recommendation in the 17 skills, checked against the maintainer's coding style, then every skill restructured for the agent that reads it. No library source changed.
+- **Behavior changes in the guidance:**
+  - The four bindings load data with TanStack Query keyed by `session.key`, instead of an effect, a watcher, `$effect` or `createResource` that writes state.
+  - App-wide reactions to a sign-out, such as clearing the query cache, subscribe once at the app entry with `anchor.session.subscribe`. React gained the HIGH mistake "Reacting to a session change in an effect", and Vue's `useRedirectWhenSignedOut` watcher became an entry subscription.
+  - Responses are parsed with zod at the trust boundary. A failed `end()`, `signInWithPopup` or `getToken` is caught, never left as an unhandled rejection.
+  - React Native pull to refresh takes its pending state from `useTransition`.
+- **Format:**
+  - Each skill opens with a Rules list of its defaults.
+  - Every CRITICAL and HIGH mistake has Wrong and Correct blocks.
+  - Completion items are checks, each with what to do when it fails.
+  - Descriptions are activation guidance under 600 characters.
+  - write-adapter and react-session moved conditional detail into `references/`.
+  - Every fact of the old text was listed and checked to survive.
+- **Decisions:**
+  - `metadata.purpose` stays as it was. solid-session's purpose still names effects and resources, which remain accurate tracking scopes in Solid.
+  - The Vue component test keeps `view.text()`, because @testing-library/vue is not a dependency.
+  - The http-adapter mistake "Token functions that leave out `subject`" is now "Token functions that do not name their own subject".
+- **Checks:**
+  - `intent maintainer validate`: 17 skill files pass.
+  - 215 ts and tsx fences compile with 0 diagnostics.
+  - The executable examples pass under vitest: react-session 1, server-sessions 7, solid-session 1, svelte-session 1, test-sessions 5, vue-session 1 and write-adapter 10. vue-tsc and svelte-check report 0 errors.
+  - `pnpm check` exits 0.

@@ -1,13 +1,12 @@
 ---
 name: test-sessions
-description: "Use when writing tests for code that reads an Anchor session,
-  mints tokens or signs users out (@priemskiyyy/anchor/mock):
-  createMockAdapter with answer, tokens and hold, settling and failing held
-  reads, token requests and endings, push, change and invalidate to change
-  the provider with or without telling Anchor, asserting on the recorded
-  requests, testing a sign-out or an account switch mid-request, and
-  disposing every Anchor. Component tests start here and continue in the
-  framework skills; adapter conformance tests are in write-adapter."
+description: "Use when writing tests for code that reads the session, mints
+  tokens or signs users out with @priemskiyyy/anchor/mock: setting up a test
+  Anchor, testing a sign-out or an account switch in the middle of a request,
+  simulating an unreachable provider and a retry or an SDK that emits nothing,
+  checking which session each call was made for, and cleaning up after each
+  test. Component tests start here and continue in the framework skills. Not
+  for adapter conformance tests (write-adapter)."
 metadata:
   purpose: "Teach how to test session-dependent code deterministically with the core's mock adapter, by holding provider calls and settling them in the order a race needs, instead of mocking SDK modules, sleeping or faking timers."
   type: core
@@ -24,7 +23,16 @@ requires:
 
 # Testing session code
 
-Read anchor-runtime first. `createMockAdapter` from `@priemskiyyy/anchor/mock` is an adapter for tests. It records every call, can hold reads, token requests and endings until the test settles them, and models a provider whose state the test changes with or without telling Anchor. By default it behaves as a correct adapter: it mints and ends only for the session a request names.
+Read anchor-runtime first. `createMockAdapter` from `@priemskiyyy/anchor/mock` is an adapter for tests. It records every call, and it can hold reads, token requests and endings until the test settles them. It models a provider whose state the test changes with or without telling Anchor. By default it behaves as a correct adapter: it mints and ends only for the session a request names.
+
+## Rules
+
+- Test over a real Anchor on `createMockAdapter`, never a mocked SDK module or a fake Anchor. See [Setup](#setup).
+- Dispose every Anchor when its test ends. See [Setup](#setup).
+- Order a race by holding the call, changing the provider, then settling it. See [Drive a race by holding a call](#drive-a-race-by-holding-a-call).
+- Settle or fail a held first read before awaiting `start()`. See [Drive a failure and a retry](#drive-a-failure-and-a-retry).
+- Use `push` for an adapter that observes its SDK, and `change` plus `sync()` for one that does not. See [Model an SDK that emits nothing](#model-an-sdk-that-emits-nothing).
+- Assert what each recorded call carried, not only that it happened. See [Test a sign-out](#test-a-sign-out).
 
 ## Setup
 
@@ -79,7 +87,7 @@ test("a signed-in provider resolves as signed-in", async () => {
 });
 ```
 
-`createMockAdapter<TUser, TProfile>(options)`:
+`createMockAdapter<TUser, TProfile>(options)` takes:
 
 | Option     | Meaning                                                                                                        |
 | ---------- | -------------------------------------------------------------------------------------------------------------- |
@@ -91,13 +99,31 @@ test("a signed-in provider resolves as signed-in", async () => {
 | `onOpen`   | Runs inside every `open` with the observer; throwing fails the start, pushing models an SDK that emits at once |
 | `name`     | The adapter's name, `mock` by default                                                                          |
 
-It returns `adapter`, the recorded `reads`, `tokens`, `ends` and `sessions` (each with `observer` and `disposeCount`), and the provider controls `current()`, `push(answer)` (change and tell every observer), `change(answer)` (change silently, as an SDK that emits nothing; a `sync()` sees it) and `invalidate()` (tell observers something changed). Each recorded call has `settle(value?)` and `fail(error)`; `settle()` without a value answers what the provider holds now, and a default token is `{ value: "<profile>:<subject>:<n>", kind: "access-token", scheme: "Bearer" }`.
+`createMockAdapter` returns:
+
+| Member           | What it is                                                                      |
+| ---------------- | ------------------------------------------------------------------------------- |
+| `adapter`        | The adapter to pass to `new Anchor`                                             |
+| `reads`          | Every recorded read                                                             |
+| `tokens`         | Every recorded token request                                                    |
+| `ends`           | Every recorded ending                                                           |
+| `sessions`       | Every opened session, each with `observer` and `disposeCount`                   |
+| `current()`      | What the provider holds now                                                     |
+| `push(answer)`   | Changes the provider and tells every observer                                   |
+| `change(answer)` | Changes the provider silently, as an SDK that emits nothing; a `sync()` sees it |
+| `invalidate()`   | Tells observers that something changed                                          |
+
+- Each recorded call has `settle(value?)` and `fail(error)`. `settle()` without a value answers what the provider holds now.
+- A default token is `{ value: "<profile>:<subject>:<n>", kind: "access-token", scheme: "Bearer" }`.
 
 ## Core Patterns
 
 ### Drive a race by holding a call
 
+Use this when a test checks what happens when the provider changes while a call is in flight.
+
 ```ts
+// src/race.test.ts
 import { Anchor } from "@priemskiyyy/anchor";
 import { createMockAdapter } from "@priemskiyyy/anchor/mock";
 import { expect, test } from "vitest";
@@ -135,7 +161,10 @@ test("a token requested for Ada never resolves for Grace", async () => {
 
 ### Drive a failure and a retry
 
+Use this when a test checks an unreachable provider and the recovery that follows.
+
 ```ts
+// src/retry.test.ts
 import { Anchor } from "@priemskiyyy/anchor";
 import { createMockAdapter } from "@priemskiyyy/anchor/mock";
 import { expect, test } from "vitest";
@@ -169,11 +198,14 @@ test("an unreachable provider is unavailable until a read gets through", async (
 });
 ```
 
-With `hold: { read: true }`, `start()` waits for the first read: settle or fail it before awaiting `start()`, or the test runs into the Anchor's `timeout`.
+- With `hold: { read: true }`, `start()` waits for the first read. Settle or fail it before awaiting `start()`, or the test runs into the Anchor's `timeout`.
 
 ### Model an SDK that emits nothing
 
+Use this when the code under test runs on an adapter that cannot hear its SDK.
+
 ```ts
+// src/silentSignIn.test.ts
 import { Anchor } from "@priemskiyyy/anchor";
 import { createMockAdapter } from "@priemskiyyy/anchor/mock";
 import { expect, test } from "vitest";
@@ -197,11 +229,18 @@ test("a silent sign-in is seen after sync", async () => {
 });
 ```
 
-Use `push` for an adapter that observes its SDK (Firebase, Supabase, Clerk), `change` plus `sync()` for one that does not (Auth0, HTTP), and `invalidate()` for one that only reports that something changed.
+| The adapter under test                              | Change the provider with        |
+| --------------------------------------------------- | ------------------------------- |
+| Observes its SDK, such as Firebase, Supabase, Clerk | `push(answer)`                  |
+| Observes nothing, such as Auth0 or HTTP             | `change(answer)`, then `sync()` |
+| Only reports that something changed                 | `invalidate()`                  |
 
 ### Test a sign-out
 
+Use this when a test checks a sign-out flow and what its ending proved.
+
 ```ts
+// src/signOut.test.ts
 import { Anchor } from "@priemskiyyy/anchor";
 import { createMockAdapter } from "@priemskiyyy/anchor/mock";
 import { expect, test } from "vitest";
@@ -234,23 +273,125 @@ test("ending the session signs out and reports what it proved", async () => {
 });
 ```
 
-### Components
+### Test a component through its binding
 
-Every binding takes the Anchor as its provider's prop, so a component test renders the provider over an Anchor on the mock and mocks nothing at module level. The provider's prop type is the Anchor your application registers; react-session shows how to build a test Anchor of that type.
+Use this when a component reads the session through a binding.
+
+- Every binding takes the Anchor as its provider's prop.
+- So a component test renders the provider over an Anchor on the mock, and mocks nothing at module level.
+- The provider's prop type is the Anchor your application registers. react-session shows how to build a test Anchor of that type.
 
 ## Common Mistakes
 
 ### HIGH: Mocking the provider SDK or the Anchor module
 
-`vi.mock("firebase/auth")` or a hand-written `{ session: { get: () => ... } }` object tests a fake of your own, without the commit rule, session binding, frozen snapshots or error codes. An Anchor over `createMockAdapter` is a real Anchor. Source: docs/testing.md.
+Wrong:
+
+```ts
+import { vi } from "vitest";
+
+vi.mock("firebase/auth", () => ({
+  getAuth: () => ({ currentUser: { uid: "ada" } }),
+}));
+```
+
+Correct:
+
+```ts
+import { Anchor } from "@priemskiyyy/anchor";
+import { createMockAdapter } from "@priemskiyyy/anchor/mock";
+import { signedInAs } from "src/testing/signedInAs";
+import type { User } from "src/testing/signedInAs";
+
+const mock = createMockAdapter<User>({ answer: signedInAs("ada") });
+
+export const anchor = new Anchor({ adapter: mock.adapter });
+```
+
+`vi.mock("firebase/auth")` or a hand-written `{ session: { get: () => ... } }` object tests a fake of your own. It has none of the commit rule, session binding, frozen snapshots or error codes, while an Anchor over `createMockAdapter` is a real Anchor. Source: docs/testing.md.
 
 ### HIGH: Sleeping or faking timers to order events
 
-`await new Promise((resolve) => setTimeout(resolve, 50))` between a token request and a sign-in passes or fails by timing. Hold the call, change the provider, then settle: the order is exactly the one you wrote. Fake timers belong only to tests of time-based rules such as the timeout. Source: CONTRIBUTING.md#code, docs/testing.md#drive-a-race.
+Wrong:
+
+```ts
+import type { AnchorSession } from "@priemskiyyy/anchor";
+import type { MockAdapter } from "@priemskiyyy/anchor/mock";
+import { signedInAs } from "src/testing/signedInAs";
+import type { User } from "src/testing/signedInAs";
+
+export const switchUserMidRequest = async (
+  session: AnchorSession<User, "api">,
+  mock: MockAdapter<User, "api">,
+) => {
+  const token = session.getToken("api");
+
+  await new Promise((resolve) => setTimeout(resolve, 50));
+  mock.push(signedInAs("grace"));
+
+  return token;
+};
+```
+
+Correct:
+
+```ts
+import type { AnchorSession } from "@priemskiyyy/anchor";
+import type { MockAdapter } from "@priemskiyyy/anchor/mock";
+import { signedInAs } from "src/testing/signedInAs";
+import type { User } from "src/testing/signedInAs";
+
+export const switchUserMidRequest = (
+  session: AnchorSession<User, "api">,
+  heldMock: MockAdapter<User, "api">,
+) => {
+  const token = session.getToken("api");
+
+  heldMock.push(signedInAs("grace"));
+
+  return token;
+};
+```
+
+A sleep between a token request and a sign-in passes or fails by timing. Create the mock with `hold: { getToken: true }`, change the provider, then settle: the order is exactly the one you wrote. Fake timers belong only to tests of time-based rules such as the timeout. Source: CONTRIBUTING.md#code, docs/testing.md#drive-a-race.
 
 ### HIGH: Leaving an Anchor undisposed
 
-A held call that the test never settles runs into the Anchor's `timeout`, and an Anchor left running keeps its listeners into the next test. Dispose every Anchor at the end of its test. Source: docs/testing.md#the-mock.
+Wrong:
+
+```ts
+import { Anchor } from "@priemskiyyy/anchor";
+import { createMockAdapter } from "@priemskiyyy/anchor/mock";
+import { expect, test } from "vitest";
+
+test("starts signed out", async () => {
+  const anchor = new Anchor({ adapter: createMockAdapter().adapter });
+
+  await anchor.start();
+
+  expect(anchor.session.get().status).toBe("signed-out");
+});
+```
+
+Correct:
+
+```ts
+import { Anchor } from "@priemskiyyy/anchor";
+import { createMockAdapter } from "@priemskiyyy/anchor/mock";
+import { expect, test } from "vitest";
+
+test("starts signed out", async () => {
+  const anchor = new Anchor({ adapter: createMockAdapter().adapter });
+
+  await anchor.start();
+
+  expect(anchor.session.get().status).toBe("signed-out");
+
+  anchor.dispose();
+});
+```
+
+A held call that the test never settles runs into the Anchor's `timeout`. An Anchor left running keeps its listeners into the next test. Source: docs/testing.md#the-mock.
 
 ### MEDIUM: Pushing for an adapter that observes nothing
 
@@ -262,7 +403,7 @@ A held call that the test never settles runs into the Anchor's `timeout`, and an
 
 ## Completion
 
-- Every test that interleaves events holds the call it races and settles it explicitly.
-- Every Anchor is disposed when its test ends.
-- No test mocks a provider SDK module to test session-dependent code.
-- Assertions name the subject, profile or result each recorded call carried.
+- Run `grep -rnE "setTimeout|useFakeTimers|advanceTimers" src --include=*.test.ts`: no hit orders session events. If one does, hold the raced call and settle it explicitly.
+- Run `grep -rn "new Anchor" src --include=*.test.ts`: each Anchor is disposed at the end of its test or in `afterEach`. If one is not, add it to the disposed list.
+- Run `grep -rnE "vi\.mock\(.*(firebase|supabase|auth0|clerk)" src`: nothing matches. If something does, replace the module mock with an Anchor over `createMockAdapter`.
+- Run `grep -rnE "mock\.(tokens|reads|ends)\.length" src`: nothing matches. If something does, assert the subject, profile or result each recorded call carried.

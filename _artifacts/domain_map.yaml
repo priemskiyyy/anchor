@@ -530,6 +530,16 @@ skills:
         source: docs/react.md#usesession
         priority: HIGH
         status: active
+      - mistake: Reacting to a session change in an effect
+        mechanism:
+          An effect that clears the query cache, redirects or sets the analytics
+          identity acts only after a render and a commit, runs once per mounted
+          copy and stops when its component unmounts, so a sign-out on a screen
+          without it keeps the previous user's data. Subscribe once at the app
+          entry with `anchor.session.subscribe`.
+        source: docs/session-state.md#observing-it
+        priority: HIGH
+        status: active
       - mistake: Starting or disposing the Anchor in a component
         mechanism:
           Strict Mode runs the effect's cleanup once in development, and a
@@ -1172,7 +1182,7 @@ skills:
         source: docs/adapters/http.md#how-a-session-is-mapped
         priority: CRITICAL
         status: active
-      - mistake: Token functions that leave out `subject`
+      - mistake: Token functions that do not name their own subject
         mechanism:
           A token function that answers only `{ value }` cannot be checked, and
           the types require `subject`. Return the user id your server minted the
