@@ -50,6 +50,7 @@ export const auth = betterAuth({
 // src/handleRequest.ts
 import { betterAuth } from "@priemskiyyy/anchor-better-auth-node";
 import { getRequestSession } from "@priemskiyyy/anchor-server";
+import { assertNever } from "src/assertNever";
 import { auth } from "src/auth";
 
 const adapter = betterAuth({ sdk: auth });
@@ -67,7 +68,17 @@ export const handleRequest = async (request: Request) => {
     return new Response(null, { status: 303, headers });
   }
 
-  return new Response(`Hello ${state.session.user.name}`, { headers });
+  if (state.status === "action-required") {
+    headers.set("location", "/onboarding");
+
+    return new Response(null, { status: 303, headers });
+  }
+
+  if (state.status === "signed-in") {
+    return new Response(`Hello ${state.session.user.name}`, { headers });
+  }
+
+  return assertNever(state);
 };
 ```
 
@@ -77,6 +88,7 @@ export const handleRequest = async (request: Request) => {
 - `timeout`, 10000 ms by default, bounds the read. A read that outlives it is `unavailable` with `TIMEOUT`.
 - `headers` carries what the identity provider set while reading: a rotated or deleted session cookie, Clerk's `x-clerk-auth-*` headers, or a handshake redirect.
 - The headers arrive whatever the state is, so attach them to the response of every branch, the error page and the redirect included.
+- `action-required` sends the user to finish the step, never to the protected page. `assertNever`, the helper from anchor-runtime's Setup, makes a state added later fail the build.
 
 ## Core Patterns
 
