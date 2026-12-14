@@ -4,7 +4,8 @@ description: "Use when reading an Anchor session in Vue 3.5 with
   @priemskiyyy/anchor-vue: AnchorProvider, the Register augmentation,
   useSession as a read-only computed ref with or without a selector,
   useAnchor for sync() and native SDK calls, branching templates on the five
-  session states, watching the session to redirect or load data, passing a
+  session states, reacting to a sign-out once at the app entry, loading
+  data with TanStack Query keyed by the session, passing a
   RegisteredSession to components that mint tokens or sign out, server
   rendering and hydration, and component tests with @vue/test-utils over the
   mock adapter."
@@ -60,15 +61,19 @@ declare module "@priemskiyyy/anchor-vue" {
 ```ts
 // src/main.ts
 import { AnchorProvider } from "@priemskiyyy/anchor-vue";
+import { VueQueryPlugin } from "@tanstack/vue-query";
 import { createApp, h } from "vue";
 import { anchor } from "src/anchor";
 import Account from "src/Account.vue";
+import { queryClient } from "src/queryClient";
 
 anchor.start().catch(reportError);
 
 createApp({
   render: () => h(AnchorProvider, { anchor }, () => h(Account)),
-}).mount("#app");
+})
+  .use(VueQueryPlugin, { queryClient })
+  .mount("#app");
 ```
 
 An `App.vue` that wraps its tree in `<AnchorProvider :anchor="anchor">` does the same. The `Register` augmentation types every composable and every `Registered*` type with this Anchor: its user, its token profiles and its SDK. The provider neither starts nor disposes the Anchor, so remounts leave it alone. Importing `.vue` files from TypeScript needs your project's usual `*.vue` module declaration or Volar.
@@ -119,112 +124,96 @@ export const useDisplayName = () => {
 
 A selector's ref changes only when its selection changes by `Object.is`. Select a primitive or a reference the state already holds; a selector that builds a new object changes on every state update.
 
-### Watch the session to act on a change
+### React to a sign-out once, outside components
 
 ```ts
-import { useSession } from "@priemskiyyy/anchor-vue";
-import { watch } from "vue";
+// src/queryClient.ts
+import { QueryClient } from "@tanstack/vue-query";
+import { anchor } from "src/anchor";
 
-export const useRedirectWhenSignedOut = (redirect: () => void) => {
-  const status = useSession((state) => state.status);
+export const queryClient = new QueryClient();
 
-  watch(status, (current) => {
-    if (current === "signed-out") {
-      redirect();
-    }
-  });
-};
+anchor.session.subscribe(() => {
+  if (anchor.session.get().status === "signed-out") {
+    queryClient.clear();
+  }
+});
 ```
 
-The ref starts as `initializing` and receives the real state once the component mounts, so a watcher sees that first change too. Act on `signed-out`, never on "not signed in".
+A reaction that concerns the whole application, such as dropping the previous user's cached data, a redirect or the analytics identity, subscribes to `anchor.session` once at the entry. A watcher on `useSession()` would act only once a component has mounted, once per mounted copy, and never after that component unmounts. `subscribe` calls its listener after each later change and never at once, so the module subscribes before `start()` runs in `src/main.ts`. Act on `signed-out`, never on "not signed in".
 
 ### Load data for the session it belongs to
-
-```ts
-// src/useProjects.ts
-import type { RegisteredSession } from "@priemskiyyy/anchor-vue";
-import { shallowRef, watch } from "vue";
-
-type Project = { id: string; name: string };
-
-export const useProjects = (session: () => RegisteredSession) => {
-  const projects = shallowRef<Project[]>([]);
-
-  watch(
-    session,
-    (current, _previous, onCleanup) => {
-      const controller = new AbortController();
-
-      onCleanup(() => controller.abort());
-
-      const load = async () => {
-        const token = await current.getToken("api", {
-          signal: controller.signal,
-        });
-        const response = await fetch("https://api.example.com/projects", {
-          headers: {
-            authorization: `${token.scheme ?? "Bearer"} ${token.value}`,
-          },
-          signal: controller.signal,
-        });
-
-        projects.value = await response.json();
-      };
-
-      load().catch(() => {});
-    },
-    { immediate: true },
-  );
-
-  return projects;
-};
-```
 
 ```vue
 <!-- src/Projects.vue -->
 <script setup lang="ts">
 import type { RegisteredSession } from "@priemskiyyy/anchor-vue";
-import { useProjects } from "./useProjects";
+import { useQuery } from "@tanstack/vue-query";
+import { computed } from "vue";
+import { z } from "zod";
 
-const props = defineProps<{ session: RegisteredSession }>();
-const projects = useProjects(() => props.session);
+type ProjectsProps = { session: RegisteredSession };
 
-const handleSignOutClick = async () => {
-  const result = await props.session.end();
+const projectsSchema = z.array(z.object({ id: z.string(), name: z.string() }));
 
-  if (result.navigation !== null) {
-    location.assign(result.navigation.url);
-  }
-};
+const props = defineProps<ProjectsProps>();
+
+const { data: projects } = useQuery({
+  queryKey: computed(() => ["projects", props.session.key]),
+  queryFn: async ({ signal }) => {
+    const token = await props.session.getToken("api", { signal });
+    const response = await fetch("https://api.example.com/projects", {
+      headers: { authorization: `${token.scheme ?? "Bearer"} ${token.value}` },
+      signal,
+    });
+
+    return projectsSchema.parse(await response.json());
+  },
+});
+
+const handleSignOutClick = () =>
+  props.session
+    .end()
+    .then((result) => {
+      if (result.navigation !== null) {
+        location.assign(result.navigation.url);
+      }
+    })
+    .catch(reportError);
 </script>
 
 <template>
   <ul>
-    <li v-for="project in projects" :key="project.id">{{ project.name }}</li>
+    <li v-for="project in projects ?? []" :key="project.id">
+      {{ project.name }}
+    </li>
   </ul>
   <button type="button" @click="handleSignOutClick">Sign out</button>
 </template>
 ```
 
-Pass the session as a prop and read it through a getter, so the composable follows a replaced session. With a query library, key the query by `session.key` (`queryKey: computed(() => ["projects", props.session.key])`) and ask the session for the token inside the query function. A request from a replaced session rejects with `SESSION_CHANGED`.
+Key the query by `props.session.key` and ask `props.session` for the token inside the query function, so a replaced session starts its own query. A request from a replaced session rejects with `SESSION_CHANGED`. `end()` rejects with `END_FAILED` when the provider refused, so the handler reports the failure instead of leaving it unhandled (end-session covers telling the user).
 
 ### Call the SDK and read again with `useAnchor`
 
-```ts
+```vue
+<!-- src/SignInButtons.vue -->
+<script setup lang="ts">
 import { useAnchor } from "@priemskiyyy/anchor-vue";
 import { GoogleAuthProvider, signInWithPopup } from "firebase/auth";
 
-export const useSignIn = () => {
-  const anchor = useAnchor();
+const anchor = useAnchor();
 
-  const signIn = async () => {
-    await signInWithPopup(anchor.native, new GoogleAuthProvider());
-  };
+const handleSignInClick = () =>
+  signInWithPopup(anchor.native, new GoogleAuthProvider()).catch(reportError);
 
-  const retry = () => anchor.sync().catch(reportError);
+const handleRetryClick = () => anchor.sync().catch(reportError);
+</script>
 
-  return { signIn, retry };
-};
+<template>
+  <button type="button" @click="handleSignInClick">Sign in with Google</button>
+  <button type="button" @click="handleRetryClick">Try again</button>
+</template>
 ```
 
 `useAnchor()` returns the Anchor the provider held when the component was set up, for `anchor.native` and `anchor.sync()`; `useSession()` follows a provider given another Anchor. After a native call on an adapter that observes nothing (Auth0, HTTP, Auth.js in the same tab), await `anchor.sync()`.
@@ -347,4 +336,5 @@ They use `inject`, so they belong in `setup` or in composables called from it. O
 - `Register` is augmented on `@priemskiyyy/anchor-vue`.
 - The session is kept as a ref and read through `.value` only in templates, `computed`, watchers and handlers.
 - Templates branch on all five states; only `signed-out` leads to sign-in.
-- Tokens are minted from the session prop inside watchers or handlers, for the session they were started for.
+- Tokens are minted from the session prop inside query functions keyed by `session.key`, or in handlers.
+- App-wide reactions to a session change subscribe to `anchor.session` once at the entry, never in a watcher on `useSession()`.
