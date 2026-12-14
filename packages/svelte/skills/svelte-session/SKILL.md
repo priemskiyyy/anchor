@@ -4,7 +4,7 @@ description: "Use when reading an Anchor session in Svelte 5 with
   @priemskiyyy/anchor-svelte: the AnchorProvider component, the Register
   augmentation, useSession read through current with or without a selector,
   useAnchor for sync() and native SDK calls, branching markup on the five
-  session states, loading data in $effect for the session it belongs to,
+  session states, loading data with TanStack Query keyed by the session,
   passing a RegisteredSession to components that mint tokens or sign out,
   server rendering and hydration, and component tests with
   @testing-library/svelte over the mock adapter."
@@ -61,15 +61,20 @@ declare module "@priemskiyyy/anchor-svelte" {
 <!-- src/App.svelte -->
 <script lang="ts">
   import { AnchorProvider } from "@priemskiyyy/anchor-svelte";
+  import { QueryClient, QueryClientProvider } from "@tanstack/svelte-query";
   import { anchor } from "./anchor";
   import Account from "./Account.svelte";
+
+  const queryClient = new QueryClient();
 
   anchor.start().catch(reportError);
 </script>
 
-<AnchorProvider {anchor}>
-  <Account />
-</AnchorProvider>
+<QueryClientProvider client={queryClient}>
+  <AnchorProvider {anchor}>
+    <Account />
+  </AnchorProvider>
+</QueryClientProvider>
 ```
 
 `start()` is idempotent, so starting from the root component of a client-only app is safe; a module such as `src/main.ts` works as well. Under SvelteKit or any other server rendering, a component's script runs on the server too, so start the browser Anchor only where the browser runs, such as `onMount` in the root layout. The `Register` augmentation types every utility and every `Registered*` type with this Anchor: its user, its token profiles and its SDK. The provider neither starts nor disposes the Anchor.
@@ -122,53 +127,52 @@ A selector's `current` changes only when its selection changes by `Object.is`. S
 <!-- src/Projects.svelte -->
 <script lang="ts">
   import type { RegisteredSession } from "@priemskiyyy/anchor-svelte";
+  import { createQuery } from "@tanstack/svelte-query";
+  import { z } from "zod";
 
-  type Project = { id: string; name: string };
+  type ProjectsProps = { session: RegisteredSession };
 
-  const props: { session: RegisteredSession } = $props();
-  let projects: Project[] = $state([]);
+  const projectsSchema = z.array(
+    z.object({ id: z.string(), name: z.string() }),
+  );
 
-  $effect(() => {
-    const session = props.session;
-    const controller = new AbortController();
+  const props: ProjectsProps = $props();
 
-    const load = async () => {
-      const token = await session.getToken("api", {
-        signal: controller.signal,
-      });
+  const projects = createQuery(() => ({
+    queryKey: ["projects", props.session.key],
+    queryFn: async ({ signal }) => {
+      const token = await props.session.getToken("api", { signal });
       const response = await fetch("https://api.example.com/projects", {
         headers: {
           authorization: `${token.scheme ?? "Bearer"} ${token.value}`,
         },
-        signal: controller.signal,
+        signal,
       });
 
-      projects = await response.json();
-    };
+      return projectsSchema.parse(await response.json());
+    },
+  }));
 
-    load().catch(() => {});
-
-    return () => controller.abort();
-  });
-
-  const handleSignOutClick = async () => {
-    const result = await props.session.end();
-
-    if (result.navigation !== null) {
-      location.assign(result.navigation.url);
-    }
-  };
+  const handleSignOutClick = () =>
+    props.session
+      .end()
+      .then((result) => {
+        if (result.navigation !== null) {
+          location.assign(result.navigation.url);
+        }
+      })
+      .catch(reportError);
 </script>
 
 <ul>
-  {#each projects as project (project.id)}
+  {#each projects.data ?? [] as project (project.id)}
     <li>{project.name}</li>
   {/each}
 </ul>
 <button type="button" onclick={handleSignOutClick}>Sign out</button>
 ```
 
-The effect reads `props.session`, so it reruns and aborts the previous request when the session is replaced. With a query library, key the query by `props.session.key` and ask the session for the token inside the query function. A request from a replaced session rejects with `SESSION_CHANGED`.
+The query options are a function that reads `props.session`, so a replaced session with a new `key` starts its own query, and the token is asked of that session inside the query function. A request from a replaced session rejects with `SESSION_CHANGED`. `end()` rejects with `END_FAILED` when the provider refused, so the handler reports the failure instead of leaving it unhandled (end-session covers telling the user). Never load data in an `$effect` that writes `$state`.
 
 ### Call the SDK and read again with `useAnchor`
 
@@ -180,9 +184,8 @@ The effect reads `props.session`, so it reruns and aborts the previous request w
 
   const anchor = useAnchor();
 
-  const handleSignInClick = async () => {
-    await signInWithPopup(anchor.native, new GoogleAuthProvider());
-  };
+  const handleSignInClick = () =>
+    signInWithPopup(anchor.native, new GoogleAuthProvider()).catch(reportError);
 </script>
 
 <button type="button" onclick={handleSignInClick}>Sign in with Google</button>
@@ -214,7 +217,9 @@ Effects never run on the server and run after mount on the client, so on the ser
   import type { RegisteredAnchor } from "@priemskiyyy/anchor-svelte";
   import Greeting from "./Greeting.svelte";
 
-  const { anchor }: { anchor: RegisteredAnchor } = $props();
+  type GreetingRootProps = { anchor: RegisteredAnchor };
+
+  const { anchor }: GreetingRootProps = $props();
 </script>
 
 <AnchorProvider {anchor}>
@@ -265,7 +270,7 @@ test("a signed-in provider greets the user by name", async () => {
   await anchor.start();
   await tick();
 
-  expect(screen.getByText("Ada")).toBeDefined();
+  expect(screen.getByRole("paragraph").textContent).toBe("Ada");
 
   view.unmount();
   anchor.dispose();
@@ -331,4 +336,4 @@ Without it the session's user is `unknown`, any string passes as a profile, and 
 - `Register` is augmented on `@priemskiyyy/anchor-svelte`.
 - `useSession()` is called at the top of a component's script, and `.current` is read only in markup, `$derived` or `$effect`.
 - Markup branches on all five states; only `signed-out` leads to sign-in.
-- Data loads in effects that read `props.session` and abort on replacement.
+- Data loads through TanStack Query keyed by `props.session.key`, never in an `$effect` that writes `$state`.
