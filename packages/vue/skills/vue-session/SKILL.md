@@ -114,12 +114,12 @@ const state = useSession();
     Finish {{ state.action.kind }} to continue.
   </p>
   <p v-else-if="state.status === 'signed-out'">Signed out</p>
-  <Projects v-else :session="state.session" />
+  <Projects v-else-if="state.status === 'signed-in'" :session="state.session" />
 </template>
 ```
 
 - `useSession()` returns a read-only `ComputedRef`. Templates unwrap it, so `state.status` narrows across the `v-if` chain.
-- Only `signed-out` means nobody is signed in.
+- The last branch names `signed-in` too, with no `v-else`, so a state added later renders nothing instead of the signed-in screen. Only `signed-out` means nobody is signed in.
 - On the server and until a component is mounted, `useSession()` reads `initializing`, so the server markup and the hydrating client's first render agree.
 - Request-scoped state on the server comes from `@priemskiyyy/anchor-server` (server-sessions skill).
 
