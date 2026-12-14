@@ -29,22 +29,25 @@ Read anchor-runtime first. `session.end()` ends this session in this application
 ```ts
 import { anchor } from "src/anchor";
 
-export const handleSignOutPress = async () => {
+export const handleSignOutPress = () => {
   const state = anchor.session.get();
 
   if (state.status !== "signed-in" && state.status !== "action-required") {
     return;
   }
 
-  const result = await state.session.end();
-
-  if (result.navigation !== null) {
-    location.assign(result.navigation.url);
-  }
+  state.session
+    .end()
+    .then((result) => {
+      if (result.navigation !== null) {
+        location.assign(result.navigation.url);
+      }
+    })
+    .catch(reportError);
 };
 ```
 
-A session in `action-required` can be ended too. When `local` is `completed` and the session is still current, Anchor publishes `signed-out` itself; the adapter's answer is the evidence. Every binding re-renders from that state, so route the user from `signed-out`, not from the click.
+A session in `action-required` can be ended too. `end()` rejects with `END_FAILED` when the provider refused, so the handler reports it instead of leaving an unhandled rejection. When `local` is `completed` and the session is still current, Anchor publishes `signed-out` itself; the adapter's answer is the evidence. Every binding re-renders from that state, so route the user from `signed-out`, not from the click.
 
 ## Core Patterns
 
@@ -195,7 +198,7 @@ Firebase answers `remote: "not-applicable"` and several adapters answer `remote:
 
 ### MEDIUM: An unhandled `end()` in a click handler
 
-`end()` can reject with `END_FAILED`. Catch it and show that sign-out did not complete, rather than leaving an unhandled rejection and a user who believes they signed out. Source: docs/errors.md.
+`end()` can reject with `END_FAILED`. Catch it, as Setup does, rather than leaving an unhandled rejection, and show that sign-out did not complete, so the user does not believe they signed out. Source: docs/errors.md.
 
 ## Completion
 

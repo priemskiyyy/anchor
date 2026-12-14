@@ -65,13 +65,14 @@ export const anchor = new Anchor({
 
 ```ts
 import type { AnchorSession } from "@priemskiyyy/anchor";
+import { z } from "zod";
 
-type Project = { id: string; name: string };
+const projectsSchema = z.array(z.object({ id: z.string(), name: z.string() }));
 
 export const getProjects = async <TUser>(
   session: AnchorSession<TUser, "api">,
   signal: AbortSignal,
-): Promise<Project[]> => {
+) => {
   const token = await session.getToken("api", { signal });
 
   const response = await fetch("https://api.example.com/projects", {
@@ -79,7 +80,7 @@ export const getProjects = async <TUser>(
     signal,
   });
 
-  return response.json();
+  return projectsSchema.parse(await response.json());
 };
 ```
 
@@ -169,34 +170,49 @@ import type { AnchorSession } from "@priemskiyyy/anchor";
 const openConnection = <TUser>(session: AnchorSession<TUser, "api">) => {
   const socket = new WebSocket("wss://realtime.example.com/connection");
 
-  socket.addEventListener("open", async () => {
-    const token = await session.getToken("api");
-
-    socket.send(JSON.stringify({ type: "authenticate", token: token.value }));
+  socket.addEventListener("open", () => {
+    session
+      .getToken("api")
+      .then((token) => {
+        socket.send(
+          JSON.stringify({ type: "authenticate", token: token.value }),
+        );
+      })
+      .catch(() => socket.close());
   });
 
   return socket;
 };
 
-let connection: { key: string; socket: WebSocket } | null = null;
+export const connectEachSession = () => {
+  let connection: { key: string; socket: WebSocket } | null = null;
 
-anchor.session.subscribe(() => {
-  const state = anchor.session.get();
-  const session = state.status === "signed-in" ? state.session : null;
+  const follow = () => {
+    const state = anchor.session.get();
+    const session = state.status === "signed-in" ? state.session : null;
 
-  if (session?.key === connection?.key) {
-    return;
-  }
+    if (session?.key === connection?.key) {
+      return;
+    }
 
-  connection?.socket.close();
-  connection =
-    session === null
-      ? null
-      : { key: session.key, socket: openConnection(session) };
-});
+    connection?.socket.close();
+    connection =
+      session === null
+        ? null
+        : { key: session.key, socket: openConnection(session) };
+  };
+
+  follow();
+  const stop = anchor.session.subscribe(follow);
+
+  return () => {
+    stop();
+    connection?.socket.close();
+  };
+};
 ```
 
-A connection, SDK client or retry loop created for one session keeps that session's `getToken`. Once another user signs in, its token request rejects with `SESSION_CHANGED` instead of minting the new user's token for the old connection. `getToken` and `end` are the same functions across the updates of one session.
+Call `connectEachSession()` once at the application's entry and keep its stop function for shutdown. `subscribe` calls its listener only after a change, never at once, so `follow()` runs first for the session that is already there. A connection, SDK client or retry loop created for one session keeps that session's `getToken`; a socket whose token request rejects (`SESSION_CHANGED` after a switch) closes instead of staying open unauthenticated. Once another user signs in, its token request rejects with `SESSION_CHANGED` instead of minting the new user's token for the old connection. `getToken` and `end` are the same functions across the updates of one session.
 
 ### Key per-session caches by `session.key`, durable data by the principal
 
@@ -271,7 +287,7 @@ A store scoped by `session.key` orphans its values on every restart and sign-in.
 
 ### MEDIUM: Minting while rendering
 
-`getToken` belongs in event handlers, effects, loaders and query functions. Calling it during render starts or joins a token request on every render, and every render after that request settles starts another. Source: docs/react.md#use-the-session.
+`getToken` belongs in query functions, loaders, event handlers and the code that opens a connection. Calling it during render starts or joins a token request on every render, and every render after that request settles starts another. Source: docs/react.md#use-the-session.
 
 ## Completion
 
