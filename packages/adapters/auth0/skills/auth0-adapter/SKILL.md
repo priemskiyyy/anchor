@@ -1,13 +1,13 @@
 ---
 name: auth0-adapter
-description: "Use when connecting Auth0 in the browser (auth0-spa-js 2) to
-  Anchor with @priemskiyyy/anchor-auth0: auth0({ sdk, user, tokens, returnTo
-  }), accessToken({ audience, scope }) profiles, handleRedirectCallback and
-  loginWithPopup through anchor.native followed by anchor.sync(),
-  INTERACTION_REQUIRED from login_required or consent_required, Bearer or
-  DPoP schemes, organizations and the session context, opening Auth0's
-  logout page from result.navigation, and the crossTab() hint.
-  react-native-auth0 has its own package, anchor-auth0-react-native."
+description: "Use when setting up Anchor over the Auth0 SPA SDK (auth0-spa-js
+  2) in a browser with @priemskiyyy/anchor-auth0: handling the login
+  redirect, signing in with a popup or a redirect, getting an access token
+  for an API audience, handling a required login, signing out through
+  Auth0's logout page, or keeping several tabs in step. Not for
+  react-native-auth0, which has its own package
+  (anchor-auth0-react-native), token handling in general (session-tokens)
+  or sign-out flows in general (end-session)."
 metadata:
   purpose: "Teach how the Auth0 adapter maps auth0-spa-js onto Anchor: the SDK emits nothing so every native login is followed by anchor.sync(), tokens are minted per audience for the session that asked, a required login surfaces as INTERACTION_REQUIRED, and the Auth0 session ends only when the browser opens the logout page."
   type: core
@@ -22,7 +22,16 @@ requires:
 
 # Auth0
 
-Read anchor-runtime first. `@priemskiyyy/anchor-auth0` reads the auth0-spa-js client your application created. auth0-spa-js emits no events, so the adapter observes nothing: after every native call that changes the session, call `anchor.sync()`. It supports auth0-spa-js 2.4 or later within version 2, in browsers.
+Read anchor-runtime first. `@priemskiyyy/anchor-auth0` reads the auth0-spa-js client your application created. It supports auth0-spa-js 2.4 or later within version 2, in browsers.
+
+## Rules
+
+- Handle the login redirect before `anchor.start()`, so the first read sees the login. See [Setup](#setup).
+- Follow every native call that changes the session with `await anchor.sync()`: auth0-spa-js emits no events, so the adapter observes nothing. See [Sync after every native login](#sync-after-every-native-login).
+- Declare one `accessToken()` profile per API audience and mint with `session.getToken(profile)`, never `getTokenSilently()`. See [Handle a required login](#handle-a-required-login).
+- Answer `INTERACTION_REQUIRED` with `loginWithRedirect()` or `loginWithPopup()` through `anchor.native`; Anchor never starts a login itself. See [Handle a required login](#handle-a-required-login).
+- Sign out with `session.end()` and open `result.navigation.url`. Keep `anchor.native.logout()` for federated logout. See [Open the logout page](#open-the-logout-page).
+- Add the `crossTab()` hint, because each tab keeps its own login. See [Setup](#setup).
 
 ## Setup
 
@@ -73,11 +82,28 @@ anchor.start().catch(reportError);
 | `tokens`   | none                             | Token profiles, each `accessToken({ audience, scope })`, one per API             |
 | `returnTo` | Auth0's default                  | Where the logout page sends the browser back to; one of your Allowed Logout URLs |
 
-Handling the redirect callback before `start()` lets the first read see the login. auth0-spa-js keeps each tab's login in that tab's cache and tells no other tab, so `crossTab()` posts after this tab's session changes status or key and makes the other tabs read their own client again.
+- Handling the redirect callback before `start()` lets the first read see the login.
+- auth0-spa-js keeps each tab's login in that tab's cache and tells no other tab.
+- `crossTab()` posts after this tab's session changes status or key, and the other tabs then read their own client again.
+
+### How a session is mapped
+
+| Session field  | Comes from                                                                                  |
+| -------------- | ------------------------------------------------------------------------------------------- |
+| authority      | The ID token's `iss`                                                                        |
+| subject        | The ID token's `sub`                                                                        |
+| tenant         | Always `null`                                                                               |
+| context        | The `org_id` and `sid` claims                                                               |
+| `user`         | `sub`, `name`, `nickname`, `picture`, `email` and `email_verified`, or your mapper's result |
+| `impersonated` | `true` when the token carries an `act` claim                                                |
+
+A subject looks like `auth0|42`. Another organization or a new Auth0 session (a new `sid`) is a new session with a new key.
 
 ## Core Patterns
 
 ### Sync after every native login
+
+Use this whenever a native call can change who is signed in: a popup login, an organization switch or any other call through `anchor.native`.
 
 ```ts
 import { anchor } from "src/anchor";
@@ -90,9 +116,13 @@ export const signInWithPopup = async () => {
 export const signInWithRedirect = () => anchor.native.loginWithRedirect();
 ```
 
-A read answers from `getIdTokenClaims()`: no cached ID token is `signed-out`. A redirect login comes back through the callback handled in `src/main.ts`; a popup login, an organization switch or any other native call is seen only after `anchor.sync()`.
+- A read answers from `getIdTokenClaims()`. No cached ID token is `signed-out`.
+- A redirect login comes back through the callback handled in `src/main.ts`.
+- A popup login, an organization switch or any other native call is seen only after `anchor.sync()`.
 
 ### Handle a required login
+
+Use this where a token request can find that Auth0 needs the user first.
 
 ```ts
 import { AnchorError } from "@priemskiyyy/anchor";
@@ -114,35 +144,39 @@ export const getApiToken = async <TUser>(
 };
 ```
 
-`getToken` checks that the cached ID token still belongs to the session, calls `getTokenSilently` with the profile's audience and scope, and checks again once the token arrives, because the silent iframe mints for whoever Auth0's cookie names now: a login in another tab meanwhile rejects with `SESSION_CHANGED`. `login_required`, `consent_required`, `interaction_required`, `mfa_required` and `missing_refresh_token` reject with `INTERACTION_REQUIRED`; Anchor never starts a login itself. `forceRefresh: true` maps to `cacheMode: "off"`. Other failures reject with `TOKEN_FAILED` and the Auth0 error as `cause`.
-
-The token's `scheme` is the `token_type` Auth0 answers, `Bearer` or `DPoP`. With DPoP the request also needs a proof, which stays with auth0-spa-js through `anchor.native`.
+- `getToken` checks that the cached ID token still belongs to the session, then calls `getTokenSilently` with the profile's audience and scope.
+- It checks again once the token arrives, because the silent iframe mints for whoever Auth0's cookie names now. A login in another tab meanwhile rejects with `SESSION_CHANGED`.
+- These Auth0 errors reject with `INTERACTION_REQUIRED`: `login_required`, `consent_required`, `interaction_required`, `mfa_required` and `missing_refresh_token`. Any other failure rejects with `TOKEN_FAILED` and the Auth0 error as `cause`.
+- `forceRefresh: true` maps to `cacheMode: "off"`. The token's `scheme` is the `token_type` Auth0 answers, `Bearer` or `DPoP`; with DPoP the request also needs a proof, which stays with auth0-spa-js through `anchor.native`.
 
 ### Open the logout page
+
+Use this for an ordinary sign-out button.
 
 ```ts
 import { anchor } from "src/anchor";
 
-export const signOut = async () => {
+export const handleSignOutPress = () => {
   const state = anchor.session.get();
 
   if (state.status !== "signed-in") {
     return;
   }
 
-  const result = await state.session.end();
-
-  if (result.navigation !== null) {
-    location.assign(result.navigation.url);
-  }
+  state.session
+    .end()
+    .then((result) => {
+      if (result.navigation !== null) {
+        location.assign(result.navigation.url);
+      }
+    })
+    .catch(reportError);
 };
 ```
 
-`session.end()` clears the client's cache only while it still holds the session's ID token and answers `{ local: "completed", remote: "unknown", navigation: { url } }` with Auth0's `/v2/logout` page. The Auth0 session survives until the browser opens it. Federated logout (`logoutParams.federated`) stays with `anchor.native.logout()`.
-
-### Mapping
-
-The principal is the ID token's `iss` as authority and `sub` (such as `auth0|42`) as subject, with `null` tenant. The context is `org_id` and `sid`, so another organization or a new Auth0 session (a new `sid`) is a new session with a new key. `user` is `{ sub, name, nickname, picture, email, email_verified }` or your mapper's result, and `impersonated` is `true` when the token carries an `act` claim.
+- `session.end()` clears the client's cache only while it still holds the session's ID token.
+- It answers `{ local: "completed", remote: "unknown", navigation: { url } }` with Auth0's `/v2/logout` page. The Auth0 session survives until the browser opens it.
+- Federated logout (`logoutParams.federated`) stays with `anchor.native.logout()`.
 
 ## Common Mistakes
 
@@ -158,17 +192,132 @@ export const signIn = async () => {
 };
 ```
 
-Correct: `await anchor.sync()` after the popup resolves, as above. auth0-spa-js emits nothing, so the state stays `signed-out` until something reads again. Source: docs/adapters/auth0.md#capabilities.
+Correct:
+
+```ts
+import { anchor } from "src/anchor";
+
+export const signIn = async () => {
+  await anchor.native.loginWithPopup();
+  await anchor.sync();
+};
+```
+
+auth0-spa-js emits nothing, so the state stays `signed-out` until something reads again. Source: docs/adapters/auth0.md#capabilities.
 
 ### HIGH: Ignoring `result.navigation`
 
-Without opening the logout page, the Auth0 session cookie survives and the next silent login signs the same user straight back in. Source: docs/adapters/auth0.md#ending-the-session.
+Wrong:
+
+```ts
+import { anchor } from "src/anchor";
+
+export const handleSignOutPress = () => {
+  const state = anchor.session.get();
+
+  if (state.status !== "signed-in") {
+    return;
+  }
+
+  state.session.end().catch(reportError);
+};
+```
+
+Correct:
+
+```ts
+import { anchor } from "src/anchor";
+
+export const handleSignOutPress = () => {
+  const state = anchor.session.get();
+
+  if (state.status !== "signed-in") {
+    return;
+  }
+
+  state.session
+    .end()
+    .then((result) => {
+      if (result.navigation !== null) {
+        location.assign(result.navigation.url);
+      }
+    })
+    .catch(reportError);
+};
+```
+
+Without opening the logout page, the Auth0 session cookie survives, and the next silent login signs the same user straight back in. Source: docs/adapters/auth0.md#ending-the-session.
 
 ### HIGH: Calling `client.logout()` for an ordinary sign-out
 
-`anchor.native.logout()` navigates away with no answer and logs out whichever user the cache holds. `session.end()` checks the session first and hands the page back. Keep `logout()` for federated logout. Source: docs/adapters/auth0.md#ending-the-session.
+Wrong:
+
+```ts
+import { anchor } from "src/anchor";
+
+export const handleSignOutPress = () => {
+  anchor.native.logout().catch(reportError);
+};
+```
+
+Correct:
+
+```ts
+import { anchor } from "src/anchor";
+
+export const handleSignOutPress = () => {
+  const state = anchor.session.get();
+
+  if (state.status !== "signed-in") {
+    return;
+  }
+
+  state.session
+    .end()
+    .then((result) => {
+      if (result.navigation !== null) {
+        location.assign(result.navigation.url);
+      }
+    })
+    .catch(reportError);
+};
+```
+
+`anchor.native.logout()` navigates away with no answer and logs out whichever user the cache holds. `session.end()` checks the session first and hands the page back; keep `logout()` for federated logout. Source: docs/adapters/auth0.md#ending-the-session.
 
 ### HIGH: Calling `getTokenSilently` directly for API requests
+
+Wrong:
+
+```ts
+import { anchor } from "src/anchor";
+
+export const getProjects = async () => {
+  const token = await anchor.native.getTokenSilently({
+    authorizationParams: { audience: "https://api.example.com" },
+  });
+
+  return fetch("https://api.example.com/projects", {
+    headers: { authorization: `Bearer ${token}` },
+  });
+};
+```
+
+Correct:
+
+```ts
+import type { AnchorSession } from "@priemskiyyy/anchor";
+
+export const getProjects = async <TUser>(
+  session: AnchorSession<TUser, "api">,
+) => {
+  const token = await session.getToken("api");
+
+  return fetch("https://api.example.com/projects", {
+    headers: { authorization: `${token.scheme ?? "Bearer"} ${token.value}` },
+  });
+};
+```
 
 A direct `getTokenSilently()` mints for whoever Auth0's cookie names when it runs, so a login in another tab can hand the previous user's request a token of the new user. `session.getToken(profile)` checks the session before and after. Source: docs/adapters/auth0.md#tokens.
 
@@ -178,6 +327,7 @@ Each audience is a separate profile: `tokens: { api: accessToken({ audience: "ht
 
 ## Completion
 
-- The redirect callback is handled before `start()`, and every popup or other native call is followed by `anchor.sync()`.
-- `INTERACTION_REQUIRED` leads to `loginWithRedirect` or `loginWithPopup` through `anchor.native`.
-- Sign-out calls `session.end()` and opens `result.navigation.url`.
+- Open the app on a URL with `?code=` after a redirect login: the first state shown is `signed-in`, never a flash of `signed-out`. If it fails, call `handleRedirectCallback()` before `anchor.start()` in `src/main.ts`.
+- `grep -rnE "loginWithPopup|getTokenSilently|\.logout\(" src` finds every popup login followed by `await anchor.sync()`, no `getTokenSilently`, and `logout()` only for federated logout. If it fails, add the sync, mint with `session.getToken(profile)`, and sign out with `session.end()`.
+- Make a token request after the Auth0 session expired: the app starts `loginWithRedirect()` or `loginWithPopup()` through `anchor.native` on `INTERACTION_REQUIRED`. If it fails, catch the code as in Handle a required login.
+- Click sign-out: the browser visits Auth0's `/v2/logout` page and returns to `returnTo`, and the next load is `signed-out`. If it fails, open `result.navigation.url` after `session.end()` and add `returnTo` to the Allowed Logout URLs.
