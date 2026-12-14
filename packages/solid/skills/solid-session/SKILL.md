@@ -1,15 +1,15 @@
 ---
 name: solid-session
-description: "Use when reading an Anchor session in Solid 1.9 with
-  @priemskiyyy/anchor-solid: AnchorProvider, the Register augmentation,
-  useSession as an accessor with or without a selector, useAnchor for sync()
-  and native SDK calls, branching JSX on the five session states with Switch,
-  Match and Show, loading data with TanStack Query keyed by the session,
-  passing a RegisteredSession to components that mint tokens or sign out, server
-  rendering and hydration, and component tests with @solidjs/testing-library
-  over the mock adapter."
+description: "Use when adding Anchor to a Solid 1.9 app with
+  @priemskiyyy/anchor-solid: providing the Anchor, typing it with Register,
+  showing a screen for each session state with Switch and Match, reading one
+  value with useSession, loading data with the session's token, signing in
+  through the SDK, and testing components over the mock adapter. Not for
+  creating or starting the Anchor (anchor-runtime), minting tokens
+  (session-tokens), ending a session (end-session) or reading the session on
+  the server (server-sessions)."
 metadata:
-  purpose: "Teach Solid components, which run once, to call the session accessor inside JSX, memos and query options instead of reading it once in the component body, while the Anchor is created, started and disposed outside Solid."
+  purpose: "Teach Solid components, which run once, to call the session accessor inside JSX, memos, effects and resources instead of reading it once in the component body, while the Anchor is created, started and disposed outside Solid."
   type: framework
   framework: solid
   library: "@priemskiyyy/anchor-solid"
@@ -27,7 +27,15 @@ requires:
 
 # Anchor in Solid
 
-Read anchor-runtime and session-tokens first: this skill covers the component side. The Anchor is created, started and disposed outside Solid; the provider publishes it and the primitives observe it. They never start the Anchor, read the provider, mint a token or end a session. The package needs Solid 1.9 or newer. The examples carry a `/** @jsxImportSource solid-js */` pragma so they type-check on their own; a Solid project sets `"jsxImportSource": "solid-js"` in its tsconfig instead.
+Read anchor-runtime and session-tokens first: this skill covers the component side. The Anchor is created, started and disposed outside Solid. The primitives only observe it: they never start the Anchor, read the identity provider, mint a token or end a session.
+
+## Rules
+
+- Create and start the Anchor in a module, publish it once with `AnchorProvider`, and never start or dispose it in a component. [Setup](#setup).
+- Call the session accessor inside JSX, memos or query options, never once in the component body. [Show a screen for each session state](#show-a-screen-for-each-session-state).
+- Branch on all five states with `Switch` and `Match`, and send only `signed-out` to sign-in. [Show a screen for each session state](#show-a-screen-for-each-session-state).
+- Read the session as `props.session`, never destructured, and mint tokens inside a query function keyed by `props.session.key`. [Load data for the signed-in session](#load-data-for-the-signed-in-session).
+- After a provider SDK call the adapter does not observe, await `anchor.sync()`. [Sign in through the SDK](#sign-in-through-the-sdk).
 
 ## Setup
 
@@ -86,11 +94,16 @@ if (root !== null) {
 }
 ```
 
-The `Register` augmentation types every primitive and every `Registered*` type with this Anchor: its user, its token profiles and its SDK. The provider neither starts nor disposes the Anchor.
+- The package needs Solid 1.9 or newer.
+- The examples carry a `/** @jsxImportSource solid-js */` pragma so they type-check on their own. A Solid project sets `"jsxImportSource": "solid-js"` in its tsconfig instead.
+- The `Register` augmentation types every primitive and every `Registered*` type with this Anchor: its user, its token profiles and its SDK.
+- `AnchorProvider` publishes the Anchor to the primitives. It neither starts nor disposes the Anchor.
 
 ## Core Patterns
 
-### Branch JSX on the five states
+### Show a screen for each session state
+
+Use this when a component renders something different for each session state.
 
 ```tsx
 /** @jsxImportSource solid-js */
@@ -130,9 +143,14 @@ export const Account = () => {
 };
 ```
 
-`useSession()` returns an `Accessor`. A component body runs once, so the accessor is called where Solid tracks it: in JSX, `createMemo` and the options function of a query. A selector returning the session or `null` lets `<Match>` and `<Show>` hand a narrowed accessor to their children. Only `signed-out` means nobody is signed in.
+- `useSession()` returns an `Accessor`. A component body runs once, so the accessor is called where Solid tracks it: in JSX, `createMemo` and the options function of a query.
+- A selector returning the session or `null` lets `<Match>` and `<Show>` hand a narrowed accessor to their children.
+- Only `signed-out` means nobody is signed in.
+- On the server and until a component is mounted, `useSession()` reads `initializing`. Solid claims the server markup as it is while hydrating, and the client then renders the real state. Request-scoped state on the server comes from `@priemskiyyy/anchor-server` (server-sessions skill).
 
-### Select one value
+### Select one value with a selector
+
+Use this when a component needs one value of the state, such as the user's name.
 
 ```ts
 // src/useDisplayName.ts
@@ -147,9 +165,12 @@ export const useDisplayName = () => {
 };
 ```
 
-A selector's accessor is a memo compared by `Object.is`, so it notifies only when its selection changes. Select a primitive or a reference the state already holds; a selector that builds a new object notifies on every state change.
+- A selector's accessor is a memo compared by `Object.is`, so it notifies only when its selection changes.
+- Select a primitive or a reference the state already holds. A selector that builds a new object notifies on every state change.
 
-### Load data for the session it belongs to
+### Load data for the signed-in session
+
+Use this when a component fetches data with the session's token or signs the user out.
 
 ```tsx
 /** @jsxImportSource solid-js */
@@ -202,9 +223,13 @@ export const Projects = (props: ProjectsProps) => {
 };
 ```
 
-Read the session through `props.session`, never a destructured copy, so the query options follow a replaced session: a new `key` starts its own query, and the token is asked of that session inside the query function. A request from a replaced session rejects with `SESSION_CHANGED`. `end()` rejects with `END_FAILED` when the provider refused, so the handler reports the failure instead of leaving it unhandled (end-session covers telling the user).
+- Read the session through `props.session`, never a destructured copy, so the query options follow a replaced session. A new `key` starts its own query, and the token is asked of that session inside the query function.
+- A request from a replaced session rejects with `SESSION_CHANGED`.
+- `end()` rejects with `END_FAILED` when the identity provider refused, so the handler reports the failure instead of leaving it unhandled. The end-session skill covers telling the user.
 
-### Call the SDK and read again with `useAnchor`
+### Sign in through the SDK
+
+Use this when a component calls the provider SDK directly, such as a sign-in popup.
 
 ```tsx
 /** @jsxImportSource solid-js */
@@ -221,13 +246,13 @@ export const SignInButton = () => {
 };
 ```
 
-`useAnchor()` returns the Anchor the provider held when the component was created, for `anchor.native` and `anchor.sync()`; `useSession()` follows a provider given another Anchor. After a native call on an adapter that observes nothing (Auth0, HTTP, Auth.js in the same tab), await `anchor.sync()`.
-
-### Server rendering and hydration
-
-On the server and until a component is mounted, `useSession()` reads `initializing`; Solid claims the server markup as it is while hydrating, and the client then renders the real state. Request-scoped state on the server comes from `@priemskiyyy/anchor-server` (server-sessions skill).
+- `useAnchor()` returns the Anchor the provider held when the component was created. Use it for `anchor.native` and `anchor.sync()`.
+- `useSession()` follows a provider given another Anchor.
+- After a native call on an adapter that observes nothing, await `anchor.sync()`. Those adapters are Auth0, HTTP, and Auth.js in the same tab.
 
 ### Test a component over the mock adapter
+
+Use this when a component test needs a signed-in user without the real SDK.
 
 ```tsx
 /** @jsxImportSource solid-js */
@@ -289,7 +314,9 @@ test("a signed-in provider greets the user by name", async () => {
 });
 ```
 
-The provider takes the registered Anchor type, and the mock adapter's own `native` is `{ name }`, so the test gives it the application's SDK object as `native`. test-sessions covers `push`, `change` and held calls.
+- The provider takes the registered Anchor type.
+- The mock adapter's own `native` is `{ name }`, so the test gives it the application's SDK object as `native`.
+- The test-sessions skill covers `push`, `change` and held calls.
 
 ## Common Mistakes
 
@@ -336,24 +363,110 @@ The component body runs once, and the accessor reads `initializing` until the co
 
 ### HIGH: Destructuring props that carry the session
 
-`const Projects = ({ session }: ProjectsProps) => ...` reads the prop once, so the component keeps the first session after a replacement and mints for a session that is gone (`SESSION_CHANGED`). Read `props.session`. Source: docs/solid.md#use-the-session.
+Wrong:
+
+```tsx
+/** @jsxImportSource solid-js */
+import type { RegisteredSession } from "@priemskiyyy/anchor-solid";
+
+type ProjectsProps = { session: RegisteredSession };
+
+export const Projects = ({ session }: ProjectsProps) => (
+  <p>{session.user.displayName}</p>
+);
+```
+
+Correct:
+
+```tsx
+/** @jsxImportSource solid-js */
+import type { RegisteredSession } from "@priemskiyyy/anchor-solid";
+
+type ProjectsProps = { session: RegisteredSession };
+
+export const Projects = (props: ProjectsProps) => (
+  <p>{props.session.user.displayName}</p>
+);
+```
+
+Destructuring reads the prop once, so the component keeps the first session after a replacement. A token it mints then belongs to a session that is gone and rejects with `SESSION_CHANGED`. Source: docs/solid.md#use-the-session.
 
 ### HIGH: Starting or disposing the Anchor in a component
 
-`onMount(() => anchor.start())` with `onCleanup(() => anchor.dispose())` disposes the Anchor when that component is removed, and a disposed Anchor never publishes again. Create and start it in a module; dispose it only on hot module replacement or shutdown. Source: src/context/AnchorProvider.ts.
+Wrong:
+
+```tsx
+/** @jsxImportSource solid-js */
+import { onCleanup, onMount } from "solid-js";
+import { anchor } from "src/anchor";
+
+export const App = () => {
+  onMount(() => anchor.start().catch(reportError));
+  onCleanup(() => anchor.dispose());
+
+  return <p>Restoring your session</p>;
+};
+```
+
+Correct:
+
+```ts
+/// <reference types="vite/client" />
+import { anchor } from "src/anchor";
+
+anchor.start().catch(reportError);
+
+if (import.meta.hot !== undefined) {
+  import.meta.hot.dispose(() => {
+    anchor.dispose();
+  });
+}
+```
+
+The Wrong component disposes the Anchor when it is removed, and a disposed Anchor never publishes again. Create and start the Anchor in a module, and dispose it only on hot module replacement or shutdown. Source: src/context/AnchorProvider.ts.
 
 ### HIGH: Leaving out the `Register` augmentation
 
-Without it the session's user is `unknown`, any string passes as a profile, and the provider refuses an Anchor that declares token profiles. Augment `@priemskiyyy/anchor-solid` once, next to the Anchor. Source: src/types/Register.ts.
+Wrong:
+
+```ts
+import { Anchor } from "@priemskiyyy/anchor";
+import { firebase, idToken } from "@priemskiyyy/anchor-firebase";
+import { getAuth } from "firebase/auth";
+
+export const anchor = new Anchor({
+  adapter: firebase({ sdk: getAuth(), tokens: { api: idToken() } }),
+});
+```
+
+Correct:
+
+```ts
+import { Anchor } from "@priemskiyyy/anchor";
+import { firebase, idToken } from "@priemskiyyy/anchor-firebase";
+import { getAuth } from "firebase/auth";
+
+export const anchor = new Anchor({
+  adapter: firebase({ sdk: getAuth(), tokens: { api: idToken() } }),
+});
+
+declare module "@priemskiyyy/anchor-solid" {
+  interface Register {
+    anchor: typeof anchor;
+  }
+}
+```
+
+Without the augmentation, the session's user is `unknown`, any string passes as a profile, and the provider refuses an Anchor that declares token profiles. Augment `@priemskiyyy/anchor-solid` once, next to the Anchor. Source: src/types/Register.ts.
 
 ### MEDIUM: Using the primitives outside a provider or the component's owner
 
-They read context through Solid's owner, so call them while a component is created, under an `AnchorProvider`, or in a computation created there, as the Solid devtools reads `useAnchor()` in an effect. Where no provider is found, such as in an event handler, a timer or a tree without the provider, they throw an `AnchorError` with `INVALID_CONFIGURATION`. Values captured from `useAnchor()` do not follow a provider given another Anchor. Source: src/primitives/internal/useProvidedAnchorAccessor.ts.
+The primitives read context through Solid's owner. Call them while a component is created, under an `AnchorProvider`, or in a computation created there, as the Solid devtools reads `useAnchor()` in an effect. Where no provider is found, such as in an event handler, a timer or a tree without the provider, they throw an `AnchorError` with `INVALID_CONFIGURATION`. Values captured from `useAnchor()` do not follow a provider given another Anchor. Source: src/primitives/internal/useProvidedAnchorAccessor.ts.
 
 ## Completion
 
-- One Anchor, created and started in a module, published once with `AnchorProvider`; no component starts or disposes it.
-- `Register` is augmented on `@priemskiyyy/anchor-solid`.
-- Accessors are called only inside JSX, memos and query options; no component branches on a value read in its body.
-- JSX branches on all five states; only `signed-out` leads to sign-in.
-- Components read the session as `props.session` and mint from it inside query functions keyed by `props.session.key`, or in handlers.
+- `grep -rnE "anchor\.(start|dispose)\(" src` matches only the app entry, a hot module replacement handler and tests, and `AnchorProvider` wraps the tree once. If it fails, move `start()` to the app entry and dispose only on hot module replacement or shutdown.
+- `grep -rn 'declare module "@priemskiyyy/anchor-solid"' src` finds the `Register` augmentation once, and `tsc --noEmit` passes. If it fails, add the augmentation next to the Anchor as in Setup.
+- `grep -rn "useSession()()" src` prints nothing, and no component returns early on a value read in its body. If it fails, call the accessor inside JSX, a memo or the query options.
+- Rendering the account screen under the mock adapter shows a different screen for each of the five states, and only `signed-out` offers sign-in. If it fails, add the missing `<Match>`.
+- `grep -rn "({ session }" src` prints nothing, and `getToken(` appears only inside query functions keyed by `props.session.key` or inside handlers. If it fails, read `props.session` and move the call into the query function.
