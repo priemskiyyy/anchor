@@ -80,29 +80,27 @@ A pull to refresh is `anchor.sync()`:
 ```tsx
 import { useAnchor } from "@priemskiyyy/anchor-react";
 import type { ReactNode } from "react";
-import { useState } from "react";
+import { useTransition } from "react";
 import { RefreshControl, ScrollView } from "react-native";
 
-export const RefreshableScreen = ({ children }: { children: ReactNode }) => {
+type RefreshableScreenProps = { children: ReactNode };
+
+export const RefreshableScreen = ({ children }: RefreshableScreenProps) => {
   const anchor = useAnchor();
-  const [refreshing, setRefreshing] = useState(false);
+  const [isRefreshing, startRefresh] = useTransition();
 
   const handleRefresh = () => {
-    setRefreshing(true);
-    anchor
-      .sync()
-      .catch((error: unknown) => {
+    startRefresh(() =>
+      anchor.sync().catch((error: unknown) => {
         console.warn("The session could not be read", error);
-      })
-      .finally(() => {
-        setRefreshing(false);
-      });
+      }),
+    );
   };
 
   return (
     <ScrollView
       refreshControl={
-        <RefreshControl refreshing={refreshing} onRefresh={handleRefresh} />
+        <RefreshControl refreshing={isRefreshing} onRefresh={handleRefresh} />
       }
     >
       {children}
@@ -111,7 +109,7 @@ export const RefreshableScreen = ({ children }: { children: ReactNode }) => {
 };
 ```
 
-A `sync()` that fails leaves the state as it was: a failed read is never a sign-out.
+The transition stays pending until the sync's promise settles, so the spinner needs no state of its own. A `sync()` that fails leaves the state as it was: a failed read is never a sign-out.
 
 ## Persistence stays with the SDK
 

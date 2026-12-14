@@ -91,7 +91,9 @@ Tokens and endings belong to the session they are called on, so a query keyed by
   import type { RegisteredSession } from "@priemskiyyy/anchor-svelte";
   import { createQuery } from "@tanstack/svelte-query";
 
-  const props: { session: RegisteredSession } = $props();
+  type ProjectsProps = { session: RegisteredSession };
+
+  const props: ProjectsProps = $props();
 
   const projects = createQuery(() => ({
     queryKey: ["projects", props.session.key],
@@ -101,9 +103,11 @@ Tokens and endings belong to the session they are called on, so a query keyed by
       return getProjects(token);
     },
   }));
+
+  const handleSignOutClick = () => props.session.end().catch(reportError);
 </script>
 
-<button type="button" onclick={() => props.session.end()}>Sign out</button>
+<button type="button" onclick={handleSignOutClick}>Sign out</button>
 ```
 
 ## Server rendering

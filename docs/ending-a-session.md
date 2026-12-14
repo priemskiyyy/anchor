@@ -7,13 +7,15 @@ description: "What session.end() ends and never ends, the local, remote and navi
 `session.end()` ends this session in this application. It never signs out every device and never ends the identity provider's own session behind your back, and it answers what it proved.
 
 ```ts
-const handleSignOutPress = async () => {
-  const result = await session.end();
-
-  if (result.navigation !== null) {
-    location.assign(result.navigation.url);
-  }
-};
+const handleSignOutPress = () =>
+  session
+    .end()
+    .then((result) => {
+      if (result.navigation !== null) {
+        location.assign(result.navigation.url);
+      }
+    })
+    .catch(reportError);
 ```
 
 ## The result

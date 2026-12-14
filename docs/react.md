@@ -114,13 +114,11 @@ Tokens and endings belong to the session they are called on. A query keyed by `s
 ```tsx
 import type { RegisteredSession } from "@priemskiyyy/anchor-react";
 import { useQuery } from "@tanstack/react-query";
+import { z } from "zod";
 
-type Project = { id: string; name: string };
+const projectsSchema = z.array(z.object({ id: z.string(), name: z.string() }));
 
-const getProjects = async (
-  session: RegisteredSession,
-  signal: AbortSignal,
-): Promise<Project[]> => {
+const getProjects = async (session: RegisteredSession, signal: AbortSignal) => {
   const token = await session.getToken("api", { signal });
 
   const response = await fetch("/api/projects", {
@@ -128,10 +126,12 @@ const getProjects = async (
     signal,
   });
 
-  return response.json();
+  return projectsSchema.parse(await response.json());
 };
 
-export const Projects = ({ session }: { session: RegisteredSession }) => {
+type ProjectsProps = { session: RegisteredSession };
+
+export const Projects = ({ session }: ProjectsProps) => {
   const projects = useQuery({
     queryKey: ["projects", session.key],
     queryFn: ({ signal }) => getProjects(session, signal),
@@ -154,7 +154,7 @@ export const Projects = ({ session }: { session: RegisteredSession }) => {
 };
 ```
 
-When another user signs in while the request runs, its `getToken` rejects with `SESSION_CHANGED`, and the new session's query starts under the new key. Mint and end in event handlers and effects, never while rendering: rendering never starts, reads, mints or ends anything.
+When another user signs in while the request runs, its `getToken` rejects with `SESSION_CHANGED`, and the new session's query starts under the new key. Mint in query functions and event handlers, and end in event handlers, never while rendering: rendering never starts, reads, mints or ends anything.
 
 ## Server rendering
 

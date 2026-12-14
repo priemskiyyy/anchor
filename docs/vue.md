@@ -98,7 +98,9 @@ import type { RegisteredSession } from "@priemskiyyy/anchor-vue";
 import { useQuery } from "@tanstack/vue-query";
 import { computed } from "vue";
 
-const props = defineProps<{ session: RegisteredSession }>();
+type ProjectsProps = { session: RegisteredSession };
+
+const props = defineProps<ProjectsProps>();
 
 const projects = useQuery({
   queryKey: computed(() => ["projects", props.session.key]),
@@ -108,10 +110,12 @@ const projects = useQuery({
     return getProjects(token);
   },
 });
+
+const handleSignOutClick = () => props.session.end().catch(reportError);
 </script>
 
 <template>
-  <button type="button" @click="props.session.end()">Sign out</button>
+  <button type="button" @click="handleSignOutClick">Sign out</button>
 </template>
 ```
 

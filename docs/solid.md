@@ -107,7 +107,9 @@ Tokens and endings belong to the session they are called on, so a query keyed by
 import type { RegisteredSession } from "@priemskiyyy/anchor-solid";
 import { useQuery } from "@tanstack/solid-query";
 
-export const Projects = (props: { session: RegisteredSession }) => {
+type ProjectsProps = { session: RegisteredSession };
+
+export const Projects = (props: ProjectsProps) => {
   const projects = useQuery(() => ({
     queryKey: ["projects", props.session.key],
     queryFn: async ({ signal }) => {
@@ -117,7 +119,9 @@ export const Projects = (props: { session: RegisteredSession }) => {
     },
   }));
 
-  return <button onClick={() => props.session.end()}>Sign out</button>;
+  const handleSignOutClick = () => props.session.end().catch(reportError);
+
+  return <button onClick={handleSignOutClick}>Sign out</button>;
 };
 ```
 
