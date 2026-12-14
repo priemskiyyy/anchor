@@ -145,7 +145,7 @@ export const Account = () => {
 
 - `useSession()` returns an `Accessor`. A component body runs once, so the accessor is called where Solid tracks it: in JSX, `createMemo` and the options function of a query.
 - A selector returning the session or `null` lets `<Match>` and `<Show>` hand a narrowed accessor to their children.
-- Only `signed-out` means nobody is signed in.
+- Each of the five states has its own `<Match>`, the last one `signed-in` through its session, and the `Switch` has no fallback: a state left without a `<Match>` renders nothing. Only `signed-out` means nobody is signed in.
 - On the server and until a component is mounted, `useSession()` reads `initializing`. Solid claims the server markup as it is while hydrating, and the client then renders the real state. Request-scoped state on the server comes from `@priemskiyyy/anchor-server` (server-sessions skill).
 
 ### Select one value with a selector
@@ -332,7 +332,7 @@ export const Account = () => {
   const state = useSession()();
 
   if (state.status !== "signed-in") {
-    return <p>Guest</p>;
+    return <p>Welcome</p>;
   }
 
   return <p>{state.session.user.displayName}</p>;
@@ -352,7 +352,7 @@ export const Account = () => {
   );
 
   return (
-    <Show when={session()} fallback={<p>Guest</p>}>
+    <Show when={session()} fallback={<p>Welcome</p>}>
       {(current) => <p>{current().user.displayName}</p>}
     </Show>
   );
