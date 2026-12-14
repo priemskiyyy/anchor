@@ -75,7 +75,7 @@ Initial preview. APIs may change before 1.0. Real provider and native device ver
 - Wrappers under `./react`, `./vue`, `./solid` and `./svelte` that read the Anchor from their provider and render an empty host on the server.
 - Requires `@priemskiyyy/anchor` 0.1, and Svelte 5.29 where the Svelte wrapper is used.
 
-## @priemskiyyy/anchor-browser 0.1.1 - 2026-10-30
+## @priemskiyyy/anchor-browser 0.1.1 - 2026-12-14
 
 - No code changes. The version moves with the rest of the line.
 
@@ -84,7 +84,7 @@ Initial preview. APIs may change before 1.0. Real provider and native device ver
 - First release. `visibility()`, `online()` and `crossTab({ name })` hints: read the session again when the page becomes visible, when the browser comes back online, or when another tab's session changes status or key. A cross-tab message carries no token, key or state.
 - Requires `@priemskiyyy/anchor` 0.1.
 
-## @priemskiyyy/anchor-react-native 0.1.1 - 2026-10-30
+## @priemskiyyy/anchor-react-native 0.1.1 - 2026-12-14
 
 - No code changes. The version moves with the rest of the line.
 
@@ -112,7 +112,7 @@ Initial preview. APIs may change before 1.0. Real provider and native device ver
 - First release, for the Firebase JS SDK's modular Auth. `onIdTokenChanged` pushes, the first read waits for `authStateReady()`, `idToken()` mints the user's ID token, and ending signs out of this app only.
 - Requires `@priemskiyyy/anchor` 0.1.
 
-## @priemskiyyy/anchor-firebase-react-native 0.1.1 - 2026-10-30
+## @priemskiyyy/anchor-firebase-react-native 0.1.1 - 2026-12-14
 
 - No code changes. The version moves with the rest of the line.
 
@@ -140,7 +140,7 @@ Initial preview. APIs may change before 1.0. Real provider and native device ver
 - First release, for auth0-spa-js 2.4 and later, the first to answer a token's type. The cached ID token is the session, `accessToken({ audience, scope })` mints through `getTokenSilently`, a login Auth0 requires is `INTERACTION_REQUIRED`, a token the silent iframe minted for a login made in another tab meanwhile rejects with `SESSION_CHANGED`, and ending clears the client and hands back Auth0's logout page as `navigation`.
 - Requires `@priemskiyyy/anchor` 0.1.
 
-## @priemskiyyy/anchor-auth0-react-native 0.1.1 - 2026-10-30
+## @priemskiyyy/anchor-auth0-react-native 0.1.1 - 2026-12-14
 
 - No code changes. The version moves with the rest of the line.
 
@@ -162,7 +162,7 @@ Initial preview. APIs may change before 1.0. Real provider and native device ver
 - First release, for better-auth 1.6 and later, the first to keep the session its atom holds through a failed fetch, over the Better Auth client of every framework, and on React Native with `@better-auth/expo`. The session atom behind `useSession` pushes every settled change and serves every read, so an offline start on React Native answers the Expo plugin's cached session, and an offline ending clears the session on the device.
 - Requires `@priemskiyyy/anchor` 0.1.
 
-## @priemskiyyy/anchor-better-auth-node 0.1.1 - 2026-10-30
+## @priemskiyyy/anchor-better-auth-node 0.1.1 - 2026-12-14
 
 - No code changes. The version moves with the rest of the line.
 
@@ -171,7 +171,7 @@ Initial preview. APIs may change before 1.0. Real provider and native device ver
 - First release. `betterAuth({ sdk: auth })` reads one request through the server's `auth.api.getSession` for `getRequestSession` from `@priemskiyyy/anchor-server`, passing Better Auth's response headers on, the cookie deletions of a 401 included, and maps a session exactly as `@priemskiyyy/anchor-better-auth` does.
 - Requires `@priemskiyyy/anchor` 0.1, `@priemskiyyy/anchor-server` 0.1 and better-auth 1.6 or later.
 
-## @priemskiyyy/anchor-supabase-node 0.1.1 - 2026-10-30
+## @priemskiyyy/anchor-supabase-node 0.1.1 - 2026-12-14
 
 - No code changes. The version moves with the rest of the line.
 
@@ -181,7 +181,7 @@ Initial preview. APIs may change before 1.0. Real provider and native device ver
 - The cookies Supabase refreshes or deletes, with its cache headers, reach the response, even when the read fails after a refresh rotated them. Supabase Auth refusing the session's token, user or refresh token is `signed-out`; a network failure, a `5xx` or a rate limit is `unavailable`.
 - Requires `@priemskiyyy/anchor` 0.1 and `@priemskiyyy/anchor-server` 0.1.
 
-## @priemskiyyy/anchor-firebase-node 0.1.1 - 2026-10-30
+## @priemskiyyy/anchor-firebase-node 0.1.1 - 2026-12-14
 
 - No code changes. The version moves with the rest of the line.
 
@@ -191,7 +191,7 @@ Initial preview. APIs may change before 1.0. Real provider and native device ver
 - An expired, revoked, malformed, forged or foreign credential, and a disabled or deleted user, is `signed-out`; a failure to fetch Google's public keys, which firebase-admin reports under the same code as a forged credential, is `unavailable`.
 - Requires `@priemskiyyy/anchor` 0.1 and `@priemskiyyy/anchor-server` 0.1.
 
-## @priemskiyyy/anchor-clerk-node 0.1.1 - 2026-10-30
+## @priemskiyyy/anchor-clerk-node 0.1.1 - 2026-12-14
 
 - No code changes. The version moves with the rest of the line.
 
@@ -201,7 +201,7 @@ Initial preview. APIs may change before 1.0. Real provider and native device ver
 - Clerk's response headers reach the response in every case. A handshake Clerk needs is `unavailable` with `INTERACTION_REQUIRED`, its redirect in the headers; a signed-out answer Clerk gives only because it could not verify the token is `unavailable`, never `signed-out`.
 - Requires `@priemskiyyy/anchor` 0.1 and `@priemskiyyy/anchor-server` 0.1.
 
-## @priemskiyyy/anchor-workos-node 0.1.1 - 2026-10-30
+## @priemskiyyy/anchor-workos-node 0.1.1 - 2026-12-14
 
 - No code changes. The version moves with the rest of the line.
 
@@ -211,7 +211,7 @@ Initial preview. APIs may change before 1.0. Real provider and native device ver
 - An expired session is refreshed and its newly sealed cookie reaches the response, even when the read fails after the refresh; a refresh WorkOS refuses for good is `signed-out` and deletes the cookie, and one that may pass is `unavailable`.
 - Requires `@priemskiyyy/anchor` 0.1 and `@priemskiyyy/anchor-server` 0.1.
 
-## @priemskiyyy/anchor-oidc 0.1.1 - 2026-10-30
+## @priemskiyyy/anchor-oidc 0.1.1 - 2026-12-14
 
 - No code changes. The version moves with the rest of the line.
 
@@ -222,7 +222,7 @@ Initial preview. APIs may change before 1.0. Real provider and native device ver
 - Ending removes the user and hands back the provider's end-session page as `navigation`, built from its discovery document.
 - Requires `@priemskiyyy/anchor` 0.1.
 
-## @priemskiyyy/anchor-keycloak 0.1.1 - 2026-10-30
+## @priemskiyyy/anchor-keycloak 0.1.1 - 2026-12-14
 
 - No code changes. The version moves with the rest of the line.
 
@@ -232,7 +232,7 @@ Initial preview. APIs may change before 1.0. Real provider and native device ver
 - `accessToken()` refreshes through `updateToken()`, forced with `-1`. Ending clears the tokens and hands back Keycloak's logout page, and never calls `logout()`, which navigates.
 - Requires `@priemskiyyy/anchor` 0.1.
 
-## @priemskiyyy/anchor-okta 0.1.1 - 2026-10-30
+## @priemskiyyy/anchor-okta 0.1.1 - 2026-12-14
 
 - No code changes. The version moves with the rest of the line.
 
@@ -252,7 +252,7 @@ Initial preview. APIs may change before 1.0. Real provider and native device ver
 - `sessionToken({ template })` mints `session.getToken({ template, skipCache })` for the session's id and user only. Ending signs out exactly that session and answers what clerk-js proved, `remote: "unknown"` when it could not reach Clerk.
 - Requires `@priemskiyyy/anchor` 0.1.
 
-## @priemskiyyy/anchor-workos 0.1.1 - 2026-10-30
+## @priemskiyyy/anchor-workos 0.1.1 - 2026-12-14
 
 - No code changes. The version moves with the rest of the line.
 
@@ -262,7 +262,7 @@ Initial preview. APIs may change before 1.0. Real provider and native device ver
 - `accessToken()` mints `getAccessToken()` for the session's user. Ending signs out without navigating and answers local completed, remote unknown.
 - Requires `@priemskiyyy/anchor` 0.1.
 
-## @priemskiyyy/anchor-authjs 0.1.1 - 2026-10-30
+## @priemskiyyy/anchor-authjs 0.1.1 - 2026-12-14
 
 - No code changes. The version moves with the rest of the line.
 
@@ -272,7 +272,7 @@ Initial preview. APIs may change before 1.0. Real provider and native device ver
 - Ending signs out without a redirect and reads the session again, so a sign-out the server refused rejects with `END_FAILED`.
 - Requires `@priemskiyyy/anchor` 0.1.
 
-## @priemskiyyy/anchor-msal 0.1.1 - 2026-10-30
+## @priemskiyyy/anchor-msal 0.1.1 - 2026-12-14
 
 - No code changes. The version moves with the rest of the line.
 
@@ -283,7 +283,7 @@ Initial preview. APIs may change before 1.0. Real provider and native device ver
 - Ending clears that account alone from MSAL's cache, without navigating, and answers the Microsoft Entra session as `unknown`: msal-browser 5 lets only its configuration capture the logout page, so call `logoutRedirect()` to end that too.
 - Requires `@priemskiyyy/anchor` 0.1.
 
-## @priemskiyyy/anchor-amplify 0.1.1 - 2026-10-30
+## @priemskiyyy/anchor-amplify 0.1.1 - 2026-12-14
 
 - No code changes. The version moves with the rest of the line.
 
