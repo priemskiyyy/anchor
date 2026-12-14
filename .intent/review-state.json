@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "baseline": "05bc62425db3af0ecc96284852cf45ce98b4206e",
+  "baseline": "a6551f5788a91224ab45090acd7d1b7e754e0ad6",
   "items": {
     "skill:packages/adapters/auth0/skills/auth0-adapter/SKILL.md": {
       "fingerprint": "6a7e4664e2d9eb76454639c7527f291943800577ba4b9364744fda0f66351b0d",
@@ -529,7 +529,7 @@
       "snapshot": {
         "CHANGELOG.md": "b7149429dee8187a75d115f9f2030aeceaedf38695fdfe032b3fd81acbe65571"
       },
-      "head": "8213faa0865ca7e5783d824e8d73cd58a86c6105",
+      "head": "e41bb81a22d3b82f73fcc3d2a005efcc6087b1a9",
       "outcome": "no-change",
       "reason": "Release preparation: versions and changelog only",
       "evidence": [
