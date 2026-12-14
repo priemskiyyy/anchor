@@ -417,39 +417,39 @@
       ]
     },
     "source:packages/adapters/auth0/README.md": {
-      "fingerprint": "228e8bddec3d3463c86abd046f1032612e04f08e2ec49dec8c9ac9b52b2070f7",
+      "fingerprint": "b1c9df74908fa08b661cd0c6e894defe7b1266dcd15153ff5510a9dad33616ea",
       "snapshot": {
-        "packages/adapters/auth0/README.md": "b74bb87d676330a9e58c670ff5a79d7f88ea1af5c1d6181b59d220bd5445d0c1"
+        "packages/adapters/auth0/README.md": "fe6370a69ded9cd11487f98268b449be3a2f16090fa4c75468cf6866b78bd04b"
       },
-      "head": "05bc62425db3af0ecc96284852cf45ce98b4206e",
-      "outcome": "updated",
-      "reason": "First batch: 17 skills authored and checked against the package sources",
+      "head": "f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea",
+      "outcome": "no-change",
+      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
       "evidence": [
-        "Changed: packages/adapters/auth0/README.md at 05bc62425db3af0ecc96284852cf45ce98b4206e"
+        "Changed: packages/adapters/auth0/README.md at f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea"
       ]
     },
     "source:packages/adapters/http/README.md": {
-      "fingerprint": "312896eb77c3930299351e6026d9b3bac907a4718ac9ba7d52d53827ae943414",
+      "fingerprint": "67f258c28051f36a426b9b8532e4a747d14002ff1af6f12f3d3b73cdfefb1615",
       "snapshot": {
-        "packages/adapters/http/README.md": "fb8ce961cc6ee7c6017190823d58af2cf1c650c63015cba332d52226917b33f9"
+        "packages/adapters/http/README.md": "868040dc24c28e0cfa91fbf3173a823dd5d3c82ab7b829a55d50bc0ba1e26df4"
       },
-      "head": "05bc62425db3af0ecc96284852cf45ce98b4206e",
-      "outcome": "updated",
-      "reason": "First batch: 17 skills authored and checked against the package sources",
+      "head": "f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea",
+      "outcome": "no-change",
+      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
       "evidence": [
-        "Changed: packages/adapters/http/README.md at 05bc62425db3af0ecc96284852cf45ce98b4206e"
+        "Changed: packages/adapters/http/README.md at f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea"
       ]
     },
     "source:packages/server/README.md": {
-      "fingerprint": "ff5a952f3053399c475a6dc7533f9dac638a7b0c9a4aa0d9942cf8c88891e20b",
+      "fingerprint": "6d20a71821d66642dd36022b381753dfc5d95b161e4b6b680c347f6e1d0c8ad3",
       "snapshot": {
-        "packages/server/README.md": "448b884b31e9ff071a6cc2994c0bdf01837161648935afccb1f0988a3ed49f88"
+        "packages/server/README.md": "c38ff338013f21fc9aa93550f5b9a72b98ed5457bfa78242cbcc26bcea6dc544"
       },
-      "head": "05bc62425db3af0ecc96284852cf45ce98b4206e",
-      "outcome": "updated",
-      "reason": "First batch: 17 skills authored and checked against the package sources",
+      "head": "f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea",
+      "outcome": "no-change",
+      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
       "evidence": [
-        "Changed: packages/server/README.md at 05bc62425db3af0ecc96284852cf45ce98b4206e"
+        "Changed: packages/server/README.md at f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea"
       ]
     },
     "source:scripts/verify-packages.mjs": {
@@ -525,15 +525,15 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "dccd288d07a090f73feb8b48a9cf472c37ba7274fc3b1900b32c9d086493a188",
+      "fingerprint": "d05dc1366f6258e672bf8a6b362f2fc8e9460db2c7a120e810e12f954a7ac86b",
       "snapshot": {
-        "CHANGELOG.md": "b7149429dee8187a75d115f9f2030aeceaedf38695fdfe032b3fd81acbe65571"
+        "CHANGELOG.md": "c39b8ba90d408681afbc50834a6384e4817eca98e7df07ac267037e644c21e86"
       },
-      "head": "e41bb81a22d3b82f73fcc3d2a005efcc6087b1a9",
+      "head": "f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea",
       "outcome": "no-change",
-      "reason": "Release preparation: versions and changelog only",
+      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
       "evidence": [
-        "Changed: CHANGELOG.md at 8213faa0865ca7e5783d824e8d73cd58a86c6105"
+        "Changed: CHANGELOG.md at f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea"
       ]
     },
     "source:scripts/verify-release.mjs": {
@@ -546,6 +546,318 @@
       "reason": "Release tooling: the tag parser strips only a whole version. No skill covers releasing.",
       "evidence": [
         "Changed: scripts/verify-release.mjs at c6f884872cdb320cf88dd854fbb582f9e002087a"
+      ]
+    },
+    "source:packages/adapters/amplify/README.md": {
+      "fingerprint": "95a362402a78446325ac4649dbb6d9a1107a1e0f9d4cb04e9a2153beb107ba6d",
+      "snapshot": {
+        "packages/adapters/amplify/README.md": "2fa87cd4f9390f142465ca58cc46951417471b41fb6f03f0081cff2bf81070d5"
+      },
+      "head": "f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea",
+      "outcome": "no-change",
+      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "evidence": [
+        "Changed: packages/adapters/amplify/README.md at f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea"
+      ]
+    },
+    "source:packages/adapters/auth0-react-native/README.md": {
+      "fingerprint": "ed27a3349fb9f52d7ab77f8fd1413571b9e0050cc8cba6b997b94278add79625",
+      "snapshot": {
+        "packages/adapters/auth0-react-native/README.md": "a039aae9d59af8cc0d968546c089f446a5913c2bdf76c51532516e5bcbc6356d"
+      },
+      "head": "f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea",
+      "outcome": "no-change",
+      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "evidence": [
+        "Changed: packages/adapters/auth0-react-native/README.md at f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea"
+      ]
+    },
+    "source:packages/adapters/authjs/README.md": {
+      "fingerprint": "9840dfebfcadc0af2003c3b0d933254cbdb0a2f2b3e4e988d525ebf11697791a",
+      "snapshot": {
+        "packages/adapters/authjs/README.md": "5aef731db1fd3d92fafe857a58202370a9ce40779c39eb50ca0d1aeb97001c6d"
+      },
+      "head": "f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea",
+      "outcome": "no-change",
+      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "evidence": [
+        "Changed: packages/adapters/authjs/README.md at f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea"
+      ]
+    },
+    "source:packages/adapters/better-auth-node/README.md": {
+      "fingerprint": "653f99c68eb682503fe95b0599c7e14a3a97e7c3fb3a7b3b3f7eceb84aa904e4",
+      "snapshot": {
+        "packages/adapters/better-auth-node/README.md": "2aad8119275c14bcb2626154965be15109dbd5d52bdc1f8c6cb5dc7be2796bbf"
+      },
+      "head": "f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea",
+      "outcome": "no-change",
+      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "evidence": [
+        "Changed: packages/adapters/better-auth-node/README.md at f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea"
+      ]
+    },
+    "source:packages/adapters/better-auth/README.md": {
+      "fingerprint": "104a140dd0e9896d784baf7391e22e77476817f6ec6406141c5a035a4fb4210e",
+      "snapshot": {
+        "packages/adapters/better-auth/README.md": "4c9415132b46a9b3fe8cf2d8c01bdbd3de062fd77ad2e2995f887eaace04db4a"
+      },
+      "head": "f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea",
+      "outcome": "no-change",
+      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "evidence": [
+        "Changed: packages/adapters/better-auth/README.md at f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea"
+      ]
+    },
+    "source:packages/adapters/clerk-node/README.md": {
+      "fingerprint": "bdfde2f17c5322d7b0334af7a88d415d9b78de6f2aa4a610be059f60f4d75c71",
+      "snapshot": {
+        "packages/adapters/clerk-node/README.md": "a19f21a01fa882bb84bcc70bf653f8a2713afc79ae5dc416b25a399a8b433f1a"
+      },
+      "head": "f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea",
+      "outcome": "no-change",
+      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "evidence": [
+        "Changed: packages/adapters/clerk-node/README.md at f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea"
+      ]
+    },
+    "source:packages/adapters/clerk/README.md": {
+      "fingerprint": "17ff4aeaddc041350f062a3f500db5ef3f3f4b74fd781d8bfa63b72ad63fa081",
+      "snapshot": {
+        "packages/adapters/clerk/README.md": "3a7d6fc27697c6dac8995b14e0819801f676422cf95a23dfc1bb25e5c92a25a3"
+      },
+      "head": "f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea",
+      "outcome": "no-change",
+      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "evidence": [
+        "Changed: packages/adapters/clerk/README.md at f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea"
+      ]
+    },
+    "source:packages/adapters/firebase-node/README.md": {
+      "fingerprint": "350ccd95432af89364ac05ddb41de765ba21c81390c0bfe28d73ba5fa9c37f1a",
+      "snapshot": {
+        "packages/adapters/firebase-node/README.md": "f783e41d5558f63174aa774a890746ad66d1d8ecd590d1b720289e0c98de95b2"
+      },
+      "head": "f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea",
+      "outcome": "no-change",
+      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "evidence": [
+        "Changed: packages/adapters/firebase-node/README.md at f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea"
+      ]
+    },
+    "source:packages/adapters/firebase-react-native/README.md": {
+      "fingerprint": "46c121410e9eef8e8d1c6fced859cee281e8ac2281095cbf29ab353240db48de",
+      "snapshot": {
+        "packages/adapters/firebase-react-native/README.md": "eedcaadaad4882292ad5791821102e4c66bb7bc8578eabecd047f2f484417ab8"
+      },
+      "head": "f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea",
+      "outcome": "no-change",
+      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "evidence": [
+        "Changed: packages/adapters/firebase-react-native/README.md at f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea"
+      ]
+    },
+    "source:packages/adapters/firebase/README.md": {
+      "fingerprint": "13ce5384791a590054e2b93c8aee9d04d246be2f556a51a84efe30c4679f0530",
+      "snapshot": {
+        "packages/adapters/firebase/README.md": "263119ed22cb0ebb5713b511631bcc4607cb4760a6476c2031ae1c9d9d334448"
+      },
+      "head": "f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea",
+      "outcome": "no-change",
+      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "evidence": [
+        "Changed: packages/adapters/firebase/README.md at f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea"
+      ]
+    },
+    "source:packages/adapters/keycloak/README.md": {
+      "fingerprint": "116866b104084a0ef27ef3d51cbd5eac2aea6c5ef359504d6b8094b809e63711",
+      "snapshot": {
+        "packages/adapters/keycloak/README.md": "977675ec40a7950045b55a5fd524935f2d1a60bd9c7e0d6bf60c404c01fc70a8"
+      },
+      "head": "f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea",
+      "outcome": "no-change",
+      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "evidence": [
+        "Changed: packages/adapters/keycloak/README.md at f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea"
+      ]
+    },
+    "source:packages/adapters/msal/README.md": {
+      "fingerprint": "38c52258a3dbaccc5059c87e2cfc583cef999f6e600f3d94c6812e4edbc17a65",
+      "snapshot": {
+        "packages/adapters/msal/README.md": "06914ebd9b1f1b2897aa40c6a7e8b75d3b025472aeffe670e3ecbbbd97ef3059"
+      },
+      "head": "f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea",
+      "outcome": "no-change",
+      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "evidence": [
+        "Changed: packages/adapters/msal/README.md at f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea"
+      ]
+    },
+    "source:packages/adapters/oidc/README.md": {
+      "fingerprint": "c30cbfbae5667b62143a12ebf6398dcc4b574dcb3044a38b75c8aec75b6ac2f9",
+      "snapshot": {
+        "packages/adapters/oidc/README.md": "b9d96526027250917468cf0de6b815a2e5022403eda1c6c2ff5ce13da7419845"
+      },
+      "head": "f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea",
+      "outcome": "no-change",
+      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "evidence": [
+        "Changed: packages/adapters/oidc/README.md at f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea"
+      ]
+    },
+    "source:packages/adapters/okta/README.md": {
+      "fingerprint": "7bcc24dea00ef1469d780b5a7fee45557ea5269c5f1caae93ef0348e2a4246fe",
+      "snapshot": {
+        "packages/adapters/okta/README.md": "28597a147231db5ba55b19d057caa54672031ee1d045e54c38312dac4f96adf8"
+      },
+      "head": "f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea",
+      "outcome": "no-change",
+      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "evidence": [
+        "Changed: packages/adapters/okta/README.md at f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea"
+      ]
+    },
+    "source:packages/adapters/supabase-node/README.md": {
+      "fingerprint": "2c6049de167139d35189721eca9f91b2dfe7ead6e3ac6ef2336807e7435f5a8a",
+      "snapshot": {
+        "packages/adapters/supabase-node/README.md": "034d36a6f1f14eb18fd651240021880f5d998371ac2469e6c46cf354c584897f"
+      },
+      "head": "f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea",
+      "outcome": "no-change",
+      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "evidence": [
+        "Changed: packages/adapters/supabase-node/README.md at f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea"
+      ]
+    },
+    "source:packages/adapters/supabase/README.md": {
+      "fingerprint": "367e3d823895e4a1e8cb4372dfa420c2eb211a9886d0b6698c3329ac0b73a74c",
+      "snapshot": {
+        "packages/adapters/supabase/README.md": "dd4e43f14c2cc7ec87fcf8e498e2df1a4e1117559e6e85d4e97162083f96bcde"
+      },
+      "head": "f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea",
+      "outcome": "no-change",
+      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "evidence": [
+        "Changed: packages/adapters/supabase/README.md at f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea"
+      ]
+    },
+    "source:packages/adapters/workos-node/README.md": {
+      "fingerprint": "91ecfa2a509a77a5f5850a577223dba05cb9ef12b19c3d11501768d6179a9926",
+      "snapshot": {
+        "packages/adapters/workos-node/README.md": "d05e96cf3bf6f7a51ac70ef877a363115fcb22cf9e76f73ecf0d4297cefc6278"
+      },
+      "head": "f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea",
+      "outcome": "no-change",
+      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "evidence": [
+        "Changed: packages/adapters/workos-node/README.md at f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea"
+      ]
+    },
+    "source:packages/adapters/workos/README.md": {
+      "fingerprint": "76c8e736d703f438dd03bc21771141e6a1cae0af191b26d47a53547ff3ca58eb",
+      "snapshot": {
+        "packages/adapters/workos/README.md": "897182127179031c860b4c3ffc1edf2e38ea3cbc6ef5e2f03602e4e44d63c831"
+      },
+      "head": "f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea",
+      "outcome": "no-change",
+      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "evidence": [
+        "Changed: packages/adapters/workos/README.md at f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea"
+      ]
+    },
+    "source:packages/browser/README.md": {
+      "fingerprint": "6b0a08add216641ec4e2b8640198b4f2a416190115e50ebd8d01e404a6f952ec",
+      "snapshot": {
+        "packages/browser/README.md": "9679b368aa6b199a3b2bc6d98068e111dd1c44754ba0c7cbd33ac65bfe77187b"
+      },
+      "head": "f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea",
+      "outcome": "no-change",
+      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "evidence": [
+        "Changed: packages/browser/README.md at f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea"
+      ]
+    },
+    "source:packages/core/README.md": {
+      "fingerprint": "087a911c041dac59f2a5e234aa68c38e3c86fc09bc7387138085c2a3ff907df4",
+      "snapshot": {
+        "packages/core/README.md": "de8f19a5b4ae3e43fd6f3cd8d482b5e9eb3d450a98ae3a07b9b967d70d415e08"
+      },
+      "head": "f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea",
+      "outcome": "no-change",
+      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "evidence": [
+        "Changed: packages/core/README.md at f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea"
+      ]
+    },
+    "source:packages/devtools/README.md": {
+      "fingerprint": "008faaa854f91be3f23ab0179723ccfb01173d6a119d427208f29ba294feac59",
+      "snapshot": {
+        "packages/devtools/README.md": "9385f5e7150b437950b40677ea44f38a4487c2cd8bf333be20ca17d7e589691b"
+      },
+      "head": "f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea",
+      "outcome": "no-change",
+      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "evidence": [
+        "Changed: packages/devtools/README.md at f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea"
+      ]
+    },
+    "source:packages/react-native/README.md": {
+      "fingerprint": "164bb8b9c5a6b7c355e4b4923e64d74c13fc9afbfb3d6a04330b57d7106c3cdc",
+      "snapshot": {
+        "packages/react-native/README.md": "6e7b82eae4fde278f5c4857efa98366b443f6fc699bdbe65c9afcf1c79bc8678"
+      },
+      "head": "f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea",
+      "outcome": "no-change",
+      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "evidence": [
+        "Changed: packages/react-native/README.md at f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea"
+      ]
+    },
+    "source:packages/react/README.md": {
+      "fingerprint": "794d6b875efcb2643ccbb258c34de06eccb15b2372c8b013656c219703a3637b",
+      "snapshot": {
+        "packages/react/README.md": "82280ae5e10e69ca69308ebc3f86b9c15f1f290f3a7da7e816424a4de6e0b579"
+      },
+      "head": "f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea",
+      "outcome": "no-change",
+      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "evidence": [
+        "Changed: packages/react/README.md at f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea"
+      ]
+    },
+    "source:packages/solid/README.md": {
+      "fingerprint": "f104a55f06a3bcb4bb19ed97b59839bb580b44850caa25b9465c6cdfba18ae9e",
+      "snapshot": {
+        "packages/solid/README.md": "2007b2844fdf336c5d755341beb7c6fcf3791f732abe883e7f62f955b28277a4"
+      },
+      "head": "f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea",
+      "outcome": "no-change",
+      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "evidence": [
+        "Changed: packages/solid/README.md at f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea"
+      ]
+    },
+    "source:packages/svelte/README.md": {
+      "fingerprint": "e53cde08c5a01fd9f6314aa52056a308aad465ffc7e060ea0bd01ecd67bf9ccb",
+      "snapshot": {
+        "packages/svelte/README.md": "8f1a12c85171a6492e1df4a768ad13a26e177df681548536fa5d2b4c766515e6"
+      },
+      "head": "f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea",
+      "outcome": "no-change",
+      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "evidence": [
+        "Changed: packages/svelte/README.md at f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea"
+      ]
+    },
+    "source:packages/vue/README.md": {
+      "fingerprint": "6eb07aa30025d796991a5205722c14de9bc2d791b9a8bb5b8e246ae97bf24aaf",
+      "snapshot": {
+        "packages/vue/README.md": "92be057ab58787a020396bd820653255a080bfe8738207bbfa465abaa3cd133b"
+      },
+      "head": "f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea",
+      "outcome": "no-change",
+      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "evidence": [
+        "Changed: packages/vue/README.md at f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea"
       ]
     }
   }
