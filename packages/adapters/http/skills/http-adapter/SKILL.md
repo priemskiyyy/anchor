@@ -185,6 +185,9 @@ Wrong:
 
 ```ts
 import { http } from "@priemskiyyy/anchor-http";
+import { z } from "zod";
+
+const UserSchema = z.object({ id: z.string() });
 
 export const adapter = http({
   authority: "https://api.example.com",
@@ -197,7 +200,7 @@ export const adapter = http({
       return null;
     }
 
-    const user: { id: string } = await response.json();
+    const user = UserSchema.parse(await response.json());
 
     return { subject: user.id, user };
   },
