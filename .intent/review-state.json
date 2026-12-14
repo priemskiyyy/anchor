@@ -17,17 +17,17 @@
       ]
     },
     "skill:packages/adapters/clerk/skills/clerk-adapter/SKILL.md": {
-      "fingerprint": "6dffdc2dde5827a81ce1044cc3821d61f5a24d00c70bc3ce94f2d1d61e3be2de",
+      "fingerprint": "cdda614f5898c00a5e1d9b866e195733edf699baa6583f83600e3fabf838ee32",
       "snapshot": {
         "docs/adapters/clerk.md": "4c159296f723a1aaf9bcb4f13fc24eb736bef6e141004524ee9aef8730189a88",
-        "packages/adapters/clerk/skills/clerk-adapter/SKILL.md": "4915a47aa7bee674f8bac83977b2827650abfc12fd42e494db8c3fb5add1154d",
+        "packages/adapters/clerk/skills/clerk-adapter/SKILL.md": "ef44c5cb300a606bf14161a9846f607ae0925f8ddd590c9167cd1f08589d853e",
         "packages/adapters/clerk/src/clerk.ts": "8d961c1cb7e989e044e50c0e846556db5680fb1ef9edaecfbe21a63fdefb1348"
       },
-      "head": "79eaa874892b34b17ca0b6c3d7d8d11f390abd3f",
+      "head": "4f774297637fcf304acb7fb5e423cd3681dfa0bc",
       "outcome": "updated",
-      "reason": "Second batch: examples aligned with the maintainer's style (TanStack Query, entry subscriptions, zod parsing, handled rejections) and every skill restructured around its defaults, with all facts kept",
+      "reason": "Every dispatch on a session state, ending step or start screen names each variant and ends with assertNever or a satisfies Record lookup; sign-out handlers also end sessions waiting on an action",
       "evidence": [
-        "Changed: packages/adapters/clerk/skills/clerk-adapter/SKILL.md at 79eaa874892b34b17ca0b6c3d7d8d11f390abd3f"
+        "Changed: packages/adapters/clerk/skills/clerk-adapter/SKILL.md at 4f774297637fcf304acb7fb5e423cd3681dfa0bc"
       ]
     },
     "skill:packages/adapters/firebase/skills/firebase-adapter/SKILL.md": {
@@ -46,19 +46,19 @@
       ]
     },
     "skill:packages/adapters/http/skills/http-adapter/SKILL.md": {
-      "fingerprint": "f00b4a072a2a2caf410291b2ec0076a97149df55498f04d7b3a9959cad3764e1",
+      "fingerprint": "e35cab21be4863e01f9407771ab172b2749e3c27257bc27901ebc2d5c50918c1",
       "snapshot": {
         "docs/adapters/http.md": "a47bc4007d453df90638784f9c23ea229c1ec1f689f485f5b2e1b7bc636641e2",
-        "packages/adapters/http/skills/http-adapter/SKILL.md": "0c9fa69ca2217daeca52e3a668f2f432b77d5e3372ea5622234983d7cb4f7a89",
+        "packages/adapters/http/skills/http-adapter/SKILL.md": "e91167eaffe51ca8180c098735fafee3b8e0f6d092b0159b5f12808c77739b9e",
         "packages/adapters/http/src/http.ts": "e480cb3099b735ce263b780490c207673beaa8139c8def87921b32c2867d6c74",
         "packages/adapters/http/src/types/HttpSessionAnswer.ts": "bf06a2d087ca6ff61308c87067b5dbc923057eeb394b2518bd4526496d16f38a",
         "packages/adapters/http/src/types/HttpToken.ts": "5802460848f344fd26cac6f8ab6e6dcd30830f92ffa70899ae8c8d8d62318700"
       },
-      "head": "79eaa874892b34b17ca0b6c3d7d8d11f390abd3f",
+      "head": "4f774297637fcf304acb7fb5e423cd3681dfa0bc",
       "outcome": "updated",
-      "reason": "Second batch: examples aligned with the maintainer's style (TanStack Query, entry subscriptions, zod parsing, handled rejections) and every skill restructured around its defaults, with all facts kept",
+      "reason": "Every dispatch on a session state, ending step or start screen names each variant and ends with assertNever or a satisfies Record lookup; sign-out handlers also end sessions waiting on an action",
       "evidence": [
-        "Changed: packages/adapters/http/skills/http-adapter/SKILL.md at 79eaa874892b34b17ca0b6c3d7d8d11f390abd3f"
+        "Changed: packages/adapters/http/skills/http-adapter/SKILL.md at 4f774297637fcf304acb7fb5e423cd3681dfa0bc"
       ]
     },
     "skill:packages/adapters/supabase/skills/supabase-adapter/SKILL.md": {
@@ -76,71 +76,71 @@
       ]
     },
     "skill:packages/core/skills/anchor-runtime/SKILL.md": {
-      "fingerprint": "0369f609a46639671cd0746d5cb3a043f4ea5766199a8e93632cd4a6bbe125d2",
+      "fingerprint": "febe43dc62b0bdcf7f584767abe5c467ba82df614e1a364dc98ee5cfe63273ee",
       "snapshot": {
         "docs/browser-lifecycle.md": "28f0f552d268dfde5c59414d697f576f4fec17a49f611c4db0247301bcad19e4",
         "docs/errors.md": "a0093cb3d0cf10f5e2872d825c71df87b76cd3a88e66caabcc2fdc3f0dcc92b7",
-        "docs/getting-started.md": "cbba999f0e4bbfcbaac3f753574ab194e2b89eee1a1e8a059f195988f27821ab",
-        "docs/session-state.md": "eaba04308e1a795c556df66b6d5e213f299f59f4e82006e9f1f376980fba7499",
+        "docs/getting-started.md": "83b7839882a33704546f358731ab45ee10c29b8008d5d181cf5d4a902801f6c3",
+        "docs/session-state.md": "365f0d7b3b5a6a6a563cc031a8f148d82893cc10edd8dfcd46d116f7f8926ccf",
         "packages/browser/src/crossTab.ts": "bb155c08f6f1229ee9a85e711622c583a664f8bdbdf7701734156f188d8d3868",
-        "packages/core/skills/anchor-runtime/SKILL.md": "1ebf1c788eebab6f39658dea6c3035277d82edf82278a9df7b87ec926511c254",
+        "packages/core/skills/anchor-runtime/SKILL.md": "920642663fb24ada99a4cda6f0e5eccab9889e786f52168e8062dcaba96c1430",
         "packages/core/src/types/SessionState.ts": "b9183da5ff0c7397511fbf70842cb22b65bfe809013c6beddb46764d9cee7f89",
         "packages/core/src/types/SyncHint.ts": "3d3f352071e5f10636dd7d56145d5ee78109ed38f9266663f8192ee9d5482e9d",
         "packages/core/src/utils/Anchor.ts": "98205ef3813a34ae598cb1cf07475b42f4698f9bab83caf191309aec06e1dcb5"
       },
-      "head": "79eaa874892b34b17ca0b6c3d7d8d11f390abd3f",
+      "head": "4f774297637fcf304acb7fb5e423cd3681dfa0bc",
       "outcome": "updated",
-      "reason": "Second batch: examples aligned with the maintainer's style (TanStack Query, entry subscriptions, zod parsing, handled rejections) and every skill restructured around its defaults, with all facts kept",
+      "reason": "Every dispatch on a session state, ending step or start screen names each variant and ends with assertNever or a satisfies Record lookup; sign-out handlers also end sessions waiting on an action",
       "evidence": [
-        "Changed: packages/core/skills/anchor-runtime/SKILL.md at 79eaa874892b34b17ca0b6c3d7d8d11f390abd3f"
+        "Changed: docs/getting-started.md, docs/session-state.md, packages/core/skills/anchor-runtime/SKILL.md at 4f774297637fcf304acb7fb5e423cd3681dfa0bc"
       ]
     },
     "skill:packages/core/skills/end-session/SKILL.md": {
-      "fingerprint": "2605d8eb946b10a4bde5d9346e6762793abcf941edf5953265376333c96dcc95",
+      "fingerprint": "0a207b7dd31605fed0d21dd7023ea4fb17748ac0d3ad49b69a6b99964e6d9e0f",
       "snapshot": {
         "docs/ending-a-session.md": "74fe3ce87fecd9d062c974aafd887da7868e4f17c52602aa3cee14a0bad6d5b2",
-        "packages/core/skills/end-session/SKILL.md": "e8b9bfabab5ea7207ecf9ffa95871d0d8af2d0b8f51760a2a4dff92a292eea70",
+        "packages/core/skills/end-session/SKILL.md": "6d53d3a1ea9aeb4a7e43cb42e66952abde27b2971f7228e139ed68112dd34f23",
         "packages/core/src/types/EndResult.ts": "b57753aa2529fbbc39507295bd3c3a9602a34f2c866b4de326dde9f8212eb0ad",
         "packages/core/src/types/EndStep.ts": "85ad5bb462e7e5bd03100e4f2f73c50bff948620c57d09ac2a28fcebcfb2f710"
       },
-      "head": "79eaa874892b34b17ca0b6c3d7d8d11f390abd3f",
+      "head": "4f774297637fcf304acb7fb5e423cd3681dfa0bc",
       "outcome": "updated",
-      "reason": "Second batch: examples aligned with the maintainer's style (TanStack Query, entry subscriptions, zod parsing, handled rejections) and every skill restructured around its defaults, with all facts kept",
+      "reason": "Every dispatch on a session state, ending step or start screen names each variant and ends with assertNever or a satisfies Record lookup; sign-out handlers also end sessions waiting on an action",
       "evidence": [
-        "Changed: docs/ending-a-session.md, packages/core/skills/end-session/SKILL.md at 79eaa874892b34b17ca0b6c3d7d8d11f390abd3f"
+        "Changed: packages/core/skills/end-session/SKILL.md at 4f774297637fcf304acb7fb5e423cd3681dfa0bc"
       ]
     },
     "skill:packages/core/skills/migrate-to-anchor/SKILL.md": {
-      "fingerprint": "0c5723a5732950142c0b7914dca022a1d173155d1cc58968b4af9625364be424",
+      "fingerprint": "2e730e8fccc4591eb8fcfd1d26874974f5c80effe03c1a323294d0bcab3e2c4d",
       "snapshot": {
         "docs/adapters.md": "e5ecff1dabcde102c1637b7ec54b56c7e9e18a697fd62b5ee35fcfa2337aacc2",
         "docs/index.md": "056fae00ff4e1d0df206d01b932d2d843946d038cbaeb3811115ad58c1c597fc",
         "docs/migrating-between-providers.md": "6b9810590f99a6182ddd29ecb6d8464122e353ecc23b2eb823966689db709dc7",
-        "packages/core/skills/migrate-to-anchor/SKILL.md": "9f6c602fe74185af32e7720218fe7515ce5ff03e1d0a41ffd43d414c1291661a"
+        "packages/core/skills/migrate-to-anchor/SKILL.md": "aa3074c57cb98cefe341c417b3b3f1fdcf254cc119b8ee280f151c352843474e"
       },
-      "head": "79eaa874892b34b17ca0b6c3d7d8d11f390abd3f",
+      "head": "4f774297637fcf304acb7fb5e423cd3681dfa0bc",
       "outcome": "updated",
-      "reason": "Second batch: examples aligned with the maintainer's style (TanStack Query, entry subscriptions, zod parsing, handled rejections) and every skill restructured around its defaults, with all facts kept",
+      "reason": "Every dispatch on a session state, ending step or start screen names each variant and ends with assertNever or a satisfies Record lookup; sign-out handlers also end sessions waiting on an action",
       "evidence": [
-        "Changed: packages/core/skills/migrate-to-anchor/SKILL.md at 79eaa874892b34b17ca0b6c3d7d8d11f390abd3f"
+        "Changed: packages/core/skills/migrate-to-anchor/SKILL.md at 4f774297637fcf304acb7fb5e423cd3681dfa0bc"
       ]
     },
     "skill:packages/core/skills/session-tokens/SKILL.md": {
-      "fingerprint": "96b859d369738544f35d9a2330e2b8102f978699bb0d004fd86e6c8b15a693a7",
+      "fingerprint": "b9b55ee3571262ad1715a22d700ada65680080a1cac4adf8ca5e5086aab6f85b",
       "snapshot": {
         "docs/errors.md": "a0093cb3d0cf10f5e2872d825c71df87b76cd3a88e66caabcc2fdc3f0dcc92b7",
         "docs/session-identity.md": "cf61c6760a4cb18fb781f5868dc4cefa4109e4ee1b758289a947b0d425994e59",
         "docs/token-profiles.md": "e8b83e4fe8b175ab0ca64d28ea529d1420471548227023114501dcfc808d7c13",
-        "packages/core/skills/session-tokens/SKILL.md": "1a5de1706549a96a620555a3e92d7b48bb4d24299fc71b8c9e41e6426af03bf9",
+        "packages/core/skills/session-tokens/SKILL.md": "f534bf40338dee20efb86e8e72362c2173ae583a440eedeb120d8563a63d3927",
         "packages/core/src/types/AnchorSession.ts": "363e3959fda465e3694529d6f04a0b64de5cdb9da01a93bd4a98bbeea4955ec9",
         "packages/core/src/types/GetTokenOptions.ts": "70eeb49452d33f9dd2eb67998bfa9cf19ee830deccda534905f8804e4a1aad0b",
         "packages/core/src/types/Token.ts": "fff6632355f890abaa30d884dbe728b8c0f5a2ccffbc14114b626956cac67d17"
       },
-      "head": "79eaa874892b34b17ca0b6c3d7d8d11f390abd3f",
+      "head": "4f774297637fcf304acb7fb5e423cd3681dfa0bc",
       "outcome": "updated",
-      "reason": "Second batch: examples aligned with the maintainer's style (TanStack Query, entry subscriptions, zod parsing, handled rejections) and every skill restructured around its defaults, with all facts kept",
+      "reason": "Every dispatch on a session state, ending step or start screen names each variant and ends with assertNever or a satisfies Record lookup; sign-out handlers also end sessions waiting on an action",
       "evidence": [
-        "Changed: packages/core/skills/session-tokens/SKILL.md at 79eaa874892b34b17ca0b6c3d7d8d11f390abd3f"
+        "Changed: packages/core/skills/session-tokens/SKILL.md at 4f774297637fcf304acb7fb5e423cd3681dfa0bc"
       ]
     },
     "skill:packages/core/skills/test-sessions/SKILL.md": {
@@ -196,11 +196,11 @@
       ]
     },
     "skill:packages/react/skills/react-session/SKILL.md": {
-      "fingerprint": "721cccde538859c67e679cd94587fb2eb0d449ce0c341115f605c53e9b5387a6",
+      "fingerprint": "cd9c06347525a6911d00e31a1274da596a0f48aa442a4736f3ce1d3a3bb6d081",
       "snapshot": {
         "docs/react-native.md": "9715a0edc28f4bb97b32b7570e81e35a5f06b98164f3aee5afacb9691135b4d4",
-        "docs/react.md": "f87ba905aef4a46d9cd943dbc84246898257a8575d4b07b2eb7bf0214e709374",
-        "packages/react/skills/react-session/SKILL.md": "fa4619bd16440b8b1e6109784d6b2db74561304791f281b7fceaba7724710fb5",
+        "docs/react.md": "f97af5a8bbd8dd2620832b108a5d41b7b7b91105cc4fdea640ce800841578c0d",
+        "packages/react/skills/react-session/SKILL.md": "40095472d7f3800543a8b0256020948edd1250a69d8fb3b6a3c9304b3114d188",
         "packages/react/skills/react-session/references/react-native.md": "472ca5a17358e0dcd366fa070d11f1b284f08f6221da1c22f521119556536d06",
         "packages/react/skills/react-session/references/server-rendering.md": "62ac638129966f753f88348ef5966e607cae0490c54ebf1df4db5f53d14cd624",
         "packages/react/skills/react-session/references/testing.md": "71e8335b1fc7bcf1e92a74f4c428d116e24f836bb4e67a4656a364c3e3c6169f",
@@ -209,83 +209,83 @@
         "packages/react/src/hooks/useSession.ts": "8040e0562530aa96a2241179df0f969f1d347bba07738848875716adc96d929f",
         "packages/react/src/index.ts": "15e4a26bc4f9018cfd449e22da2c54cb9da7dc3fa3b4f9569270cb93ae70ce7c"
       },
-      "head": "79eaa874892b34b17ca0b6c3d7d8d11f390abd3f",
+      "head": "4f774297637fcf304acb7fb5e423cd3681dfa0bc",
       "outcome": "updated",
-      "reason": "Second batch: examples aligned with the maintainer's style (TanStack Query, entry subscriptions, zod parsing, handled rejections) and every skill restructured around its defaults, with all facts kept",
+      "reason": "Every dispatch on a session state, ending step or start screen names each variant and ends with assertNever or a satisfies Record lookup; sign-out handlers also end sessions waiting on an action",
       "evidence": [
-        "Changed: docs/react-native.md, docs/react.md, packages/react/skills/react-session/SKILL.md, packages/react/skills/react-session/references/react-native.md, packages/react/skills/react-session/references/server-rendering.md, packages/react/skills/react-session/references/testing.md at 79eaa874892b34b17ca0b6c3d7d8d11f390abd3f"
+        "Changed: docs/react.md, packages/react/skills/react-session/SKILL.md at 4f774297637fcf304acb7fb5e423cd3681dfa0bc"
       ]
     },
     "skill:packages/server/skills/server-sessions/SKILL.md": {
-      "fingerprint": "cd64d3c271618c7037775e95c32332657c244aab18c7a5e0d196b38b33d0f9d3",
+      "fingerprint": "2264db42eec0f75ff3c99a794366eede370a3890ab23eef5ec69272902f049e1",
       "snapshot": {
         "docs/server-rendering.md": "77c62d3cb4afde5dc9c875e6cba97f3a8ce786e6e208abe9fb48cdcbdff574c5",
-        "packages/server/skills/server-sessions/SKILL.md": "4afb97f699d1ce6660cedb931872ea90ab767d26a983dec2fcd0533511fc076c",
+        "packages/server/skills/server-sessions/SKILL.md": "8ac77eadb99614c9d34c6e85a64593d8dde3791fa396ef3486a57e69ed280c16",
         "packages/server/src/getRequestSession.ts": "58817b607ca1cd1d55e6cdc70e066fab03f56907311cca3ae3d2e6b043ac720f",
         "packages/server/src/getSessionHydration.ts": "3d1f817c2086197ea3791739fb5945bb27bcad2d5ff2154861ddb1cb665511de",
         "packages/server/src/testing/testServerSessionAdapter.ts": "ba4884691854e58635ad1a7e1003950817cc3b83d28bd611ee8ec0f2137e72a2",
         "packages/server/src/types/ServerSessionAdapter.ts": "170872234c841f2b79f31f550ab31b98217e764999efa9ad58da5068a3a92353"
       },
-      "head": "79eaa874892b34b17ca0b6c3d7d8d11f390abd3f",
+      "head": "4f774297637fcf304acb7fb5e423cd3681dfa0bc",
       "outcome": "updated",
-      "reason": "Second batch: examples aligned with the maintainer's style (TanStack Query, entry subscriptions, zod parsing, handled rejections) and every skill restructured around its defaults, with all facts kept",
+      "reason": "Every dispatch on a session state, ending step or start screen names each variant and ends with assertNever or a satisfies Record lookup; sign-out handlers also end sessions waiting on an action",
       "evidence": [
-        "Changed: packages/server/skills/server-sessions/SKILL.md at 79eaa874892b34b17ca0b6c3d7d8d11f390abd3f"
+        "Changed: packages/server/skills/server-sessions/SKILL.md at 4f774297637fcf304acb7fb5e423cd3681dfa0bc"
       ]
     },
     "skill:packages/solid/skills/solid-session/SKILL.md": {
-      "fingerprint": "46e9dbb34ceb9fcc4c92ae030b8a51cefed8a8390bb8b3a8d24419d4e2ece7af",
+      "fingerprint": "f230355acd772088e6c55b61f59099b164bc85d8eb3d04fcc2679b94a6ebdb9e",
       "snapshot": {
         "docs/solid.md": "704f1a4827807b0192ed233f21bd48fe716cf1ce87b7e4297790d6d10648b568",
-        "packages/solid/skills/solid-session/SKILL.md": "cc240e402a75b76fe580aef90cf2b0c7edb2089fd6137305f7f4c89522e435b1",
+        "packages/solid/skills/solid-session/SKILL.md": "238dcab99fcdf121dee377a974adcc70f6a1ff14b504d9cc0323494fcae008b9",
         "packages/solid/src/index.ts": "191cc3f09804114ae8d607363d43a97d711b00929d52de2820668cfb45c85eab",
         "packages/solid/src/primitives/internal/useObservableValue.ts": "3cdd5ef423ae0bcfff1c202aed96dfef0b9ea287a2593bf93ed5bc146a41d913",
         "packages/solid/src/primitives/useAnchor.ts": "271e390f56ae11116e70928d9be954db917bdc0afb011e0176eeb7067e72aa8c",
         "packages/solid/src/primitives/useSession.ts": "13fa0ccda904d8f341825d06898bcd78c142750ac9f84f5edd1686464b2149e0"
       },
-      "head": "79eaa874892b34b17ca0b6c3d7d8d11f390abd3f",
+      "head": "4f774297637fcf304acb7fb5e423cd3681dfa0bc",
       "outcome": "updated",
-      "reason": "Second batch: examples aligned with the maintainer's style (TanStack Query, entry subscriptions, zod parsing, handled rejections) and every skill restructured around its defaults, with all facts kept",
+      "reason": "Every dispatch on a session state, ending step or start screen names each variant and ends with assertNever or a satisfies Record lookup; sign-out handlers also end sessions waiting on an action",
       "evidence": [
-        "Changed: docs/solid.md, packages/solid/skills/solid-session/SKILL.md at 79eaa874892b34b17ca0b6c3d7d8d11f390abd3f"
+        "Changed: packages/solid/skills/solid-session/SKILL.md at 4f774297637fcf304acb7fb5e423cd3681dfa0bc"
       ]
     },
     "skill:packages/svelte/skills/svelte-session/SKILL.md": {
-      "fingerprint": "99b438a5b609c6f1fd676bcb98c4daaa84a87fc63270c8aa28dd07ec193efca8",
+      "fingerprint": "89ebeeeb6528583142fefe85c547e73d9068028997d2c7f975dc923de40682d6",
       "snapshot": {
-        "docs/svelte.md": "7b3b5673c185399b381d56ef40de36e31a472c6f70af25720edb974df7004996",
-        "packages/svelte/skills/svelte-session/SKILL.md": "240824992f5215388a84ba3d654229d12c8b92a30fa773920bb79621f204e4e9",
+        "docs/svelte.md": "5cb7785f9da59efe9db72f4f6ae9a80a0ee52a31edc394faf77de7d55c9757be",
+        "packages/svelte/skills/svelte-session/SKILL.md": "6b0a73f473f1cdd3c32adaa66a06a524f31f52262011e0734bd89703a1da45e5",
         "packages/svelte/src/index.ts": "39726b56144f0b8b4be6a8485dc9b7cf8f5fb7d0d932fc642f7272540dfae210",
         "packages/svelte/src/utilities/internal/useObservableValue.svelte.ts": "13c3c1e81a8bb2d7ce37fc818b8b9e1fabe4fef07d7b3dc2c35001a77bcb3b6f",
         "packages/svelte/src/utilities/useAnchor.ts": "101f14d64e802cce67311f3bd909b1a0107982e972471a38611b6448f793cde9",
         "packages/svelte/src/utilities/useSession.ts": "4825bc82b6a1c7aca45dce4b1c7f6069b6c22a5dda7adc38d4627d96dd00ebb8"
       },
-      "head": "79eaa874892b34b17ca0b6c3d7d8d11f390abd3f",
+      "head": "4f774297637fcf304acb7fb5e423cd3681dfa0bc",
       "outcome": "updated",
-      "reason": "Second batch: examples aligned with the maintainer's style (TanStack Query, entry subscriptions, zod parsing, handled rejections) and every skill restructured around its defaults, with all facts kept",
+      "reason": "Every dispatch on a session state, ending step or start screen names each variant and ends with assertNever or a satisfies Record lookup; sign-out handlers also end sessions waiting on an action",
       "evidence": [
-        "Changed: docs/svelte.md, packages/svelte/skills/svelte-session/SKILL.md at 79eaa874892b34b17ca0b6c3d7d8d11f390abd3f"
+        "Changed: docs/svelte.md, packages/svelte/skills/svelte-session/SKILL.md at 4f774297637fcf304acb7fb5e423cd3681dfa0bc"
       ]
     },
     "skill:packages/vue/skills/vue-session/SKILL.md": {
-      "fingerprint": "5d84d54fee66c6f74c493960fac317d958f2153fb3bce4147bf2a047c5f7c1a0",
+      "fingerprint": "3677b25143ec3e274e07217d0c62b5570b49843886678abcc0400ca87b43964a",
       "snapshot": {
-        "docs/vue.md": "46555035967c7aa0537868a89244024648d4f42dcd96bc7530130eb1a00577af",
-        "packages/vue/skills/vue-session/SKILL.md": "5f2d2ab887122ece27e3f3fa51c5efa5a3369e437adc917261f08931acff8b85",
+        "docs/vue.md": "1c8ccc3113665cc23d925daec0adb297ecb8d8cb7328c6e6d409f5b06041b812",
+        "packages/vue/skills/vue-session/SKILL.md": "497403541ef08b4c3d02ab5d4c266922330ab2df981de724c4a57e6b9b1089d1",
         "packages/vue/src/composables/internal/useObservableValue.ts": "6a5bbb8068322f9b741109f6e5998894335319c501d610a3da08efb4e74dd118",
         "packages/vue/src/composables/useAnchor.ts": "13df9e4ba158824dfed70402b2129e6f979aadfe820d2c17587589124ff259e2",
         "packages/vue/src/composables/useSession.ts": "fdeaa9d456b80ef93f47a953429aa09a23b6e91c8a41e923f60687253d818161",
         "packages/vue/src/index.ts": "55c2261757f73e2fbb540ad9f602ef419275f2e5d17b78ce1713630d736d33cc"
       },
-      "head": "79eaa874892b34b17ca0b6c3d7d8d11f390abd3f",
+      "head": "4f774297637fcf304acb7fb5e423cd3681dfa0bc",
       "outcome": "updated",
-      "reason": "Second batch: examples aligned with the maintainer's style (TanStack Query, entry subscriptions, zod parsing, handled rejections) and every skill restructured around its defaults, with all facts kept",
+      "reason": "Every dispatch on a session state, ending step or start screen names each variant and ends with assertNever or a satisfies Record lookup; sign-out handlers also end sessions waiting on an action",
       "evidence": [
-        "Changed: docs/vue.md, packages/vue/skills/vue-session/SKILL.md at 79eaa874892b34b17ca0b6c3d7d8d11f390abd3f"
+        "Changed: docs/vue.md, packages/vue/skills/vue-session/SKILL.md at 4f774297637fcf304acb7fb5e423cd3681dfa0bc"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "ad29cab240720e93cba8245caa0884931d5ee58cf375f47d32a907cd08bf8467",
+      "fingerprint": "7a40d3e82bcf7f97cf07ff4f46a208ebdb9aa91abba1d36d2ca96d69e2f80681",
       "snapshot": {
         "_artifacts/domain_map.yaml": "a4a16ec7d620b55a2ebcbe8141a5149954cf600aef6a1020ed887a8ab53a12fb",
         "_artifacts/skill_spec.md": "f3ce9618ab9028abf556d1f82dee70c77be8eea195ef9fb7112800f0e6d46257",
@@ -300,38 +300,38 @@
         "docs/devtools.md": "2400da5d8920356e23f2bf0fe1455503f8602d7e8a205fd2dc0e0ef5ca6c67d8",
         "docs/ending-a-session.md": "74fe3ce87fecd9d062c974aafd887da7868e4f17c52602aa3cee14a0bad6d5b2",
         "docs/errors.md": "a0093cb3d0cf10f5e2872d825c71df87b76cd3a88e66caabcc2fdc3f0dcc92b7",
-        "docs/getting-started.md": "cbba999f0e4bbfcbaac3f753574ab194e2b89eee1a1e8a059f195988f27821ab",
+        "docs/getting-started.md": "83b7839882a33704546f358731ab45ee10c29b8008d5d181cf5d4a902801f6c3",
         "docs/index.md": "056fae00ff4e1d0df206d01b932d2d843946d038cbaeb3811115ad58c1c597fc",
         "docs/migrating-between-providers.md": "6b9810590f99a6182ddd29ecb6d8464122e353ecc23b2eb823966689db709dc7",
         "docs/react-native.md": "9715a0edc28f4bb97b32b7570e81e35a5f06b98164f3aee5afacb9691135b4d4",
-        "docs/react.md": "f87ba905aef4a46d9cd943dbc84246898257a8575d4b07b2eb7bf0214e709374",
+        "docs/react.md": "f97af5a8bbd8dd2620832b108a5d41b7b7b91105cc4fdea640ce800841578c0d",
         "docs/server-rendering.md": "77c62d3cb4afde5dc9c875e6cba97f3a8ce786e6e208abe9fb48cdcbdff574c5",
         "docs/session-identity.md": "cf61c6760a4cb18fb781f5868dc4cefa4109e4ee1b758289a947b0d425994e59",
-        "docs/session-state.md": "eaba04308e1a795c556df66b6d5e213f299f59f4e82006e9f1f376980fba7499",
+        "docs/session-state.md": "365f0d7b3b5a6a6a563cc031a8f148d82893cc10edd8dfcd46d116f7f8926ccf",
         "docs/solid.md": "704f1a4827807b0192ed233f21bd48fe716cf1ce87b7e4297790d6d10648b568",
-        "docs/svelte.md": "7b3b5673c185399b381d56ef40de36e31a472c6f70af25720edb974df7004996",
+        "docs/svelte.md": "5cb7785f9da59efe9db72f4f6ae9a80a0ee52a31edc394faf77de7d55c9757be",
         "docs/testing.md": "3fe5ea59cd0712dec2cef6a642cdd1682e602252e7412e911a4c7be25267964b",
         "docs/token-profiles.md": "e8b83e4fe8b175ab0ca64d28ea529d1420471548227023114501dcfc808d7c13",
-        "docs/vue.md": "46555035967c7aa0537868a89244024648d4f42dcd96bc7530130eb1a00577af",
+        "docs/vue.md": "1c8ccc3113665cc23d925daec0adb297ecb8d8cb7328c6e6d409f5b06041b812",
         "docs/writing-an-adapter.md": "5a215d24d0eb05c780991cd4486918e4ae96a8c41f89ef2fd8537ed193b04d17",
         "packages/adapters/auth0/skills/auth0-adapter/SKILL.md": "79934026c2840db9b23e050b3c8c3f9b2e952b29674898b3cda005c55c3ed01a",
         "packages/adapters/auth0/src/auth0.ts": "b821e1d7eb752ec60f494dba98d73efcec9f38595edc2ce2731251f75d9a18f6",
-        "packages/adapters/clerk/skills/clerk-adapter/SKILL.md": "4915a47aa7bee674f8bac83977b2827650abfc12fd42e494db8c3fb5add1154d",
+        "packages/adapters/clerk/skills/clerk-adapter/SKILL.md": "ef44c5cb300a606bf14161a9846f607ae0925f8ddd590c9167cd1f08589d853e",
         "packages/adapters/clerk/src/clerk.ts": "8d961c1cb7e989e044e50c0e846556db5680fb1ef9edaecfbe21a63fdefb1348",
         "packages/adapters/firebase/skills/firebase-adapter/SKILL.md": "c20f241a19595a5796b19a9e0681f0edff7c217db27d2086eba0e80968131813",
         "packages/adapters/firebase/src/firebase.ts": "059a2d5300d80dba52e603e44401b2e9e03adfb0f1f9dbde9a6479a924425363",
         "packages/adapters/firebase/src/types/FirebaseSessionUser.ts": "aa96dd81f793d2d6615f26083a15a1d0cffa643749fccf9f60dd6bf0f32b7a2c",
-        "packages/adapters/http/skills/http-adapter/SKILL.md": "0c9fa69ca2217daeca52e3a668f2f432b77d5e3372ea5622234983d7cb4f7a89",
+        "packages/adapters/http/skills/http-adapter/SKILL.md": "e91167eaffe51ca8180c098735fafee3b8e0f6d092b0159b5f12808c77739b9e",
         "packages/adapters/http/src/http.ts": "e480cb3099b735ce263b780490c207673beaa8139c8def87921b32c2867d6c74",
         "packages/adapters/http/src/types/HttpSessionAnswer.ts": "bf06a2d087ca6ff61308c87067b5dbc923057eeb394b2518bd4526496d16f38a",
         "packages/adapters/http/src/types/HttpToken.ts": "5802460848f344fd26cac6f8ab6e6dcd30830f92ffa70899ae8c8d8d62318700",
         "packages/adapters/supabase/skills/supabase-adapter/SKILL.md": "2352ac5738042eae614eada360acb8d9b27d22edd05ad562b67af1a89f9292e2",
         "packages/adapters/supabase/src/supabase.ts": "4e645665a6a1ce875f6ea379cdf529d90c0950b7c5e45859939eb77afb69a67a",
         "packages/browser/src/crossTab.ts": "bb155c08f6f1229ee9a85e711622c583a664f8bdbdf7701734156f188d8d3868",
-        "packages/core/skills/anchor-runtime/SKILL.md": "1ebf1c788eebab6f39658dea6c3035277d82edf82278a9df7b87ec926511c254",
-        "packages/core/skills/end-session/SKILL.md": "e8b9bfabab5ea7207ecf9ffa95871d0d8af2d0b8f51760a2a4dff92a292eea70",
-        "packages/core/skills/migrate-to-anchor/SKILL.md": "9f6c602fe74185af32e7720218fe7515ce5ff03e1d0a41ffd43d414c1291661a",
-        "packages/core/skills/session-tokens/SKILL.md": "1a5de1706549a96a620555a3e92d7b48bb4d24299fc71b8c9e41e6426af03bf9",
+        "packages/core/skills/anchor-runtime/SKILL.md": "920642663fb24ada99a4cda6f0e5eccab9889e786f52168e8062dcaba96c1430",
+        "packages/core/skills/end-session/SKILL.md": "6d53d3a1ea9aeb4a7e43cb42e66952abde27b2971f7228e139ed68112dd34f23",
+        "packages/core/skills/migrate-to-anchor/SKILL.md": "aa3074c57cb98cefe341c417b3b3f1fdcf254cc119b8ee280f151c352843474e",
+        "packages/core/skills/session-tokens/SKILL.md": "f534bf40338dee20efb86e8e72362c2173ae583a440eedeb120d8563a63d3927",
         "packages/core/skills/test-sessions/SKILL.md": "cb4f5f1d90b015539c93f041fa3879a2f94dc3ad0b0675806d759af6f746e93e",
         "packages/core/skills/write-adapter/SKILL.md": "e1f5afbb164357a631e7f0c786aed3a63381a2e4dd7a206f577f082bd4f0f77e",
         "packages/core/skills/write-adapter/references/adapter-errors.md": "49b013020493d6ed243c36536f7492f2bdc74c0b3fcdd87cd5d3f3ffc10e6697",
@@ -356,7 +356,7 @@
         "packages/devtools/src/anchorDevtoolsPlugin.ts": "5a199501b646ae373de8d74a85b26b3d956cc391ab4e7f3e3fdddd61c6ed30fb",
         "packages/devtools/src/index.ts": "ba17ffbd841841df0f6ba4d694631bcbe2a2d6d4199b17cfb05357feb1446404",
         "packages/devtools/src/react.tsx": "81d2fa7b1e91794db5f880adff1cf489c753ad30efac42218aec83f90e1f7f3c",
-        "packages/react/skills/react-session/SKILL.md": "fa4619bd16440b8b1e6109784d6b2db74561304791f281b7fceaba7724710fb5",
+        "packages/react/skills/react-session/SKILL.md": "40095472d7f3800543a8b0256020948edd1250a69d8fb3b6a3c9304b3114d188",
         "packages/react/skills/react-session/references/react-native.md": "472ca5a17358e0dcd366fa070d11f1b284f08f6221da1c22f521119556536d06",
         "packages/react/skills/react-session/references/server-rendering.md": "62ac638129966f753f88348ef5966e607cae0490c54ebf1df4db5f53d14cd624",
         "packages/react/skills/react-session/references/testing.md": "71e8335b1fc7bcf1e92a74f4c428d116e24f836bb4e67a4656a364c3e3c6169f",
@@ -364,32 +364,32 @@
         "packages/react/src/hooks/useAnchor.ts": "b16d8d62838fafc43dc7cf70fddca9ba2405fde0bd14cd3591c83ca5822dfa16",
         "packages/react/src/hooks/useSession.ts": "8040e0562530aa96a2241179df0f969f1d347bba07738848875716adc96d929f",
         "packages/react/src/index.ts": "15e4a26bc4f9018cfd449e22da2c54cb9da7dc3fa3b4f9569270cb93ae70ce7c",
-        "packages/server/skills/server-sessions/SKILL.md": "4afb97f699d1ce6660cedb931872ea90ab767d26a983dec2fcd0533511fc076c",
+        "packages/server/skills/server-sessions/SKILL.md": "8ac77eadb99614c9d34c6e85a64593d8dde3791fa396ef3486a57e69ed280c16",
         "packages/server/src/getRequestSession.ts": "58817b607ca1cd1d55e6cdc70e066fab03f56907311cca3ae3d2e6b043ac720f",
         "packages/server/src/getSessionHydration.ts": "3d1f817c2086197ea3791739fb5945bb27bcad2d5ff2154861ddb1cb665511de",
         "packages/server/src/testing/testServerSessionAdapter.ts": "ba4884691854e58635ad1a7e1003950817cc3b83d28bd611ee8ec0f2137e72a2",
         "packages/server/src/types/ServerSessionAdapter.ts": "170872234c841f2b79f31f550ab31b98217e764999efa9ad58da5068a3a92353",
-        "packages/solid/skills/solid-session/SKILL.md": "cc240e402a75b76fe580aef90cf2b0c7edb2089fd6137305f7f4c89522e435b1",
+        "packages/solid/skills/solid-session/SKILL.md": "238dcab99fcdf121dee377a974adcc70f6a1ff14b504d9cc0323494fcae008b9",
         "packages/solid/src/index.ts": "191cc3f09804114ae8d607363d43a97d711b00929d52de2820668cfb45c85eab",
         "packages/solid/src/primitives/internal/useObservableValue.ts": "3cdd5ef423ae0bcfff1c202aed96dfef0b9ea287a2593bf93ed5bc146a41d913",
         "packages/solid/src/primitives/useAnchor.ts": "271e390f56ae11116e70928d9be954db917bdc0afb011e0176eeb7067e72aa8c",
         "packages/solid/src/primitives/useSession.ts": "13fa0ccda904d8f341825d06898bcd78c142750ac9f84f5edd1686464b2149e0",
-        "packages/svelte/skills/svelte-session/SKILL.md": "240824992f5215388a84ba3d654229d12c8b92a30fa773920bb79621f204e4e9",
+        "packages/svelte/skills/svelte-session/SKILL.md": "6b0a73f473f1cdd3c32adaa66a06a524f31f52262011e0734bd89703a1da45e5",
         "packages/svelte/src/index.ts": "39726b56144f0b8b4be6a8485dc9b7cf8f5fb7d0d932fc642f7272540dfae210",
         "packages/svelte/src/utilities/internal/useObservableValue.svelte.ts": "13c3c1e81a8bb2d7ce37fc818b8b9e1fabe4fef07d7b3dc2c35001a77bcb3b6f",
         "packages/svelte/src/utilities/useAnchor.ts": "101f14d64e802cce67311f3bd909b1a0107982e972471a38611b6448f793cde9",
         "packages/svelte/src/utilities/useSession.ts": "4825bc82b6a1c7aca45dce4b1c7f6069b6c22a5dda7adc38d4627d96dd00ebb8",
-        "packages/vue/skills/vue-session/SKILL.md": "5f2d2ab887122ece27e3f3fa51c5efa5a3369e437adc917261f08931acff8b85",
+        "packages/vue/skills/vue-session/SKILL.md": "497403541ef08b4c3d02ab5d4c266922330ab2df981de724c4a57e6b9b1089d1",
         "packages/vue/src/composables/internal/useObservableValue.ts": "6a5bbb8068322f9b741109f6e5998894335319c501d610a3da08efb4e74dd118",
         "packages/vue/src/composables/useAnchor.ts": "13df9e4ba158824dfed70402b2129e6f979aadfe820d2c17587589124ff259e2",
         "packages/vue/src/composables/useSession.ts": "fdeaa9d456b80ef93f47a953429aa09a23b6e91c8a41e923f60687253d818161",
         "packages/vue/src/index.ts": "55c2261757f73e2fbb540ad9f602ef419275f2e5d17b78ce1713630d736d33cc"
       },
-      "head": "79eaa874892b34b17ca0b6c3d7d8d11f390abd3f",
+      "head": "4f774297637fcf304acb7fb5e423cd3681dfa0bc",
       "outcome": "updated",
-      "reason": "Second batch: examples aligned with the maintainer's style (TanStack Query, entry subscriptions, zod parsing, handled rejections) and every skill restructured around its defaults, with all facts kept",
+      "reason": "Every dispatch on a session state, ending step or start screen names each variant and ends with assertNever or a satisfies Record lookup; sign-out handlers also end sessions waiting on an action",
       "evidence": [
-        "Changed: _artifacts/domain_map.yaml, _artifacts/skill_spec.md, _artifacts/skill_tree.yaml, docs/ending-a-session.md, docs/react-native.md, docs/react.md, docs/solid.md, docs/svelte.md, docs/vue.md, packages/adapters/auth0/skills/auth0-adapter/SKILL.md, packages/adapters/clerk/skills/clerk-adapter/SKILL.md, packages/adapters/firebase/skills/firebase-adapter/SKILL.md, packages/adapters/http/skills/http-adapter/SKILL.md, packages/adapters/supabase/skills/supabase-adapter/SKILL.md, packages/core/skills/anchor-runtime/SKILL.md, packages/core/skills/end-session/SKILL.md, packages/core/skills/migrate-to-anchor/SKILL.md, packages/core/skills/session-tokens/SKILL.md, packages/core/skills/test-sessions/SKILL.md, packages/core/skills/write-adapter/SKILL.md, packages/core/skills/write-adapter/references/adapter-errors.md, packages/core/skills/write-adapter/references/conformance-suite.md, packages/devtools/skills/session-devtools/SKILL.md, packages/react/skills/react-session/SKILL.md, packages/react/skills/react-session/references/react-native.md, packages/react/skills/react-session/references/server-rendering.md, packages/react/skills/react-session/references/testing.md, packages/server/skills/server-sessions/SKILL.md, packages/solid/skills/solid-session/SKILL.md, packages/svelte/skills/svelte-session/SKILL.md, packages/vue/skills/vue-session/SKILL.md at 79eaa874892b34b17ca0b6c3d7d8d11f390abd3f"
+        "Changed: docs/getting-started.md, docs/react.md, docs/session-state.md, docs/svelte.md, docs/vue.md, packages/adapters/clerk/skills/clerk-adapter/SKILL.md, packages/adapters/http/skills/http-adapter/SKILL.md, packages/core/skills/anchor-runtime/SKILL.md, packages/core/skills/end-session/SKILL.md, packages/core/skills/migrate-to-anchor/SKILL.md, packages/core/skills/session-tokens/SKILL.md, packages/react/skills/react-session/SKILL.md, packages/server/skills/server-sessions/SKILL.md, packages/solid/skills/solid-session/SKILL.md, packages/svelte/skills/svelte-session/SKILL.md, packages/vue/skills/vue-session/SKILL.md at 4f774297637fcf304acb7fb5e423cd3681dfa0bc"
       ]
     },
     "source:docs/security.md": {

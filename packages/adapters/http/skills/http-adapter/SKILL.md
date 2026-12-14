@@ -262,7 +262,7 @@ import { anchor } from "src/anchor";
 export const handleSignOutPress = () => {
   const state = anchor.session.get();
 
-  if (state.status !== "signed-in") {
+  if (state.status !== "signed-in" && state.status !== "action-required") {
     return;
   }
 
