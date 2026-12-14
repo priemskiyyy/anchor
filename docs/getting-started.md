@@ -121,6 +121,10 @@ declare module "@priemskiyyy/anchor-react" {
   }
 }
 
+const assertNever = (value: never): never => {
+  throw new Error(`Unhandled: ${JSON.stringify(value)}`);
+};
+
 const Account = () => {
   const state = useSession();
 
@@ -140,7 +144,11 @@ const Account = () => {
     return <p>Finish {state.action.kind} to continue.</p>;
   }
 
-  return <p>Hello, {state.session.user.displayName}</p>;
+  if (state.status === "signed-in") {
+    return <p>Hello, {state.session.user.displayName}</p>;
+  }
+
+  return assertNever(state);
 };
 
 export const Root = () => (

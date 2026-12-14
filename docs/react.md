@@ -50,6 +50,10 @@ Publishes one Anchor to the tree below and does nothing else. Whoever constructs
 ```tsx
 import { useSession } from "@priemskiyyy/anchor-react";
 
+const assertNever = (value: never): never => {
+  throw new Error(`Unhandled: ${JSON.stringify(value)}`);
+};
+
 export const Account = () => {
   const state = useSession();
 
@@ -69,7 +73,11 @@ export const Account = () => {
     return <p>Finish {state.action.kind} to continue.</p>;
   }
 
-  return <p>Signed in as {state.session.user.email}</p>;
+  if (state.status === "signed-in") {
+    return <p>Signed in as {state.session.user.email}</p>;
+  }
+
+  return assertNever(state);
 };
 ```
 

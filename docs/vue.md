@@ -69,7 +69,9 @@ const state = useSession();
     Finish {{ state.action.kind }} to continue.
   </p>
   <p v-else-if="state.status === 'signed-out'">Signed out</p>
-  <p v-else>Signed in as {{ state.session.user.email }}</p>
+  <p v-else-if="state.status === 'signed-in'">
+    Signed in as {{ state.session.user.email }}
+  </p>
 </template>
 ```
 

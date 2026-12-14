@@ -66,7 +66,7 @@ Call the utilities while a component is created, like any Svelte context reader:
   <p>Finish {state.current.action.kind} to continue.</p>
 {:else if state.current.status === "signed-out"}
   <p>Signed out</p>
-{:else}
+{:else if state.current.status === "signed-in"}
   <p>Signed in as {state.current.session.user.email}</p>
 {/if}
 ```

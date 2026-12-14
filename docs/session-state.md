@@ -9,6 +9,10 @@ description: "The five session states, what evidence each needs, how anchor.sess
 ```ts
 import type { SessionState } from "@priemskiyyy/anchor";
 
+const assertNever = (value: never): never => {
+  throw new Error(`Unhandled: ${JSON.stringify(value)}`);
+};
+
 const describeSession = <TUser, TProfile extends string>(
   state: SessionState<TUser, TProfile>,
 ) => {
@@ -28,7 +32,11 @@ const describeSession = <TUser, TProfile extends string>(
     return `One more step: ${state.action.kind}`;
   }
 
-  return `Signed in as ${state.session.principal.subject}`;
+  if (state.status === "signed-in") {
+    return `Signed in as ${state.session.principal.subject}`;
+  }
+
+  return assertNever(state);
 };
 
 const stop = anchor.session.subscribe(() => {
