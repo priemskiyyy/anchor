@@ -36,7 +36,11 @@ import { AnchorDevtools } from "@priemskiyyy/anchor-devtools/react";
 import { AnchorProvider, useSession } from "@priemskiyyy/anchor-react";
 import { anchor } from "src/anchor";
 
-const Status = () => <p>{useSession((state) => state.status)}</p>;
+const Status = () => {
+  const status = useSession((state) => state.status);
+
+  return <p>{status}</p>;
+};
 
 export const Root = () => (
   <AnchorProvider anchor={anchor}>
