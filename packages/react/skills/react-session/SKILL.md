@@ -60,9 +60,18 @@ declare module "@priemskiyyy/anchor-react" {
 ```tsx
 // src/main.tsx
 import { AnchorProvider } from "@priemskiyyy/anchor-react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createRoot } from "react-dom/client";
 import { anchor } from "src/anchor";
 import { Account } from "src/Account";
+
+const queryClient = new QueryClient();
+
+anchor.session.subscribe(() => {
+  if (anchor.session.get().status === "signed-out") {
+    queryClient.clear();
+  }
+});
 
 anchor.start().catch(reportError);
 
@@ -70,14 +79,18 @@ const container = document.getElementById("root");
 
 if (container !== null) {
   createRoot(container).render(
-    <AnchorProvider anchor={anchor}>
-      <Account />
-    </AnchorProvider>,
+    <QueryClientProvider client={queryClient}>
+      <AnchorProvider anchor={anchor}>
+        <Account />
+      </AnchorProvider>
+    </QueryClientProvider>,
   );
 }
 ```
 
 The `Register` augmentation types every hook and every `Registered*` type with this Anchor: its user, its token profiles and its SDK. Without it, the provider refuses an Anchor that declares token profiles, so the registration cannot be forgotten silently. `start()` is not awaited: the tree renders `initializing` until the first state is known.
+
+A reaction that concerns the whole application, such as dropping the previous user's cached data on sign-out, a redirect or the analytics identity, subscribes once here, outside React. `subscribe` calls its listener after each later change and never at once, so subscribe before `start()` to see the first state too.
 
 ## Core Patterns
 
@@ -134,42 +147,38 @@ With a selector, the component renders again only when the selection changes by 
 ```tsx
 // src/Projects.tsx
 import type { RegisteredSession } from "@priemskiyyy/anchor-react";
-import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { z } from "zod";
 
-type Project = { id: string; name: string };
+const projectsSchema = z.array(z.object({ id: z.string(), name: z.string() }));
 
-export const Projects = ({ session }: { session: RegisteredSession }) => {
-  const [projects, setProjects] = useState<Project[]>([]);
+type ProjectsProps = { session: RegisteredSession };
 
-  useEffect(() => {
-    const controller = new AbortController();
-
-    const load = async () => {
-      const token = await session.getToken("api", {
-        signal: controller.signal,
-      });
+export const Projects = ({ session }: ProjectsProps) => {
+  const { data: projects = [] } = useQuery({
+    queryKey: ["projects", session.key],
+    queryFn: async ({ signal }) => {
+      const token = await session.getToken("api", { signal });
       const response = await fetch("https://api.example.com/projects", {
         headers: {
           authorization: `${token.scheme ?? "Bearer"} ${token.value}`,
         },
-        signal: controller.signal,
+        signal,
       });
 
-      setProjects(await response.json());
-    };
+      return projectsSchema.parse(await response.json());
+    },
+  });
 
-    load().catch(() => {});
-
-    return () => controller.abort();
-  }, [session]);
-
-  const handleSignOutPress = async () => {
-    const result = await session.end();
-
-    if (result.navigation !== null) {
-      location.assign(result.navigation.url);
-    }
-  };
+  const handleSignOutPress = () =>
+    session
+      .end()
+      .then((result) => {
+        if (result.navigation !== null) {
+          location.assign(result.navigation.url);
+        }
+      })
+      .catch(reportError);
 
   return (
     <section>
@@ -184,7 +193,7 @@ export const Projects = ({ session }: { session: RegisteredSession }) => {
 };
 ```
 
-`RegisteredSession` is the session type of the registered Anchor. Mint and end in effects and event handlers, never while rendering. Depend on the session itself or on `session.key`: the session object is replaced when the user's data changes, and the key only when the security context does. With a query library, key the query by `session.key` (`queryKey: ["projects", session.key]`) and ask `session.getToken` inside the query function. A request from a replaced session rejects with `SESSION_CHANGED`, so another user's token never reaches it.
+`RegisteredSession` is the session type of the registered Anchor. Mint in query functions and event handlers, never while rendering or in an effect. Key the query by `session.key` and ask `session.getToken` inside the query function: the key changes only when the security context does, while the session object is also replaced when the user's data changes. A request from a replaced session rejects with `SESSION_CHANGED`, so another user's token never reaches it. `end()` rejects with `END_FAILED` when the provider refused, so the handler reports the failure instead of leaving it unhandled (end-session covers telling the user).
 
 ### Call the SDK and read again with `useAnchor`
 
@@ -195,13 +204,10 @@ import { GoogleAuthProvider, signInWithPopup } from "firebase/auth";
 export const SignInButton = () => {
   const anchor = useAnchor();
 
-  const handleSignInPress = async () => {
-    await signInWithPopup(anchor.native, new GoogleAuthProvider());
-  };
+  const handleSignInPress = () =>
+    signInWithPopup(anchor.native, new GoogleAuthProvider()).catch(reportError);
 
-  const handleRetryPress = () => {
-    anchor.sync().catch(reportError);
-  };
+  const handleRetryPress = () => anchor.sync().catch(reportError);
 
   return (
     <>
@@ -237,19 +243,21 @@ export const anchor = new Anchor({
 ```tsx
 import { useAnchor } from "@priemskiyyy/anchor-react";
 import type { ReactNode } from "react";
-import { useState } from "react";
+import { useTransition } from "react";
 import { RefreshControl, ScrollView } from "react-native";
 
-export const RefreshableScreen = ({ children }: { children: ReactNode }) => {
+type RefreshableScreenProps = { children: ReactNode };
+
+export const RefreshableScreen = ({ children }: RefreshableScreenProps) => {
   const anchor = useAnchor();
-  const [isRefreshing, setIsRefreshing] = useState(false);
+  const [isRefreshing, startRefresh] = useTransition();
 
   const handleRefresh = () => {
-    setIsRefreshing(true);
-    anchor
-      .sync()
-      .catch(() => {})
-      .finally(() => setIsRefreshing(false));
+    startRefresh(() =>
+      anchor.sync().catch((error: unknown) => {
+        console.warn("The session could not be read", error);
+      }),
+    );
   };
 
   return (
@@ -264,7 +272,7 @@ export const RefreshableScreen = ({ children }: { children: ReactNode }) => {
 };
 ```
 
-`appState({ sdk: AppState })` from `@priemskiyyy/anchor-react-native` reads again when the app returns to the foreground; pass React Native's `AppState`, the hint imports nothing itself. A pull to refresh is `anchor.sync()`, and a failed sync leaves the state as it was. React Native Firebase and react-native-auth0 have their own adapter packages (`anchor-firebase-react-native`, `anchor-auth0-react-native`); supabase-js, Better Auth with its Expo plugin, Clerk Expo through `getClerkInstance()`, Amplify and the HTTP adapter use their web package.
+`appState({ sdk: AppState })` from `@priemskiyyy/anchor-react-native` reads again when the app returns to the foreground; pass React Native's `AppState`, the hint imports nothing itself. A pull to refresh is `anchor.sync()` inside a transition, whose pending flag lasts as long as the sync's promise, and a failed sync leaves the state as it was. React Native Firebase and react-native-auth0 have their own adapter packages (`anchor-firebase-react-native`, `anchor-auth0-react-native`); supabase-js, Better Auth with its Expo plugin, Clerk Expo through `getClerkInstance()`, Amplify and the HTTP adapter use their web package.
 
 ### Test a component over the mock adapter
 
@@ -294,11 +302,13 @@ test("a signed-out provider renders the signed-out screen", async () => {
     </AnchorProvider>,
   );
 
-  expect(screen.getByText("Restoring your session")).toBeDefined();
+  expect(screen.getByRole("paragraph").textContent).toBe(
+    "Restoring your session",
+  );
 
   await act(() => anchor.start());
 
-  expect(screen.getByText("Signed out")).toBeDefined();
+  expect(screen.getByRole("paragraph").textContent).toBe("Signed out");
 
   anchor.dispose();
 });
@@ -366,6 +376,31 @@ export const Status = () => {
 
 Correct: `const status = useSession((state) => state.status);`. The copy misses a change between render and the effect (subscribe never replays) and breaks hydration by reading the client state during the first render. Source: docs/react.md#usesession.
 
+### HIGH: Reacting to a session change in an effect
+
+Wrong:
+
+```tsx
+import { useSession } from "@priemskiyyy/anchor-react";
+import { useQueryClient } from "@tanstack/react-query";
+import { useEffect } from "react";
+
+export const ClearCacheOnSignOut = () => {
+  const status = useSession((state) => state.status);
+  const queryClient = useQueryClient();
+
+  useEffect(() => {
+    if (status === "signed-out") {
+      queryClient.clear();
+    }
+  }, [status, queryClient]);
+
+  return null;
+};
+```
+
+Correct: the `anchor.session.subscribe` listener in `src/main.tsx`, as in Setup. The effect acts only after a render and a commit, runs once per mounted copy, and stops when its component unmounts, so a sign-out on a screen without it keeps the previous user's data. A reaction that belongs to one component subscribes in one `useEffect(() => anchor.session.subscribe(onSessionChange), [anchor])`, with `onSessionChange` from `useEffectEvent` so it reads fresh props. Rendering the state stays `useSession`. Source: docs/session-state.md#observing-it.
+
 ### HIGH: Starting or disposing the Anchor in a component
 
 Wrong:
@@ -399,7 +434,7 @@ Without it the hooks return `unknown` users and any string profile, and `<Anchor
 
 ### MEDIUM: Minting during render
 
-`const token = use(session.getToken("api"))` or a `getToken` call in the component body starts or joins a token request on every render, and every render after it settles starts another. Mint in effects, event handlers, loaders or query functions. Source: docs/react.md#use-the-session.
+`const token = use(session.getToken("api"))` or a `getToken` call in the component body starts or joins a token request on every render, and every render after it settles starts another. Mint in query functions, loaders or event handlers. Source: docs/react.md#use-the-session.
 
 ### MEDIUM: Using the hooks outside the provider
 
@@ -411,4 +446,5 @@ Without it the hooks return `unknown` users and any string profile, and `<Anchor
 - `Register` is augmented on `@priemskiyyy/anchor-react`.
 - Every component reads the state through `useSession`, with selectors that return primitives or existing references.
 - Screens branch on all five states; only `signed-out` leads to sign-in.
-- Tokens are minted from the session prop in effects or handlers, keyed by the session.
+- Tokens are minted from the session prop in query functions keyed by `session.key`, or in handlers.
+- App-wide reactions to a session change subscribe once at the entry, never in an effect that watches `useSession`.
