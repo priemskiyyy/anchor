@@ -2,9 +2,9 @@
 
 Initial preview. APIs may change before 1.0. Real provider and native device verification is separate from the automated release checks; see [the verification matrix](docs/verification.md).
 
-## @priemskiyyy/anchor 0.1.1 - 2026-10-30
+## @priemskiyyy/anchor 0.1.1 - 2026-12-14
 
-- No code changes. The version moves with the rest of the line.
+- Ships the `anchor-runtime`, `session-tokens`, `end-session`, `write-adapter`, `test-sessions` and `migrate-to-anchor` agent skills. `npx @tanstack/intent@latest install` adds guidance to load them to an agent config file.
 
 ## @priemskiyyy/anchor 0.1.0 - 2026-10-30
 
@@ -19,9 +19,9 @@ Initial preview. APIs may change before 1.0. Real provider and native device ver
 - An adapter is a plain `{ name, native, tokens, open }`. `createMockAdapter` is under `./mock`, and the `testSessionAdapter` conformance suite under `./testing`.
 - Runs on Hermes: a session key falls back to a random version 4 UUID without `crypto.randomUUID`, and nothing uses the `AbortSignal` members React Native lacks.
 
-## @priemskiyyy/anchor-react 0.1.1 - 2026-10-30
+## @priemskiyyy/anchor-react 0.1.1 - 2026-12-14
 
-- No code changes. The version moves with the rest of the line.
+- Ships the `react-session` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
 
 ## @priemskiyyy/anchor-react 0.1.0 - 2026-10-30
 
@@ -30,9 +30,9 @@ Initial preview. APIs may change before 1.0. Real provider and native device ver
 - `Register` types every export with the application's Anchor. Works on React Native unchanged.
 - Requires `@priemskiyyy/anchor` 0.1 and React 19.2.
 
-## @priemskiyyy/anchor-vue 0.1.1 - 2026-10-30
+## @priemskiyyy/anchor-vue 0.1.1 - 2026-12-14
 
-- No code changes. The version moves with the rest of the line.
+- Ships the `vue-session` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
 
 ## @priemskiyyy/anchor-vue 0.1.0 - 2026-10-30
 
@@ -40,9 +40,9 @@ Initial preview. APIs may change before 1.0. Real provider and native device ver
 - The provider owns no lifetime. `useSession` reads `initializing` on the server and until mounted, so hydration never mismatches.
 - Requires `@priemskiyyy/anchor` 0.1 and Vue 3.5.
 
-## @priemskiyyy/anchor-solid 0.1.1 - 2026-10-30
+## @priemskiyyy/anchor-solid 0.1.1 - 2026-12-14
 
-- No code changes. The version moves with the rest of the line.
+- Ships the `solid-session` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
 
 ## @priemskiyyy/anchor-solid 0.1.0 - 2026-10-30
 
@@ -50,9 +50,9 @@ Initial preview. APIs may change before 1.0. Real provider and native device ver
 - The provider owns no lifetime. `useSession` reads `initializing` on the server and until mounted.
 - Requires `@priemskiyyy/anchor` 0.1 and Solid 1.9.
 
-## @priemskiyyy/anchor-svelte 0.1.1 - 2026-10-30
+## @priemskiyyy/anchor-svelte 0.1.1 - 2026-12-14
 
-- No code changes. The version moves with the rest of the line.
+- Ships the `svelte-session` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
 
 ## @priemskiyyy/anchor-svelte 0.1.0 - 2026-10-30
 
@@ -60,9 +60,13 @@ Initial preview. APIs may change before 1.0. Real provider and native device ver
 - The provider owns no lifetime. `useSession` reads `initializing` on the server and until mounted.
 - Requires `@priemskiyyy/anchor` 0.1 and Svelte 5.7.
 
-## @priemskiyyy/anchor-devtools 0.1.1 - 2026-10-30
+## @priemskiyyy/anchor-devtools 0.1.1 - 2026-12-14
 
-- No code changes. The version moves with the rest of the line.
+- Ships the `session-devtools` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
+- `anchorDevtoolsPlugin({ anchor, maxEvents })` is a TanStack Devtools plugin, with the id `anchor` and the name `Anchor`, that renders the inspector in its own pane without the launcher, docking or resizing and follows the shell's theme. The main entry's plugin is for `TanStackDevtoolsCore` in any framework, and the one under `./react` for `@tanstack/react-devtools`. Closing the pane unmounts the inspector, and the rows it recorded are still there when the pane opens again.
+- `AnchorDevtoolsPanel` mounts the inspector into an element of your own and fills it, with no launcher, close button, docking or resizing. `mount(element, { theme })` takes `"light"`, `"dark"` or no theme to follow the system; mounting into the same element again only applies the theme, and another element moves the panel there. It takes `anchor` and `maxEvents`, has `unmount()`, `setAnchor(anchor)` and `setMaxEvents(count)`, and keeps the principal hidden until Show values is on, as the floating inspector does. The `AnchorDevtoolsPanelOptions` and `AnchorDevtoolsTheme` types are exported.
+- `./react` adds an `AnchorDevtoolsPanel` component, typed by `AnchorDevtoolsPanelProps`, that reads the Anchor from its provider, takes `maxEvents` and `theme`, and renders an empty element on the server.
+- A plugin created again for the same Anchor, as TanStack Devtools does on every render or configuration change, reuses that Anchor's panel and rows, so each inspected Anchor has one panel. A plugin for another Anchor rendered into the same pane replaces the inspector there instead of mounting a second one.
 
 ## @priemskiyyy/anchor-devtools 0.1.0 - 2026-10-30
 
@@ -89,9 +93,9 @@ Initial preview. APIs may change before 1.0. Real provider and native device ver
 - First release. `appState({ sdk: AppState })` reads the session again each time the app returns to the foreground.
 - Requires `@priemskiyyy/anchor` 0.1.
 
-## @priemskiyyy/anchor-server 0.1.1 - 2026-10-30
+## @priemskiyyy/anchor-server 0.1.1 - 2026-12-14
 
-- No code changes. The version moves with the rest of the line.
+- Ships the `server-sessions` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
 
 ## @priemskiyyy/anchor-server 0.1.0 - 2026-10-30
 
@@ -99,9 +103,9 @@ Initial preview. APIs may change before 1.0. Real provider and native device ver
 - `testServerSessionAdapter` under `./testing`, the conformance suite every server adapter passes.
 - Requires `@priemskiyyy/anchor` 0.1.
 
-## @priemskiyyy/anchor-firebase 0.1.1 - 2026-10-30
+## @priemskiyyy/anchor-firebase 0.1.1 - 2026-12-14
 
-- No code changes. The version moves with the rest of the line.
+- Ships the `firebase-adapter` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
 
 ## @priemskiyyy/anchor-firebase 0.1.0 - 2026-10-30
 
@@ -118,18 +122,18 @@ Initial preview. APIs may change before 1.0. Real provider and native device ver
 - Ending signs this app out on this device only, and signs nobody out when the native SDK holds another user.
 - Requires `@priemskiyyy/anchor` 0.1.
 
-## @priemskiyyy/anchor-supabase 0.1.1 - 2026-10-30
+## @priemskiyyy/anchor-supabase 0.1.1 - 2026-12-14
 
-- No code changes. The version moves with the rest of the line.
+- Ships the `supabase-adapter` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
 
 ## @priemskiyyy/anchor-supabase 0.1.0 - 2026-10-30
 
 - First release, for supabase-js 2.27 and later, the first to require a client whose sign-out takes a scope. `onAuthStateChange` pushes, `accessToken()` mints the session's access token, refreshed only for the session's own user, and ending uses the `local` sign-out scope, never Supabase's `global` default.
 - Requires `@priemskiyyy/anchor` 0.1.
 
-## @priemskiyyy/anchor-auth0 0.1.1 - 2026-10-30
+## @priemskiyyy/anchor-auth0 0.1.1 - 2026-12-14
 
-- No code changes. The version moves with the rest of the line.
+- Ships the `auth0-adapter` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
 
 ## @priemskiyyy/anchor-auth0 0.1.0 - 2026-10-30
 
@@ -238,9 +242,9 @@ Initial preview. APIs may change before 1.0. Real provider and native device ver
 - Ending revokes the refresh and access tokens, clears them only while they still belong to the session, and hands back Okta's sign-out page.
 - Requires `@priemskiyyy/anchor` 0.1.
 
-## @priemskiyyy/anchor-clerk 0.1.1 - 2026-10-30
+## @priemskiyyy/anchor-clerk 0.1.1 - 2026-12-14
 
-- No code changes. The version moves with the rest of the line.
+- Ships the `clerk-adapter` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
 
 ## @priemskiyyy/anchor-clerk 0.1.0 - 2026-10-30
 
@@ -290,9 +294,9 @@ Initial preview. APIs may change before 1.0. Real provider and native device ver
 - Ending signs this device out with `signOut({ global: false })` and answers `local: "unknown"` when Amplify never said `signedOut`, as when a React Native user closes the hosted UI's logout page.
 - Requires `@priemskiyyy/anchor` 0.1.
 
-## @priemskiyyy/anchor-http 0.1.1 - 2026-10-30
+## @priemskiyyy/anchor-http 0.1.1 - 2026-12-14
 
-- No code changes. The version moves with the rest of the line.
+- Ships the `http-adapter` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
 
 ## @priemskiyyy/anchor-http 0.1.0 - 2026-10-30
 

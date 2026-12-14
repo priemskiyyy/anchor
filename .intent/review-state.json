@@ -523,6 +523,18 @@
       "evidence": [
         "Changed: scripts/verify-snippets.mjs at 5d620f8e1b97418f7c17b8745f4b52eafbf717ec"
       ]
+    },
+    "source:CHANGELOG.md": {
+      "fingerprint": "dccd288d07a090f73feb8b48a9cf472c37ba7274fc3b1900b32c9d086493a188",
+      "snapshot": {
+        "CHANGELOG.md": "b7149429dee8187a75d115f9f2030aeceaedf38695fdfe032b3fd81acbe65571"
+      },
+      "head": "8213faa0865ca7e5783d824e8d73cd58a86c6105",
+      "outcome": "no-change",
+      "reason": "Release preparation: versions and changelog only",
+      "evidence": [
+        "Changed: CHANGELOG.md at 8213faa0865ca7e5783d824e8d73cd58a86c6105"
+      ]
     }
   }
 }
