@@ -115,13 +115,13 @@ Use this when a component renders something different for each session state.
   <p>Finish {state.current.action.kind} to continue.</p>
 {:else if state.current.status === "signed-out"}
   <p>Signed out</p>
-{:else}
+{:else if state.current.status === "signed-in"}
   <Projects session={state.current.session} />
 {/if}
 ```
 
 - `useSession()` returns `{ current }`, a getter Svelte tracks wherever it is read: markup, `$derived` and `$effect`.
-- Only `signed-out` means nobody is signed in.
+- The last branch names `signed-in` too, with no `{:else}`, so a state added later renders nothing instead of the signed-in screen. Only `signed-out` means nobody is signed in.
 - Effects never run on the server and run after mount on the client. So on the server and until a component is mounted, `useSession()` reads `initializing`, and the server markup and the hydrating render agree.
 - In SvelteKit, request-scoped state on the server comes from `@priemskiyyy/anchor-server` in a `load` function or hook (server-sessions skill), never from a client Anchor.
 
