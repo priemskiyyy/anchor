@@ -4,6 +4,7 @@ import { createRoot } from "react-dom/client";
 
 import { createSessionLab } from "example-shared/lab/createSessionLab";
 import { Application } from "src/Application";
+import { TanStackDevtoolsShell } from "src/components/Common/TanStackDevtoolsShell";
 import "src/styles.css";
 import { createDevtoolsControls } from "src/utils/createDevtoolsControls";
 
@@ -22,5 +23,7 @@ const lab = createSessionLab({
 createRoot(root).render(
   <StrictMode>
     <Application lab={lab} />
+    {/* Beside Application rather than in it, because Application's tests run in jsdom, where the TanStack shell loads Solid's server build. */}
+    <TanStackDevtoolsShell lab={lab} />
   </StrictMode>,
 );
