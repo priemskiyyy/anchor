@@ -111,18 +111,18 @@
       ]
     },
     "skill:packages/core/skills/migrate-to-anchor/SKILL.md": {
-      "fingerprint": "2e730e8fccc4591eb8fcfd1d26874974f5c80effe03c1a323294d0bcab3e2c4d",
+      "fingerprint": "0579c65bf170dff8afc13e9d2cc0a085e2f83bfe512f98bdabdcf8e3774723b5",
       "snapshot": {
         "docs/adapters.md": "e5ecff1dabcde102c1637b7ec54b56c7e9e18a697fd62b5ee35fcfa2337aacc2",
-        "docs/index.md": "056fae00ff4e1d0df206d01b932d2d843946d038cbaeb3811115ad58c1c597fc",
+        "docs/index.md": "012f5a6e6ca63e9b045c7df3098eec61fb7945b9d457763fb19441694b0dc215",
         "docs/migrating-between-providers.md": "6b9810590f99a6182ddd29ecb6d8464122e353ecc23b2eb823966689db709dc7",
         "packages/core/skills/migrate-to-anchor/SKILL.md": "aa3074c57cb98cefe341c417b3b3f1fdcf254cc119b8ee280f151c352843474e"
       },
-      "head": "4f774297637fcf304acb7fb5e423cd3681dfa0bc",
-      "outcome": "updated",
-      "reason": "Every dispatch on a session state, ending step or start screen names each variant and ends with assertNever or a satisfies Record lookup; sign-out handlers also end sessions waiting on an action",
+      "head": "e2913b089456a4ee3179fb035026741f11912b35",
+      "outcome": "no-change",
+      "reason": "The hosted demo shows its devtools in TanStack Devtools; no skill guidance changes.",
       "evidence": [
-        "Changed: packages/core/skills/migrate-to-anchor/SKILL.md at 4f774297637fcf304acb7fb5e423cd3681dfa0bc"
+        "Changed: docs/index.md at e2913b089456a4ee3179fb035026741f11912b35"
       ]
     },
     "skill:packages/core/skills/session-tokens/SKILL.md": {
@@ -285,7 +285,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "7a40d3e82bcf7f97cf07ff4f46a208ebdb9aa91abba1d36d2ca96d69e2f80681",
+      "fingerprint": "9b0ee4e29687547fa19defe563f60912411ec6aaa1f3e09a86991b3329c8c4ea",
       "snapshot": {
         "_artifacts/domain_map.yaml": "a4a16ec7d620b55a2ebcbe8141a5149954cf600aef6a1020ed887a8ab53a12fb",
         "_artifacts/skill_spec.md": "f3ce9618ab9028abf556d1f82dee70c77be8eea195ef9fb7112800f0e6d46257",
@@ -301,7 +301,7 @@
         "docs/ending-a-session.md": "74fe3ce87fecd9d062c974aafd887da7868e4f17c52602aa3cee14a0bad6d5b2",
         "docs/errors.md": "a0093cb3d0cf10f5e2872d825c71df87b76cd3a88e66caabcc2fdc3f0dcc92b7",
         "docs/getting-started.md": "83b7839882a33704546f358731ab45ee10c29b8008d5d181cf5d4a902801f6c3",
-        "docs/index.md": "056fae00ff4e1d0df206d01b932d2d843946d038cbaeb3811115ad58c1c597fc",
+        "docs/index.md": "012f5a6e6ca63e9b045c7df3098eec61fb7945b9d457763fb19441694b0dc215",
         "docs/migrating-between-providers.md": "6b9810590f99a6182ddd29ecb6d8464122e353ecc23b2eb823966689db709dc7",
         "docs/react-native.md": "9715a0edc28f4bb97b32b7570e81e35a5f06b98164f3aee5afacb9691135b4d4",
         "docs/react.md": "f97af5a8bbd8dd2620832b108a5d41b7b7b91105cc4fdea640ce800841578c0d",
@@ -385,11 +385,11 @@
         "packages/vue/src/composables/useSession.ts": "fdeaa9d456b80ef93f47a953429aa09a23b6e91c8a41e923f60687253d818161",
         "packages/vue/src/index.ts": "55c2261757f73e2fbb540ad9f602ef419275f2e5d17b78ce1713630d736d33cc"
       },
-      "head": "4f774297637fcf304acb7fb5e423cd3681dfa0bc",
-      "outcome": "updated",
-      "reason": "Every dispatch on a session state, ending step or start screen names each variant and ends with assertNever or a satisfies Record lookup; sign-out handlers also end sessions waiting on an action",
+      "head": "e2913b089456a4ee3179fb035026741f11912b35",
+      "outcome": "no-change",
+      "reason": "The hosted demo shows its devtools in TanStack Devtools; no skill guidance changes.",
       "evidence": [
-        "Changed: docs/getting-started.md, docs/react.md, docs/session-state.md, docs/svelte.md, docs/vue.md, packages/adapters/clerk/skills/clerk-adapter/SKILL.md, packages/adapters/http/skills/http-adapter/SKILL.md, packages/core/skills/anchor-runtime/SKILL.md, packages/core/skills/end-session/SKILL.md, packages/core/skills/migrate-to-anchor/SKILL.md, packages/core/skills/session-tokens/SKILL.md, packages/react/skills/react-session/SKILL.md, packages/server/skills/server-sessions/SKILL.md, packages/solid/skills/solid-session/SKILL.md, packages/svelte/skills/svelte-session/SKILL.md, packages/vue/skills/vue-session/SKILL.md at 4f774297637fcf304acb7fb5e423cd3681dfa0bc"
+        "Changed: docs/index.md at e2913b089456a4ee3179fb035026741f11912b35"
       ]
     },
     "source:docs/security.md": {
@@ -858,6 +858,30 @@
       "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
       "evidence": [
         "Changed: packages/vue/README.md at f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea"
+      ]
+    },
+    "source:examples/react/src/components/Common/TanStackDevtoolsShell.tsx": {
+      "fingerprint": "4a077031a517cf413ba7bd1506bdabbb31e5ddf83e8cfc336727e3efd1e30e70",
+      "snapshot": {
+        "examples/react/src/components/Common/TanStackDevtoolsShell.tsx": "b1396530abcb545fed5f152d9bd7f065691c8664d70bf7a2231b7210c99e178e"
+      },
+      "head": "e2913b089456a4ee3179fb035026741f11912b35",
+      "outcome": "no-change",
+      "reason": "The hosted demo shows its devtools in TanStack Devtools; no skill guidance changes.",
+      "evidence": [
+        "Changed: examples/react/src/components/Common/TanStackDevtoolsShell.tsx at e2913b089456a4ee3179fb035026741f11912b35"
+      ]
+    },
+    "source:examples/react/src/main.tsx": {
+      "fingerprint": "426a092f6c0adcbe3df6b0ece61ec9b76cc52e147739da35f89a37ecb610a7d9",
+      "snapshot": {
+        "examples/react/src/main.tsx": "cb36aa5c612924de699cc3e142f9c1f0f687f2010888b8cdbfc2658f72e43146"
+      },
+      "head": "e2913b089456a4ee3179fb035026741f11912b35",
+      "outcome": "no-change",
+      "reason": "The hosted demo shows its devtools in TanStack Devtools; no skill guidance changes.",
+      "evidence": [
+        "Changed: examples/react/src/main.tsx at e2913b089456a4ee3179fb035026741f11912b35"
       ]
     }
   }
