@@ -53,4 +53,4 @@ Anchor does not sign anyone in, show login UI, run OAuth redirects, authorize re
 - [Getting started](getting-started.md) builds a working setup over Firebase in a few minutes.
 - [Session state](session-state.md) explains the five states and the lifecycle around them.
 - [Choose an adapter](adapters.md) compares what each provider can do.
-- <a :href="withBase('/demo/')" target="_blank" rel="noreferrer">The Session Lab</a> runs in the page over simulated providers and shows the races Anchor handles. No account is needed.
+- <a :href="withBase('/demo/')" target="_blank" rel="noreferrer">The Session Lab</a> runs in the page over simulated providers and shows the races Anchor handles. No account is needed. It includes the [devtools](devtools.md), on their own and as a TanStack Devtools plugin.
