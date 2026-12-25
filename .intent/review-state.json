@@ -477,15 +477,15 @@
       ]
     },
     "source:pnpm-workspace.yaml": {
-      "fingerprint": "4343f9d7ad1864caf97d0099a7178ea47f693970fcc6b238353da18540135c9d",
+      "fingerprint": "ebb7f24d2d31bec18d9be7c56802d66fa7739e0e41a113224ee135669eadb381",
       "snapshot": {
-        "pnpm-workspace.yaml": "57abba7f26068ab631331f6aa3c11b3af5fc747b6ccbd8a04be5f2248058e1b3"
+        "pnpm-workspace.yaml": "96d612f90a6d798a0a52dea317719c95b84b0b6853c046853c82679e4e843b06"
       },
-      "head": "5d620f8e1b97418f7c17b8745f4b52eafbf717ec",
+      "head": "9f1802a07e6fb6461353e57ba7dfedc1d5883018",
       "outcome": "no-change",
-      "reason": "Tooling only: verify-snippets now type-checks the skill fences against the built packages, and the TanStack Query adapters the skills import are installed for it; no skill content changes",
+      "reason": "Only versions of dependencies changed, and no skill names one of them.",
       "evidence": [
-        "Changed: pnpm-workspace.yaml at 5d620f8e1b97418f7c17b8745f4b52eafbf717ec"
+        "Changed: pnpm-workspace.yaml at 9f1802a07e6fb6461353e57ba7dfedc1d5883018"
       ]
     },
     "source:scripts/snippets.modules.d.ts": {
@@ -585,27 +585,27 @@
       ]
     },
     "source:packages/adapters/better-auth-node/README.md": {
-      "fingerprint": "653f99c68eb682503fe95b0599c7e14a3a97e7c3fb3a7b3b3f7eceb84aa904e4",
+      "fingerprint": "a4057a1c9bac7429b6e048b3941314776d2d893439f156d37fe7536e1a7809c2",
       "snapshot": {
-        "packages/adapters/better-auth-node/README.md": "2aad8119275c14bcb2626154965be15109dbd5d52bdc1f8c6cb5dc7be2796bbf"
+        "packages/adapters/better-auth-node/README.md": "154f1493850c04df83b22fb02e39bb92ff2be26b2d45390fd360fa607536fa2b"
       },
-      "head": "f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea",
+      "head": "9f1802a07e6fb6461353e57ba7dfedc1d5883018",
       "outcome": "no-change",
-      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "reason": "Only versions of dependencies changed, and no skill names one of them.",
       "evidence": [
-        "Changed: packages/adapters/better-auth-node/README.md at f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea"
+        "Changed: packages/adapters/better-auth-node/README.md at 9f1802a07e6fb6461353e57ba7dfedc1d5883018"
       ]
     },
     "source:packages/adapters/better-auth/README.md": {
-      "fingerprint": "104a140dd0e9896d784baf7391e22e77476817f6ec6406141c5a035a4fb4210e",
+      "fingerprint": "35160a66b46d31fda01c113a0e610c6a97b8f53220a03703940af1f87d3d0f0d",
       "snapshot": {
-        "packages/adapters/better-auth/README.md": "4c9415132b46a9b3fe8cf2d8c01bdbd3de062fd77ad2e2995f887eaace04db4a"
+        "packages/adapters/better-auth/README.md": "8d5b664ddab088377a4cbe26bb57ad46288685dc0a7768bca1d1f38ae61d5d96"
       },
-      "head": "f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea",
+      "head": "9f1802a07e6fb6461353e57ba7dfedc1d5883018",
       "outcome": "no-change",
-      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "reason": "Only versions of dependencies changed, and no skill names one of them.",
       "evidence": [
-        "Changed: packages/adapters/better-auth/README.md at f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea"
+        "Changed: packages/adapters/better-auth/README.md at 9f1802a07e6fb6461353e57ba7dfedc1d5883018"
       ]
     },
     "source:packages/adapters/clerk-node/README.md": {
@@ -882,6 +882,90 @@
       "reason": "The hosted demo shows its devtools in TanStack Devtools; no skill guidance changes.",
       "evidence": [
         "Changed: examples/react/src/main.tsx at e2913b089456a4ee3179fb035026741f11912b35"
+      ]
+    },
+    "source:docs/adapters/better-auth.md": {
+      "fingerprint": "2fbeda6d86a979e6023f12e26a9ce98926d2023761cb5de70f8e3587a63fde8a",
+      "snapshot": {
+        "docs/adapters/better-auth.md": "73342c76830e4b94a0aab2f974ad99cc22bdd4f4374fc305b6fa651b6f046e96"
+      },
+      "head": "9f1802a07e6fb6461353e57ba7dfedc1d5883018",
+      "outcome": "no-change",
+      "reason": "Only versions of dependencies changed, and no skill names one of them.",
+      "evidence": [
+        "Changed: docs/adapters/better-auth.md at 9f1802a07e6fb6461353e57ba7dfedc1d5883018"
+      ]
+    },
+    "source:docs/verification.md": {
+      "fingerprint": "c01ccbc68c4090451c4d08361a2808af1af840887e51b3e691edefdcdf4bbdca",
+      "snapshot": {
+        "docs/verification.md": "f7a65d692e0f9565178aca2bf101b2a050a37972e6fcea238461e909e4a39e50"
+      },
+      "head": "9f1802a07e6fb6461353e57ba7dfedc1d5883018",
+      "outcome": "no-change",
+      "reason": "Only versions of dependencies changed, and no skill names one of them.",
+      "evidence": [
+        "Changed: docs/verification.md at 9f1802a07e6fb6461353e57ba7dfedc1d5883018"
+      ]
+    },
+    "source:examples/react/README.md": {
+      "fingerprint": "1b52edaac8aea219c86140e001baec4a9da7df6876b4e3b7da7750c5b5baefbf",
+      "snapshot": {
+        "examples/react/README.md": "fb66fa8612bc62ea84327a44a7913fab2f6613fb8f37968ba1f9247b67b6c44d"
+      },
+      "head": "9f1802a07e6fb6461353e57ba7dfedc1d5883018",
+      "outcome": "no-change",
+      "reason": "Only versions of dependencies changed, and no skill names one of them.",
+      "evidence": [
+        "Changed: examples/react/README.md at 9f1802a07e6fb6461353e57ba7dfedc1d5883018"
+      ]
+    },
+    "source:examples/shared/providers/betterAuth/createSimulatedBetterAuthClient.ts": {
+      "fingerprint": "5121645f2b1a97dec87ea4e35ba2894e19069a5c4e3dfb8200c65e8f18366357",
+      "snapshot": {
+        "examples/shared/providers/betterAuth/createSimulatedBetterAuthClient.ts": "0cda15b6d6c1577d87a68edef432c01a8fabcc893afbadaaaaf5f3cea1687f4e"
+      },
+      "head": "9f1802a07e6fb6461353e57ba7dfedc1d5883018",
+      "outcome": "no-change",
+      "reason": "Only versions of dependencies changed, and no skill names one of them.",
+      "evidence": [
+        "Changed: examples/shared/providers/betterAuth/createSimulatedBetterAuthClient.ts at 9f1802a07e6fb6461353e57ba7dfedc1d5883018"
+      ]
+    },
+    "source:examples/shared/providers/constants/betterAuthProvider.ts": {
+      "fingerprint": "402302d77a725adfca9f51a79dd472b146e15817a72c5abc60399446a6d22277",
+      "snapshot": {
+        "examples/shared/providers/constants/betterAuthProvider.ts": "3c0dc30a836b4f2eb09cfdad2fdc2045157c8aeec0062c67ba9ff4c9d61d17f2"
+      },
+      "head": "9f1802a07e6fb6461353e57ba7dfedc1d5883018",
+      "outcome": "no-change",
+      "reason": "Only versions of dependencies changed, and no skill names one of them.",
+      "evidence": [
+        "Changed: examples/shared/providers/constants/betterAuthProvider.ts at 9f1802a07e6fb6461353e57ba7dfedc1d5883018"
+      ]
+    },
+    "source:packages/adapters/better-auth-node/src/fakeBetterAuthServer.fixture.ts": {
+      "fingerprint": "c05da083053bfb741705c007b2f85a21965a982515d1da3f7c9fcde362597f60",
+      "snapshot": {
+        "packages/adapters/better-auth-node/src/fakeBetterAuthServer.fixture.ts": "c17d31a83882cca1f5b57bc08ea8e07118cc0c31c89cf344754d8cf15c9367d8"
+      },
+      "head": "9f1802a07e6fb6461353e57ba7dfedc1d5883018",
+      "outcome": "no-change",
+      "reason": "Only versions of dependencies changed, and no skill names one of them.",
+      "evidence": [
+        "Changed: packages/adapters/better-auth-node/src/fakeBetterAuthServer.fixture.ts at 9f1802a07e6fb6461353e57ba7dfedc1d5883018"
+      ]
+    },
+    "source:packages/adapters/better-auth/src/fakeBetterAuthClient.fixture.ts": {
+      "fingerprint": "1b71d734808a858b77f7eecd9d49839db710123d3d379888a5cb53bc1a24f1cb",
+      "snapshot": {
+        "packages/adapters/better-auth/src/fakeBetterAuthClient.fixture.ts": "9f2c868d54ab3d7a032687ee59ec11543dbc7674ee3404646a8bd10ca8310c17"
+      },
+      "head": "9f1802a07e6fb6461353e57ba7dfedc1d5883018",
+      "outcome": "no-change",
+      "reason": "Only versions of dependencies changed, and no skill names one of them.",
+      "evidence": [
+        "Changed: packages/adapters/better-auth/src/fakeBetterAuthClient.fixture.ts at 9f1802a07e6fb6461353e57ba7dfedc1d5883018"
       ]
     }
   }
