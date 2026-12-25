@@ -29,20 +29,20 @@ The packages are linked from the workspace, so build them first.
 
 ## The providers
 
-| Provider     | Adapter                           | Simulated SDK                                            | Changes | Credential    | Organizations   | Logout page |
-| ------------ | --------------------------------- | -------------------------------------------------------- | ------- | ------------- | --------------- | ----------- |
-| Firebase     | `@priemskiyyy/anchor-firebase`    | firebase 12.19.0, the modular Auth instance              | pushed  | ID token      | no              | no          |
-| Supabase     | `@priemskiyyy/anchor-supabase`    | supabase-js 2.117.1                                      | pushed  | access token  | no              | no          |
-| Auth0        | `@priemskiyyy/anchor-auth0`       | auth0-spa-js 2.27.0                                      | read    | access token  | yes             | yes         |
-| Better Auth  | `@priemskiyyy/anchor-better-auth` | better-auth 1.7.6, the vanilla client with organizations | pushed  | cookie        | yes             | no          |
-| OIDC         | `@priemskiyyy/anchor-oidc`        | oidc-client-ts 3.5.0, the UserManager                    | pushed  | access token  | yes             | yes         |
-| Keycloak     | `@priemskiyyy/anchor-keycloak`    | keycloak-js 26.2.4                                       | pushed  | access token  | yes             | yes         |
-| Okta         | `@priemskiyyy/anchor-okta`        | okta-auth-js 8.0.1                                       | pushed  | access token  | no              | yes         |
-| MSAL         | `@priemskiyyy/anchor-msal`        | @azure/msal-browser 5.22.0, the PublicClientApplication  | pushed  | access token  | yes, as tenants | no          |
-| Amplify      | `@priemskiyyy/anchor-amplify`     | aws-amplify 6.20.0, the auth functions and the Hub       | pushed  | access token  | no              | no          |
-| Clerk        | `@priemskiyyy/anchor-clerk`       | clerk-js 6.32.1, the Clerk instance                      | pushed  | session token | yes             | no          |
-| WorkOS       | `@priemskiyyy/anchor-workos`      | authkit-js 0.20.2, the client createClient() returns     | pushed  | access token  | yes             | no          |
-| Your backend | `@priemskiyyy/anchor-http`        | your own API client                                      | read    | access token  | yes             | no          |
+| Provider     | Adapter                           | Simulated SDK                                             | Changes | Credential    | Organizations   | Logout page |
+| ------------ | --------------------------------- | --------------------------------------------------------- | ------- | ------------- | --------------- | ----------- |
+| Firebase     | `@priemskiyyy/anchor-firebase`    | firebase 12.19.0, the modular Auth instance               | pushed  | ID token      | no              | no          |
+| Supabase     | `@priemskiyyy/anchor-supabase`    | supabase-js 2.117.1                                       | pushed  | access token  | no              | no          |
+| Auth0        | `@priemskiyyy/anchor-auth0`       | auth0-spa-js 2.27.0                                       | read    | access token  | yes             | yes         |
+| Better Auth  | `@priemskiyyy/anchor-better-auth` | better-auth 1.7.31, the vanilla client with organizations | pushed  | cookie        | yes             | no          |
+| OIDC         | `@priemskiyyy/anchor-oidc`        | oidc-client-ts 3.5.0, the UserManager                     | pushed  | access token  | yes             | yes         |
+| Keycloak     | `@priemskiyyy/anchor-keycloak`    | keycloak-js 26.2.4                                        | pushed  | access token  | yes             | yes         |
+| Okta         | `@priemskiyyy/anchor-okta`        | okta-auth-js 8.0.1                                        | pushed  | access token  | no              | yes         |
+| MSAL         | `@priemskiyyy/anchor-msal`        | @azure/msal-browser 5.22.0, the PublicClientApplication   | pushed  | access token  | yes, as tenants | no          |
+| Amplify      | `@priemskiyyy/anchor-amplify`     | aws-amplify 6.20.0, the auth functions and the Hub        | pushed  | access token  | no              | no          |
+| Clerk        | `@priemskiyyy/anchor-clerk`       | clerk-js 6.32.1, the Clerk instance                       | pushed  | session token | yes             | no          |
+| WorkOS       | `@priemskiyyy/anchor-workos`      | authkit-js 0.20.2, the client createClient() returns      | pushed  | access token  | yes             | no          |
+| Your backend | `@priemskiyyy/anchor-http`        | your own API client                                       | read    | access token  | yes             | no          |
 
 A provider is one more entry in `../shared/providers/constants/catalog.ts`. Its capabilities decide what the lab enables and says, and its `create` builds the simulated SDK and the real adapter over the shared world. Auth.js is not in the catalog: its adapter reads `{basePath}/session` with the global `fetch`, and simulating that would mean patching the global `fetch`, which an example should never teach.
 

@@ -55,7 +55,7 @@ As the client adapter maps it: the authority is `better-auth`, the subject is `u
 
 ## Tests
 
-Unit tests run over an in-process fake modelled on better-auth 1.7.6's `auth.api.getSession`, and the `testServerSessionAdapter` conformance suite from `@priemskiyyy/anchor-server/testing` runs against a real Better Auth server. The contracts file typechecks a real server instance with the organization, anonymous and admin plugins. The adapter runs against a real Better Auth server on a memory database, with two users' requests read concurrently, a signed-out session's cookie read again, and a session whose refresh Better Auth refuses, whose three cookie deletions reach the response, and a parity test signs up through the real client and checks that the client adapter and this one answer the same principal, user and flags.
+Unit tests run over an in-process fake modelled on better-auth 1.7.31's `auth.api.getSession`, and the `testServerSessionAdapter` conformance suite from `@priemskiyyy/anchor-server/testing` runs against a real Better Auth server. The contracts file typechecks a real server instance with the organization, anonymous and admin plugins. The adapter runs against a real Better Auth server on a memory database, with two users' requests read concurrently, a signed-out session's cookie read again, and a session whose refresh Better Auth refuses, whose three cookie deletions reach the response, and a parity test signs up through the real client and checks that the client adapter and this one answer the same principal, user and flags.
 
 ## License
 

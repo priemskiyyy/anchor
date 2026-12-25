@@ -30,7 +30,7 @@ const createFlight = (): Flight => {
   return { cancelled: false, finish: () => finish(), done };
 };
 
-// Modelled on better-auth 1.7.6's session atom, as the adapter's own fake: a new subscriber hears the current value at once and the first one's mount starts a fetch; each fetch marks the atom pending or refetching, keeps its data when the network fails, empties it on a 401 and is cancelled by a newer one; a sign-in, a sign-out, an update or another tab's broadcast refetches while the atom has subscribers.
+// Modelled on better-auth 1.7.31's session atom, as the adapter's own fake: a new subscriber hears the current value at once and the first one's mount starts a fetch; each fetch marks the atom pending or refetching, keeps its data when the network fails, empties it on a 401 and is cancelled by a newer one; a sign-in, a sign-out, an update or another tab's broadcast refetches while the atom has subscribers.
 export const createSimulatedBetterAuthClient = (world: LabWorld) => {
   const listeners = new Set<SessionListener>();
   let flight: Flight | null = null;

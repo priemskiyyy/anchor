@@ -8,7 +8,7 @@ export const BETTER_AUTH_PROVIDER: LabProvider = {
   label: "Better Auth",
   name: "Better Auth",
   icon: { monogram: "BA", tone: "neutral" },
-  sdk: "better-auth 1.7.6, the vanilla client with the organization plugin",
+  sdk: "better-auth 1.7.31, the vanilla client with the organization plugin",
   capabilities: {
     observation: "push",
     credential: "cookie",

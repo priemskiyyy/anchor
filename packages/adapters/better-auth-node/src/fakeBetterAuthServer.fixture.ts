@@ -20,7 +20,7 @@ const getSessionToken = (headers: Headers) =>
     headers.get("cookie") ?? "",
   )?.[1] ?? null;
 
-// Modelled on better-auth 1.7.6's auth.api.getSession({ headers, returnHeaders: true }): it answers the session of the request's session cookie, or null, with the headers to set, and when the refresh of a session fails it deletes the session cookies and throws an APIError with statusCode 401 that carries those deletions under better-call's error-headers symbol.
+// Modelled on better-auth 1.7.31's auth.api.getSession({ headers, returnHeaders: true }): it answers the session of the request's session cookie, or null, with the headers to set, and when the refresh of a session fails it deletes the session cookies and throws an APIError with statusCode 401 that carries those deletions under better-call's error-headers symbol.
 export const createFakeBetterAuthServer = () => {
   const sessions = new Map<string, FakeSession>();
 

@@ -64,7 +64,7 @@ const createFlight = (): Flight => {
   return { cancelled: false, finish: () => finish(), done };
 };
 
-// Modelled on better-auth 1.7.6's session atom: a new subscriber hears the current value at once; the first subscriber's mount joins a fetch in flight or starts one; each fetch marks the atom pending or refetching, keeps its data when it fails except on a 401, and is cancelled by a newer one; a sign-in, a sign-out or an update through the client refetches while it has subscribers. With `expo`, it is modelled on @better-auth/expo 1.7.6 as well: the first fetch restores a cached session into an atom without data, and a sign-out clears the stored session before asking the server.
+// Modelled on better-auth 1.7.31's session atom: a new subscriber hears the current value at once; the first subscriber's mount joins a fetch in flight or starts one; each fetch marks the atom pending or refetching, keeps its data when it fails except on a 401, and is cancelled by a newer one; a sign-in, a sign-out or an update through the client refetches while it has subscribers. With `expo`, it is modelled on @better-auth/expo 1.7.31 as well: the first fetch restores a cached session into an atom without data, and a sign-out clears the stored session before asking the server.
 export const createFakeBetterAuthClient = ({
   expo = false,
   omitToken = false,

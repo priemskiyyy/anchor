@@ -11,7 +11,7 @@
     "@priemskiyyy/anchor": "workspace:*",
     "@priemskiyyy/anchor-better-auth-node": "workspace:*",
     "@priemskiyyy/anchor-server": "workspace:*",
-    "better-auth": "1.7.6",
+    "better-auth": "1.7.31",
     "example-shared": "workspace:*"
   }
 }
