@@ -128,3 +128,24 @@ test("a removal Clerk refuses is thrown as it is", async () => {
     ),
   ).rejects.toBe(failure);
 });
+
+test("a session that Clerk refused to sign out is remembered until a later try worked", async () => {
+  const fake = createFakeClerk();
+  const refusals: Parameters<typeof signOutSession>[1] = { session: null };
+  const ending = request("user_ada", '[null,"sess_1",null]');
+
+  fake.signIn("user_ada");
+  fake.failures.removal = new Error("Clerk: Network error.");
+
+  await expect(
+    signOutSession(fake.sdk, refusals, ending),
+  ).rejects.toBeInstanceOf(Error);
+  expect(refusals.session?.id).toBe("sess_1");
+
+  fake.failures.removal = null;
+
+  await expect(
+    signOutSession(fake.sdk, refusals, ending),
+  ).resolves.toMatchObject({ local: "completed" });
+  expect(refusals.session).toBe(null);
+});
