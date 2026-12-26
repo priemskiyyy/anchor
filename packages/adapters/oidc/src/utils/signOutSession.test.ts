@@ -3,8 +3,13 @@ import {
   OIDC_ISSUER,
   createFakeUserManager,
 } from "src/fakeUserManager.fixture";
+import type { OidcUserManagerLike } from "src/types/OidcUserManagerLike";
 import { signOutSession } from "src/utils/signOutSession";
+import { UserRenewals } from "src/utils/UserRenewals";
 import { expect, test } from "vitest";
+
+const createRenewals = (sdk: OidcUserManagerLike) =>
+  new UserRenewals({ sdk, onStaleSettled: () => {} });
 
 const request = (subject: string) => ({
   session: {
@@ -19,7 +24,9 @@ test("the session's own user is removed and the end-session page is handed back"
 
   await fake.signIn("ada");
 
-  await expect(signOutSession(fake.sdk, request("ada"))).resolves.toEqual({
+  await expect(
+    signOutSession(fake.sdk, createRenewals(fake.sdk), request("ada")),
+  ).resolves.toEqual({
     local: "completed",
     remote: "unknown",
     navigation: { url: `${END_SESSION_ENDPOINT}?id_token_hint=id.ada.1` },
@@ -32,7 +39,9 @@ test("another user is never removed: the ending does not apply", async () => {
 
   await fake.signIn("grace");
 
-  await expect(signOutSession(fake.sdk, request("ada"))).resolves.toEqual({
+  await expect(
+    signOutSession(fake.sdk, createRenewals(fake.sdk), request("ada")),
+  ).resolves.toEqual({
     local: "not-applicable",
     remote: "not-applicable",
     navigation: null,
@@ -46,7 +55,11 @@ test("no end-session endpoint means no remote step, and metadata that fails leav
   await withoutEndpoint.signIn("ada");
 
   await expect(
-    signOutSession(withoutEndpoint.sdk, request("ada")),
+    signOutSession(
+      withoutEndpoint.sdk,
+      createRenewals(withoutEndpoint.sdk),
+      request("ada"),
+    ),
   ).resolves.toEqual({
     local: "completed",
     remote: "not-applicable",
@@ -58,7 +71,9 @@ test("no end-session endpoint means no remote step, and metadata that fails leav
   await failing.signIn("ada");
   failing.failures.metadata = new TypeError("fetch failed");
 
-  await expect(signOutSession(failing.sdk, request("ada"))).resolves.toEqual({
+  await expect(
+    signOutSession(failing.sdk, createRenewals(failing.sdk), request("ada")),
+  ).resolves.toEqual({
     local: "completed",
     remote: "unknown",
     navigation: null,

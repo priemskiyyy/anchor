@@ -7,9 +7,11 @@ import {
 } from "src/utils/constants/answers";
 import { getEndSessionUrl } from "src/utils/getEndSessionUrl";
 import { isSessionUser } from "src/utils/isSessionUser";
+import type { UserRenewals } from "src/utils/UserRenewals";
 
 export const signOutSession = async (
   sdk: OidcUserManagerLike,
+  renewals: UserRenewals,
   { session }: EndRequest,
 ): Promise<EndResult> => {
   const user = await sdk.getUser();
@@ -18,6 +20,7 @@ export const signOutSession = async (
     return NOT_APPLICABLE_END_RESULT;
   }
 
+  renewals.noteEnded(session);
   await sdk.removeUser();
 
   let endpoint: string | undefined;

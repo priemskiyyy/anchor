@@ -97,6 +97,7 @@ Sign-in redirects and popups and their callbacks, silent renewal scheduling (`au
 
 - The factory is cold: creating the adapter touches nothing on the `UserManager`.
 - A read answers from `getUser()`: no stored user is `signed-out`. Reading never raises `userLoaded`.
+- Everybody who asks for a renewal while one runs shares it, because a rotating refresh token may be spent only once. A renewal that ends after `session.end()` puts the user back into the store, and the adapter removes it again; one that the `UserManager` started by itself is outside of its reach.
 - `userLoaded` and `userUnloaded` push the new state, the renewal `signinSilent()` stores included. `userSignedOut` asks for a read instead, because the `UserManager` keeps the user until you remove it, and the session monitor also raises it when it merely fails to reach the provider.
 - oidc-client-ts awaits its event callbacks and fails its own operation when one throws, so a `user` mapper that throws while the SDK signs someone in asks Anchor for a read instead: the sign-in succeeds, and the failed read is a diagnostic.
 - A profile without `iss` or `sub`, from an OAuth flow without the `openid` scope, is outside the contract; the first state is then `unavailable`.

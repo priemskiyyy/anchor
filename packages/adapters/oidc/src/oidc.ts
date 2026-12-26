@@ -3,6 +3,7 @@ import type { OidcAccessToken } from "src/types/OidcAccessToken";
 import type { OidcAdapterOptions } from "src/types/OidcAdapterOptions";
 import type { OidcProfileOf } from "src/types/OidcProfileOf";
 import type { OidcSessionUser } from "src/types/OidcSessionUser";
+import type { OidcUserLike } from "src/types/OidcUserLike";
 import type { OidcUserManagerLike } from "src/types/OidcUserManagerLike";
 import { SIGNED_OUT_ANSWER } from "src/utils/constants/answers";
 import { OIDC_ADAPTER_NAME } from "src/utils/constants/oidc";
@@ -11,6 +12,7 @@ import { getSessionAccessToken } from "src/utils/getSessionAccessToken";
 import { getSessionAnswer } from "src/utils/getSessionAnswer";
 import { pushSessionAnswer } from "src/utils/pushSessionAnswer";
 import { signOutSession } from "src/utils/signOutSession";
+import { UserRenewals } from "src/utils/UserRenewals";
 
 /**
  * OpenID Connect sessions for Anchor over the oidc-client-ts `UserManager`
@@ -66,18 +68,29 @@ export function oidc({
     native: sdk,
     tokens,
     open: (observer) => {
+      const renewals = new UserRenewals({
+        sdk,
+        onStaleSettled: () => observer.invalidate(),
+      });
+
+      const handleUserLoaded = (loaded: OidcUserLike) => {
+        if (renewals.isStale(loaded)) {
+          return;
+        }
+
+        pushSessionAnswer(observer, () => getSessionAnswer(loaded, user));
+      };
+
       const removals = [
-        sdk.events.addUserLoaded((loaded) =>
-          pushSessionAnswer(observer, () => getSessionAnswer(loaded, user)),
-        ),
+        sdk.events.addUserLoaded(handleUserLoaded),
         sdk.events.addUserUnloaded(() => observer.session(SIGNED_OUT_ANSWER)),
         sdk.events.addUserSignedOut(() => observer.invalidate()),
       ];
 
       return {
         read: async () => getSessionAnswer(await sdk.getUser(), user),
-        getToken: (request) => getSessionAccessToken(sdk, request),
-        end: (request) => signOutSession(sdk, request),
+        getToken: (request) => getSessionAccessToken(sdk, renewals, request),
+        end: (request) => signOutSession(sdk, renewals, request),
         dispose: () => {
           for (const remove of removals) {
             remove();
