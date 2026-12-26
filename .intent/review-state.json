@@ -96,18 +96,18 @@
       ]
     },
     "skill:packages/core/skills/end-session/SKILL.md": {
-      "fingerprint": "0a207b7dd31605fed0d21dd7023ea4fb17748ac0d3ad49b69a6b99964e6d9e0f",
+      "fingerprint": "6ef3a2dca2ea7ef0de4750ac0475bbbbdafa9b538036a6cadbf71b20e5733f63",
       "snapshot": {
-        "docs/ending-a-session.md": "74fe3ce87fecd9d062c974aafd887da7868e4f17c52602aa3cee14a0bad6d5b2",
+        "docs/ending-a-session.md": "afc8e5657f320c306f7eda1c2054f2564f8a5df4725c785189b298b5d6f1024e",
         "packages/core/skills/end-session/SKILL.md": "6d53d3a1ea9aeb4a7e43cb42e66952abde27b2971f7228e139ed68112dd34f23",
         "packages/core/src/types/EndResult.ts": "b57753aa2529fbbc39507295bd3c3a9602a34f2c866b4de326dde9f8212eb0ad",
         "packages/core/src/types/EndStep.ts": "85ad5bb462e7e5bd03100e4f2f73c50bff948620c57d09ac2a28fcebcfb2f710"
       },
-      "head": "4f774297637fcf304acb7fb5e423cd3681dfa0bc",
-      "outcome": "updated",
-      "reason": "Every dispatch on a session state, ending step or start screen names each variant and ends with assertNever or a satisfies Record lookup; sign-out handlers also end sessions waiting on an action",
+      "head": "df18fd365c3fa3c76e517c7ebd8b948f05b848e2",
+      "outcome": "no-change",
+      "reason": "Bug fixes of races inside the core and its tests. The exports, types and documented answers that the skills describe are the same.",
       "evidence": [
-        "Changed: packages/core/skills/end-session/SKILL.md at 4f774297637fcf304acb7fb5e423cd3681dfa0bc"
+        "Changed: docs/ending-a-session.md at df18fd365c3fa3c76e517c7ebd8b948f05b848e2"
       ]
     },
     "skill:packages/core/skills/migrate-to-anchor/SKILL.md": {
@@ -285,7 +285,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "75f7c7d5385197aa57b4c712c667e2592e9220bc75b85303ab03820397a7c9b9",
+      "fingerprint": "fc1b5cca3b88a73a4cf8ba6e807d0963b89aa82b38defd8be9583617b80f8b49",
       "snapshot": {
         "_artifacts/domain_map.yaml": "a4a16ec7d620b55a2ebcbe8141a5149954cf600aef6a1020ed887a8ab53a12fb",
         "_artifacts/skill_spec.md": "f3ce9618ab9028abf556d1f82dee70c77be8eea195ef9fb7112800f0e6d46257",
@@ -298,7 +298,7 @@
         "docs/adapters/supabase.md": "a6e57c436fc630c56833c4db88c9fe44727806e2d33122b131656cc948fa5902",
         "docs/browser-lifecycle.md": "28f0f552d268dfde5c59414d697f576f4fec17a49f611c4db0247301bcad19e4",
         "docs/devtools.md": "2400da5d8920356e23f2bf0fe1455503f8602d7e8a205fd2dc0e0ef5ca6c67d8",
-        "docs/ending-a-session.md": "74fe3ce87fecd9d062c974aafd887da7868e4f17c52602aa3cee14a0bad6d5b2",
+        "docs/ending-a-session.md": "afc8e5657f320c306f7eda1c2054f2564f8a5df4725c785189b298b5d6f1024e",
         "docs/errors.md": "a0093cb3d0cf10f5e2872d825c71df87b76cd3a88e66caabcc2fdc3f0dcc92b7",
         "docs/getting-started.md": "83b7839882a33704546f358731ab45ee10c29b8008d5d181cf5d4a902801f6c3",
         "docs/index.md": "012f5a6e6ca63e9b045c7df3098eec61fb7945b9d457763fb19441694b0dc215",
@@ -385,11 +385,11 @@
         "packages/vue/src/composables/useSession.ts": "95b4499a3732b15d1e3fc3d56b2392c67b9164466127d7a78a7958eb0b5575fa",
         "packages/vue/src/index.ts": "55c2261757f73e2fbb540ad9f602ef419275f2e5d17b78ce1713630d736d33cc"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
+      "head": "df18fd365c3fa3c76e517c7ebd8b948f05b848e2",
       "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "reason": "Bug fixes of races inside the core and its tests. The exports, types and documented answers that the skills describe are the same.",
       "evidence": [
-        "Changed: packages/adapters/auth0/src/auth0.ts, packages/adapters/clerk/src/clerk.ts, packages/adapters/firebase/src/firebase.ts, packages/adapters/http/src/http.ts, packages/adapters/supabase/src/supabase.ts, packages/browser/src/crossTab.ts, packages/core/src/testing/testSessionAdapter.ts, packages/devtools/src/AnchorDevtools.ts, packages/devtools/src/react.tsx, packages/react/src/context/AnchorProvider.tsx, packages/react/src/hooks/useAnchor.ts, packages/server/src/getRequestSession.ts, packages/server/src/testing/testServerSessionAdapter.ts, packages/server/src/types/ServerSessionAdapter.ts, packages/solid/src/primitives/useSession.ts, packages/vue/src/composables/useSession.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: docs/ending-a-session.md at df18fd365c3fa3c76e517c7ebd8b948f05b848e2"
       ]
     },
     "source:docs/security.md": {
@@ -465,15 +465,15 @@
       ]
     },
     "source:CONTRIBUTING.md": {
-      "fingerprint": "fa62fe4cac8047f6b770f49c5d8fdd477c5dd0e5dfe97ff712b2ef9a847121a2",
+      "fingerprint": "e749c474517c967e45b5bfb0db7a096e73273df61fdc7df1f453284e5f6cafa7",
       "snapshot": {
-        "CONTRIBUTING.md": "b9b9ef2d515dcfa2aef3654de213762ea282af5724d57278dc9f478b8f005324"
+        "CONTRIBUTING.md": "6ba17741f6dcc4e519004f4e29163398f8463d436798d8868c2bd80d950a8c8e"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
+      "head": "df18fd365c3fa3c76e517c7ebd8b948f05b848e2",
       "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "reason": "Bug fixes of races inside the core and its tests. The exports, types and documented answers that the skills describe are the same.",
       "evidence": [
-        "Changed: CONTRIBUTING.md at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: CONTRIBUTING.md at df18fd365c3fa3c76e517c7ebd8b948f05b848e2"
       ]
     },
     "source:pnpm-workspace.yaml": {
@@ -897,15 +897,15 @@
       ]
     },
     "source:docs/verification.md": {
-      "fingerprint": "c01ccbc68c4090451c4d08361a2808af1af840887e51b3e691edefdcdf4bbdca",
+      "fingerprint": "5a571dc125a8b33853e14692832d856468f84eb8b0a215cc2b3b7f9b82c3e4ef",
       "snapshot": {
-        "docs/verification.md": "f7a65d692e0f9565178aca2bf101b2a050a37972e6fcea238461e909e4a39e50"
+        "docs/verification.md": "79a812e87a846b1a3a5d7d180fb8941edc5b9b63cc14dbb7ea43947724ea9ef0"
       },
-      "head": "9f1802a07e6fb6461353e57ba7dfedc1d5883018",
+      "head": "df18fd365c3fa3c76e517c7ebd8b948f05b848e2",
       "outcome": "no-change",
-      "reason": "Only versions of dependencies changed, and no skill names one of them.",
+      "reason": "Bug fixes of races inside the core and its tests. The exports, types and documented answers that the skills describe are the same.",
       "evidence": [
-        "Changed: docs/verification.md at 9f1802a07e6fb6461353e57ba7dfedc1d5883018"
+        "Changed: docs/verification.md at df18fd365c3fa3c76e517c7ebd8b948f05b848e2"
       ]
     },
     "source:examples/react/README.md": {
@@ -981,15 +981,15 @@
       ]
     },
     "source:.github/workflows/packages.test.yml": {
-      "fingerprint": "70a821abd57a0501b6b7ba971800ad0d7fc044bd5cb918c6d306b4c24174f2c4",
+      "fingerprint": "104ce9ed48293b2075820fa1d88c7ff2e1538141f2edee5d07d9d99d4f62dbf6",
       "snapshot": {
-        ".github/workflows/packages.test.yml": "29bc9ea7afdbc014a06ea48a7c4c569463c62d26f6356892a7229ff2720054d9"
+        ".github/workflows/packages.test.yml": "d00f8b2027a4a6001e136690aed8e6e24099a08d90bebfa03823c0330a94b790"
       },
-      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
+      "head": "df18fd365c3fa3c76e517c7ebd8b948f05b848e2",
       "outcome": "no-change",
-      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
+      "reason": "Bug fixes of races inside the core and its tests. The exports, types and documented answers that the skills describe are the same.",
       "evidence": [
-        "Changed: .github/workflows/packages.test.yml at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
+        "Changed: .github/workflows/packages.test.yml at df18fd365c3fa3c76e517c7ebd8b948f05b848e2"
       ]
     },
     "source:.github/workflows/packages.verify.yml": {
@@ -1569,15 +1569,15 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "381df95fef86e13de527a2f4b88bf75563c7532f2afbda1f74840d64ae5a41ff",
+      "fingerprint": "48c192f67124a72a078871d2093c6eb0ab675fe92ce88270e3fd2034619bd91c",
       "snapshot": {
-        "scripts/mutants.mjs": "87300e61938b4e6e917d747506e9e5df675b5b50ed693bcd036859007a1cc5fa"
+        "scripts/mutants.mjs": "66ceadc8bcd52f4007f5987f59ab59b0b28d933c9e57e804d19591b746b1c539"
       },
-      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
+      "head": "df18fd365c3fa3c76e517c7ebd8b948f05b848e2",
       "outcome": "no-change",
-      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
+      "reason": "Bug fixes of races inside the core and its tests. The exports, types and documented answers that the skills describe are the same.",
       "evidence": [
-        "Changed: scripts/mutants.mjs at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
+        "Changed: scripts/mutants.mjs at df18fd365c3fa3c76e517c7ebd8b948f05b848e2"
       ]
     },
     "source:scripts/mutate.config.mjs": {
@@ -1593,15 +1593,15 @@
       ]
     },
     "source:scripts/mutate.mjs": {
-      "fingerprint": "b481e92af0c7e1f3815a0d9a596cd1fbdbf463f2cc20964c43796b776fb75673",
+      "fingerprint": "7d47d179bb75e8f64d89c53a1a6f22b661349d01d10a8411cf7fd5aa9acbbbe8",
       "snapshot": {
-        "scripts/mutate.mjs": "e2612d514c64e76d99e8c068bcaa269796e422c00d11a6fef1d0a09b9949d814"
+        "scripts/mutate.mjs": "16be8b05232f0cebe683dc731b427a02cbb5d1048d1a915bcee8b34af031c65f"
       },
-      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
+      "head": "df18fd365c3fa3c76e517c7ebd8b948f05b848e2",
       "outcome": "no-change",
-      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
+      "reason": "Bug fixes of races inside the core and its tests. The exports, types and documented answers that the skills describe are the same.",
       "evidence": [
-        "Changed: scripts/mutate.mjs at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
+        "Changed: scripts/mutate.mjs at df18fd365c3fa3c76e517c7ebd8b948f05b848e2"
       ]
     },
     "source:scripts/packages.mjs": {
@@ -7629,27 +7629,27 @@
       ]
     },
     "source:packages/core/src/utils/end.test.ts": {
-      "fingerprint": "2313873baa7e5d8e2a4828615f03acd85142d9f6c202dad9414b28c14af2721b",
+      "fingerprint": "ef233b82834891b78f8a5d74f63300dcc3c51228cec654e3276eae3c55c3fdba",
       "snapshot": {
-        "packages/core/src/utils/end.test.ts": "95d65e1bb77595cd63c87e787d5471476fbcdc29298ac0a071ce04a555bb917a"
+        "packages/core/src/utils/end.test.ts": "dd606d380c87989d705fb032238938c903d3caedbfff301dde739a960337a4af"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
+      "head": "df18fd365c3fa3c76e517c7ebd8b948f05b848e2",
       "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "reason": "Bug fixes of races inside the core and its tests. The exports, types and documented answers that the skills describe are the same.",
       "evidence": [
-        "Changed: packages/core/src/utils/end.test.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/core/src/utils/end.test.ts at df18fd365c3fa3c76e517c7ebd8b948f05b848e2"
       ]
     },
     "source:packages/core/src/utils/hints.test.ts": {
-      "fingerprint": "47cf024de35179fae4382ecd1ce03226f0f5d7192887353a574a7deaa023273a",
+      "fingerprint": "2ea228872985cb51caede27edd2f154dea6df5fbba3b14c35b996426ab105902",
       "snapshot": {
-        "packages/core/src/utils/hints.test.ts": "f8fb5da75b9b8990028e48e8133d2431d2b40a7785d4923137355b0e29765d3a"
+        "packages/core/src/utils/hints.test.ts": "2b4ad742d756fe53d7a8f9056b6b00350bfe23e9fa7609b832de95946d962eb4"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
+      "head": "df18fd365c3fa3c76e517c7ebd8b948f05b848e2",
       "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "reason": "Bug fixes of races inside the core and its tests. The exports, types and documented answers that the skills describe are the same.",
       "evidence": [
-        "Changed: packages/core/src/utils/hints.test.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/core/src/utils/hints.test.ts at df18fd365c3fa3c76e517c7ebd8b948f05b848e2"
       ]
     },
     "source:packages/core/src/utils/identity.test.ts": {
@@ -7773,15 +7773,15 @@
       ]
     },
     "source:packages/core/src/utils/internal/runtime/SessionRuntime.ts": {
-      "fingerprint": "8eb06fad46745ac5a5962134f70032ec89eccfce788779751399ac9fffcf397e",
+      "fingerprint": "c74bc618309b23efe017bc6c91570e044c10317e4cb730fbeeda7199cba7296e",
       "snapshot": {
-        "packages/core/src/utils/internal/runtime/SessionRuntime.ts": "c0fd2afaa15faddddcef281e86e14468cf474ccaccc884311b9ad644f72da330"
+        "packages/core/src/utils/internal/runtime/SessionRuntime.ts": "e170119ac772e11a5def58e4923001eb2c1fc4a196bcc7f97ad37b464428dcd1"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
+      "head": "df18fd365c3fa3c76e517c7ebd8b948f05b848e2",
       "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "reason": "Bug fixes of races inside the core and its tests. The exports, types and documented answers that the skills describe are the same.",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/runtime/SessionRuntime.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/core/src/utils/internal/runtime/SessionRuntime.ts at df18fd365c3fa3c76e517c7ebd8b948f05b848e2"
       ]
     },
     "source:packages/core/src/utils/internal/runtime/createDisposedError.test.ts": {
@@ -7821,27 +7821,27 @@
       ]
     },
     "source:packages/core/src/utils/internal/sessions/SessionRecord.test.ts": {
-      "fingerprint": "79c5a9f01bbb4b46653206eeda211bed5f6c5d1c0dec4d04049378ea2b736d55",
+      "fingerprint": "6ffafaa7a14b5768d14dee2205b14a91cb1d9f5de4cdc9a2e00ef7272a3d3327",
       "snapshot": {
-        "packages/core/src/utils/internal/sessions/SessionRecord.test.ts": "e5275c7a4d72a747a8c772f9a083f71d4fe51539305868d14fc28cdd0e1f332e"
+        "packages/core/src/utils/internal/sessions/SessionRecord.test.ts": "3201d03efcc647acde12ab19d47e41689037646f56384262d3f75fea0c73923a"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
+      "head": "df18fd365c3fa3c76e517c7ebd8b948f05b848e2",
       "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "reason": "Bug fixes of races inside the core and its tests. The exports, types and documented answers that the skills describe are the same.",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/sessions/SessionRecord.test.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/core/src/utils/internal/sessions/SessionRecord.test.ts at df18fd365c3fa3c76e517c7ebd8b948f05b848e2"
       ]
     },
     "source:packages/core/src/utils/internal/sessions/SessionRecord.ts": {
-      "fingerprint": "6c6235b69180dbcf9c8491d3c3a63dfedf2948540d8d49c62328d852b743ac68",
+      "fingerprint": "b832e803e0408d1d2c798f1310033af4a436c22bc932875262feaabc09771466",
       "snapshot": {
-        "packages/core/src/utils/internal/sessions/SessionRecord.ts": "a766eeeb1a062e411154a0e4239f83cc62ad1b13efcab644da337229e02f5038"
+        "packages/core/src/utils/internal/sessions/SessionRecord.ts": "4bbbb64c864aff449980b82a44f10b15ac87bd9f2a8301693e6f71385766cae1"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
+      "head": "df18fd365c3fa3c76e517c7ebd8b948f05b848e2",
       "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "reason": "Bug fixes of races inside the core and its tests. The exports, types and documented answers that the skills describe are the same.",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/sessions/SessionRecord.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/core/src/utils/internal/sessions/SessionRecord.ts at df18fd365c3fa3c76e517c7ebd8b948f05b848e2"
       ]
     },
     "source:packages/core/src/utils/internal/sessions/TokenRequest.test.ts": {
@@ -7857,15 +7857,15 @@
       ]
     },
     "source:packages/core/src/utils/internal/sessions/createRecord.fixture.ts": {
-      "fingerprint": "31c2ea9416d74aecb838301801e27b8fb99e2729341d7b35f547979d31ec3341",
+      "fingerprint": "20d339b874f1f5b7d1f6dc5aa93bb55076ce903fc60f4ca9515eb22b1b329293",
       "snapshot": {
-        "packages/core/src/utils/internal/sessions/createRecord.fixture.ts": "f5bf8b35e4b7d117be44492bf81019db89eeb152a7b3fe8a247abd31244ce257"
+        "packages/core/src/utils/internal/sessions/createRecord.fixture.ts": "6082d00be2ad6b1c563b36367a2af8067a85888028e1999026b1fc31e8fce2b2"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
+      "head": "df18fd365c3fa3c76e517c7ebd8b948f05b848e2",
       "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "reason": "Bug fixes of races inside the core and its tests. The exports, types and documented answers that the skills describe are the same.",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/sessions/createRecord.fixture.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/core/src/utils/internal/sessions/createRecord.fixture.ts at df18fd365c3fa3c76e517c7ebd8b948f05b848e2"
       ]
     },
     "source:packages/core/src/utils/internal/sessions/getOperationError.test.ts": {
@@ -7881,27 +7881,27 @@
       ]
     },
     "source:packages/core/src/utils/lifecycle.test.ts": {
-      "fingerprint": "add3832b3b6c11e78218f37aa8d63d91c542d4c0c5973fca2eccc1838d859a27",
+      "fingerprint": "885979431b67ceb3705ae82742257907efe41b29ed5bcf71a9ce71d0c7526e6a",
       "snapshot": {
-        "packages/core/src/utils/lifecycle.test.ts": "f38c644eb7a460fc5f49a6a0e035aa5cacf6cdca5753b547803555197e49bee4"
+        "packages/core/src/utils/lifecycle.test.ts": "4b263b17555183fca3a690e8e022527fc9b6f74cc8756801a14cf92bfcf0dd25"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
+      "head": "df18fd365c3fa3c76e517c7ebd8b948f05b848e2",
       "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "reason": "Bug fixes of races inside the core and its tests. The exports, types and documented answers that the skills describe are the same.",
       "evidence": [
-        "Changed: packages/core/src/utils/lifecycle.test.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/core/src/utils/lifecycle.test.ts at df18fd365c3fa3c76e517c7ebd8b948f05b848e2"
       ]
     },
     "source:packages/core/src/utils/races.test.ts": {
-      "fingerprint": "d989d79cba083afeb14f5def6546255c4dce0ece605317555b2f6c3b78fdaf53",
+      "fingerprint": "c50ba638bb4e864aa22b730395906b34b29c4e6d0eed7301fcac83223d6ccb01",
       "snapshot": {
-        "packages/core/src/utils/races.test.ts": "63ca2dc88e79b4f741f14c6cf2316d141788b4b585e5e3b85d120568fc84fe75"
+        "packages/core/src/utils/races.test.ts": "5febfc3227bb409d8c1d4d539aff3fde8b5d27e06c7a3a690d999dff5b44c5ef"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
+      "head": "df18fd365c3fa3c76e517c7ebd8b948f05b848e2",
       "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "reason": "Bug fixes of races inside the core and its tests. The exports, types and documented answers that the skills describe are the same.",
       "evidence": [
-        "Changed: packages/core/src/utils/races.test.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/core/src/utils/races.test.ts at df18fd365c3fa3c76e517c7ebd8b948f05b848e2"
       ]
     },
     "source:packages/core/src/utils/reactNative.test.ts": {
@@ -7917,15 +7917,15 @@
       ]
     },
     "source:packages/core/src/utils/reentrancy.test.ts": {
-      "fingerprint": "c6e84720dc7674b63df3d0544bedbc80417d36384e012ccd8a9fb2f18383c375",
+      "fingerprint": "3a04aaadaf63229ba15eb7462fe6501624eca6090ff1882e3a361da1a94b17ca",
       "snapshot": {
-        "packages/core/src/utils/reentrancy.test.ts": "1a2369a7ce3c6a741d9174a543f5f102417af674c564e2525bc3669e674c6a96"
+        "packages/core/src/utils/reentrancy.test.ts": "d346b5168ed2909b267445ac1e2db434b8a7da0e4a2004dea206940aa660b421"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
+      "head": "df18fd365c3fa3c76e517c7ebd8b948f05b848e2",
       "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "reason": "Bug fixes of races inside the core and its tests. The exports, types and documented answers that the skills describe are the same.",
       "evidence": [
-        "Changed: packages/core/src/utils/reentrancy.test.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/core/src/utils/reentrancy.test.ts at df18fd365c3fa3c76e517c7ebd8b948f05b848e2"
       ]
     },
     "source:packages/core/src/utils/scenarios.test.ts": {
@@ -9213,15 +9213,15 @@
       ]
     },
     "source:scripts/lint-canon.mjs": {
-      "fingerprint": "99e9347af417c768157240e88469555e2c5dc7e155f4fec97fa22e401f0aa934",
+      "fingerprint": "0e3c1492384cb6aae99431868ab75f8029ac56465a279ff9b80b4900647cdded",
       "snapshot": {
-        "scripts/lint-canon.mjs": "74d2e677dbab410cb28448c4ff0849c4fccf3f60c4497d114b9f973cf10fb970"
+        "scripts/lint-canon.mjs": "702272da35307568c81d14fd1ab3e18de62160b81409196624c4d06ddfdf1714"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
+      "head": "df18fd365c3fa3c76e517c7ebd8b948f05b848e2",
       "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "reason": "Bug fixes of races inside the core and its tests. The exports, types and documented answers that the skills describe are the same.",
       "evidence": [
-        "Changed: scripts/lint-canon.mjs at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: scripts/lint-canon.mjs at df18fd365c3fa3c76e517c7ebd8b948f05b848e2"
       ]
     },
     "source:scripts/verify-docs.mjs": {
@@ -9234,6 +9234,222 @@
       "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
       "evidence": [
         "Changed: scripts/verify-docs.mjs at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+      ]
+    },
+    "source:.github/workflows/nightly.yml": {
+      "fingerprint": "df447b487872b251fc1f959d6813c62515b99c1e8734df305b3ec04406fed109",
+      "snapshot": {
+        ".github/workflows/nightly.yml": "8a6778ad240f8f1fbd84c8e0c29f134464616c6152af9e3b20451f03d27faf77"
+      },
+      "head": "df18fd365c3fa3c76e517c7ebd8b948f05b848e2",
+      "outcome": "no-change",
+      "reason": "Bug fixes of races inside the core and its tests. The exports, types and documented answers that the skills describe are the same.",
+      "evidence": [
+        "Changed: .github/workflows/nightly.yml at df18fd365c3fa3c76e517c7ebd8b948f05b848e2"
+      ]
+    },
+    "source:docs/race-conditions.md": {
+      "fingerprint": "a4531f6b385d57b10a3d145b519c705bd3ea41a55ecc58279a50c1db5392537b",
+      "snapshot": {
+        "docs/race-conditions.md": "fb2ee0a9f4b60cd9b4c7686fc8e53dad3281e7518ad42df654d71d6f3b990fef"
+      },
+      "head": "df18fd365c3fa3c76e517c7ebd8b948f05b848e2",
+      "outcome": "no-change",
+      "reason": "Bug fixes of races inside the core and its tests. The exports, types and documented answers that the skills describe are the same.",
+      "evidence": [
+        "Changed: docs/race-conditions.md at df18fd365c3fa3c76e517c7ebd8b948f05b848e2"
+      ]
+    },
+    "source:packages/browser/src/laws/tabs.tear.ts": {
+      "fingerprint": "e44503a9008bdd8bd6f42b4271f02f4722dee96238bfd60f3accd544460fa187",
+      "snapshot": {
+        "packages/browser/src/laws/tabs.tear.ts": "cd2ebc1e2f40eb8c8216848c433e0194401132e7c77dd3aa564d5fdf6f654fbb"
+      },
+      "head": "df18fd365c3fa3c76e517c7ebd8b948f05b848e2",
+      "outcome": "no-change",
+      "reason": "Bug fixes of races inside the core and its tests. The exports, types and documented answers that the skills describe are the same.",
+      "evidence": [
+        "Changed: packages/browser/src/laws/tabs.tear.ts at df18fd365c3fa3c76e517c7ebd8b948f05b848e2"
+      ]
+    },
+    "source:packages/core/src/laws/listOrders.fixture.ts": {
+      "fingerprint": "a1809eb3214b98640ca635dd66629f6b674a220d465c70d35512ae9540cd0d04",
+      "snapshot": {
+        "packages/core/src/laws/listOrders.fixture.ts": "b04df1928d077c7a3c0029c5ba06f33d1872966995c1151d398b51b997bb503c"
+      },
+      "head": "df18fd365c3fa3c76e517c7ebd8b948f05b848e2",
+      "outcome": "no-change",
+      "reason": "Bug fixes of races inside the core and its tests. The exports, types and documented answers that the skills describe are the same.",
+      "evidence": [
+        "Changed: packages/core/src/laws/listOrders.fixture.ts at df18fd365c3fa3c76e517c7ebd8b948f05b848e2"
+      ]
+    },
+    "source:packages/core/src/laws/orders.ending.test.ts": {
+      "fingerprint": "13e07eeec6fbb728eda6f769506c61d322f76f71d7c38c1b54974804803b8600",
+      "snapshot": {
+        "packages/core/src/laws/orders.ending.test.ts": "e26a17a8888a84d704ab88e436a5368cb612b4c846c03db674d2d541f9463bef"
+      },
+      "head": "df18fd365c3fa3c76e517c7ebd8b948f05b848e2",
+      "outcome": "no-change",
+      "reason": "Bug fixes of races inside the core and its tests. The exports, types and documented answers that the skills describe are the same.",
+      "evidence": [
+        "Changed: packages/core/src/laws/orders.ending.test.ts at df18fd365c3fa3c76e517c7ebd8b948f05b848e2"
+      ]
+    },
+    "source:packages/core/src/laws/orders.restoring.test.ts": {
+      "fingerprint": "1cbaaca5f06d4b6317ddb02b5196b6a59d39b87824d3b2eb91134da8ad1be167",
+      "snapshot": {
+        "packages/core/src/laws/orders.restoring.test.ts": "919092aee93e68d99706a48ffa728d27dd70c9ba219fabcc2b7be652c6d244b9"
+      },
+      "head": "df18fd365c3fa3c76e517c7ebd8b948f05b848e2",
+      "outcome": "no-change",
+      "reason": "Bug fixes of races inside the core and its tests. The exports, types and documented answers that the skills describe are the same.",
+      "evidence": [
+        "Changed: packages/core/src/laws/orders.restoring.test.ts at df18fd365c3fa3c76e517c7ebd8b948f05b848e2"
+      ]
+    },
+    "source:packages/core/src/laws/orders.signed-in.test.ts": {
+      "fingerprint": "bca241bd058bde86c6b5ba9a686907e1d557eaf58ac06ae103c6e53e1f952475",
+      "snapshot": {
+        "packages/core/src/laws/orders.signed-in.test.ts": "4e8faf3f3b8055d2ecaa808bd8b16c884ab1d14ee3b9311f96b24983ad6c28e1"
+      },
+      "head": "df18fd365c3fa3c76e517c7ebd8b948f05b848e2",
+      "outcome": "no-change",
+      "reason": "Bug fixes of races inside the core and its tests. The exports, types and documented answers that the skills describe are the same.",
+      "evidence": [
+        "Changed: packages/core/src/laws/orders.signed-in.test.ts at df18fd365c3fa3c76e517c7ebd8b948f05b848e2"
+      ]
+    },
+    "source:packages/core/src/laws/orders.unreachable.test.ts": {
+      "fingerprint": "1960427b842fdeb90d895ced080c5df3e3fa7b14798c92b0156babfc46528a1f",
+      "snapshot": {
+        "packages/core/src/laws/orders.unreachable.test.ts": "652917c5f90b07b88f260610bbfe29df914907b5db10fe9f6c0fd0cfee04c5d4"
+      },
+      "head": "df18fd365c3fa3c76e517c7ebd8b948f05b848e2",
+      "outcome": "no-change",
+      "reason": "Bug fixes of races inside the core and its tests. The exports, types and documented answers that the skills describe are the same.",
+      "evidence": [
+        "Changed: packages/core/src/laws/orders.unreachable.test.ts at df18fd365c3fa3c76e517c7ebd8b948f05b848e2"
+      ]
+    },
+    "source:packages/core/src/laws/playStory.ts": {
+      "fingerprint": "46f833cbc09bbe3ee323430c7f49c3ed23cf767f45718710272a7780382b1f83",
+      "snapshot": {
+        "packages/core/src/laws/playStory.ts": "7d6f144b688dd91bed773fda18d06e92159ff15879fce6061e45f819e8fd9945"
+      },
+      "head": "df18fd365c3fa3c76e517c7ebd8b948f05b848e2",
+      "outcome": "no-change",
+      "reason": "Bug fixes of races inside the core and its tests. The exports, types and documented answers that the skills describe are the same.",
+      "evidence": [
+        "Changed: packages/core/src/laws/playStory.ts at df18fd365c3fa3c76e517c7ebd8b948f05b848e2"
+      ]
+    },
+    "source:packages/core/src/laws/reentry.fixture.ts": {
+      "fingerprint": "53d1edfacd1fb5313426184f7f0deed800ea28dada18724601993a71130fc89c",
+      "snapshot": {
+        "packages/core/src/laws/reentry.fixture.ts": "8557d36447c2d469c8e1885f7ec01cc59c52971b3f13114229618d016281a8c7"
+      },
+      "head": "df18fd365c3fa3c76e517c7ebd8b948f05b848e2",
+      "outcome": "no-change",
+      "reason": "Bug fixes of races inside the core and its tests. The exports, types and documented answers that the skills describe are the same.",
+      "evidence": [
+        "Changed: packages/core/src/laws/reentry.fixture.ts at df18fd365c3fa3c76e517c7ebd8b948f05b848e2"
+      ]
+    },
+    "source:packages/core/src/laws/reentry.test.ts": {
+      "fingerprint": "d4d36064bc2e8aa213c63a61ada454de7c6439bb4692b62b6a999b1cc639b70b",
+      "snapshot": {
+        "packages/core/src/laws/reentry.test.ts": "84069249d538ec206693e2d6ca03120a106b22dd4d1a3fdfd4a9b1d23bc79e0f"
+      },
+      "head": "df18fd365c3fa3c76e517c7ebd8b948f05b848e2",
+      "outcome": "no-change",
+      "reason": "Bug fixes of races inside the core and its tests. The exports, types and documented answers that the skills describe are the same.",
+      "evidence": [
+        "Changed: packages/core/src/laws/reentry.test.ts at df18fd365c3fa3c76e517c7ebd8b948f05b848e2"
+      ]
+    },
+    "source:packages/core/src/laws/session.oracle.property.test.ts": {
+      "fingerprint": "9466e95cdebc1643c2fb30751b1a6b76967d67046813cdbc8eb2b61be0ed12f2",
+      "snapshot": {
+        "packages/core/src/laws/session.oracle.property.test.ts": "fcedb108735e06807227ed51f12a1a8a5fdc1d3da358317872ee8cf0ea519e9c"
+      },
+      "head": "df18fd365c3fa3c76e517c7ebd8b948f05b848e2",
+      "outcome": "no-change",
+      "reason": "Bug fixes of races inside the core and its tests. The exports, types and documented answers that the skills describe are the same.",
+      "evidence": [
+        "Changed: packages/core/src/laws/session.oracle.property.test.ts at df18fd365c3fa3c76e517c7ebd8b948f05b848e2"
+      ]
+    },
+    "source:packages/core/src/laws/testOrders.fixture.ts": {
+      "fingerprint": "05423e6e384c2c60b5b4b014d791d0da02da325e85b669922827f12052e118ae",
+      "snapshot": {
+        "packages/core/src/laws/testOrders.fixture.ts": "eab9febfb5284c01e1fdb852aef12588d069a31b3fca88bd049f84e30856d686"
+      },
+      "head": "df18fd365c3fa3c76e517c7ebd8b948f05b848e2",
+      "outcome": "no-change",
+      "reason": "Bug fixes of races inside the core and its tests. The exports, types and documented answers that the skills describe are the same.",
+      "evidence": [
+        "Changed: packages/core/src/laws/testOrders.fixture.ts at df18fd365c3fa3c76e517c7ebd8b948f05b848e2"
+      ]
+    },
+    "source:packages/core/src/laws/truth/foldStory.ts": {
+      "fingerprint": "131ee8cf002a6f019ee3cd25529668513611f4605fbe4bfb10d33b72518a7b39",
+      "snapshot": {
+        "packages/core/src/laws/truth/foldStory.ts": "a3aaa11fb479d0ce7648340b8f885a5be752e90cf0188f8842f4f495ccc240f2"
+      },
+      "head": "df18fd365c3fa3c76e517c7ebd8b948f05b848e2",
+      "outcome": "no-change",
+      "reason": "Bug fixes of races inside the core and its tests. The exports, types and documented answers that the skills describe are the same.",
+      "evidence": [
+        "Changed: packages/core/src/laws/truth/foldStory.ts at df18fd365c3fa3c76e517c7ebd8b948f05b848e2"
+      ]
+    },
+    "source:packages/core/src/laws/types/Moment.ts": {
+      "fingerprint": "ad33139f5877da062b77e221321464271bd93a95248b911b604a4c48482cac47",
+      "snapshot": {
+        "packages/core/src/laws/types/Moment.ts": "59a8f443ca03eb231c42a36a1114aaf5b4c445b29a62e54b640ba80634365cb7"
+      },
+      "head": "df18fd365c3fa3c76e517c7ebd8b948f05b848e2",
+      "outcome": "no-change",
+      "reason": "Bug fixes of races inside the core and its tests. The exports, types and documented answers that the skills describe are the same.",
+      "evidence": [
+        "Changed: packages/core/src/laws/types/Moment.ts at df18fd365c3fa3c76e517c7ebd8b948f05b848e2"
+      ]
+    },
+    "source:packages/core/src/laws/types/Step.ts": {
+      "fingerprint": "28ce75909350301b38b072a3abc32946b41f848a272e6796f19957056bb81ae0",
+      "snapshot": {
+        "packages/core/src/laws/types/Step.ts": "00507d6d1761c132c8512331646b4693b8a06fea9cf53761dd051baf5c56ecbb"
+      },
+      "head": "df18fd365c3fa3c76e517c7ebd8b948f05b848e2",
+      "outcome": "no-change",
+      "reason": "Bug fixes of races inside the core and its tests. The exports, types and documented answers that the skills describe are the same.",
+      "evidence": [
+        "Changed: packages/core/src/laws/types/Step.ts at df18fd365c3fa3c76e517c7ebd8b948f05b848e2"
+      ]
+    },
+    "source:scripts/attack.mjs": {
+      "fingerprint": "50653a01d29153ac1954c9f7acda365f79aeb9ac42995cf55d960d2fe2aa7cac",
+      "snapshot": {
+        "scripts/attack.mjs": "bdf1de5647dcd1e6346113e8d0d0e28c1a3bf81a60ad8229126c01da84ae9c85"
+      },
+      "head": "df18fd365c3fa3c76e517c7ebd8b948f05b848e2",
+      "outcome": "no-change",
+      "reason": "Bug fixes of races inside the core and its tests. The exports, types and documented answers that the skills describe are the same.",
+      "evidence": [
+        "Changed: scripts/attack.mjs at df18fd365c3fa3c76e517c7ebd8b948f05b848e2"
+      ]
+    },
+    "source:scripts/tear.mjs": {
+      "fingerprint": "3eef02efee4c0036ab6cd5caa2574e934ad0e89fabb1e2723dcb1c3fec500dcd",
+      "snapshot": {
+        "scripts/tear.mjs": "cdf950c995c25617770128016c0793a51127ea9a01ad8ece3443449cea7e3020"
+      },
+      "head": "df18fd365c3fa3c76e517c7ebd8b948f05b848e2",
+      "outcome": "no-change",
+      "reason": "Bug fixes of races inside the core and its tests. The exports, types and documented answers that the skills describe are the same.",
+      "evidence": [
+        "Changed: scripts/tear.mjs at df18fd365c3fa3c76e517c7ebd8b948f05b848e2"
       ]
     }
   }
