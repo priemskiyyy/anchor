@@ -8,7 +8,7 @@ import {
   tick,
 } from "src/utils/answers.fixture";
 import type { User } from "src/utils/answers.fixture";
-import { expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
 
 type Held = { read?: boolean; getToken?: boolean; end?: boolean };
 
@@ -324,4 +324,29 @@ test("a sync() from the first diagnostics event shares the first read, and dispo
     Promise.race([synced[0], tick().then(() => "still waiting")]),
   ).rejects.toMatchObject({ code: "DISPOSED" });
   expect(mock.reads[0]?.context.signal.aborted).toBe(true);
+});
+
+test("a diagnostics listener that disposes the Anchor when the first read fails leaves the state as it was", async () => {
+  const mock = createMockAdapter<User>({ answer: signedOut, hold: true });
+  const anchor = new Anchor({ adapter: mock.adapter });
+  const heard = vi.fn();
+
+  anchor.session.subscribe(heard);
+  anchor.diagnostics.events.subscribe(({ type }) => {
+    if (type !== "read failed") {
+      return;
+    }
+
+    anchor.dispose();
+  });
+
+  const started = anchor.start();
+
+  mock.reads[0]?.fail(new Error("offline"));
+
+  await expect(started).rejects.toMatchObject({ code: "DISPOSED" });
+  await tick();
+
+  expect(anchor.session.get()).toEqual({ status: "initializing" });
+  expect(heard).not.toHaveBeenCalled();
 });

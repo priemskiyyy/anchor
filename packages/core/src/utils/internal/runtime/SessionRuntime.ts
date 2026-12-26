@@ -534,7 +534,8 @@ export class SessionRuntime<TUser, TNative, TProfile extends string> {
       context: { code: error.code },
     });
 
-    if (this.#store.get().status === "initializing") {
+    // The abort or the diagnostic above may have disposed the Anchor, whose state then stays as it was.
+    if (!this.#isDisposed() && this.#store.get().status === "initializing") {
       this.#committed = read.revision;
       this.#publishState(Object.freeze({ status: "unavailable", error }), {
         type: DIAGNOSTIC_TYPES.SESSION_UNAVAILABLE,
