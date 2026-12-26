@@ -696,11 +696,23 @@ export class SessionRuntime<TUser, TNative, TProfile extends string> {
     if (result !== null && result.local === "completed") {
       this.#revision += 1;
       this.#commitAnswer(SIGNED_OUT_SESSION_STATE, this.#revision);
+      this.#repeatRunningRead();
 
       return;
     }
 
     this.#scheduleRead([]);
+  }
+
+  // The ending says that its own session is gone, and not that nobody came meanwhile, which only the superseded read could have seen.
+  #repeatRunningRead() {
+    const read = this.#activeRead;
+
+    if (read === null) {
+      return;
+    }
+
+    this.#scheduleRead(read.waiters.splice(0));
   }
 
   #isLatestCommit(revision: number) {

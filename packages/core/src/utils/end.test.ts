@@ -1,5 +1,6 @@
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import type { AnchorSession } from "src/types/AnchorSession";
+import type { EndResult } from "src/types/EndResult";
 import { Anchor } from "src/utils/Anchor";
 import { signedIn, tick } from "src/utils/answers.fixture";
 import type { User } from "src/utils/answers.fixture";
@@ -133,4 +134,59 @@ test("an adapter without end refuses to end with UNSUPPORTED and leaves the sess
     code: "UNSUPPORTED",
   });
   expect(anchor.session.get()).toBe(state);
+});
+
+const COMPLETED = {
+  local: "completed",
+  remote: "completed",
+  navigation: null,
+} satisfies EndResult;
+
+test("somebody who signs in while a session ends is found, although the read that saw them began before the end", async () => {
+  const { mock, anchor } = await start({ read: true, end: true });
+  const ending = getSignedInSession(anchor).end();
+
+  mock.change(signedIn("grace"));
+  mock.invalidate();
+  mock.ends[0]?.settle(COMPLETED);
+  await ending;
+
+  expect(anchor.session.get()).toEqual({ status: "signed-out" });
+
+  mock.reads[1]?.settle();
+  await tick();
+  mock.reads[2]?.settle();
+  await tick();
+
+  expect(getSignedInSession(anchor).principal.subject).toBe("grace");
+  expect(mock.reads).toHaveLength(3);
+});
+
+test("a sync() after a sign-in, made while the session before it ends, resolves with who signed in", async () => {
+  const { mock, anchor } = await start({ read: true, end: true });
+  const ending = getSignedInSession(anchor).end();
+
+  mock.change(signedIn("grace"));
+
+  const synced = anchor
+    .sync()
+    .then(() => getSignedInSession(anchor).principal.subject);
+
+  mock.ends[0]?.settle(COMPLETED);
+  await ending;
+  mock.reads[1]?.settle();
+  await tick();
+  mock.reads[2]?.settle();
+
+  await expect(synced).resolves.toBe("grace");
+});
+
+test("an end that nobody asked anything beside reads nothing", async () => {
+  const { mock, anchor } = await start();
+
+  await getSignedInSession(anchor).end();
+  await tick();
+
+  expect(anchor.session.get()).toEqual({ status: "signed-out" });
+  expect(mock.reads).toHaveLength(1);
 });
