@@ -160,10 +160,10 @@
       ]
     },
     "skill:packages/core/skills/write-adapter/SKILL.md": {
-      "fingerprint": "9975840bf39914d84a891927386f5757a2298ed6ca95dbf3c4d9570164ebeb13",
+      "fingerprint": "56e1eeb214c020cc4d52c5ac06dfbbdc8a482ed99a926fbf74ea58c14f1cd198",
       "snapshot": {
-        "docs/writing-an-adapter.md": "5a215d24d0eb05c780991cd4486918e4ae96a8c41f89ef2fd8537ed193b04d17",
-        "packages/core/skills/write-adapter/SKILL.md": "e1f5afbb164357a631e7f0c786aed3a63381a2e4dd7a206f577f082bd4f0f77e",
+        "docs/writing-an-adapter.md": "9dd3758338961b20004dcb9835498917cf6ee8ae4824d75df0acb1bf022bf3fa",
+        "packages/core/skills/write-adapter/SKILL.md": "251d620779c3bf3871aa47a610834c62db9b350d112701aa13111a98c19e9bee",
         "packages/core/skills/write-adapter/references/adapter-errors.md": "49b013020493d6ed243c36536f7492f2bdc74c0b3fcdd87cd5d3f3ffc10e6697",
         "packages/core/skills/write-adapter/references/conformance-suite.md": "fa3ed84a0cdcd24b7f6bbf271f452c6a6c0da6a9db9b46aa9fc12cee17341cc5",
         "packages/core/src/testing/testSessionAdapter.ts": "7ef3497e7968331991c2da13c9c6257b1040d616fc34d764cea424f02ecfe4b3",
@@ -171,11 +171,11 @@
         "packages/core/src/types/SessionAdapter.ts": "662492277b68e2fd1eea361dd8040ed8667e29c320fb2139521751849e1ec0e1",
         "packages/core/src/types/SessionAnswer.ts": "36d542a4fef6d169e26918d54cf61fa06c0e1d80c1651eede050ee6985c1340d"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "7b75d7e59e41ed0137cc527a1933454a7edb5b2e",
+      "outcome": "updated",
+      "reason": "write-adapter warns of a call that resolves although it failed, of what a token refresh leaves behind and of a login that crosses it. The fixes of the Vue and Solid bindings and of the devtools change no sentence of a skill.",
       "evidence": [
-        "Changed: packages/core/src/testing/testSessionAdapter.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: docs/writing-an-adapter.md, packages/core/skills/write-adapter/SKILL.md at 7b75d7e59e41ed0137cc527a1933454a7edb5b2e"
       ]
     },
     "skill:packages/devtools/skills/session-devtools/SKILL.md": {
@@ -234,20 +234,20 @@
       ]
     },
     "skill:packages/solid/skills/solid-session/SKILL.md": {
-      "fingerprint": "d48783930cd0676011c285e8ee860bf799e09d54d5ba89d65c114e63eab67067",
+      "fingerprint": "9686824a54620280f0f5ba1508d5081183792e192dc41d3a8fe2bfb0a1f93ea6",
       "snapshot": {
         "docs/solid.md": "704f1a4827807b0192ed233f21bd48fe716cf1ce87b7e4297790d6d10648b568",
         "packages/solid/skills/solid-session/SKILL.md": "238dcab99fcdf121dee377a974adcc70f6a1ff14b504d9cc0323494fcae008b9",
         "packages/solid/src/index.ts": "191cc3f09804114ae8d607363d43a97d711b00929d52de2820668cfb45c85eab",
-        "packages/solid/src/primitives/internal/useObservableValue.ts": "3cdd5ef423ae0bcfff1c202aed96dfef0b9ea287a2593bf93ed5bc146a41d913",
+        "packages/solid/src/primitives/internal/useObservableValue.ts": "3085e759f82e300c3dac508ceb1dd0c7c56fed8fead6d7f0dedf7f50a15a5066",
         "packages/solid/src/primitives/useAnchor.ts": "271e390f56ae11116e70928d9be954db917bdc0afb011e0176eeb7067e72aa8c",
         "packages/solid/src/primitives/useSession.ts": "74948b33b92f851a01869846b1d2abdce680d209e97c283663c6696bd475c522"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "7b75d7e59e41ed0137cc527a1933454a7edb5b2e",
+      "outcome": "updated",
+      "reason": "write-adapter warns of a call that resolves although it failed, of what a token refresh leaves behind and of a login that crosses it. The fixes of the Vue and Solid bindings and of the devtools change no sentence of a skill.",
       "evidence": [
-        "Changed: packages/solid/src/primitives/useSession.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/solid/src/primitives/internal/useObservableValue.ts at 7b75d7e59e41ed0137cc527a1933454a7edb5b2e"
       ]
     },
     "skill:packages/svelte/skills/svelte-session/SKILL.md": {
@@ -268,24 +268,24 @@
       ]
     },
     "skill:packages/vue/skills/vue-session/SKILL.md": {
-      "fingerprint": "fa34c24589404c51d0ed28f280e6c85552f57d3e2b5e382b76c335d092cc8dd8",
+      "fingerprint": "9fdccd4c829b690e32e3b17c9e7eadd8af44497247a9dea8e148785d96242b1f",
       "snapshot": {
         "docs/vue.md": "1c8ccc3113665cc23d925daec0adb297ecb8d8cb7328c6e6d409f5b06041b812",
         "packages/vue/skills/vue-session/SKILL.md": "497403541ef08b4c3d02ab5d4c266922330ab2df981de724c4a57e6b9b1089d1",
-        "packages/vue/src/composables/internal/useObservableValue.ts": "6a5bbb8068322f9b741109f6e5998894335319c501d610a3da08efb4e74dd118",
+        "packages/vue/src/composables/internal/useObservableValue.ts": "045fd2efcd248077dca5da1683accedf27f19e60d07a5ddb358b6cd28214d419",
         "packages/vue/src/composables/useAnchor.ts": "13df9e4ba158824dfed70402b2129e6f979aadfe820d2c17587589124ff259e2",
         "packages/vue/src/composables/useSession.ts": "95b4499a3732b15d1e3fc3d56b2392c67b9164466127d7a78a7958eb0b5575fa",
         "packages/vue/src/index.ts": "55c2261757f73e2fbb540ad9f602ef419275f2e5d17b78ce1713630d736d33cc"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "7b75d7e59e41ed0137cc527a1933454a7edb5b2e",
+      "outcome": "updated",
+      "reason": "write-adapter warns of a call that resolves although it failed, of what a token refresh leaves behind and of a login that crosses it. The fixes of the Vue and Solid bindings and of the devtools change no sentence of a skill.",
       "evidence": [
-        "Changed: packages/vue/src/composables/useSession.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/vue/src/composables/internal/useObservableValue.ts at 7b75d7e59e41ed0137cc527a1933454a7edb5b2e"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "60a636c38fbc2cfe7f721ffcc68d63bd7481d31e338fdd42e1f75ee3bc560d3c",
+      "fingerprint": "ed7ae37d8d604fcc19226da7fa5ac43cc72e270c5aac6ce76f0ddfdfe240ccf1",
       "snapshot": {
         "_artifacts/domain_map.yaml": "a4a16ec7d620b55a2ebcbe8141a5149954cf600aef6a1020ed887a8ab53a12fb",
         "_artifacts/skill_spec.md": "f3ce9618ab9028abf556d1f82dee70c77be8eea195ef9fb7112800f0e6d46257",
@@ -313,7 +313,7 @@
         "docs/testing.md": "3fe5ea59cd0712dec2cef6a642cdd1682e602252e7412e911a4c7be25267964b",
         "docs/token-profiles.md": "e8b83e4fe8b175ab0ca64d28ea529d1420471548227023114501dcfc808d7c13",
         "docs/vue.md": "1c8ccc3113665cc23d925daec0adb297ecb8d8cb7328c6e6d409f5b06041b812",
-        "docs/writing-an-adapter.md": "5a215d24d0eb05c780991cd4486918e4ae96a8c41f89ef2fd8537ed193b04d17",
+        "docs/writing-an-adapter.md": "9dd3758338961b20004dcb9835498917cf6ee8ae4824d75df0acb1bf022bf3fa",
         "packages/adapters/auth0/skills/auth0-adapter/SKILL.md": "ffaabdb3280c69d7e7ee2cbbf0fa08f836325b6da36e4d93abe01231117e234f",
         "packages/adapters/auth0/src/auth0.ts": "58371267075af6bd3840fc81502d0894be53e8d7431667f317b97d9333b8d086",
         "packages/adapters/clerk/skills/clerk-adapter/SKILL.md": "ef44c5cb300a606bf14161a9846f607ae0925f8ddd590c9167cd1f08589d853e",
@@ -333,7 +333,7 @@
         "packages/core/skills/migrate-to-anchor/SKILL.md": "aa3074c57cb98cefe341c417b3b3f1fdcf254cc119b8ee280f151c352843474e",
         "packages/core/skills/session-tokens/SKILL.md": "f534bf40338dee20efb86e8e72362c2173ae583a440eedeb120d8563a63d3927",
         "packages/core/skills/test-sessions/SKILL.md": "cb4f5f1d90b015539c93f041fa3879a2f94dc3ad0b0675806d759af6f746e93e",
-        "packages/core/skills/write-adapter/SKILL.md": "e1f5afbb164357a631e7f0c786aed3a63381a2e4dd7a206f577f082bd4f0f77e",
+        "packages/core/skills/write-adapter/SKILL.md": "251d620779c3bf3871aa47a610834c62db9b350d112701aa13111a98c19e9bee",
         "packages/core/skills/write-adapter/references/adapter-errors.md": "49b013020493d6ed243c36536f7492f2bdc74c0b3fcdd87cd5d3f3ffc10e6697",
         "packages/core/skills/write-adapter/references/conformance-suite.md": "fa3ed84a0cdcd24b7f6bbf271f452c6a6c0da6a9db9b46aa9fc12cee17341cc5",
         "packages/core/src/mock/createMockAdapter.ts": "c026231caa31835f12f21c8088389e41fcffde262dd11b957810f6708ed72f89",
@@ -371,7 +371,7 @@
         "packages/server/src/types/ServerSessionAdapter.ts": "af5dd8d740cb6ae93b21563d2c00271a10e327e09765ff9e05d6ed5af54a645d",
         "packages/solid/skills/solid-session/SKILL.md": "238dcab99fcdf121dee377a974adcc70f6a1ff14b504d9cc0323494fcae008b9",
         "packages/solid/src/index.ts": "191cc3f09804114ae8d607363d43a97d711b00929d52de2820668cfb45c85eab",
-        "packages/solid/src/primitives/internal/useObservableValue.ts": "3cdd5ef423ae0bcfff1c202aed96dfef0b9ea287a2593bf93ed5bc146a41d913",
+        "packages/solid/src/primitives/internal/useObservableValue.ts": "3085e759f82e300c3dac508ceb1dd0c7c56fed8fead6d7f0dedf7f50a15a5066",
         "packages/solid/src/primitives/useAnchor.ts": "271e390f56ae11116e70928d9be954db917bdc0afb011e0176eeb7067e72aa8c",
         "packages/solid/src/primitives/useSession.ts": "74948b33b92f851a01869846b1d2abdce680d209e97c283663c6696bd475c522",
         "packages/svelte/skills/svelte-session/SKILL.md": "6b0a73f473f1cdd3c32adaa66a06a524f31f52262011e0734bd89703a1da45e5",
@@ -380,16 +380,16 @@
         "packages/svelte/src/utilities/useAnchor.ts": "101f14d64e802cce67311f3bd909b1a0107982e972471a38611b6448f793cde9",
         "packages/svelte/src/utilities/useSession.ts": "4825bc82b6a1c7aca45dce4b1c7f6069b6c22a5dda7adc38d4627d96dd00ebb8",
         "packages/vue/skills/vue-session/SKILL.md": "497403541ef08b4c3d02ab5d4c266922330ab2df981de724c4a57e6b9b1089d1",
-        "packages/vue/src/composables/internal/useObservableValue.ts": "6a5bbb8068322f9b741109f6e5998894335319c501d610a3da08efb4e74dd118",
+        "packages/vue/src/composables/internal/useObservableValue.ts": "045fd2efcd248077dca5da1683accedf27f19e60d07a5ddb358b6cd28214d419",
         "packages/vue/src/composables/useAnchor.ts": "13df9e4ba158824dfed70402b2129e6f979aadfe820d2c17587589124ff259e2",
         "packages/vue/src/composables/useSession.ts": "95b4499a3732b15d1e3fc3d56b2392c67b9164466127d7a78a7958eb0b5575fa",
         "packages/vue/src/index.ts": "55c2261757f73e2fbb540ad9f602ef419275f2e5d17b78ce1713630d736d33cc"
       },
-      "head": "cfb998e6c21d0fd7a3045a14396aa0b4745f734a",
-      "outcome": "no-change",
-      "reason": "Logins that cross a late token response, and Azure AD B2C. The skills say neither.",
+      "head": "7b75d7e59e41ed0137cc527a1933454a7edb5b2e",
+      "outcome": "updated",
+      "reason": "write-adapter warns of a call that resolves although it failed, of what a token refresh leaves behind and of a login that crosses it. The fixes of the Vue and Solid bindings and of the devtools change no sentence of a skill.",
       "evidence": [
-        "Changed: docs/adapters/auth0.md, packages/adapters/auth0/src/auth0.ts at cfb998e6c21d0fd7a3045a14396aa0b4745f734a"
+        "Changed: docs/writing-an-adapter.md, packages/core/skills/write-adapter/SKILL.md, packages/solid/src/primitives/internal/useObservableValue.ts, packages/vue/src/composables/internal/useObservableValue.ts at 7b75d7e59e41ed0137cc527a1933454a7edb5b2e"
       ]
     },
     "source:docs/security.md": {
@@ -465,15 +465,15 @@
       ]
     },
     "source:CONTRIBUTING.md": {
-      "fingerprint": "f79cee770ac5e91a06a874c5b9fd094567f0ed2b97909c61746a2d7544a60425",
+      "fingerprint": "6b0334b536513a36fe87ca8acb9f7cc2d8ff1e084eb7a29b55fb0e804ab2ddec",
       "snapshot": {
-        "CONTRIBUTING.md": "9f142688d3bea6281c27c7526bf0de063fefcfffdcbe103bf80e43b77276545f"
+        "CONTRIBUTING.md": "1bf7ca57e2bf405d3a2a67c25bca2c6c225ebdf9fb6f33330cccac5e07ed824f"
       },
-      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "head": "7b75d7e59e41ed0137cc527a1933454a7edb5b2e",
       "outcome": "updated",
-      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "reason": "write-adapter warns of a call that resolves although it failed, of what a token refresh leaves behind and of a login that crosses it. The fixes of the Vue and Solid bindings and of the devtools change no sentence of a skill.",
       "evidence": [
-        "Changed: CONTRIBUTING.md at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+        "Changed: CONTRIBUTING.md at 7b75d7e59e41ed0137cc527a1933454a7edb5b2e"
       ]
     },
     "source:pnpm-workspace.yaml": {
@@ -897,15 +897,15 @@
       ]
     },
     "source:docs/verification.md": {
-      "fingerprint": "5a571dc125a8b33853e14692832d856468f84eb8b0a215cc2b3b7f9b82c3e4ef",
+      "fingerprint": "87dbe1966628f765ea51db1bd233eaf7a639497453183ef6834bc0447b729afd",
       "snapshot": {
-        "docs/verification.md": "79a812e87a846b1a3a5d7d180fb8941edc5b9b63cc14dbb7ea43947724ea9ef0"
+        "docs/verification.md": "a54ee68c639427a264765747185ceae9b2d19d4751a1e1fe056d1209f42143dc"
       },
-      "head": "df18fd365c3fa3c76e517c7ebd8b948f05b848e2",
-      "outcome": "no-change",
-      "reason": "Bug fixes of races inside the core and its tests. The exports, types and documented answers that the skills describe are the same.",
+      "head": "7b75d7e59e41ed0137cc527a1933454a7edb5b2e",
+      "outcome": "updated",
+      "reason": "write-adapter warns of a call that resolves although it failed, of what a token refresh leaves behind and of a login that crosses it. The fixes of the Vue and Solid bindings and of the devtools change no sentence of a skill.",
       "evidence": [
-        "Changed: docs/verification.md at df18fd365c3fa3c76e517c7ebd8b948f05b848e2"
+        "Changed: docs/verification.md at 7b75d7e59e41ed0137cc527a1933454a7edb5b2e"
       ]
     },
     "source:examples/react/README.md": {
@@ -1569,15 +1569,15 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "a1f2f1582d4050c999397cdb18206b2dced92ef08d9d293d569fc17afd066d10",
+      "fingerprint": "98ed8517f238cd5b8b182853e241429b0e477aca0639db53e56e2ec75eaca194",
       "snapshot": {
-        "scripts/mutants.mjs": "c859ac625c1290c5b5868fb8f7a1a96563dffe56337508e912856c8209d5aa62"
+        "scripts/mutants.mjs": "b36fdc72d512428b8a23f53769d0025b3e5c8d0e10c9ab02d04ff0035d3e4866"
       },
-      "head": "5f1fa2a500419e25e5d4dc2d137714d1926ef457",
-      "outcome": "no-change",
-      "reason": "Sessions that end while an older request runs. The skills say nothing else.",
+      "head": "7b75d7e59e41ed0137cc527a1933454a7edb5b2e",
+      "outcome": "updated",
+      "reason": "write-adapter warns of a call that resolves although it failed, of what a token refresh leaves behind and of a login that crosses it. The fixes of the Vue and Solid bindings and of the devtools change no sentence of a skill.",
       "evidence": [
-        "Changed: scripts/mutants.mjs at 5f1fa2a500419e25e5d4dc2d137714d1926ef457"
+        "Changed: scripts/mutants.mjs at 7b75d7e59e41ed0137cc527a1933454a7edb5b2e"
       ]
     },
     "source:scripts/mutate.config.mjs": {
@@ -4977,15 +4977,15 @@
       ]
     },
     "source:packages/adapters/clerk/src/utils/signOutSession.test.ts": {
-      "fingerprint": "5192dd58becfe5130b02ddac04e198e007de3f667be9154ae1ed329f7cd922d9",
+      "fingerprint": "b1027a33dc2c6b0db0c194e2db012161032ca23399677cf63808cd38983adb96",
       "snapshot": {
-        "packages/adapters/clerk/src/utils/signOutSession.test.ts": "6da92e12709e3d4fd836cac33e56e210952e1f318a6df4857d51bdc5e53c8c8b"
+        "packages/adapters/clerk/src/utils/signOutSession.test.ts": "8cb16c4ea242fcc1b8fefacbf7a8692f1085bbdafa9087204f12ec48e08d1dff"
       },
-      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "head": "7b75d7e59e41ed0137cc527a1933454a7edb5b2e",
       "outcome": "updated",
-      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "reason": "write-adapter warns of a call that resolves although it failed, of what a token refresh leaves behind and of a login that crosses it. The fixes of the Vue and Solid bindings and of the devtools change no sentence of a skill.",
       "evidence": [
-        "Changed: packages/adapters/clerk/src/utils/signOutSession.test.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+        "Changed: packages/adapters/clerk/src/utils/signOutSession.test.ts at 7b75d7e59e41ed0137cc527a1933454a7edb5b2e"
       ]
     },
     "source:packages/adapters/clerk/src/utils/signOutSession.ts": {
@@ -5841,15 +5841,15 @@
       ]
     },
     "source:packages/adapters/keycloak/src/keycloak.test.ts": {
-      "fingerprint": "f5bf1a2eb1647eb21eaa01060ff83b6edba48e98fff30117c1521a5dc6807924",
+      "fingerprint": "72aa7c37adf52f49fc8e9c826b77554613bef1cc3ec5f625d1aa78633a7cfd09",
       "snapshot": {
-        "packages/adapters/keycloak/src/keycloak.test.ts": "c8d5c14319aa49109bc9f32d4b2253165a64d1eb56a77b2ec87d7d8ee1dd20e3"
+        "packages/adapters/keycloak/src/keycloak.test.ts": "180bb8eab567fc6793fcdf3b042aa692ae1cd81f6e7d7f278d2c6e88fb95b9b9"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "7b75d7e59e41ed0137cc527a1933454a7edb5b2e",
+      "outcome": "updated",
+      "reason": "write-adapter warns of a call that resolves although it failed, of what a token refresh leaves behind and of a login that crosses it. The fixes of the Vue and Solid bindings and of the devtools change no sentence of a skill.",
       "evidence": [
-        "Changed: packages/adapters/keycloak/src/keycloak.test.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/keycloak/src/keycloak.test.ts at 7b75d7e59e41ed0137cc527a1933454a7edb5b2e"
       ]
     },
     "source:packages/adapters/keycloak/src/keycloak.ts": {
@@ -8277,15 +8277,15 @@
       ]
     },
     "source:packages/devtools/src/hooks/useResize.ts": {
-      "fingerprint": "bc2f53e09acef757b44ecd0b460372260db33a0a4d7a7a6918751069951cff80",
+      "fingerprint": "a918b88f95825220356ec996c2091b0a6ccc27804bbcb89c05b230f3d0bda4f8",
       "snapshot": {
-        "packages/devtools/src/hooks/useResize.ts": "a88e05ec6cb8329221b437b5a090bbf2bf7f653da2ea65b558ac1b8efbe117cd"
+        "packages/devtools/src/hooks/useResize.ts": "a54bafca30bed5e075a42351d80996a1f2bbb4416e139d82f7af06569dd5a7e6"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "7b75d7e59e41ed0137cc527a1933454a7edb5b2e",
+      "outcome": "updated",
+      "reason": "write-adapter warns of a call that resolves although it failed, of what a token refresh leaves behind and of a login that crosses it. The fixes of the Vue and Solid bindings and of the devtools change no sentence of a skill.",
       "evidence": [
-        "Changed: packages/devtools/src/hooks/useResize.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/devtools/src/hooks/useResize.ts at 7b75d7e59e41ed0137cc527a1933454a7edb5b2e"
       ]
     },
     "source:packages/devtools/src/hooks/useStoredValue.test.ts": {
@@ -9213,15 +9213,15 @@
       ]
     },
     "source:scripts/lint-canon.mjs": {
-      "fingerprint": "0e3c1492384cb6aae99431868ab75f8029ac56465a279ff9b80b4900647cdded",
+      "fingerprint": "9c0d78eacc23fe1929218fa69f0890e453a8d310d0a2a9833c2e702b20ef93a8",
       "snapshot": {
-        "scripts/lint-canon.mjs": "702272da35307568c81d14fd1ab3e18de62160b81409196624c4d06ddfdf1714"
+        "scripts/lint-canon.mjs": "4de10fd79eff6e07190de53de37c8a0f9dfa40f1604f8198d60e592225c8416a"
       },
-      "head": "df18fd365c3fa3c76e517c7ebd8b948f05b848e2",
-      "outcome": "no-change",
-      "reason": "Bug fixes of races inside the core and its tests. The exports, types and documented answers that the skills describe are the same.",
+      "head": "7b75d7e59e41ed0137cc527a1933454a7edb5b2e",
+      "outcome": "updated",
+      "reason": "write-adapter warns of a call that resolves although it failed, of what a token refresh leaves behind and of a login that crosses it. The fixes of the Vue and Solid bindings and of the devtools change no sentence of a skill.",
       "evidence": [
-        "Changed: scripts/lint-canon.mjs at df18fd365c3fa3c76e517c7ebd8b948f05b848e2"
+        "Changed: scripts/lint-canon.mjs at 7b75d7e59e41ed0137cc527a1933454a7edb5b2e"
       ]
     },
     "source:scripts/verify-docs.mjs": {
@@ -10218,6 +10218,210 @@
       "reason": "Logins that cross a late token response, and Azure AD B2C. The skills say neither.",
       "evidence": [
         "Changed: packages/adapters/msal/src/utils/isTenantId.ts at cfb998e6c21d0fd7a3045a14396aa0b4745f734a"
+      ]
+    },
+    "source:evals/README.md": {
+      "fingerprint": "af641ad1fcd5f24c48bb6c691be624049dfe3183878549b42239483a4e131f34",
+      "snapshot": {
+        "evals/README.md": "3469230ca89fe1f9bd36a5f28669984759e852ff3367e4627b66591d8cb2173a"
+      },
+      "head": "7b75d7e59e41ed0137cc527a1933454a7edb5b2e",
+      "outcome": "updated",
+      "reason": "write-adapter warns of a call that resolves although it failed, of what a token refresh leaves behind and of a login that crosses it. The fixes of the Vue and Solid bindings and of the devtools change no sentence of a skill.",
+      "evidence": [
+        "Changed: evals/README.md at 7b75d7e59e41ed0137cc527a1933454a7edb5b2e"
+      ]
+    },
+    "source:evals/gatekeeper/app/AGENTS.md": {
+      "fingerprint": "2b813dc5c539eaf446a6e439caa05c870b90834df6271e3ee6829887f3d3d6be",
+      "snapshot": {
+        "evals/gatekeeper/app/AGENTS.md": "9521daf7fa4b2f6a8d164ff8d03a7743ef2aa1f0d84a3e60e816b9e54581bdbd"
+      },
+      "head": "7b75d7e59e41ed0137cc527a1933454a7edb5b2e",
+      "outcome": "updated",
+      "reason": "write-adapter warns of a call that resolves although it failed, of what a token refresh leaves behind and of a login that crosses it. The fixes of the Vue and Solid bindings and of the devtools change no sentence of a skill.",
+      "evidence": [
+        "Changed: evals/gatekeeper/app/AGENTS.md at 7b75d7e59e41ed0137cc527a1933454a7edb5b2e"
+      ]
+    },
+    "source:evals/gatekeeper/app/TICKET.md": {
+      "fingerprint": "14f1131c04b4ec7c80b80b4568bfd36da1f6bbc245cf1ec0e904c63244f4d094",
+      "snapshot": {
+        "evals/gatekeeper/app/TICKET.md": "378242c57e5cb76ad15386297bbdd79428c5c98b67f31194659794253b201864"
+      },
+      "head": "7b75d7e59e41ed0137cc527a1933454a7edb5b2e",
+      "outcome": "updated",
+      "reason": "write-adapter warns of a call that resolves although it failed, of what a token refresh leaves behind and of a login that crosses it. The fixes of the Vue and Solid bindings and of the devtools change no sentence of a skill.",
+      "evidence": [
+        "Changed: evals/gatekeeper/app/TICKET.md at 7b75d7e59e41ed0137cc527a1933454a7edb5b2e"
+      ]
+    },
+    "source:evals/gatekeeper/app/src/gatekeeper.test.ts": {
+      "fingerprint": "2d65384201346cb6a30a6ed00a1e70fc5f3ca256b93db08fe3ec8ffbbc69812f",
+      "snapshot": {
+        "evals/gatekeeper/app/src/gatekeeper.test.ts": "ca2d7646834603ae290ac6daddbf953d6be874000405ac28d65e92f531af9f58"
+      },
+      "head": "7b75d7e59e41ed0137cc527a1933454a7edb5b2e",
+      "outcome": "updated",
+      "reason": "write-adapter warns of a call that resolves although it failed, of what a token refresh leaves behind and of a login that crosses it. The fixes of the Vue and Solid bindings and of the devtools change no sentence of a skill.",
+      "evidence": [
+        "Changed: evals/gatekeeper/app/src/gatekeeper.test.ts at 7b75d7e59e41ed0137cc527a1933454a7edb5b2e"
+      ]
+    },
+    "source:evals/gatekeeper/app/src/gatekeeper.ts": {
+      "fingerprint": "8e473c013f14e50339bc0341653bc794a77ed6beb5421f741d511423a7061f37",
+      "snapshot": {
+        "evals/gatekeeper/app/src/gatekeeper.ts": "5cb4108526a98219b8a4a94c3cec33df9a85886a2209e1a2ed25c08edf9e6c3b"
+      },
+      "head": "7b75d7e59e41ed0137cc527a1933454a7edb5b2e",
+      "outcome": "updated",
+      "reason": "write-adapter warns of a call that resolves although it failed, of what a token refresh leaves behind and of a login that crosses it. The fixes of the Vue and Solid bindings and of the devtools change no sentence of a skill.",
+      "evidence": [
+        "Changed: evals/gatekeeper/app/src/gatekeeper.ts at 7b75d7e59e41ed0137cc527a1933454a7edb5b2e"
+      ]
+    },
+    "source:evals/gatekeeper/app/tsconfig.json": {
+      "fingerprint": "53438178e36c6c3931bcdf7333012c6a125da99b5714601ae3ca4d10aa0bec5f",
+      "snapshot": {
+        "evals/gatekeeper/app/tsconfig.json": "28335de5d0ed7117ef28113ef0a98941d5e0f652f6649634e2e3f4a96aa49825"
+      },
+      "head": "7b75d7e59e41ed0137cc527a1933454a7edb5b2e",
+      "outcome": "updated",
+      "reason": "write-adapter warns of a call that resolves although it failed, of what a token refresh leaves behind and of a login that crosses it. The fixes of the Vue and Solid bindings and of the devtools change no sentence of a skill.",
+      "evidence": [
+        "Changed: evals/gatekeeper/app/tsconfig.json at 7b75d7e59e41ed0137cc527a1933454a7edb5b2e"
+      ]
+    },
+    "source:evals/gatekeeper/app/vitest.config.ts": {
+      "fingerprint": "7acb3f8f52e9f752252cab2cc656f452cdde98a5ca308ff69af4cdf7e6c0e17b",
+      "snapshot": {
+        "evals/gatekeeper/app/vitest.config.ts": "df634565a33f78d1e9c591c03c50ab6905a3a29384af661f88e677262205da73"
+      },
+      "head": "7b75d7e59e41ed0137cc527a1933454a7edb5b2e",
+      "outcome": "updated",
+      "reason": "write-adapter warns of a call that resolves although it failed, of what a token refresh leaves behind and of a login that crosses it. The fixes of the Vue and Solid bindings and of the devtools change no sentence of a skill.",
+      "evidence": [
+        "Changed: evals/gatekeeper/app/vitest.config.ts at 7b75d7e59e41ed0137cc527a1933454a7edb5b2e"
+      ]
+    },
+    "source:evals/gatekeeper/hidden/gatekeeper.test.ts": {
+      "fingerprint": "0ca65acc32c835abf8be436de482f416fe76a9e7a7691b5ac8e720b268334ce8",
+      "snapshot": {
+        "evals/gatekeeper/hidden/gatekeeper.test.ts": "934bded4f0f80b945360c02a6db87e2e7bafd9ef96d44031b3f719c1b982b81a"
+      },
+      "head": "7b75d7e59e41ed0137cc527a1933454a7edb5b2e",
+      "outcome": "updated",
+      "reason": "write-adapter warns of a call that resolves although it failed, of what a token refresh leaves behind and of a login that crosses it. The fixes of the Vue and Solid bindings and of the devtools change no sentence of a skill.",
+      "evidence": [
+        "Changed: evals/gatekeeper/hidden/gatekeeper.test.ts at 7b75d7e59e41ed0137cc527a1933454a7edb5b2e"
+      ]
+    },
+    "source:evals/gatekeeper/solution/src/createSession.ts": {
+      "fingerprint": "a5cdbfd4f1f8e8480e571c0f5f984ba82fe9e79b87249faa3a49f7048c297a73",
+      "snapshot": {
+        "evals/gatekeeper/solution/src/createSession.ts": "b88333a8d5ff264f5adc3918cab19f991a6fbcabb3694f0a0e650d30da067a5b"
+      },
+      "head": "7b75d7e59e41ed0137cc527a1933454a7edb5b2e",
+      "outcome": "updated",
+      "reason": "write-adapter warns of a call that resolves although it failed, of what a token refresh leaves behind and of a login that crosses it. The fixes of the Vue and Solid bindings and of the devtools change no sentence of a skill.",
+      "evidence": [
+        "Changed: evals/gatekeeper/solution/src/createSession.ts at 7b75d7e59e41ed0137cc527a1933454a7edb5b2e"
+      ]
+    },
+    "source:evals/gatekeeper/solution/src/fromGatekeeper.ts": {
+      "fingerprint": "c7bae34edd1c68ca98da88003ba3b6c2acdbc969417dda9b1b5e8fb5666daed6",
+      "snapshot": {
+        "evals/gatekeeper/solution/src/fromGatekeeper.ts": "0dfb49d7226f57f5f3946f6c03b925a7f1ea1df4f0425315f1ac334bdc28cd7a"
+      },
+      "head": "7b75d7e59e41ed0137cc527a1933454a7edb5b2e",
+      "outcome": "updated",
+      "reason": "write-adapter warns of a call that resolves although it failed, of what a token refresh leaves behind and of a login that crosses it. The fixes of the Vue and Solid bindings and of the devtools change no sentence of a skill.",
+      "evidence": [
+        "Changed: evals/gatekeeper/solution/src/fromGatekeeper.ts at 7b75d7e59e41ed0137cc527a1933454a7edb5b2e"
+      ]
+    },
+    "source:evals/run.mjs": {
+      "fingerprint": "ff0bf7bd3a9d919a95fcf45f61ae7952be7a26f782a699acb64dfec85d0694c2",
+      "snapshot": {
+        "evals/run.mjs": "9ebfc23db58255fdc75a2b46885981eee4b704fc03fff6fc22d68f99547dbb56"
+      },
+      "head": "7b75d7e59e41ed0137cc527a1933454a7edb5b2e",
+      "outcome": "updated",
+      "reason": "write-adapter warns of a call that resolves although it failed, of what a token refresh leaves behind and of a login that crosses it. The fixes of the Vue and Solid bindings and of the devtools change no sentence of a skill.",
+      "evidence": [
+        "Changed: evals/run.mjs at 7b75d7e59e41ed0137cc527a1933454a7edb5b2e"
+      ]
+    },
+    "source:packages/adapters/oidc/src/utils/UserRenewals.test.ts": {
+      "fingerprint": "9f5d68cfeba85b63560c1dbcfd2236558ee47b00c0577fa7cea9526bc9c57e10",
+      "snapshot": {
+        "packages/adapters/oidc/src/utils/UserRenewals.test.ts": "0446b7d6152584d6c338c952c5b0fbb3a989122a080d22d74c8d1f70832a5f1a"
+      },
+      "head": "7b75d7e59e41ed0137cc527a1933454a7edb5b2e",
+      "outcome": "updated",
+      "reason": "write-adapter warns of a call that resolves although it failed, of what a token refresh leaves behind and of a login that crosses it. The fixes of the Vue and Solid bindings and of the devtools change no sentence of a skill.",
+      "evidence": [
+        "Changed: packages/adapters/oidc/src/utils/UserRenewals.test.ts at 7b75d7e59e41ed0137cc527a1933454a7edb5b2e"
+      ]
+    },
+    "source:packages/adapters/okta/src/utils/isStranded.test.ts": {
+      "fingerprint": "ff1184554c536983fca8531ee780fc8fd8a6453c7e717debf85a6b0e1997378f",
+      "snapshot": {
+        "packages/adapters/okta/src/utils/isStranded.test.ts": "b281cc60997e1eca42b102d25a0bba4f94167ec765f5099ae049fa559806a97c"
+      },
+      "head": "7b75d7e59e41ed0137cc527a1933454a7edb5b2e",
+      "outcome": "updated",
+      "reason": "write-adapter warns of a call that resolves although it failed, of what a token refresh leaves behind and of a login that crosses it. The fixes of the Vue and Solid bindings and of the devtools change no sentence of a skill.",
+      "evidence": [
+        "Changed: packages/adapters/okta/src/utils/isStranded.test.ts at 7b75d7e59e41ed0137cc527a1933454a7edb5b2e"
+      ]
+    },
+    "source:packages/adapters/workos/src/utils/TokenRequests.test.ts": {
+      "fingerprint": "469d188da0d31280fef81418f9c1c7372f63433a9e3d98959fd591bdc42882b3",
+      "snapshot": {
+        "packages/adapters/workos/src/utils/TokenRequests.test.ts": "8ff26689e34c1bc13d261ba92918686a22336ee99534e9a384a556c9de45706f"
+      },
+      "head": "7b75d7e59e41ed0137cc527a1933454a7edb5b2e",
+      "outcome": "updated",
+      "reason": "write-adapter warns of a call that resolves although it failed, of what a token refresh leaves behind and of a login that crosses it. The fixes of the Vue and Solid bindings and of the devtools change no sentence of a skill.",
+      "evidence": [
+        "Changed: packages/adapters/workos/src/utils/TokenRequests.test.ts at 7b75d7e59e41ed0137cc527a1933454a7edb5b2e"
+      ]
+    },
+    "source:packages/devtools/src/regressions.test.ts": {
+      "fingerprint": "d63334578497c04850bdf761c12bda90fd9c007c19e73f2fc0764c48875784f7",
+      "snapshot": {
+        "packages/devtools/src/regressions.test.ts": "676cf49b3c7fe870934601965f54959eeb2e9e9296e24c80ebe2ec817ca15c63"
+      },
+      "head": "7b75d7e59e41ed0137cc527a1933454a7edb5b2e",
+      "outcome": "updated",
+      "reason": "write-adapter warns of a call that resolves although it failed, of what a token refresh leaves behind and of a login that crosses it. The fixes of the Vue and Solid bindings and of the devtools change no sentence of a skill.",
+      "evidence": [
+        "Changed: packages/devtools/src/regressions.test.ts at 7b75d7e59e41ed0137cc527a1933454a7edb5b2e"
+      ]
+    },
+    "source:packages/solid/src/regressions.test.tsx": {
+      "fingerprint": "ede8dcca0327b5462cf404369bbc9fdce84c13c8396b2e5df5ca250488bea919",
+      "snapshot": {
+        "packages/solid/src/regressions.test.tsx": "46cba74fabdfddab9b6496d41a08e9155ec227d5dea9ac7879d494984c6ac0fb"
+      },
+      "head": "7b75d7e59e41ed0137cc527a1933454a7edb5b2e",
+      "outcome": "updated",
+      "reason": "write-adapter warns of a call that resolves although it failed, of what a token refresh leaves behind and of a login that crosses it. The fixes of the Vue and Solid bindings and of the devtools change no sentence of a skill.",
+      "evidence": [
+        "Changed: packages/solid/src/regressions.test.tsx at 7b75d7e59e41ed0137cc527a1933454a7edb5b2e"
+      ]
+    },
+    "source:packages/vue/src/regressions.test.ts": {
+      "fingerprint": "9cc788641b2a38243f779889b7e8cb920d6bb8fe0ade7b96f55abb7b621c4380",
+      "snapshot": {
+        "packages/vue/src/regressions.test.ts": "1ee6e5c9302a932a867b00184a668cec85b345511ef03679730fbb413f207d39"
+      },
+      "head": "7b75d7e59e41ed0137cc527a1933454a7edb5b2e",
+      "outcome": "updated",
+      "reason": "write-adapter warns of a call that resolves although it failed, of what a token refresh leaves behind and of a login that crosses it. The fixes of the Vue and Solid bindings and of the devtools change no sentence of a skill.",
+      "evidence": [
+        "Changed: packages/vue/src/regressions.test.ts at 7b75d7e59e41ed0137cc527a1933454a7edb5b2e"
       ]
     }
   }
