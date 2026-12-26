@@ -11,6 +11,7 @@ import { getSessionAnswer } from "src/utils/getSessionAnswer";
 import { getSessionToken } from "src/utils/getSessionToken";
 import { pushSessionAnswer } from "src/utils/pushSessionAnswer";
 import { signOutSession } from "src/utils/signOutSession";
+import type { ClerkSessionLike } from "src/types/ClerkSessionLike";
 
 /**
  * Clerk sessions for Anchor over the Clerk instance your application loaded,
@@ -66,6 +67,8 @@ export function clerk({
     native: sdk,
     tokens,
     open: (observer) => {
+      const refusals: { session: ClerkSessionLike | null } = { session: null };
+
       const removeListener = sdk.addListener(({ session }) => {
         // Clerk emits an undefined session while it loads, switches or signs out, which says nothing yet.
         if (session === undefined) {
@@ -85,7 +88,7 @@ export function clerk({
             user,
           ),
         getToken: (request) => getSessionToken(sdk, tokens, request),
-        end: (request) => signOutSession(sdk, request),
+        end: (request) => signOutSession(sdk, refusals, request),
         dispose: removeListener,
       };
     },

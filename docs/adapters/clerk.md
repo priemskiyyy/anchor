@@ -110,6 +110,7 @@ Offline, clerk-js answers the removal it could not send as done: the instance dr
 - `open` adds one listener with `addListener`, which Clerk calls at once when it has loaded; that call is the first answer.
 - A read waits until `loaded` is true, once Clerk's status is `ready` or `degraded`, and its active session is not `undefined`. A `load()` that fails turns the status to `error` and fails the read, so the first state is `unavailable`, never `signed-out`; a Clerk that is never loaded times out the same way.
 - Clerk emits an `undefined` session while it loads, switches sessions or signs out. The adapter pushes nothing for it, and a read waits it out.
+- After a sign-out that failed, clerk-js leaves its active session `undefined`. `session.end()` can be called again: it names the session of the first try, as long as Clerk's client still holds it.
 - A `null` session is `signed-out`: Clerk holds no active session.
 - clerk-js calls its listeners inside `load()`, `setActive()` and `signOut()` without a `try`, so a `user` mapper that throws there asks Anchor for a read instead of failing them; the failed read is a diagnostic.
 - clerk-js removes a status handler by splicing the list it is calling, which would skip the next handler, so a read that stops waiting removes its own a microtask later.

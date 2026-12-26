@@ -20,7 +20,11 @@ test("the session's own Clerk session is signed out by its id, never navigating,
   fake.signIn("user_ada");
 
   await expect(
-    signOutSession(fake.sdk, request("user_ada", '[null,"sess_1",null]')),
+    signOutSession(
+      fake.sdk,
+      { session: null },
+      request("user_ada", '[null,"sess_1",null]'),
+    ),
   ).resolves.toEqual({
     local: "completed",
     remote: "completed",
@@ -38,7 +42,11 @@ test("in a multi-session application only the active session is removed", async 
   fake.signIn("user_ada", { keepOthers: true });
 
   await expect(
-    signOutSession(fake.sdk, request("user_ada", '[null,"sess_2",null]')),
+    signOutSession(
+      fake.sdk,
+      { session: null },
+      request("user_ada", '[null,"sess_2",null]'),
+    ),
   ).resolves.toMatchObject({ local: "completed", remote: "completed" });
   expect(fake.sdk.client?.signedInSessions).toEqual([grace]);
 });
@@ -49,7 +57,11 @@ test("another session is never signed out, since with one signed in Clerk would 
   fake.signIn("user_grace");
 
   await expect(
-    signOutSession(fake.sdk, request("user_ada", '[null,"sess_1",null]')),
+    signOutSession(
+      fake.sdk,
+      { session: null },
+      request("user_ada", '[null,"sess_1",null]'),
+    ),
   ).resolves.toEqual({
     local: "not-applicable",
     remote: "not-applicable",
@@ -66,7 +78,11 @@ test("a removal clerk-js could not send offline leaves the session on its client
   fake.failures.offline = true;
 
   await expect(
-    signOutSession(fake.sdk, request("user_ada", '[null,"sess_1",null]')),
+    signOutSession(
+      fake.sdk,
+      { session: null },
+      request("user_ada", '[null,"sess_1",null]'),
+    ),
   ).resolves.toEqual({
     local: "completed",
     remote: "unknown",
@@ -83,6 +99,7 @@ test("an ending asked for while Clerk switches back to the same session waits fo
 
   const ended = signOutSession(
     fake.sdk,
+    { session: null },
     request("user_ada", '[null,"sess_1",null]'),
   );
 
@@ -104,6 +121,10 @@ test("a removal Clerk refuses is thrown as it is", async () => {
   fake.failures.removal = failure;
 
   await expect(
-    signOutSession(fake.sdk, request("user_ada", '[null,"sess_1",null]')),
+    signOutSession(
+      fake.sdk,
+      { session: null },
+      request("user_ada", '[null,"sess_1",null]'),
+    ),
   ).rejects.toBe(failure);
 });
