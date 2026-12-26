@@ -104,7 +104,7 @@ Logging in, the redirect callback, popups, organization invitations, MFA challen
 - The factory is cold: creating the adapter touches nothing on the client.
 - A read answers from `getIdTokenClaims()`: no cached ID token is `signed-out`.
 - A token can change who is signed in: auth0-spa-js signs out by itself when Auth0 refuses the silent login or has blocked the user. When it holds another login after `getToken()`, or none, the adapter asks Anchor for a read.
-- A token response that comes after `session.end()` puts its login back into auth0-spa-js. When the ID token carries a `sid`, the adapter clears that login again. Without one it cannot tell it from a new login of the same user, and leaves it.
+- A token response that comes after `session.end()` puts its login back into auth0-spa-js. When the ID token carries a `sid`, the adapter clears that login again. Without one it cannot tell it from a new login of the same user, and leaves it. When the same user signed in again on this page before the response came, and Anchor has read that login, the response stays as theirs. When somebody else signed in, the response has replaced their login in auth0-spa-js already, so nobody is left signed in rather than the user who signed out.
 - An ID token without `iss` or `sub` is outside the contract; the first state is then `unavailable`.
 - The adapter installs no listener, so `dispose()` has nothing to remove.
 

@@ -74,7 +74,13 @@ export function auth0({
       });
 
       return {
-        read: async () => getSessionAnswer(await sdk.getIdTokenClaims(), user),
+        read: async () => {
+          const claims = await sdk.getIdTokenClaims();
+
+          mints.noteRead(claims);
+
+          return getSessionAnswer(claims, user);
+        },
         getToken: (request) =>
           mints.run(request.session, () =>
             getSessionAccessToken(sdk, tokens, request),

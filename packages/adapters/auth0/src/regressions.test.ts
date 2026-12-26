@@ -27,6 +27,7 @@ const createIdToken = (claims: Claims) => {
       aud: "anchor-client",
       iat: issuedAt,
       exp: issuedAt + 3600,
+      jti: `id.${issued}`,
       ...claims,
     }),
     "signature",
@@ -243,6 +244,85 @@ test("a refresh in flight when the session ends does not bring it back into the 
     status,
     "the late refresh saved the ended session's ID token again, and any sync() or page load answers it",
   ).toBe("signed-out");
+});
+
+// Ada's refresh hangs, she signs out, and somebody signs in on the same page before Auth0 has answered it.
+const playLateRefresh = async (next: Claims) => {
+  const endpoint = serveTokenEndpoint();
+
+  endpoint.grant = async () => grantTokens({ sub: "auth0|ada", sid: "sid_1" });
+
+  const client = createClient(true);
+
+  await login(client);
+
+  const anchor = createAnchor(client);
+
+  await anchor.start();
+
+  let release = () => {};
+
+  const answered = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+
+  const requested = new Promise<void>((resolve) => {
+    endpoint.grant = async () => {
+      resolve();
+      await answered;
+
+      return grantTokens({ sub: "auth0|ada", sid: "sid_1" });
+    };
+  });
+
+  const session = getSignedInSession(anchor.session.get());
+
+  session.getToken("api", { forceRefresh: true }).catch(() => {});
+  await requested;
+  await session.end();
+
+  endpoint.grant = async () => grantTokens(next);
+  await login(client);
+  await anchor.sync();
+
+  const { subject } = getSignedInSession(anchor.session.get()).principal;
+
+  release();
+  await wait(100);
+
+  const state = anchor.session.get();
+  const isAuthenticated = await client.isAuthenticated();
+
+  anchor.dispose();
+
+  return { subject, state, isAuthenticated };
+};
+
+test.each(["sid_1", "sid_2"])(
+  "the same user, who signed in again with %s while a refresh of the ended session still ran, stays signed in",
+  async (sid) => {
+    const { subject, state, isAuthenticated } = await playLateRefresh({
+      sub: "auth0|ada",
+      sid,
+    });
+
+    expect(subject).toBe("auth0|ada");
+    expect(getSignedInSession(state).principal.subject).toBe("auth0|ada");
+    expect(isAuthenticated).toBe(true);
+  },
+);
+
+test("another user, whose login a refresh of the ended session replaced in the client, is not shown any longer", async () => {
+  const { subject, state, isAuthenticated } = await playLateRefresh({
+    sub: "auth0|grace",
+    sid: "sid_2",
+  });
+
+  expect(subject).toBe("auth0|grace");
+  expect(
+    { status: state.status, isAuthenticated },
+    "the client holds nobody, and never the user who signed out",
+  ).toEqual({ status: "signed-out", isAuthenticated: false });
 });
 
 test("another impersonator of the same user is another session", async () => {
