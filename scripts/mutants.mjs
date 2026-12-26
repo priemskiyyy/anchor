@@ -403,6 +403,38 @@ export const mutants = [
     describes: "a sign-out that Amplify never confirmed called completed",
   },
   {
+    file: "packages/adapters/msal/src/utils/isTenantId.ts",
+    find: "TENANT_ID.test(tenantId)",
+    replace: 'tenantId !== "" && !TENANT_ID.test("")',
+    describes: "the policy of Azure AD B2C taken for a guest's tenant",
+  },
+  {
+    file: "packages/adapters/oidc/src/utils/UserRenewals.ts",
+    find: "if (login !== undefined && this.#sdk.storeUser !== undefined) {",
+    replace: "if (login === null && this.#sdk.storeUser !== undefined) {",
+    describes:
+      "a login thrown away because a renewal of the ended session replaced it",
+  },
+  {
+    file: "packages/adapters/oidc/src/utils/UserRenewals.ts",
+    find: "if (this.#loaded.at(-1) !== user) {",
+    replace: "if (this.#loaded.at(-1) === user) {",
+    describes: "the same user, who signed in again, never shown",
+  },
+  {
+    file: "packages/adapters/auth0/src/utils/SessionMints.ts",
+    find: "if (!isBack) {",
+    replace: "if (isBack || !isBack) {",
+    describes:
+      "the same user, who signed in again, signed out by a late token response",
+  },
+  {
+    file: "packages/adapters/auth0/src/utils/SessionMints.ts",
+    find: "!isSameIdToken(next, claims)",
+    replace: "next !== undefined",
+    describes: "a late token response that a read saw taken for a new login",
+  },
+  {
     file: "packages/adapters/firebase/src/utils/pushSessionAnswer.ts",
     find: "  } catch {\n    observer.invalidate();\n  }",
     replace: "  } finally {\n    observer.invalidate();\n  }",
