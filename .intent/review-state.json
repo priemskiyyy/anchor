@@ -76,9 +76,9 @@
       ]
     },
     "skill:packages/core/skills/anchor-runtime/SKILL.md": {
-      "fingerprint": "d203354640f6b86ef38619d0870c41d0b554b063e242207db7f5b45978a7d03e",
+      "fingerprint": "04d1be33d8ec5dc180768e3131ef7713505704880f5d70107d1ca76ecd547988",
       "snapshot": {
-        "docs/browser-lifecycle.md": "28f0f552d268dfde5c59414d697f576f4fec17a49f611c4db0247301bcad19e4",
+        "docs/browser-lifecycle.md": "c7165117f87df7932d2655614aac773355ff465e5bc10eb2e36bffdcf1d97ab0",
         "docs/errors.md": "a0093cb3d0cf10f5e2872d825c71df87b76cd3a88e66caabcc2fdc3f0dcc92b7",
         "docs/getting-started.md": "83b7839882a33704546f358731ab45ee10c29b8008d5d181cf5d4a902801f6c3",
         "docs/session-state.md": "365f0d7b3b5a6a6a563cc031a8f148d82893cc10edd8dfcd46d116f7f8926ccf",
@@ -88,11 +88,11 @@
         "packages/core/src/types/SyncHint.ts": "3d3f352071e5f10636dd7d56145d5ee78109ed38f9266663f8192ee9d5482e9d",
         "packages/core/src/utils/Anchor.ts": "98205ef3813a34ae598cb1cf07475b42f4698f9bab83caf191309aec06e1dcb5"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
+      "head": "65587b999d2809cfcba503054b2701e59e4226bd",
       "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "reason": "A repeated read in the core, four limits of crossTab() on the page about hints and a warning on the OpenID Connect page. No sentence of a skill claims otherwise.",
       "evidence": [
-        "Changed: packages/browser/src/crossTab.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: docs/browser-lifecycle.md at 65587b999d2809cfcba503054b2701e59e4226bd"
       ]
     },
     "skill:packages/core/skills/end-session/SKILL.md": {
@@ -285,7 +285,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "608e2050cc9c9ff51703a2091bf683cee49a19e320bfc9797f7b75a799688864",
+      "fingerprint": "f87fd8c88bcaa30a47102735306ba7a63c2f67681d03b81fb697d7ce03c88e44",
       "snapshot": {
         "_artifacts/domain_map.yaml": "a4a16ec7d620b55a2ebcbe8141a5149954cf600aef6a1020ed887a8ab53a12fb",
         "_artifacts/skill_spec.md": "f3ce9618ab9028abf556d1f82dee70c77be8eea195ef9fb7112800f0e6d46257",
@@ -296,7 +296,7 @@
         "docs/adapters/firebase.md": "6fe3327d58add9de4d1dd26ca583f6e7bb84461be5b5ffa45094e4561aa250f5",
         "docs/adapters/http.md": "a47bc4007d453df90638784f9c23ea229c1ec1f689f485f5b2e1b7bc636641e2",
         "docs/adapters/supabase.md": "60275dd20b23c3e0a722428346c70b9fbf4024d533dd2bb877688e5aefa854d8",
-        "docs/browser-lifecycle.md": "28f0f552d268dfde5c59414d697f576f4fec17a49f611c4db0247301bcad19e4",
+        "docs/browser-lifecycle.md": "c7165117f87df7932d2655614aac773355ff465e5bc10eb2e36bffdcf1d97ab0",
         "docs/devtools.md": "2400da5d8920356e23f2bf0fe1455503f8602d7e8a205fd2dc0e0ef5ca6c67d8",
         "docs/ending-a-session.md": "25740be860355f6b9a5eea0cd4e98bb1078f6166db8baaf2b859776bc1e7e59f",
         "docs/errors.md": "a0093cb3d0cf10f5e2872d825c71df87b76cd3a88e66caabcc2fdc3f0dcc92b7",
@@ -385,11 +385,11 @@
         "packages/vue/src/composables/useSession.ts": "95b4499a3732b15d1e3fc3d56b2392c67b9164466127d7a78a7958eb0b5575fa",
         "packages/vue/src/index.ts": "55c2261757f73e2fbb540ad9f602ef419275f2e5d17b78ce1713630d736d33cc"
       },
-      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
-      "outcome": "updated",
-      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "head": "65587b999d2809cfcba503054b2701e59e4226bd",
+      "outcome": "no-change",
+      "reason": "A repeated read in the core, four limits of crossTab() on the page about hints and a warning on the OpenID Connect page. No sentence of a skill claims otherwise.",
       "evidence": [
-        "Changed: docs/adapters/auth0.md, docs/adapters/clerk.md, docs/adapters/supabase.md, docs/ending-a-session.md, docs/session-identity.md, packages/adapters/auth0/skills/auth0-adapter/SKILL.md, packages/adapters/auth0/src/auth0.ts, packages/adapters/clerk/src/clerk.ts, packages/adapters/firebase/src/firebase.ts, packages/adapters/supabase/src/supabase.ts, packages/core/skills/end-session/SKILL.md at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+        "Changed: docs/browser-lifecycle.md at 65587b999d2809cfcba503054b2701e59e4226bd"
       ]
     },
     "source:docs/security.md": {
@@ -693,15 +693,15 @@
       ]
     },
     "source:packages/adapters/oidc/README.md": {
-      "fingerprint": "6308b4f801a5bf29769e5c9118c5287a59b76c65615f3cc014dc616995909ef3",
+      "fingerprint": "ec720ad0c2fed91cf7751a64757b211e2155de390214b3e35db3fb7e17a44069",
       "snapshot": {
-        "packages/adapters/oidc/README.md": "95af64d90fd30f0f1c1835c58798a16278be3b1666cf3270c8d40b8d9210b6a7"
+        "packages/adapters/oidc/README.md": "eaa5cb2804b9bd8a3ca125b2bd57b79fc0dd0e70da556470042bcad754aaf20e"
       },
-      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
-      "outcome": "updated",
-      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "head": "65587b999d2809cfcba503054b2701e59e4226bd",
+      "outcome": "no-change",
+      "reason": "A repeated read in the core, four limits of crossTab() on the page about hints and a warning on the OpenID Connect page. No sentence of a skill claims otherwise.",
       "evidence": [
-        "Changed: packages/adapters/oidc/README.md at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+        "Changed: packages/adapters/oidc/README.md at 65587b999d2809cfcba503054b2701e59e4226bd"
       ]
     },
     "source:packages/adapters/okta/README.md": {
@@ -1569,15 +1569,15 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "e1d3056cfae99f5b64d805d8876561de325bd393a243dd642c18dad2260ae9c2",
+      "fingerprint": "f94db7b1e307b336e1da38ccee8b30bfdd32e1f7d19ce058475ab5bb231191a4",
       "snapshot": {
-        "scripts/mutants.mjs": "484b63449b529155505306220ed2cf5cdee3c77068c093942dae7ea5920e856a"
+        "scripts/mutants.mjs": "5b404651371e91c76063616fc9549a0a9e5c38e610fc615ca282917912c692ce"
       },
-      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
-      "outcome": "updated",
-      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "head": "65587b999d2809cfcba503054b2701e59e4226bd",
+      "outcome": "no-change",
+      "reason": "A repeated read in the core, four limits of crossTab() on the page about hints and a warning on the OpenID Connect page. No sentence of a skill claims otherwise.",
       "evidence": [
-        "Changed: scripts/mutants.mjs at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+        "Changed: scripts/mutants.mjs at 65587b999d2809cfcba503054b2701e59e4226bd"
       ]
     },
     "source:scripts/mutate.config.mjs": {
@@ -1593,15 +1593,15 @@
       ]
     },
     "source:scripts/mutate.mjs": {
-      "fingerprint": "dff707c0c3010df7aa34ca3bebb5317c9da4142a9c83bea3b1f801f26b8ca623",
+      "fingerprint": "95dc57f67a7ed0febef3d9fd7472c087bd52f2dff79f63c6df0c0e1e6590a3e2",
       "snapshot": {
-        "scripts/mutate.mjs": "4aef055062c6dba4ebd3593af0ce63a3493489e327e44d2ae9bffadfe3b05c61"
+        "scripts/mutate.mjs": "011a346543286f5730cd4a80daf88035b5fbb7f4b47896ab79100f8d87941144"
       },
-      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
-      "outcome": "updated",
-      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "head": "65587b999d2809cfcba503054b2701e59e4226bd",
+      "outcome": "no-change",
+      "reason": "A repeated read in the core, four limits of crossTab() on the page about hints and a warning on the OpenID Connect page. No sentence of a skill claims otherwise.",
       "evidence": [
-        "Changed: scripts/mutate.mjs at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+        "Changed: scripts/mutate.mjs at 65587b999d2809cfcba503054b2701e59e4226bd"
       ]
     },
     "source:scripts/packages.mjs": {
@@ -7629,15 +7629,15 @@
       ]
     },
     "source:packages/core/src/utils/end.test.ts": {
-      "fingerprint": "ef233b82834891b78f8a5d74f63300dcc3c51228cec654e3276eae3c55c3fdba",
+      "fingerprint": "6985d927454005caccd28b4911096fff0f33d56ba61bd05d8a48078b64c07f3a",
       "snapshot": {
-        "packages/core/src/utils/end.test.ts": "dd606d380c87989d705fb032238938c903d3caedbfff301dde739a960337a4af"
+        "packages/core/src/utils/end.test.ts": "ca42dcac8dc6090fe482d8e838b4cf41309abadf3cf22ba7733dcf48d1643e5c"
       },
-      "head": "df18fd365c3fa3c76e517c7ebd8b948f05b848e2",
+      "head": "65587b999d2809cfcba503054b2701e59e4226bd",
       "outcome": "no-change",
-      "reason": "Bug fixes of races inside the core and its tests. The exports, types and documented answers that the skills describe are the same.",
+      "reason": "A repeated read in the core, four limits of crossTab() on the page about hints and a warning on the OpenID Connect page. No sentence of a skill claims otherwise.",
       "evidence": [
-        "Changed: packages/core/src/utils/end.test.ts at df18fd365c3fa3c76e517c7ebd8b948f05b848e2"
+        "Changed: packages/core/src/utils/end.test.ts at 65587b999d2809cfcba503054b2701e59e4226bd"
       ]
     },
     "source:packages/core/src/utils/hints.test.ts": {
@@ -7773,15 +7773,15 @@
       ]
     },
     "source:packages/core/src/utils/internal/runtime/SessionRuntime.ts": {
-      "fingerprint": "c74bc618309b23efe017bc6c91570e044c10317e4cb730fbeeda7199cba7296e",
+      "fingerprint": "6b183fbf6a0c72384ea43822a6e4c48e57830d73986605d428924a2f529104e5",
       "snapshot": {
-        "packages/core/src/utils/internal/runtime/SessionRuntime.ts": "e170119ac772e11a5def58e4923001eb2c1fc4a196bcc7f97ad37b464428dcd1"
+        "packages/core/src/utils/internal/runtime/SessionRuntime.ts": "616d341d389a15410f711708b1581cdc506aa40ff9656c8065107362c37069e5"
       },
-      "head": "df18fd365c3fa3c76e517c7ebd8b948f05b848e2",
+      "head": "65587b999d2809cfcba503054b2701e59e4226bd",
       "outcome": "no-change",
-      "reason": "Bug fixes of races inside the core and its tests. The exports, types and documented answers that the skills describe are the same.",
+      "reason": "A repeated read in the core, four limits of crossTab() on the page about hints and a warning on the OpenID Connect page. No sentence of a skill claims otherwise.",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/runtime/SessionRuntime.ts at df18fd365c3fa3c76e517c7ebd8b948f05b848e2"
+        "Changed: packages/core/src/utils/internal/runtime/SessionRuntime.ts at 65587b999d2809cfcba503054b2701e59e4226bd"
       ]
     },
     "source:packages/core/src/utils/internal/runtime/createDisposedError.test.ts": {
@@ -7881,15 +7881,15 @@
       ]
     },
     "source:packages/core/src/utils/lifecycle.test.ts": {
-      "fingerprint": "885979431b67ceb3705ae82742257907efe41b29ed5bcf71a9ce71d0c7526e6a",
+      "fingerprint": "55f17ba5cbfabce7006812ff62e25a01a456193ddb7099e7a5f61e2e5b88544d",
       "snapshot": {
-        "packages/core/src/utils/lifecycle.test.ts": "4b263b17555183fca3a690e8e022527fc9b6f74cc8756801a14cf92bfcf0dd25"
+        "packages/core/src/utils/lifecycle.test.ts": "5b1bc8ad9db49c3e3167ae2df14e0ab5f93de835253e4855556a7ef1c7cdff6c"
       },
-      "head": "df18fd365c3fa3c76e517c7ebd8b948f05b848e2",
+      "head": "65587b999d2809cfcba503054b2701e59e4226bd",
       "outcome": "no-change",
-      "reason": "Bug fixes of races inside the core and its tests. The exports, types and documented answers that the skills describe are the same.",
+      "reason": "A repeated read in the core, four limits of crossTab() on the page about hints and a warning on the OpenID Connect page. No sentence of a skill claims otherwise.",
       "evidence": [
-        "Changed: packages/core/src/utils/lifecycle.test.ts at df18fd365c3fa3c76e517c7ebd8b948f05b848e2"
+        "Changed: packages/core/src/utils/lifecycle.test.ts at 65587b999d2809cfcba503054b2701e59e4226bd"
       ]
     },
     "source:packages/core/src/utils/races.test.ts": {
@@ -9261,15 +9261,15 @@
       ]
     },
     "source:packages/browser/src/laws/tabs.tear.ts": {
-      "fingerprint": "e44503a9008bdd8bd6f42b4271f02f4722dee96238bfd60f3accd544460fa187",
+      "fingerprint": "082d3e2657e10ed2db33c641d5c62390633a4d4d5f13ce988d3bf1f435e35286",
       "snapshot": {
-        "packages/browser/src/laws/tabs.tear.ts": "cd2ebc1e2f40eb8c8216848c433e0194401132e7c77dd3aa564d5fdf6f654fbb"
+        "packages/browser/src/laws/tabs.tear.ts": "306977387b178f0bd147de9b4b5142c1b3bb90a7e8a8f9b864bee935cda1ee15"
       },
-      "head": "df18fd365c3fa3c76e517c7ebd8b948f05b848e2",
+      "head": "65587b999d2809cfcba503054b2701e59e4226bd",
       "outcome": "no-change",
-      "reason": "Bug fixes of races inside the core and its tests. The exports, types and documented answers that the skills describe are the same.",
+      "reason": "A repeated read in the core, four limits of crossTab() on the page about hints and a warning on the OpenID Connect page. No sentence of a skill claims otherwise.",
       "evidence": [
-        "Changed: packages/browser/src/laws/tabs.tear.ts at df18fd365c3fa3c76e517c7ebd8b948f05b848e2"
+        "Changed: packages/browser/src/laws/tabs.tear.ts at 65587b999d2809cfcba503054b2701e59e4226bd"
       ]
     },
     "source:packages/core/src/laws/listOrders.fixture.ts": {
@@ -9369,15 +9369,15 @@
       ]
     },
     "source:packages/core/src/laws/session.oracle.property.test.ts": {
-      "fingerprint": "9466e95cdebc1643c2fb30751b1a6b76967d67046813cdbc8eb2b61be0ed12f2",
+      "fingerprint": "0e76a1aa88c4abd6ab18d1d39d75034a6f1374e95e190939a89cfb74bfaca034",
       "snapshot": {
-        "packages/core/src/laws/session.oracle.property.test.ts": "fcedb108735e06807227ed51f12a1a8a5fdc1d3da358317872ee8cf0ea519e9c"
+        "packages/core/src/laws/session.oracle.property.test.ts": "fe64d00d1502a04eb1f33003db19af038fdfc8573ec14f01dfb49c6a1d627d1a"
       },
-      "head": "df18fd365c3fa3c76e517c7ebd8b948f05b848e2",
+      "head": "65587b999d2809cfcba503054b2701e59e4226bd",
       "outcome": "no-change",
-      "reason": "Bug fixes of races inside the core and its tests. The exports, types and documented answers that the skills describe are the same.",
+      "reason": "A repeated read in the core, four limits of crossTab() on the page about hints and a warning on the OpenID Connect page. No sentence of a skill claims otherwise.",
       "evidence": [
-        "Changed: packages/core/src/laws/session.oracle.property.test.ts at df18fd365c3fa3c76e517c7ebd8b948f05b848e2"
+        "Changed: packages/core/src/laws/session.oracle.property.test.ts at 65587b999d2809cfcba503054b2701e59e4226bd"
       ]
     },
     "source:packages/core/src/laws/testOrders.fixture.ts": {
@@ -9393,15 +9393,15 @@
       ]
     },
     "source:packages/core/src/laws/truth/foldStory.ts": {
-      "fingerprint": "131ee8cf002a6f019ee3cd25529668513611f4605fbe4bfb10d33b72518a7b39",
+      "fingerprint": "9bb54885b1e94d8e7f1d9d9bb9e08cc68cf7e2bbe9c6f23eea029746b5694ff3",
       "snapshot": {
-        "packages/core/src/laws/truth/foldStory.ts": "a3aaa11fb479d0ce7648340b8f885a5be752e90cf0188f8842f4f495ccc240f2"
+        "packages/core/src/laws/truth/foldStory.ts": "aa4ed5d596e1bf8b404a0a395a80d5eca526ba990e0ef9950fdc2b0ed96cc3d5"
       },
-      "head": "df18fd365c3fa3c76e517c7ebd8b948f05b848e2",
+      "head": "65587b999d2809cfcba503054b2701e59e4226bd",
       "outcome": "no-change",
-      "reason": "Bug fixes of races inside the core and its tests. The exports, types and documented answers that the skills describe are the same.",
+      "reason": "A repeated read in the core, four limits of crossTab() on the page about hints and a warning on the OpenID Connect page. No sentence of a skill claims otherwise.",
       "evidence": [
-        "Changed: packages/core/src/laws/truth/foldStory.ts at df18fd365c3fa3c76e517c7ebd8b948f05b848e2"
+        "Changed: packages/core/src/laws/truth/foldStory.ts at 65587b999d2809cfcba503054b2701e59e4226bd"
       ]
     },
     "source:packages/core/src/laws/types/Moment.ts": {
@@ -9501,15 +9501,15 @@
       ]
     },
     "source:docs/adapters/oidc.md": {
-      "fingerprint": "b3fa753dfbd7561c6d2fddc82cd5c50149bcde4f65ef1e1a82410c98f3f5f1b4",
+      "fingerprint": "2a8d4e9ddb8cc0fa00d8164b689a24fbc306aabb40dcbe03c500fd2c057eb4c8",
       "snapshot": {
-        "docs/adapters/oidc.md": "aeb7a46c11ddfcb3f9acec42e3dbc4522d476e8ea949743d594fc7203dbdb94d"
+        "docs/adapters/oidc.md": "5e9a3c133b15216b3d472ee8bfb6cfa6aa8f1f6d338c375ea742e6a6039be311"
       },
-      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
-      "outcome": "updated",
-      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "head": "65587b999d2809cfcba503054b2701e59e4226bd",
+      "outcome": "no-change",
+      "reason": "A repeated read in the core, four limits of crossTab() on the page about hints and a warning on the OpenID Connect page. No sentence of a skill claims otherwise.",
       "evidence": [
-        "Changed: docs/adapters/oidc.md at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+        "Changed: docs/adapters/oidc.md at 65587b999d2809cfcba503054b2701e59e4226bd"
       ]
     },
     "source:docs/adapters/okta.md": {
