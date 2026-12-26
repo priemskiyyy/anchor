@@ -1,7 +1,12 @@
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import type { AnchorSession } from "src/types/AnchorSession";
 import { Anchor } from "src/utils/Anchor";
-import { actionRequired, signedIn, tick } from "src/utils/answers.fixture";
+import {
+  actionRequired,
+  signedIn,
+  signedOut,
+  tick,
+} from "src/utils/answers.fixture";
 import type { User } from "src/utils/answers.fixture";
 import { expect, test } from "vitest";
 
@@ -293,4 +298,30 @@ test("a status change within one security context keeps the same session object"
 
   expect(anchor.session.get().status).toBe("signed-in");
   expect(getSession(anchor)).toBe(before);
+});
+
+test("a sync() from the first diagnostics event shares the first read, and dispose settles it", async () => {
+  const mock = createMockAdapter<User>({ answer: signedOut, hold: true });
+  const anchor = new Anchor({ adapter: mock.adapter });
+  const synced: Promise<void>[] = [];
+
+  anchor.diagnostics.events.subscribe(({ type }) => {
+    if (type !== "anchor started") {
+      return;
+    }
+
+    synced.push(anchor.sync());
+  });
+
+  const started = anchor.start();
+
+  expect(mock.reads).toHaveLength(1);
+
+  anchor.dispose();
+
+  await expect(started).rejects.toMatchObject({ code: "DISPOSED" });
+  await expect(
+    Promise.race([synced[0], tick().then(() => "still waiting")]),
+  ).rejects.toMatchObject({ code: "DISPOSED" });
+  expect(mock.reads[0]?.context.signal.aborted).toBe(true);
 });

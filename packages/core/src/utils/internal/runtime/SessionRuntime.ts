@@ -184,7 +184,7 @@ export class SessionRuntime<TUser, TNative, TProfile extends string> {
     this.#nextReadWaiters = null;
 
     // The first read starts before the buffered push commits, so a sync() from a subscriber of that commit waits behind it.
-    this.#startRead(waiting);
+    this.#startFirstRead(waiting);
 
     if (opening === null) {
       return;
@@ -376,6 +376,17 @@ export class SessionRuntime<TUser, TNative, TProfile extends string> {
     if (this.#phase.phase === "OPENING" || this.#activeRead !== null) {
       this.#nextReadWaiters = [...(this.#nextReadWaiters ?? []), ...waiters];
       this.#diagnostics.changed();
+
+      return;
+    }
+
+    this.#startRead(waiters);
+  }
+
+  #startFirstRead(waiters: Deferred<void>[]) {
+    // A listener of the diagnostic just recorded may have asked for it already.
+    if (this.#activeRead !== null) {
+      this.#activeRead.waiters.push(...waiters);
 
       return;
     }
