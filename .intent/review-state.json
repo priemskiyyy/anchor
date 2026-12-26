@@ -3,17 +3,17 @@
   "baseline": "a6551f5788a91224ab45090acd7d1b7e754e0ad6",
   "items": {
     "skill:packages/adapters/auth0/skills/auth0-adapter/SKILL.md": {
-      "fingerprint": "644b22404e1506a0fd37a09960be1583df58a65c3c73d6b0700a99296c52783a",
+      "fingerprint": "a8757c998b1e781c10f5ebb5d832bea951c021ed6129b8d11cc50c8342b70110",
       "snapshot": {
-        "docs/adapters/auth0.md": "62c5d0f330b648c3e6286f8e38e76b53e79333aa06947637f12aee6ea2048e51",
+        "docs/adapters/auth0.md": "2f08a849c90a09657b7eaecc63b7fa6bdb4ec96a482f1e1fc3d9fcab48fcc73c",
         "packages/adapters/auth0/skills/auth0-adapter/SKILL.md": "ffaabdb3280c69d7e7ee2cbbf0fa08f836325b6da36e4d93abe01231117e234f",
-        "packages/adapters/auth0/src/auth0.ts": "3f81c9224b429f7b6a9cdd7c5567bfba2e37d61cdbf28e2ddb6421516811fc85"
+        "packages/adapters/auth0/src/auth0.ts": "58371267075af6bd3840fc81502d0894be53e8d7431667f317b97d9333b8d086"
       },
-      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
-      "outcome": "updated",
-      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "head": "cfb998e6c21d0fd7a3045a14396aa0b4745f734a",
+      "outcome": "no-change",
+      "reason": "Logins that cross a late token response, and Azure AD B2C. The skills say neither.",
       "evidence": [
-        "Changed: docs/adapters/auth0.md, packages/adapters/auth0/skills/auth0-adapter/SKILL.md, packages/adapters/auth0/src/auth0.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+        "Changed: docs/adapters/auth0.md, packages/adapters/auth0/src/auth0.ts at cfb998e6c21d0fd7a3045a14396aa0b4745f734a"
       ]
     },
     "skill:packages/adapters/clerk/skills/clerk-adapter/SKILL.md": {
@@ -285,13 +285,13 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "f87fd8c88bcaa30a47102735306ba7a63c2f67681d03b81fb697d7ce03c88e44",
+      "fingerprint": "60a636c38fbc2cfe7f721ffcc68d63bd7481d31e338fdd42e1f75ee3bc560d3c",
       "snapshot": {
         "_artifacts/domain_map.yaml": "a4a16ec7d620b55a2ebcbe8141a5149954cf600aef6a1020ed887a8ab53a12fb",
         "_artifacts/skill_spec.md": "f3ce9618ab9028abf556d1f82dee70c77be8eea195ef9fb7112800f0e6d46257",
         "_artifacts/skill_tree.yaml": "019d61db38c2a802f501a731b930aa6e69079296f036d84695859205cf792ba6",
         "docs/adapters.md": "e5ecff1dabcde102c1637b7ec54b56c7e9e18a697fd62b5ee35fcfa2337aacc2",
-        "docs/adapters/auth0.md": "62c5d0f330b648c3e6286f8e38e76b53e79333aa06947637f12aee6ea2048e51",
+        "docs/adapters/auth0.md": "2f08a849c90a09657b7eaecc63b7fa6bdb4ec96a482f1e1fc3d9fcab48fcc73c",
         "docs/adapters/clerk.md": "d43f7d18d10d72c5a3d19573db8147b1d17eaa32dc045c55d49e1d56d0159ae6",
         "docs/adapters/firebase.md": "6fe3327d58add9de4d1dd26ca583f6e7bb84461be5b5ffa45094e4561aa250f5",
         "docs/adapters/http.md": "a47bc4007d453df90638784f9c23ea229c1ec1f689f485f5b2e1b7bc636641e2",
@@ -315,7 +315,7 @@
         "docs/vue.md": "1c8ccc3113665cc23d925daec0adb297ecb8d8cb7328c6e6d409f5b06041b812",
         "docs/writing-an-adapter.md": "5a215d24d0eb05c780991cd4486918e4ae96a8c41f89ef2fd8537ed193b04d17",
         "packages/adapters/auth0/skills/auth0-adapter/SKILL.md": "ffaabdb3280c69d7e7ee2cbbf0fa08f836325b6da36e4d93abe01231117e234f",
-        "packages/adapters/auth0/src/auth0.ts": "3f81c9224b429f7b6a9cdd7c5567bfba2e37d61cdbf28e2ddb6421516811fc85",
+        "packages/adapters/auth0/src/auth0.ts": "58371267075af6bd3840fc81502d0894be53e8d7431667f317b97d9333b8d086",
         "packages/adapters/clerk/skills/clerk-adapter/SKILL.md": "ef44c5cb300a606bf14161a9846f607ae0925f8ddd590c9167cd1f08589d853e",
         "packages/adapters/clerk/src/clerk.ts": "6c737691d353045daab5053c341b8787d0d3b67ded956369151dec9c91dcb430",
         "packages/adapters/firebase/skills/firebase-adapter/SKILL.md": "c20f241a19595a5796b19a9e0681f0edff7c217db27d2086eba0e80968131813",
@@ -385,11 +385,11 @@
         "packages/vue/src/composables/useSession.ts": "95b4499a3732b15d1e3fc3d56b2392c67b9164466127d7a78a7958eb0b5575fa",
         "packages/vue/src/index.ts": "55c2261757f73e2fbb540ad9f602ef419275f2e5d17b78ce1713630d736d33cc"
       },
-      "head": "65587b999d2809cfcba503054b2701e59e4226bd",
+      "head": "cfb998e6c21d0fd7a3045a14396aa0b4745f734a",
       "outcome": "no-change",
-      "reason": "A repeated read in the core, four limits of crossTab() on the page about hints and a warning on the OpenID Connect page. No sentence of a skill claims otherwise.",
+      "reason": "Logins that cross a late token response, and Azure AD B2C. The skills say neither.",
       "evidence": [
-        "Changed: docs/browser-lifecycle.md at 65587b999d2809cfcba503054b2701e59e4226bd"
+        "Changed: docs/adapters/auth0.md, packages/adapters/auth0/src/auth0.ts at cfb998e6c21d0fd7a3045a14396aa0b4745f734a"
       ]
     },
     "source:docs/security.md": {
@@ -417,15 +417,15 @@
       ]
     },
     "source:packages/adapters/auth0/README.md": {
-      "fingerprint": "483da92aff9d414da16c237589fb06f692d67939f9ea1179d873b13b93184f78",
+      "fingerprint": "9fea23afcf7e441df3f5ffa89ca2ca9850d9219239dfbbececa122f38f4ded40",
       "snapshot": {
-        "packages/adapters/auth0/README.md": "c4c16b4519b54dac02500c8e66afce6b24d44859d5be6b2a77f4018fc60d3b2d"
+        "packages/adapters/auth0/README.md": "4ba56e5e886a045838b507cb6b4fae5995717ec06fc17dc50206f40cd79c7ab7"
       },
-      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
-      "outcome": "updated",
-      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "head": "cfb998e6c21d0fd7a3045a14396aa0b4745f734a",
+      "outcome": "no-change",
+      "reason": "Logins that cross a late token response, and Azure AD B2C. The skills say neither.",
       "evidence": [
-        "Changed: packages/adapters/auth0/README.md at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+        "Changed: packages/adapters/auth0/README.md at cfb998e6c21d0fd7a3045a14396aa0b4745f734a"
       ]
     },
     "source:packages/adapters/http/README.md": {
@@ -681,27 +681,27 @@
       ]
     },
     "source:packages/adapters/msal/README.md": {
-      "fingerprint": "d2193b5c712b43d0c05679268f7c43eeffd1442c712ad3e426f267126ab944cb",
+      "fingerprint": "4b9781e224054ecd8bb2bc6a1a2245657f31c5073358990ac181b361d656957a",
       "snapshot": {
-        "packages/adapters/msal/README.md": "80683ea7ae81d3095ee7ce1fd17fb83953b0747645504ac801ddebc05e3f47de"
+        "packages/adapters/msal/README.md": "e0fba4e4337e2bb13f7d51a99d094f5799dc3ef0c10712a0e9e49caf2e47f5bd"
       },
-      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
-      "outcome": "updated",
-      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "head": "cfb998e6c21d0fd7a3045a14396aa0b4745f734a",
+      "outcome": "no-change",
+      "reason": "Logins that cross a late token response, and Azure AD B2C. The skills say neither.",
       "evidence": [
-        "Changed: packages/adapters/msal/README.md at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+        "Changed: packages/adapters/msal/README.md at cfb998e6c21d0fd7a3045a14396aa0b4745f734a"
       ]
     },
     "source:packages/adapters/oidc/README.md": {
-      "fingerprint": "ec720ad0c2fed91cf7751a64757b211e2155de390214b3e35db3fb7e17a44069",
+      "fingerprint": "713f0257d90f6e1e81df6417dd16722e23eb04edf952e6bc17bb8d07ea8ad4d0",
       "snapshot": {
-        "packages/adapters/oidc/README.md": "eaa5cb2804b9bd8a3ca125b2bd57b79fc0dd0e70da556470042bcad754aaf20e"
+        "packages/adapters/oidc/README.md": "be24ab9d818749651c26cad73529b52be8c973f91fb66ecc2434aa04fb9b2eef"
       },
-      "head": "65587b999d2809cfcba503054b2701e59e4226bd",
+      "head": "cfb998e6c21d0fd7a3045a14396aa0b4745f734a",
       "outcome": "no-change",
-      "reason": "A repeated read in the core, four limits of crossTab() on the page about hints and a warning on the OpenID Connect page. No sentence of a skill claims otherwise.",
+      "reason": "Logins that cross a late token response, and Azure AD B2C. The skills say neither.",
       "evidence": [
-        "Changed: packages/adapters/oidc/README.md at 65587b999d2809cfcba503054b2701e59e4226bd"
+        "Changed: packages/adapters/oidc/README.md at cfb998e6c21d0fd7a3045a14396aa0b4745f734a"
       ]
     },
     "source:packages/adapters/okta/README.md": {
@@ -1569,15 +1569,15 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "f94db7b1e307b336e1da38ccee8b30bfdd32e1f7d19ce058475ab5bb231191a4",
+      "fingerprint": "4a4adf2654c624ce68614506abedd3253f6b5c60bc7a9939921a7c2ae2536a0e",
       "snapshot": {
-        "scripts/mutants.mjs": "5b404651371e91c76063616fc9549a0a9e5c38e610fc615ca282917912c692ce"
+        "scripts/mutants.mjs": "4cc5bd49eb9fb91daf558e13232eae9d8d7d830cfb2d709ed6f3583ab6febb33"
       },
-      "head": "65587b999d2809cfcba503054b2701e59e4226bd",
+      "head": "cfb998e6c21d0fd7a3045a14396aa0b4745f734a",
       "outcome": "no-change",
-      "reason": "A repeated read in the core, four limits of crossTab() on the page about hints and a warning on the OpenID Connect page. No sentence of a skill claims otherwise.",
+      "reason": "Logins that cross a late token response, and Azure AD B2C. The skills say neither.",
       "evidence": [
-        "Changed: scripts/mutants.mjs at 65587b999d2809cfcba503054b2701e59e4226bd"
+        "Changed: scripts/mutants.mjs at cfb998e6c21d0fd7a3045a14396aa0b4745f734a"
       ]
     },
     "source:scripts/mutate.config.mjs": {
@@ -6309,15 +6309,15 @@
       ]
     },
     "source:packages/adapters/oidc/src/oidc.ts": {
-      "fingerprint": "1cb104256b9219cf1319f5ca6e94ce3c37c7492574f73c3f094934259f7ee2ad",
+      "fingerprint": "0ec56c499af61401a6bfac950e4d3c95a969e9d4df3e078df1e7ae2dfa5d02ed",
       "snapshot": {
-        "packages/adapters/oidc/src/oidc.ts": "bcdebc69ce94101412784c94b9618f1dbf3c05fe163091c86e026b0fdd6c83d8"
+        "packages/adapters/oidc/src/oidc.ts": "27bb881b9828e82ffd156588072f5ec5993fdbad17c0626bd29a28e3e867d1a8"
       },
-      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
-      "outcome": "updated",
-      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "head": "cfb998e6c21d0fd7a3045a14396aa0b4745f734a",
+      "outcome": "no-change",
+      "reason": "Logins that cross a late token response, and Azure AD B2C. The skills say neither.",
       "evidence": [
-        "Changed: packages/adapters/oidc/src/oidc.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+        "Changed: packages/adapters/oidc/src/oidc.ts at cfb998e6c21d0fd7a3045a14396aa0b4745f734a"
       ]
     },
     "source:packages/adapters/oidc/src/utils/getEndSessionUrl.test.ts": {
@@ -9489,27 +9489,27 @@
       ]
     },
     "source:docs/adapters/msal.md": {
-      "fingerprint": "6db122203b8fa16581147293023b3de3ed10b3cd057ac34764b857d4c513b330",
+      "fingerprint": "c27c3dc341b4cba0b056557eca2f84b4ba53472f8839514e8935e0f9207ab2df",
       "snapshot": {
-        "docs/adapters/msal.md": "fccea69bb817649a06f840f860ee81f51f2b8ddec4c0f988513a5d07c628afe9"
+        "docs/adapters/msal.md": "8636073611653b4c80e94c0253641d1f78eb28a11c1c0cd22174b9876aacd852"
       },
-      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
-      "outcome": "updated",
-      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "head": "cfb998e6c21d0fd7a3045a14396aa0b4745f734a",
+      "outcome": "no-change",
+      "reason": "Logins that cross a late token response, and Azure AD B2C. The skills say neither.",
       "evidence": [
-        "Changed: docs/adapters/msal.md at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+        "Changed: docs/adapters/msal.md at cfb998e6c21d0fd7a3045a14396aa0b4745f734a"
       ]
     },
     "source:docs/adapters/oidc.md": {
-      "fingerprint": "2a8d4e9ddb8cc0fa00d8164b689a24fbc306aabb40dcbe03c500fd2c057eb4c8",
+      "fingerprint": "c9bdbef582e43c6ccf1a48471224e6de34481a5d1a66d30eaa7175a47ac9cb67",
       "snapshot": {
-        "docs/adapters/oidc.md": "5e9a3c133b15216b3d472ee8bfb6cfa6aa8f1f6d338c375ea742e6a6039be311"
+        "docs/adapters/oidc.md": "5d06dd761902a1c4c365a363b1dc2467f55d2c6cd8550ac60a2869cbce2d4e8f"
       },
-      "head": "65587b999d2809cfcba503054b2701e59e4226bd",
+      "head": "cfb998e6c21d0fd7a3045a14396aa0b4745f734a",
       "outcome": "no-change",
-      "reason": "A repeated read in the core, four limits of crossTab() on the page about hints and a warning on the OpenID Connect page. No sentence of a skill claims otherwise.",
+      "reason": "Logins that cross a late token response, and Azure AD B2C. The skills say neither.",
       "evidence": [
-        "Changed: docs/adapters/oidc.md at 65587b999d2809cfcba503054b2701e59e4226bd"
+        "Changed: docs/adapters/oidc.md at cfb998e6c21d0fd7a3045a14396aa0b4745f734a"
       ]
     },
     "source:docs/adapters/okta.md": {
@@ -9633,27 +9633,27 @@
       ]
     },
     "source:packages/adapters/auth0/src/regressions.test.ts": {
-      "fingerprint": "ad5f66a2020efb13c1ab1b2cf120fd0dfd6d73c75e3a5d8e835a252b872c297b",
+      "fingerprint": "cf3f2b308f1c9651a68ce44b6e8b7e7fe1cadab440fec6561763c4d1a2e899c3",
       "snapshot": {
-        "packages/adapters/auth0/src/regressions.test.ts": "b33d24a2ffdc5e61cfe5963ae5c85b264b13d2d05e9a72565b54faa9be7b2e4f"
+        "packages/adapters/auth0/src/regressions.test.ts": "42a875b556a49a63ffdcaaf98ca3a00fb52e6308ec0f9bdd5779da0524e90042"
       },
-      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
-      "outcome": "updated",
-      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "head": "cfb998e6c21d0fd7a3045a14396aa0b4745f734a",
+      "outcome": "no-change",
+      "reason": "Logins that cross a late token response, and Azure AD B2C. The skills say neither.",
       "evidence": [
-        "Changed: packages/adapters/auth0/src/regressions.test.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+        "Changed: packages/adapters/auth0/src/regressions.test.ts at cfb998e6c21d0fd7a3045a14396aa0b4745f734a"
       ]
     },
     "source:packages/adapters/auth0/src/utils/SessionMints.ts": {
-      "fingerprint": "037c4b4defb814b12c6982e14ced45f4c2eefdaa5efabe680f6b29e21cd2adc1",
+      "fingerprint": "d84d592131a16035c770c7a860dea974b4d699a2f226b0115d35a61dc68b771b",
       "snapshot": {
-        "packages/adapters/auth0/src/utils/SessionMints.ts": "46bfc432fb5c56c0a6e700de9a86481709b982acf16dc045ea396395dd98a63b"
+        "packages/adapters/auth0/src/utils/SessionMints.ts": "5a293b39a322208578c7e4f5342ef88883c10bbd7fd593aa7bd01ffa88f796d3"
       },
-      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
-      "outcome": "updated",
-      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "head": "cfb998e6c21d0fd7a3045a14396aa0b4745f734a",
+      "outcome": "no-change",
+      "reason": "Logins that cross a late token response, and Azure AD B2C. The skills say neither.",
       "evidence": [
-        "Changed: packages/adapters/auth0/src/utils/SessionMints.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+        "Changed: packages/adapters/auth0/src/utils/SessionMints.ts at cfb998e6c21d0fd7a3045a14396aa0b4745f734a"
       ]
     },
     "source:packages/adapters/auth0/src/utils/getSessionContext.ts": {
@@ -9825,39 +9825,39 @@
       ]
     },
     "source:packages/adapters/msal/src/regressions.test.ts": {
-      "fingerprint": "34c4f3ff0c4bdad1a6f1ca0ce36717c34f1a09502a2877f727764f94a3ed9f92",
+      "fingerprint": "aa998ba0c456a1f434091175279cec50e19f786bedf88459a17aeb6120d67784",
       "snapshot": {
-        "packages/adapters/msal/src/regressions.test.ts": "a5dd3efc726ecf9d354fa3ca3b4497185ed82985439bce9fb81a7928fd441713"
+        "packages/adapters/msal/src/regressions.test.ts": "6a2f60f205720ec5676b6ec7d352aeb778eade948d9ce02b9d396d1db6e3ff40"
       },
-      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
-      "outcome": "updated",
-      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "head": "cfb998e6c21d0fd7a3045a14396aa0b4745f734a",
+      "outcome": "no-change",
+      "reason": "Logins that cross a late token response, and Azure AD B2C. The skills say neither.",
       "evidence": [
-        "Changed: packages/adapters/msal/src/regressions.test.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+        "Changed: packages/adapters/msal/src/regressions.test.ts at cfb998e6c21d0fd7a3045a14396aa0b4745f734a"
       ]
     },
     "source:packages/adapters/msal/src/utils/getGuestAuthority.test.ts": {
-      "fingerprint": "becd822f58d94339c25a13067abeabdd46acb231441efbcfb199fe46129f8ef3",
+      "fingerprint": "21af6887bfb3c58e1b04b7c1dc65b82e8528f01ba9591d2f2f3a51b17a707d67",
       "snapshot": {
-        "packages/adapters/msal/src/utils/getGuestAuthority.test.ts": "00e86fc21b3b8a608e3c4e1bbf56fbde182380dfda26182f9fc5f5c782edf060"
+        "packages/adapters/msal/src/utils/getGuestAuthority.test.ts": "66a94d6e53899455796bde3d4f08fb1503c04e0be8528fb3f5b852d0302e9211"
       },
-      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
-      "outcome": "updated",
-      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "head": "cfb998e6c21d0fd7a3045a14396aa0b4745f734a",
+      "outcome": "no-change",
+      "reason": "Logins that cross a late token response, and Azure AD B2C. The skills say neither.",
       "evidence": [
-        "Changed: packages/adapters/msal/src/utils/getGuestAuthority.test.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+        "Changed: packages/adapters/msal/src/utils/getGuestAuthority.test.ts at cfb998e6c21d0fd7a3045a14396aa0b4745f734a"
       ]
     },
     "source:packages/adapters/msal/src/utils/getGuestAuthority.ts": {
-      "fingerprint": "6239ef57732dbbcf4d4d04ed1c911354d5163dadeacbd850dbfa0d4236adb4c6",
+      "fingerprint": "099c84842cccfc55ff680a8f2970dfb25b84f062c45e01661da2f6aba88ffd34",
       "snapshot": {
-        "packages/adapters/msal/src/utils/getGuestAuthority.ts": "bd9ac46127388d5981dbdb41cee88df52d97f40ccc1561f3f568dc34b88f056d"
+        "packages/adapters/msal/src/utils/getGuestAuthority.ts": "7af8d840b02235889f31d3d31e4dc75ce238f8e2187ef0310fe341d66393feae"
       },
-      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
-      "outcome": "updated",
-      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "head": "cfb998e6c21d0fd7a3045a14396aa0b4745f734a",
+      "outcome": "no-change",
+      "reason": "Logins that cross a late token response, and Azure AD B2C. The skills say neither.",
       "evidence": [
-        "Changed: packages/adapters/msal/src/utils/getGuestAuthority.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+        "Changed: packages/adapters/msal/src/utils/getGuestAuthority.ts at cfb998e6c21d0fd7a3045a14396aa0b4745f734a"
       ]
     },
     "source:packages/adapters/msal/src/utils/isFromCache.ts": {
@@ -9873,51 +9873,51 @@
       ]
     },
     "source:packages/adapters/msal/src/utils/isOtherTenant.test.ts": {
-      "fingerprint": "bf58375752683a48fc743e26b03146629320e749e6e61756a1f926250b0e5a40",
+      "fingerprint": "bd68e49f847f2558e9cb49340b72c0ae80d9a2fc87618a00658d0a925827823e",
       "snapshot": {
-        "packages/adapters/msal/src/utils/isOtherTenant.test.ts": "30b44f10ac5e97894fde5e0e3f7d6e01e5a7a198599631b1fe53b5dcc2e56965"
+        "packages/adapters/msal/src/utils/isOtherTenant.test.ts": "e34fc8bce171750b2c8345ac7fd63f57334f80c4646b0353fafc5bc2b7954548"
       },
-      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
-      "outcome": "updated",
-      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "head": "cfb998e6c21d0fd7a3045a14396aa0b4745f734a",
+      "outcome": "no-change",
+      "reason": "Logins that cross a late token response, and Azure AD B2C. The skills say neither.",
       "evidence": [
-        "Changed: packages/adapters/msal/src/utils/isOtherTenant.test.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+        "Changed: packages/adapters/msal/src/utils/isOtherTenant.test.ts at cfb998e6c21d0fd7a3045a14396aa0b4745f734a"
       ]
     },
     "source:packages/adapters/msal/src/utils/isOtherTenant.ts": {
-      "fingerprint": "65d48b4bda84fe1c4b4caea902dfca97a4b9b431fbd2b296fac1a40ad068d311",
+      "fingerprint": "2d0d08c63bcae0256a5117e9328b0adc21a217d3f8b2985f15335c4bdfa318a8",
       "snapshot": {
-        "packages/adapters/msal/src/utils/isOtherTenant.ts": "ccde185e24cc82eec9b83ea4646e563f1df17067c366423b825d590bde918073"
+        "packages/adapters/msal/src/utils/isOtherTenant.ts": "111d08de4360f4fdbb2abb550eab1019dc8199e1cad0e57ee6cd6f0f3db60556"
       },
-      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
-      "outcome": "updated",
-      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "head": "cfb998e6c21d0fd7a3045a14396aa0b4745f734a",
+      "outcome": "no-change",
+      "reason": "Logins that cross a late token response, and Azure AD B2C. The skills say neither.",
       "evidence": [
-        "Changed: packages/adapters/msal/src/utils/isOtherTenant.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+        "Changed: packages/adapters/msal/src/utils/isOtherTenant.ts at cfb998e6c21d0fd7a3045a14396aa0b4745f734a"
       ]
     },
     "source:packages/adapters/oidc/src/regressions.test.ts": {
-      "fingerprint": "deda8e565f039a992de1d02408f7f34c213fb5320df58c0319288eca8209d87d",
+      "fingerprint": "d5e3729413a19215b5b46eccf588893aaace71cce1142772a8343f3afb40b4ad",
       "snapshot": {
-        "packages/adapters/oidc/src/regressions.test.ts": "5dae1abc7f807ae9d710c5119e6aa752499da7fbe27f3c5ad25f287b6cce61a9"
+        "packages/adapters/oidc/src/regressions.test.ts": "a0d05f0c483da122d7ad447944aada4e2f27a6636c56daca3459a23ecb63fd00"
       },
-      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
-      "outcome": "updated",
-      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "head": "cfb998e6c21d0fd7a3045a14396aa0b4745f734a",
+      "outcome": "no-change",
+      "reason": "Logins that cross a late token response, and Azure AD B2C. The skills say neither.",
       "evidence": [
-        "Changed: packages/adapters/oidc/src/regressions.test.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+        "Changed: packages/adapters/oidc/src/regressions.test.ts at cfb998e6c21d0fd7a3045a14396aa0b4745f734a"
       ]
     },
     "source:packages/adapters/oidc/src/utils/UserRenewals.ts": {
-      "fingerprint": "cf82c994c2bf0b6dcb4018835af0d594788ea7344e3b34a2bdd02499d34d2e88",
+      "fingerprint": "c88aef0d94d105c1813f5e29c15fad7c9828649dc81a1b108a7d4d17bdf9323f",
       "snapshot": {
-        "packages/adapters/oidc/src/utils/UserRenewals.ts": "5557e28b698e1387557a50dcb54cb1f00fe1d75ec89115c2882f64aaa270c54d"
+        "packages/adapters/oidc/src/utils/UserRenewals.ts": "5db1eb1883764cec4c18fa7920d2c69035ffbac7021a3169310f462db26b376a"
       },
-      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
-      "outcome": "updated",
-      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "head": "cfb998e6c21d0fd7a3045a14396aa0b4745f734a",
+      "outcome": "no-change",
+      "reason": "Logins that cross a late token response, and Azure AD B2C. The skills say neither.",
       "evidence": [
-        "Changed: packages/adapters/oidc/src/utils/UserRenewals.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+        "Changed: packages/adapters/oidc/src/utils/UserRenewals.ts at cfb998e6c21d0fd7a3045a14396aa0b4745f734a"
       ]
     },
     "source:packages/adapters/okta/src/regressions.test.ts": {
@@ -10146,6 +10146,78 @@
       "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
       "evidence": [
         "Changed: packages/adapters/workos/src/utils/TokenRequests.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+      ]
+    },
+    "source:packages/adapters/auth0/src/utils/SessionMints.test.ts": {
+      "fingerprint": "d231796a3268f36d57a148022c300b89247ef7c89948994c61aa071ad27746d9",
+      "snapshot": {
+        "packages/adapters/auth0/src/utils/SessionMints.test.ts": "475750e82ba701f9c57015b8e0e68e4ababcf24af71e6db7df5aa78ffced4ebd"
+      },
+      "head": "cfb998e6c21d0fd7a3045a14396aa0b4745f734a",
+      "outcome": "no-change",
+      "reason": "Logins that cross a late token response, and Azure AD B2C. The skills say neither.",
+      "evidence": [
+        "Changed: packages/adapters/auth0/src/utils/SessionMints.test.ts at cfb998e6c21d0fd7a3045a14396aa0b4745f734a"
+      ]
+    },
+    "source:packages/adapters/auth0/src/utils/isSameIdToken.test.ts": {
+      "fingerprint": "a8646ec0e3d5391b1ea9ba7dabacd6c8499d29e26301b3129a11b35185f6310e",
+      "snapshot": {
+        "packages/adapters/auth0/src/utils/isSameIdToken.test.ts": "a43dd7d623cd08730ca1f261d9663e592363ebe1194c1bcc2b8c8e93cc08d2ae"
+      },
+      "head": "cfb998e6c21d0fd7a3045a14396aa0b4745f734a",
+      "outcome": "no-change",
+      "reason": "Logins that cross a late token response, and Azure AD B2C. The skills say neither.",
+      "evidence": [
+        "Changed: packages/adapters/auth0/src/utils/isSameIdToken.test.ts at cfb998e6c21d0fd7a3045a14396aa0b4745f734a"
+      ]
+    },
+    "source:packages/adapters/auth0/src/utils/isSameIdToken.ts": {
+      "fingerprint": "2aaf49e8be3172544c62092de75f0631939e0c062c7b538a5155f3820f90f86a",
+      "snapshot": {
+        "packages/adapters/auth0/src/utils/isSameIdToken.ts": "ba2e3762cbc2deed8b134c60d29b44345859eaa6fe7260767b18f0cac59f9554"
+      },
+      "head": "cfb998e6c21d0fd7a3045a14396aa0b4745f734a",
+      "outcome": "no-change",
+      "reason": "Logins that cross a late token response, and Azure AD B2C. The skills say neither.",
+      "evidence": [
+        "Changed: packages/adapters/auth0/src/utils/isSameIdToken.ts at cfb998e6c21d0fd7a3045a14396aa0b4745f734a"
+      ]
+    },
+    "source:packages/adapters/msal/src/types/MsalAccountLike.ts": {
+      "fingerprint": "6bd1e8b617c93d6d624831514a1ac0e38a238b306de7c8ba0beab260e76d1610",
+      "snapshot": {
+        "packages/adapters/msal/src/types/MsalAccountLike.ts": "cd40c0007ad05dba5c79afcfb20184ffae3bd96a8dbfbd5d655a2c57281208be"
+      },
+      "head": "cfb998e6c21d0fd7a3045a14396aa0b4745f734a",
+      "outcome": "no-change",
+      "reason": "Logins that cross a late token response, and Azure AD B2C. The skills say neither.",
+      "evidence": [
+        "Changed: packages/adapters/msal/src/types/MsalAccountLike.ts at cfb998e6c21d0fd7a3045a14396aa0b4745f734a"
+      ]
+    },
+    "source:packages/adapters/msal/src/utils/isTenantId.test.ts": {
+      "fingerprint": "c47caccf2e6dfca0e426d3233b4f0b455a24391d8890c31987258dd98a7b28f4",
+      "snapshot": {
+        "packages/adapters/msal/src/utils/isTenantId.test.ts": "e6007080b7f477ff925e3efd3571bbba9cd98683e7f6fce9623bcae4f6afdd85"
+      },
+      "head": "cfb998e6c21d0fd7a3045a14396aa0b4745f734a",
+      "outcome": "no-change",
+      "reason": "Logins that cross a late token response, and Azure AD B2C. The skills say neither.",
+      "evidence": [
+        "Changed: packages/adapters/msal/src/utils/isTenantId.test.ts at cfb998e6c21d0fd7a3045a14396aa0b4745f734a"
+      ]
+    },
+    "source:packages/adapters/msal/src/utils/isTenantId.ts": {
+      "fingerprint": "41969a1c61fc01c11fa27fd4fe38da7c20dc493db17371086cc9ff4e5bc5ea92",
+      "snapshot": {
+        "packages/adapters/msal/src/utils/isTenantId.ts": "47dc714816d836ffc7430973eb1df1d9d4d1faaf26051444473d0ee95dd8cb9f"
+      },
+      "head": "cfb998e6c21d0fd7a3045a14396aa0b4745f734a",
+      "outcome": "no-change",
+      "reason": "Logins that cross a late token response, and Azure AD B2C. The skills say neither.",
+      "evidence": [
+        "Changed: packages/adapters/msal/src/utils/isTenantId.ts at cfb998e6c21d0fd7a3045a14396aa0b4745f734a"
       ]
     }
   }
