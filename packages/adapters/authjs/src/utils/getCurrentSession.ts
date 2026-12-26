@@ -16,7 +16,7 @@ export const getCurrentSession = async (
     await response.json();
 
   // Auth.js 4 answers an empty object for no session, and Auth.js 5 null.
-  if (session === null || !("user" in session)) {
+  if (session === null || Object.keys(session).length === 0) {
     return null;
   }
 
