@@ -107,22 +107,35 @@ const run = (project, number) =>
     });
   });
 
-const waiting = [...mutants.entries()].filter(([, { file, describes }]) =>
+// A run for every core. More of them at once are so slow that healthy tests time out.
+const runEach = async (entries, handleEntry) => {
+  const waiting = [...entries];
+
+  const work = async () => {
+    for (let next = waiting.shift(); next; next = waiting.shift()) {
+      await handleEntry(next);
+    }
+  };
+
+  await Promise.all(Array.from({ length: availableParallelism() }, work));
+};
+
+const planted = [...mutants.entries()].filter(([, { file, describes }]) =>
   `${file}: ${describes}`.includes(wanted),
 );
 
-const count = waiting.length;
+const count = planted.length;
 
-const projects = [...new Set(waiting.map(([, { file }]) => getProject(file)))];
+const projects = new Set(planted.map(([, { file }]) => getProject(file)));
 
-const baselines = await Promise.all(
-  projects.map((project) => run(project, undefined)),
-);
+const red = [];
 
-const red = projects.filter((_, index) => {
-  const { code, failures } = baselines[index];
+await runEach(projects, async (project) => {
+  const { code, failures } = await run(project, undefined);
 
-  return code !== 0 || failures !== 0;
+  if (code !== 0 || failures !== 0) {
+    red.push(project);
+  }
 });
 
 if (red.length > 0) {
@@ -136,28 +149,25 @@ console.log(`Baseline green. Planting ${count} mistakes.\n`);
 
 const survivors = [];
 
-const work = async () => {
-  for (let next = waiting.shift(); next; next = waiting.shift()) {
-    const [number, { file, describes }] = next;
-    const { hangs, failures } = await run(getProject(file), `${number}`);
+await runEach(planted, async ([number, { file, describes }]) => {
+  const { hangs, failures } = await run(getProject(file), `${number}`);
 
-    if (hangs) {
-      console.log(`caught   ${describes} (the tests hang)`);
-      continue;
-    }
+  if (hangs) {
+    console.log(`caught   ${describes} (the tests hang)`);
 
-    // A run also fails when the mistake does not compile, and then no test has noticed it.
-    if (failures > 0) {
-      console.log(`caught   ${describes} (${failures} tests went red)`);
-      continue;
-    }
-
-    survivors.push(describes);
-    console.log(`SURVIVED ${describes}`);
+    return;
   }
-};
 
-await Promise.all(Array.from({ length: availableParallelism() }, work));
+  // A run also fails when the mistake does not compile, and then no test has noticed it.
+  if (failures > 0) {
+    console.log(`caught   ${describes} (${failures} tests went red)`);
+
+    return;
+  }
+
+  survivors.push(describes);
+  console.log(`SURVIVED ${describes}`);
+});
 
 console.log(`\n${count - survivors.length} of ${count} mutants caught.`);
 
