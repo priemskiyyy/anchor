@@ -332,6 +332,11 @@ export class SessionRuntime<TUser, TNative, TProfile extends string> {
 
     const failure = new AnchorError({ code: "START_FAILED", message, cause });
 
+    for (const waiter of this.#nextReadWaiters ?? []) {
+      waiter.reject(failure);
+    }
+
+    this.#nextReadWaiters = null;
     this.#ready.reject(failure);
 
     return failure;

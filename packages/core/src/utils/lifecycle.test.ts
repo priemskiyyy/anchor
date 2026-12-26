@@ -430,3 +430,24 @@ test("background reads never return the state to initializing", async () => {
 
   expect(statuses).toEqual(["signed-in"]);
 });
+
+test("a sync() called while the adapter opens rejects when that open fails", async () => {
+  const synced: Promise<void>[] = [];
+
+  const mock = createMockAdapter<User>({
+    onOpen: () => {
+      synced.push(anchor.sync());
+
+      throw new Error("not initialized");
+    },
+  });
+
+  const anchor: Anchor<User, unknown, never> = new Anchor({
+    adapter: mock.adapter,
+  });
+
+  await expect(anchor.start()).rejects.toMatchObject({ code: "START_FAILED" });
+  await expect(
+    Promise.race([synced[0], tick().then(() => "still waiting")]),
+  ).rejects.toMatchObject({ code: "START_FAILED" });
+});
