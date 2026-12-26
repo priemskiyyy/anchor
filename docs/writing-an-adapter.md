@@ -120,6 +120,18 @@ export const acme = ({
 
 Every call an adapter receives carries a `signal` that aborts when Anchor stops waiting for the answer: at the timeout, when the session is replaced, and on disposal. Pass it on to the SDK where the SDK takes one. The core checks every answer against the contract and refuses one outside it with `INVALID_ANSWER`, keeping a frozen copy of the known fields only.
 
+## What an SDK does behind your back
+
+Each of these was a bug of a published adapter once. Read the SDK's own source beside the adapter, and try them against the real SDK over a fake network.
+
+- **A call resolves although it failed.** A sign-out the server refused, a keychain that kept the login, a refresh that only logged its error. After the call, look at what the SDK holds, and answer that.
+- **A read causes an event.** When reading an expired session refreshes it, and each refresh reports an event, asking for a read at that event never ends while the server is down. Ask only for events that say something new. Count the requests of one read.
+- **A refresh ends after the sign-out** and stores the ended session again. The adapter that started the refresh undoes it, and never touches anybody who signed in since.
+- **The SDK signs out by itself** inside of a call, such as a token request that the provider refuses. When the SDK reports nothing, call `observer.invalidate()`.
+- **The SDK gives up for good.** It drops what it could not renew, or keeps a rejected promise from its start. Try the read, the token and the sign-out again once the network is back.
+- **The SDK calls your listener inside of the application's own call.** What the `user` mapper throws there fails that call. Catch it, and ask for a read, unless that read calls the listener again.
+- **Two callers spend one refresh token.** When the SDK does not share a running refresh, the adapter does.
+
 ## Test it
 
 Keep a fake of the SDK beside the adapter, modelled on a named SDK version, and register the conformance suite:
