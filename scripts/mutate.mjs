@@ -1,235 +1,168 @@
-// Mutation checks require a green baseline and restore every changed file.
-import { execFileSync } from "node:child_process";
-import { readFileSync, writeFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
+import { spawn } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { availableParallelism, tmpdir } from "node:os";
+import path from "node:path";
+import { clearTimeout, setTimeout } from "node:timers";
+import { mutants } from "./mutants.mjs";
+import { workspace } from "./packages.mjs";
 
-const root = fileURLToPath(new URL("..", import.meta.url));
+// `pnpm test:mutation firebase` runs only the mistakes that say so, or that are in a file with that name.
+const [, , wanted = ""] = process.argv;
 
-const MUTANTS = [
-  {
-    file: "packages/core/src/utils/internal/runtime/SessionRuntime.ts",
-    find: "const current = read.revision > this.#committed;",
-    replace: "const current = true;",
-    describes: "a read overwriting a newer observation (the commit rule)",
-  },
-  {
-    file: "packages/core/src/utils/internal/runtime/SessionRuntime.ts",
-    find: 'if (result !== null && result.local === "completed") {',
-    replace: 'if (result !== null && result.local !== "not-applicable") {',
-    describes: "an ending that proved nothing locally taken for a sign-out",
-  },
-  {
-    file: "packages/core/src/utils/internal/runtime/SessionRuntime.ts",
-    find: 'if (phase.phase !== "OPEN" || revision < this.#committed) {',
-    replace: 'if (phase.phase !== "OPEN") {',
-    describes:
-      "a newer push a listener made overwritten by the older answer it interrupted",
-  },
-  {
-    file: "packages/core/src/utils/internal/runtime/SessionRuntime.ts",
-    find: 'if (this.#phase.phase === "OPENING" || this.#activeRead !== null) {',
-    replace: 'if (this.#phase.phase === "OPENING") {',
-    describes:
-      "a second read beside the running one, which dispose never aborts",
-  },
-  {
-    file: "packages/core/src/utils/internal/answers/getSecurityContextFingerprint.ts",
-    find: "    guest,\n    impersonated,\n  ]);",
-    replace: "    guest,\n  ]);",
-    describes: "an impersonation keeping the user's session key",
-  },
-  {
-    file: "packages/core/src/utils/internal/answers/getSecurityContextFingerprint.ts",
-    find: "    principal.tenant,\n",
-    replace: "",
-    describes: "another tenant keeping the session key",
-  },
-  {
-    file: "packages/core/src/utils/internal/sessions/SessionRecord.ts",
-    find: "const requestKey = JSON.stringify([profile, forceRefresh]);",
-    replace: "const requestKey = JSON.stringify([profile]);",
-    describes:
-      "a forced refresh joining a request that may answer a cached token",
-  },
-  {
-    file: "packages/core/src/utils/internal/sessions/SessionRecord.ts",
-    find: "    const refusal = this.#getSessionRefusal();\n\n    if (refusal !== null) {\n      this.#recordEvent(DIAGNOSTIC_TYPES.TOKEN_DISCARDED",
-    replace:
-      "    const refusal = null;\n\n    if (refusal !== null) {\n      this.#recordEvent(DIAGNOSTIC_TYPES.TOKEN_DISCARDED",
-    describes:
-      "a token that resolved after its session ended delivered to the old session's work",
-  },
-  {
-    file: "packages/core/src/utils/internal/sessions/SessionRecord.ts",
-    find: "      this.#recordEvent(DIAGNOSTIC_TYPES.TOKEN_RECEIVED, {\n        profile,\n        forceRefresh,\n      });",
-    replace:
-      "      this.#recordEvent(DIAGNOSTIC_TYPES.TOKEN_RECEIVED, {\n        profile,\n        forceRefresh,\n        value: accepted.value,\n      });",
-    describes: "a token's value reaching diagnostics (release gate 5)",
-  },
-  {
-    file: "packages/core/src/utils/internal/answers/parseSessionAnswer.ts",
-    find: 'if (typeof guest !== "boolean" || typeof impersonated !== "boolean") {',
-    replace: "if (false) {",
-    describes: "an answer without its guest and impersonated flags accepted",
-  },
-  {
-    file: "packages/core/src/utils/common/copyFrozen.ts",
-    find: "return Object.freeze(copied);",
-    replace: "return copied;",
-    describes: "published user data left mutable",
-  },
-  {
-    file: "packages/adapters/firebase/src/utils/getSessionIdToken.ts",
-    find: "if (user === null || !isSessionUser(user, session)) {",
-    replace: "if (user === null) {",
-    describes: "another Firebase user's ID token delivered to the session",
-  },
-  {
-    file: "packages/adapters/supabase/src/utils/constants/supabase.ts",
-    find: 'Object.freeze({ scope: "local" })',
-    replace: 'Object.freeze({ scope: "global" })',
-    describes: "a sign-out ending the user's sessions on every device",
-  },
-  {
-    file: "packages/adapters/better-auth/src/utils/isSessionUser.ts",
-    find: "  data.user.id === principal.subject &&\n",
-    replace: "",
-    describes: "an ending signing out another user's Better Auth session",
-  },
-  {
-    file: "packages/adapters/better-auth/src/utils/isAnsweredSessionState.ts",
-    find: "(value.error === null || isUnauthorizedError(value.error))",
-    replace: "true",
-    describes: "a failed fetch's stale data published as the session",
-  },
-  {
-    file: "packages/adapters/http/src/utils/getSessionToken.ts",
-    find: "if (subject !== principal.subject) {",
-    replace: "if (false) {",
-    describes:
-      "a backend token minted for whoever is signed in now delivered to another session",
-  },
-  {
-    file: "packages/adapters/auth0-react-native/src/utils/getSessionAccessToken.ts",
-    find: "if (forceRefresh || !caches.isOwnedBy(cache, login)) {",
-    replace: "if (forceRefresh) {",
-    describes: "an API token another login cached answered to the next one",
-  },
-  {
-    file: "packages/browser/src/crossTab.ts",
-    find: "channel.postMessage(INVALIDATION_MESSAGE);",
-    replace: "channel.postMessage(session.get());",
-    describes:
-      "a tab telling other tabs who is signed in instead of asking them to read",
-  },
-  {
-    file: "packages/server/src/getSessionHydration.ts",
-    find: '  if (state.status === "unavailable") {\n    return UNAVAILABLE_HYDRATION;\n  }\n',
-    replace: "",
-    describes: "a request that could not be read hydrated as signed out",
-  },
-  {
-    file: "packages/server/src/getRequestSession.ts",
-    find: "    headers: new Headers(responseHeaders),\n",
-    replace:
-      '    headers: anchor.session.get().status === "unavailable" ? new Headers() : new Headers(responseHeaders),\n',
-    describes:
-      "a cookie the provider rotated before its read failed lost from the response",
-  },
-];
+// Long enough for all tests of a package on a slow machine. Tests that hang on a mistake have noticed it.
+const PATIENCE = 60_000;
 
-// The package manager prints its own banner to stdout before the reporter
-// does, so the report starts at the first brace rather than at the first byte.
-const countFailures = (text) => {
-  const start = text.indexOf('{"numTotalTestSuites"');
+for (const { file, find, describes } of mutants) {
+  const places =
+    readFileSync(path.join(workspace, file), "utf8").split(find).length - 1;
 
-  if (start === -1) {
-    return -1;
-  }
-
-  try {
-    return JSON.parse(text.slice(start)).numFailedTests ?? -1;
-  } catch {
-    return -1;
-  }
-};
-
-// A package's Vitest project is named after its directory.
-const getProject = (file) =>
-  /^packages\/(?:adapters\/)?([^/]+)\//.exec(file)?.[1] ?? "core";
-
-const getFailingTests = (project) => {
-  try {
-    return countFailures(
-      execFileSync(
-        "node_modules/.bin/vitest",
-        ["run", "--project", project, "--reporter", "json"],
-        { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] },
-      ),
+  if (places !== 1) {
+    console.error(
+      `"${describes}" fits ${places} places in ${file}. It has to fit one:\n${find}`,
     );
-  } catch (error) {
-    // A non-zero exit is the normal case for a caught mutant, so the report on
-    // stdout still decides. Only an unparseable report is a runner failure.
-    return countFailures(String(error.stdout ?? ""));
+    process.exit(1);
+  }
+}
+
+// Vitest writes its report into one file for all runs unless it is told otherwise.
+const reports = mkdtempSync(path.join(tmpdir(), "anchor-mutants-"));
+
+const running = new Set();
+
+// Each run is a process group of its own, so one that hangs would outlive this script.
+process.on("exit", () => {
+  for (const pid of running) {
+    process.kill(-pid, "SIGKILL");
+  }
+
+  rmSync(reports, { recursive: true, force: true });
+});
+
+for (const signal of ["SIGINT", "SIGTERM"]) {
+  process.on(signal, () => process.exit(1));
+}
+
+const countFailures = (report) => {
+  try {
+    return JSON.parse(readFileSync(report, "utf8")).numFailedTests;
+  } catch {
+    return null;
   }
 };
 
-for (const project of new Set(MUTANTS.map(({ file }) => getProject(file)))) {
-  const baseline = getFailingTests(project);
+// A mistake runs the tests of the package it is in. `vue*` is Vue and its server render, and `firebase*` would be three adapters.
+const getProject = (file) => {
+  const [, group, adapter] = file.split("/");
 
-  if (baseline === 0) {
-    continue;
-  }
+  return group === "adapters" ? adapter : `${group}*`;
+};
 
+const run = (project, number) =>
+  new Promise((resolve) => {
+    const report = path.join(
+      reports,
+      `${project.replace("*", "")}-${number}.json`,
+    );
+
+    const child = spawn(
+      "node_modules/.bin/vitest",
+      [
+        "run",
+        "--config",
+        "scripts/mutate.config.mjs",
+        "--project",
+        project,
+        "--reporter",
+        "json",
+        "--outputFile",
+        report,
+        // What a random story notices today, it can miss tomorrow. A mistake counts only when a fixed test sees it.
+        "--exclude",
+        "**/*.oracle.property.test.ts",
+        "--maxWorkers",
+        "1",
+      ],
+      {
+        cwd: workspace,
+        env: { ...process.env, ANCHOR_MUTANT: number },
+        stdio: "ignore",
+        detached: true,
+      },
+    );
+
+    running.add(child.pid);
+
+    let hangs = false;
+
+    const timer = setTimeout(() => {
+      hangs = true;
+      process.kill(-child.pid, "SIGKILL");
+    }, PATIENCE);
+
+    child.on("close", (code) => {
+      clearTimeout(timer);
+      running.delete(child.pid);
+      resolve({ code, hangs, failures: countFailures(report) });
+    });
+  });
+
+const waiting = [...mutants.entries()].filter(([, { file, describes }]) =>
+  `${file}: ${describes}`.includes(wanted),
+);
+
+const count = waiting.length;
+
+const projects = [...new Set(waiting.map(([, { file }]) => getProject(file)))];
+
+const baselines = await Promise.all(
+  projects.map((project) => run(project, undefined)),
+);
+
+const red = projects.filter((_, index) => {
+  const { code, failures } = baselines[index];
+
+  return code !== 0 || failures !== 0;
+});
+
+if (red.length > 0) {
   console.error(
-    `The ${project} baseline is not green (${baseline} failing). A mutation ` +
-      `run against a red baseline proves nothing. Fix the suite first.`,
+    `These tests are red before any mistake is planted: ${red.join(", ")}. A mutation run against them proves nothing. Without \`pnpm build\` the bindings are always red.`,
   );
   process.exit(1);
 }
 
-console.log("Baseline green. Running mutants.\n");
+console.log(`Baseline green. Planting ${count} mistakes.\n`);
 
-let caught = 0;
 const survivors = [];
 
-for (const mutant of MUTANTS) {
-  const path = new URL(mutant.file, `file://${root}`);
-  const original = readFileSync(path, "utf8");
+const work = async () => {
+  for (let next = waiting.shift(); next; next = waiting.shift()) {
+    const [number, { file, describes }] = next;
+    const { hangs, failures } = await run(getProject(file), `${number}`);
 
-  if (!original.includes(mutant.find)) {
-    console.error(
-      `Mutant is stale, its target text is gone: ${mutant.describes}`,
-    );
-    process.exit(1);
-  }
-
-  try {
-    writeFileSync(path, original.replace(mutant.find, mutant.replace));
-
-    const failed = getFailingTests(getProject(mutant.file));
-
-    if (failed <= 0) {
-      survivors.push(mutant.describes);
-      console.log(`SURVIVED ${mutant.describes}`);
+    if (hangs) {
+      console.log(`caught   ${describes} (the tests hang)`);
       continue;
     }
 
-    caught += 1;
-    console.log(`caught   ${mutant.describes} (${failed} tests went red)`);
-  } finally {
-    writeFileSync(path, original);
-  }
-}
+    // A run also fails when the mistake does not compile, and then no test has noticed it.
+    if (failures > 0) {
+      console.log(`caught   ${describes} (${failures} tests went red)`);
+      continue;
+    }
 
-console.log(`\n${caught} of ${MUTANTS.length} mutants caught.`);
+    survivors.push(describes);
+    console.log(`SURVIVED ${describes}`);
+  }
+};
+
+await Promise.all(Array.from({ length: availableParallelism() }, work));
+
+console.log(`\n${count - survivors.length} of ${count} mutants caught.`);
 
 if (survivors.length > 0) {
-  console.error("\nSurvivors, each either a missing test or dead code:");
-
-  for (const survivor of survivors) {
-    console.error(`  ${survivor}`);
-  }
-
+  console.error(
+    `\nSurvivors, each a missing test or dead code:\n  ${survivors.join("\n  ")}`,
+  );
   process.exit(1);
 }

@@ -1,6 +1,6 @@
 # Contributing
 
-Use Node 22.18 or newer and the pnpm version in `package.json`. Run `pnpm install --frozen-lockfile`, then `pnpm check` before submitting a change, and read its output. `pnpm check` builds every package, then runs TypeScript, ESLint, the lint-rule probes and the inferred-`any` scan, Prettier and the unit tests.
+Use Node 22.18 or newer and the pnpm version in `package.json`. Run `pnpm install --frozen-lockfile`, then `pnpm check` before submitting a change, and read its output. `pnpm check` builds every package, runs the unit tests alone, and then the rest side by side: TypeScript 6 and 7, ESLint, the lint-rule probes, the search for inferred `any`, Prettier, the skills, the snippets, the docs and the release metadata. It ends with one line that names what failed.
 
 ## Layout
 
@@ -10,7 +10,8 @@ Use Node 22.18 or newer and the pnpm version in `package.json`. Run `pnpm instal
 - `packages/devtools`: the in-page inspector, with one thin wrapper per binding.
 - `examples/*`: the Session Lab, one mock-powered lab of the races Anchor handles, for every binding.
 - `docs/`: the VitePress site.
-- `scripts/`: the repository checks. `verify-lint-rules.mjs` lints probes with the real ESLint config and proves every rule in both directions; `verify-no-any.mjs` fails on a binding that infers `any`.
+- `scripts/`: the repository checks. `verify-lint-rules.mjs` lints probes with the real ESLint config and proves every rule in both directions; `verify-no-any.mjs` fails on every name, written type and answer that TypeScript made an `any`.
+- `tools/typescript-7`: the next compiler, which `lint:typescript` runs beside the one of the workspace.
 
 Runtime owners and helpers live in `src/utils/`, shared helpers in `src/utils/common/`, constants in `src/utils/constants/<topic>.ts` as UPPER_SNAKE values, and public types in `src/types/`, one type per file. Internal contracts belong in each folder's `internal/` directory, so `src/types/internal/` holds the types no consumer sees and `src/utils/internal/<topic>/` the machinery no consumer may import. The core's mock adapter lives in `src/mock/` and its conformance suite in `src/testing/`. Typecheck-only expectations sit beside their sources as `*.contracts.ts`, and `tests/types/` holds the consumer-view type tests that the root `tsc` checks.
 
@@ -74,6 +75,8 @@ Its `package.json` has no `dependencies`: the core is a peer at `>=0.1.0 <0.2` p
 ## Testing
 
 `pnpm test:unit` runs one Vitest project per package, each with a `src` alias onto its own source. Every folder under `packages/adapters` with a `package.json` is a project without being listed, and the bindings, devtools and examples join once their `package.json` exists. Adapter and binding tests import the core by its package name, so run `pnpm build` first.
+
+`pnpm test:mutation` plants the mistakes of `scripts/mutants.mjs`, one at a time, and expects a red test for each. A mistake exists only in what Vitest loads, so no source file changes, not even when the run is stopped. `pnpm test:mutation firebase` runs only those that say so or that are in a file with that name. Each `find` fits exactly one place, so a rename has to update it.
 
 A new test is watched failing once before it is trusted. When the implementation came first, break it on purpose and confirm the test goes red. A bare `toHaveBeenCalled()` is not an assertion; assert the calls with their arguments. A `@ts-expect-error <reason>` suppresses only the next line, so on a multi-line literal it sits on the line where the error is reported; TS2578 is a failing negative case, and a negative case counts only when the whole file compiles to exit 0. Assert the property, never a bound on it, and never through a call that returns `any` (`Reflect.apply`, `JSON.parse`): call directly with `@ts-expect-error <reason>`. A fake that does not implement the behavior under test makes that test vacuous.
 

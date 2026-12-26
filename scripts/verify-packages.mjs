@@ -1,4 +1,4 @@
-import { spawnSync } from "node:child_process";
+import { execFile, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import {
   copyFileSync,
@@ -15,7 +15,7 @@ import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { isDeepStrictEqual } from "node:util";
+import { isDeepStrictEqual, promisify } from "node:util";
 import { publint } from "publint";
 import { formatMessage } from "publint/utils";
 import ts from "typescript";
@@ -37,6 +37,17 @@ const readTextIfExists = (file) =>
 
 const rootManifest = readJson(path.join(workspace, "package.json"));
 const rootLicense = readFileSync(path.join(workspace, "LICENSE"), "utf8");
+
+const secondCompiler = readJson(
+  path.join(workspace, "tools/typescript-7/package.json"),
+);
+
+// Whoever uses Anchor may still have the last TypeScript 5 that it was built with, or already 7.
+const COMPILERS = {
+  "typescript-5": "5.8.3",
+  "typescript-6": rootManifest.devDependencies.typescript,
+  "typescript-7": secondCompiler.devDependencies.typescript,
+};
 
 const coreManifest = readJson(
   path.join(workspace, "packages/core/package.json"),
@@ -751,6 +762,45 @@ const getTypecheckProblems = (consumer, rootNames, declarations, mode) => {
   ];
 };
 
+// Most applications leave exactOptionalPropertyTypes off, and it changes what a type accepts.
+const getCompilerProblems = async (consumer, compiler, mode) => {
+  const answers = await Promise.all(
+    ["true", "false"].map((isExact) =>
+      promisify(execFile)(
+        process.execPath,
+        [
+          `node_modules/${compiler}/bin/tsc`,
+          "--strict",
+          "--noUncheckedIndexedAccess",
+          "--exactOptionalPropertyTypes",
+          isExact,
+          "--module",
+          mode === "NodeNext" ? "NodeNext" : "ESNext",
+          "--moduleResolution",
+          mode,
+          "--target",
+          "ES2022",
+          "--jsx",
+          "react-jsx",
+          "--skipLibCheck",
+          "--noEmit",
+          "contracts.tsx",
+          "contracts.frameworks.ts",
+          "entries.ts",
+        ],
+        { cwd: consumer },
+      ).then(
+        () => [],
+        (error) => [
+          `The consumer does not compile on ${compiler} under ${mode} with exactOptionalPropertyTypes ${isExact}:\n${error.stdout}${error.stderr}`,
+        ],
+      ),
+    ),
+  );
+
+  return answers.flat();
+};
+
 const stageRelease = ({ name, filename, tarball }) => {
   const directory = path.join(release, name);
 
@@ -788,6 +838,8 @@ const consumerDependencies = [
       });
     }),
   ),
+  // Vitest 5 peers on it.
+  "vite",
 ].sort();
 
 const CONTRACTS = `import { Anchor, AnchorError } from "@priemskiyyy/anchor";
@@ -1399,6 +1451,10 @@ try {
             name,
             rootManifest.devDependencies[name],
           ]),
+          ...Object.entries(COMPILERS).map(([name, version]) => [
+            name,
+            `npm:typescript@${version}`,
+          ]),
           ...packed.map(({ name, filename }) => [
             name,
             `file:./tarballs/${filename}`,
@@ -1534,6 +1590,16 @@ try {
     problems.push(
       ...getTypecheckProblems(consumer, rootNames, declarations, mode),
     );
+  }
+
+  process.stdout.write(
+    `Compiling the consumer on TypeScript ${Object.values(COMPILERS).join(", ")}...\n`,
+  );
+
+  for (const compiler of Object.keys(COMPILERS)) {
+    for (const mode of ["Bundler", "NodeNext"]) {
+      problems.push(...(await getCompilerProblems(consumer, compiler, mode)));
+    }
   }
 
   writeConsumerFile("conformance.test.ts", CONFORMANCE);

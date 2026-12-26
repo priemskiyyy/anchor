@@ -17,7 +17,7 @@
 
 <div class="mx-auto flex max-w-sm flex-col gap-5 py-2">
   {#if view.current.ended !== null}
-    {@const ended = view.current.ended}
+    {const ended = $derived(view.current.ended)}
     <div
       role="status"
       aria-label="Sign-out result"

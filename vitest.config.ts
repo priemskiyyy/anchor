@@ -237,7 +237,16 @@ const devtoolsProjects: TestProjectConfiguration[] = [
       include: ["packages/devtools/src/**/*.test.{ts,tsx}"],
       exclude: ["**/*.server.test.{ts,tsx}"],
       environment: "jsdom",
-      server: { deps: { inline: [/solid-js/, /@solidjs\/testing-library/] } },
+      // The TanStack shell is inlined, or it is loaded as its server build, which mounts nothing.
+      server: {
+        deps: {
+          inline: [
+            /solid-js/,
+            /@solidjs\/testing-library/,
+            /@tanstack\/(?:react-)?devtools/,
+          ],
+        },
+      },
     },
   },
   {

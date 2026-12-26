@@ -6,6 +6,6 @@
   const props: { anchor: RegisteredAnchor; greeting: string } = $props();
 </script>
 
-<AnchorProvider anchor={props.anchor}
-  ><Greeting greeting={props.greeting} /></AnchorProvider
->
+<AnchorProvider anchor={props.anchor}>
+  <Greeting greeting={props.greeting} />
+</AnchorProvider>
