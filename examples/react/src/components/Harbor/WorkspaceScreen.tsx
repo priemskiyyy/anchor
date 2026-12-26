@@ -1,6 +1,5 @@
 import type { RegisteredSession } from "@priemskiyyy/anchor-react";
 import type React from "react";
-
 import { AccountBar } from "src/components/Harbor/AccountBar";
 import { ProjectsCard } from "src/components/Harbor/ProjectsCard";
 

@@ -1,5 +1,3 @@
-import { expect, test } from "vitest";
-
 import { accessToken } from "src/accessToken";
 import {
   MSAL_ENVIRONMENT,
@@ -7,6 +5,7 @@ import {
   createFakePublicClientApplication,
 } from "src/fakePublicClientApplication.fixture";
 import { getSessionAccessToken } from "src/utils/getSessionAccessToken";
+import { expect, test } from "vitest";
 
 const tokens = { graph: accessToken({ scopes: ["User.Read"] }) };
 

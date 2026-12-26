@@ -1,7 +1,4 @@
 import type { RegisteredSession } from "@priemskiyyy/anchor-react";
-import type React from "react";
-import { StyleSheet, Text, View } from "react-native";
-
 import { describeCredential } from "example-shared/formatting/describeCredential";
 import { describeSlowLoad } from "example-shared/formatting/describeSlowLoad";
 import { formatShortKey } from "example-shared/formatting/formatShortKey";
@@ -11,6 +8,8 @@ import {
 } from "example-shared/world/constants/organizations";
 import { OTHER_PEOPLE, PEOPLE } from "example-shared/world/constants/people";
 import { getPersonByEmail } from "example-shared/world/getPersonByEmail";
+import type React from "react";
+import { StyleSheet, Text, View } from "react-native";
 import { Button } from "src/components/Common/Button";
 import { NoticeLine } from "src/components/Common/NoticeLine";
 import { useLab } from "src/hooks/useLab";

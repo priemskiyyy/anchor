@@ -1,5 +1,4 @@
 import type { AnchorDiagnosticEvent } from "@priemskiyyy/anchor";
-
 import { formatContextSummary } from "src/formatting/formatContextSummary";
 import { formatContextText } from "src/formatting/formatContextText";
 import type { RecordedEvent } from "src/types/internal/RecordedEvent";

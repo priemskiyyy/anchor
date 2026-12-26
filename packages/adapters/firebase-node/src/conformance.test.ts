@@ -1,5 +1,4 @@
 import { testServerSessionAdapter } from "@priemskiyyy/anchor-server/testing";
-
 import { createEmulatorAuth } from "src/fakeAuthEmulator.fixture";
 import { createFakeFirebaseAuth } from "src/fakeFirebaseAuth.fixture";
 import { firebase } from "src/firebase";

@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { appendHeaders } from "src/utils/appendHeaders";
+import { expect, test } from "vitest";
 
 test("every cookie is kept and any other header takes the source's value", () => {
   const target = new Headers([

@@ -1,9 +1,8 @@
-import { expect, test, vi } from "vitest";
-
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import type { SessionObserver } from "src/types/SessionObserver";
 import { signedIn, signedOut } from "src/utils/answers.fixture";
 import type { User } from "src/utils/answers.fixture";
+import { expect, test, vi } from "vitest";
 
 const observer = (): SessionObserver<User> => ({
   session: vi.fn(),

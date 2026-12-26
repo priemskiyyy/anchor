@@ -1,8 +1,7 @@
 import clsx from "clsx";
-import type React from "react";
-
 import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
 import { PAGE_CLASS_NAME } from "example-shared/ui/styles/pageStyles";
+import type React from "react";
 import { useLab } from "src/hooks/useLab";
 
 type TourMenuProps = { onStart: () => void };

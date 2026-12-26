@@ -1,13 +1,12 @@
 import { AnchorProvider } from "@priemskiyyy/anchor-solid";
 import type { RegisteredAnchor } from "@priemskiyyy/anchor-solid";
-import { fireEvent, waitFor, within } from "@testing-library/dom";
 import { cleanup, render } from "@solidjs/testing-library";
+import { fireEvent, waitFor, within } from "@testing-library/dom";
 import { createComponent, createSignal } from "solid-js";
-import { afterEach, expect, test } from "vitest";
-
 import { createAnchor, signedIn } from "src/createAnchor.fixture";
 import { AnchorDevtools } from "src/solid";
 import { spyOnAnchor } from "src/spyOnAnchor.fixture";
+import { afterEach, expect, test } from "vitest";
 
 afterEach(() => {
   cleanup();

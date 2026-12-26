@@ -1,5 +1,4 @@
 import type { SessionIdentity } from "@priemskiyyy/anchor";
-
 import type { Auth0ClaimsLike } from "src/types/Auth0ClaimsLike";
 import { getSessionContext } from "src/utils/getSessionContext";
 

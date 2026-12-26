@@ -1,5 +1,4 @@
 import type { EndRequest, EndResult } from "@priemskiyyy/anchor";
-
 import type { MsalLike } from "src/types/MsalLike";
 import {
   LOCAL_END_RESULT,

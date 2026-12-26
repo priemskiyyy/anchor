@@ -1,5 +1,4 @@
 import { Anchor } from "@priemskiyyy/anchor";
-
 import type { RequestSessionOptions } from "src/types/RequestSessionOptions";
 import type { RequestSessionResult } from "src/types/RequestSessionResult";
 import { getRequestSessionState } from "src/utils/getRequestSessionState";

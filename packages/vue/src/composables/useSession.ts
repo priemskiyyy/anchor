@@ -1,9 +1,8 @@
-import type { ComputedRef } from "vue";
-
 import { getInitialSessionState } from "src/composables/internal/getInitialSessionState";
 import { useObservableValue } from "src/composables/internal/useObservableValue";
 import { useProvidedAnchorRef } from "src/composables/internal/useProvidedAnchorRef";
 import type { RegisteredSessionState } from "src/types/Register";
+import type { ComputedRef } from "vue";
 
 const selectState = (state: RegisteredSessionState) => state;
 

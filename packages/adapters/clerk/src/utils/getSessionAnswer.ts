@@ -1,5 +1,4 @@
 import type { SessionAnswer } from "@priemskiyyy/anchor";
-
 import type { ClerkSessionLike } from "src/types/ClerkSessionLike";
 import type { ClerkUserLike } from "src/types/ClerkUserLike";
 import { SIGNED_OUT_ANSWER } from "src/utils/constants/answers";

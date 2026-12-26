@@ -1,5 +1,4 @@
 import type { SessionState } from "@priemskiyyy/anchor";
-
 import { MISBEHAVIORS } from "example-shared/lab/constants/misbehaviors";
 import { getMisbehaviorAvailability } from "example-shared/lab/getMisbehaviorAvailability";
 import { isMisbehaviorOn } from "example-shared/lab/isMisbehaviorOn";

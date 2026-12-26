@@ -1,10 +1,9 @@
+import { OktaAuth } from "@okta/okta-auth-js";
 import { Anchor } from "@priemskiyyy/anchor";
 import type { AnchorSession, SessionState } from "@priemskiyyy/anchor";
-import { OktaAuth } from "@okta/okta-auth-js";
-import { expect, test, vi } from "vitest";
-
 import { accessToken } from "src/accessToken";
 import { okta } from "src/okta";
+import { expect, test, vi } from "vitest";
 
 const ISSUER = "https://anchor.okta.com/oauth2/default";
 

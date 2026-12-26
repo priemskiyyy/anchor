@@ -1,5 +1,4 @@
 import type { AmplifyJwtLike } from "@priemskiyyy/anchor-amplify";
-
 import {
   AMPLIFY_ID,
   COGNITO_ISSUER,

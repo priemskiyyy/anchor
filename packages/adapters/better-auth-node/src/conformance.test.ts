@@ -1,7 +1,6 @@
 import { testServerSessionAdapter } from "@priemskiyyy/anchor-server/testing";
 import { betterAuth as createAuthServer } from "better-auth";
 import { memoryAdapter } from "better-auth/adapters/memory";
-
 import { betterAuth } from "src/betterAuth";
 
 // The cookie header a browser would send back after the response that set these cookies.

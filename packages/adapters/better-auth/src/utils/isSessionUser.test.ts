@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { isSessionUser } from "src/utils/isSessionUser";
+import { expect, test } from "vitest";
 
 const identity = (subject: string, context: string | null) => ({
   principal: { authority: "better-auth", subject, tenant: null },

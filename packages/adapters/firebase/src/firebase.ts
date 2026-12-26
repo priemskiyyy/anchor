@@ -1,15 +1,14 @@
 import type { SessionAdapter } from "@priemskiyyy/anchor";
-
 import type { FirebaseAdapterOptions } from "src/types/FirebaseAdapterOptions";
 import type { FirebaseAuthLike } from "src/types/FirebaseAuthLike";
 import type { FirebaseIdToken } from "src/types/FirebaseIdToken";
 import type { FirebaseSessionUser } from "src/types/FirebaseSessionUser";
 import { FIREBASE_ADAPTER_NAME } from "src/utils/constants/firebase";
-import { signOutSession } from "src/utils/signOutSession";
-import { getTokenIssuer } from "src/utils/getTokenIssuer";
-import { getSessionAnswer } from "src/utils/getSessionAnswer";
 import { getFirebaseSessionUser } from "src/utils/getFirebaseSessionUser";
+import { getSessionAnswer } from "src/utils/getSessionAnswer";
 import { getSessionIdToken } from "src/utils/getSessionIdToken";
+import { getTokenIssuer } from "src/utils/getTokenIssuer";
+import { signOutSession } from "src/utils/signOutSession";
 
 /**
  * Firebase Auth sessions for Anchor over the modular `Auth` instance your

@@ -1,10 +1,9 @@
-import { expect, test } from "vitest";
-
 import {
   COGNITO_ISSUER,
   createFakeAmplifyAuth,
 } from "src/fakeAmplifyAuth.fixture";
 import { getSessionTokens } from "src/utils/getSessionTokens";
+import { expect, test } from "vitest";
 
 const identity = (subject: string, context: string | null = "origin_1") => ({
   principal: { authority: COGNITO_ISSUER, subject, tenant: null },

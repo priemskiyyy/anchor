@@ -1,5 +1,4 @@
 import type { SessionAdapter } from "@priemskiyyy/anchor";
-
 import type { WorkosAccessToken } from "src/types/WorkosAccessToken";
 import type { WorkosAdapterOptions } from "src/types/WorkosAdapterOptions";
 import type { WorkosClientLike } from "src/types/WorkosClientLike";

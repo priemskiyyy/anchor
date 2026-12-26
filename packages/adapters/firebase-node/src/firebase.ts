@@ -1,5 +1,4 @@
 import type { ServerSessionAdapter } from "@priemskiyyy/anchor-server";
-
 import type { FirebaseAdapterOptions } from "src/types/FirebaseAdapterOptions";
 import type { FirebaseAuthLike } from "src/types/FirebaseAuthLike";
 import type { FirebaseDecodedTokenOf } from "src/types/FirebaseDecodedTokenOf";

@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getSessionContext } from "src/utils/getSessionContext";
+import { expect, test } from "vitest";
 
 test("the context fingerprints the organization and the Keycloak session, and is null without either", () => {
   expect(

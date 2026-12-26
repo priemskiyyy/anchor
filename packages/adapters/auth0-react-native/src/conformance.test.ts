@@ -1,5 +1,4 @@
 import { testSessionAdapter } from "@priemskiyyy/anchor/testing";
-
 import { accessToken } from "src/accessToken";
 import { auth0 } from "src/auth0";
 import { AUTH0_DOMAIN, createFakeAuth0 } from "src/fakeAuth0.fixture";

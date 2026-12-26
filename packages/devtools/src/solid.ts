@@ -1,11 +1,10 @@
-import { AnchorDevtools as Devtools } from "@priemskiyyy/anchor-devtools";
 import { useAnchor } from "@priemskiyyy/anchor-solid";
 import { createComponent, createEffect, onCleanup, onMount } from "solid-js";
 import type { JSX } from "solid-js";
 import { Dynamic, isServer } from "solid-js/web";
-
 import type { AnchorDevtoolsProps } from "src/types/AnchorDevtoolsProps";
 import { DEFAULT_MAX_EVENTS } from "src/utils/constants/defaults";
+import { AnchorDevtools as Devtools } from "@priemskiyyy/anchor-devtools";
 
 export type { AnchorDevtoolsProps } from "src/types/AnchorDevtoolsProps";
 

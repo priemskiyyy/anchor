@@ -1,7 +1,6 @@
 import { fireEvent, waitFor } from "@testing-library/dom";
-import { vi } from "vitest";
-
 import { getPanelView } from "src/getPanelView.fixture";
+import { vi } from "vitest";
 
 // The shell loads its interface with a dynamic import, which a busy machine can take seconds to finish.
 export const SHELL_TIMEOUT = 10_000;

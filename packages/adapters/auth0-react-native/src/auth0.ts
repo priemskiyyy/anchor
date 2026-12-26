@@ -1,13 +1,12 @@
 import type { SessionAdapter } from "@priemskiyyy/anchor";
-
 import type { Auth0AccessToken } from "src/types/Auth0AccessToken";
 import type { Auth0AdapterOptions } from "src/types/Auth0AdapterOptions";
 import type { Auth0IdTokenParserLike } from "src/types/Auth0IdTokenParserLike";
 import type { Auth0Like } from "src/types/Auth0Like";
 import type { Auth0SessionUser } from "src/types/Auth0SessionUser";
 import type { Auth0UserOf } from "src/types/Auth0UserOf";
-import { AUTH0_ADAPTER_NAME } from "src/utils/constants/auth0";
 import { ApiCredentialsCaches } from "src/utils/ApiCredentialsCaches";
+import { AUTH0_ADAPTER_NAME } from "src/utils/constants/auth0";
 import { getAuth0SessionUser } from "src/utils/getAuth0SessionUser";
 import { getLoginKey } from "src/utils/getLoginKey";
 import { getSessionAccessToken } from "src/utils/getSessionAccessToken";

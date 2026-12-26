@@ -1,5 +1,4 @@
 import type { SessionIdentity } from "@priemskiyyy/anchor";
-
 import type { KeycloakTokenParsedLike } from "src/types/KeycloakTokenParsedLike";
 import { getSessionContext } from "src/utils/getSessionContext";
 

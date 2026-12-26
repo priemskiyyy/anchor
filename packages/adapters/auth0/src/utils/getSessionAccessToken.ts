@@ -1,6 +1,5 @@
 import { AnchorError } from "@priemskiyyy/anchor";
 import type { Token, TokenRequest } from "@priemskiyyy/anchor";
-
 import type { Auth0AccessToken } from "src/types/Auth0AccessToken";
 import type { Auth0ClientLike } from "src/types/Auth0ClientLike";
 import { getAccessTokenError } from "src/utils/getAccessTokenError";

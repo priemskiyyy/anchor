@@ -1,6 +1,5 @@
 import { AnchorError } from "@priemskiyyy/anchor";
 import type { SessionIdentity, Token, TokenRequest } from "@priemskiyyy/anchor";
-
 import type { KeycloakLike } from "src/types/KeycloakLike";
 import {
   ACCESS_TOKEN_SCHEME,

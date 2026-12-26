@@ -1,10 +1,9 @@
 import { hydrate } from "solid-js/web";
-import { afterEach, expect, test, vi } from "vitest";
-
 import { AnchorProvider } from "src/context/AnchorProvider";
 import { SESSION_STATUS_MARKUP } from "src/context/serverMarkup.fixture";
 import { SessionStatus } from "src/context/SessionStatus.fixture";
 import { createAnchor, signedIn } from "src/primitives/anchor.fixture";
+import { afterEach, expect, test, vi } from "vitest";
 
 const disposals: (() => void)[] = [];
 

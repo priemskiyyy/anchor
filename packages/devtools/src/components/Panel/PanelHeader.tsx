@@ -1,7 +1,6 @@
 import type { AnchorSnapshot } from "@priemskiyyy/anchor";
 import { Show } from "solid-js";
 import type { ParentProps } from "solid-js";
-
 import { AnchorIcon } from "src/components/AnchorIcon";
 import { formatPrincipal } from "src/formatting/formatPrincipal";
 import { formatSessionLine } from "src/formatting/formatSessionLine";

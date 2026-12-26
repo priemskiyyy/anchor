@@ -5,8 +5,6 @@ import type { TanStackDevtoolsReactPlugin } from "@tanstack/react-devtools";
 import { fireEvent, waitFor, within } from "@testing-library/dom";
 import { act, cleanup, render } from "@testing-library/react";
 import { Fragment, StrictMode, createElement } from "react";
-import { afterEach, expect, test, vi } from "vitest";
-
 import { createAnchor, signedIn } from "src/createAnchor.fixture";
 import { getPanelView } from "src/getPanelView.fixture";
 import {
@@ -24,6 +22,7 @@ import {
 } from "src/tanstackShell.fixture";
 import type { AnchorDevtoolsPanelProps } from "src/types/AnchorDevtoolsPanelProps";
 import type { AnchorDevtoolsProps } from "src/types/AnchorDevtoolsProps";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(() => {
   cleanup();

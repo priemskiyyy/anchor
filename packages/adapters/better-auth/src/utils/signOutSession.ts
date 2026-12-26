@@ -1,5 +1,4 @@
 import type { EndRequest, EndResult } from "@priemskiyyy/anchor";
-
 import type { BetterAuthClientLike } from "src/types/BetterAuthClientLike";
 import type { BetterAuthSessionAtomLike } from "src/types/BetterAuthSessionAtomLike";
 import {

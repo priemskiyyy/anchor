@@ -1,9 +1,8 @@
 import { useAnchor, useSession } from "@priemskiyyy/anchor-react";
-import type React from "react";
-import { StyleSheet, Text, View } from "react-native";
-
 import { STATUS_LABELS } from "example-shared/lab/constants/labels";
 import { getAcceptedSession } from "example-shared/utils/getAcceptedSession";
+import type React from "react";
+import { StyleSheet, Text, View } from "react-native";
 import { Panel } from "src/components/Common/Panel";
 import { useLab } from "src/hooks/useLab";
 import { useObservable } from "src/hooks/useObservable";

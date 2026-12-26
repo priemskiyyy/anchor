@@ -1,9 +1,8 @@
 import { ArrowClockwise, Timer } from "@phosphor-icons/react";
 import type { RegisteredSession } from "@priemskiyyy/anchor-react";
-import type React from "react";
-
 import { formatShortKey } from "example-shared/formatting/formatShortKey";
 import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
+import type React from "react";
 import { HighlightFrame } from "src/components/Common/HighlightFrame";
 import { ProjectsBody } from "src/components/Harbor/ProjectsBody";
 import { useLab } from "src/hooks/useLab";

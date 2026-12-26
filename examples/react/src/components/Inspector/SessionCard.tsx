@@ -1,10 +1,9 @@
 import { useAnchor, useSession } from "@priemskiyyy/anchor-react";
 import clsx from "clsx";
-import type React from "react";
-
 import { STATUS_LABELS } from "example-shared/lab/constants/labels";
 import { CARD_CLASS_NAME } from "example-shared/ui/styles/cardStyles";
 import { getAcceptedSession } from "example-shared/utils/getAcceptedSession";
+import type React from "react";
 import { Field } from "src/components/Common/Field";
 import { HighlightFrame } from "src/components/Common/HighlightFrame";
 import { SessionStatusBadge } from "src/components/Common/SessionStatusBadge";

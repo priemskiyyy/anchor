@@ -1,5 +1,4 @@
 import type { SessionAdapter } from "@priemskiyyy/anchor";
-
 import type { HttpAdapterOptions } from "src/types/HttpAdapterOptions";
 import type { HttpTokenMinter } from "src/types/HttpTokenMinter";
 import { HTTP_ADAPTER_NAME } from "src/utils/constants/http";

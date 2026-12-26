@@ -1,12 +1,11 @@
 import type { Anchor, SessionObserver } from "@priemskiyyy/anchor";
 import { fireEvent, waitFor, within } from "@testing-library/dom";
-import { afterEach, expect, test, vi } from "vitest";
-
 import { AnchorDevtools } from "src/AnchorDevtools";
 import { AUTHORITY, createAnchor, signedIn } from "src/createAnchor.fixture";
 import { spyOnAnchor } from "src/spyOnAnchor.fixture";
 import { styles } from "src/styles";
 import type { AnchorDevtoolsOptions } from "src/types/AnchorDevtoolsOptions";
+import { afterEach, expect, test, vi } from "vitest";
 
 const PREFERENCES_KEY = "@priemskiyyy/anchor-devtools";
 

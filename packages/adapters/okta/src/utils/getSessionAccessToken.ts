@@ -1,6 +1,5 @@
 import { AnchorError } from "@priemskiyyy/anchor";
 import type { SessionIdentity, Token, TokenRequest } from "@priemskiyyy/anchor";
-
 import type { OktaAuthLike } from "src/types/OktaAuthLike";
 import type { OktaTokensLike } from "src/types/OktaTokensLike";
 import { ACCESS_TOKEN_KEY } from "src/utils/constants/okta";

@@ -1,5 +1,4 @@
 import type { ServerSessionAdapter } from "@priemskiyyy/anchor-server";
-
 import type { BetterAuthAdapterOptions } from "src/types/BetterAuthAdapterOptions";
 import type { BetterAuthServerLike } from "src/types/BetterAuthServerLike";
 import type { BetterAuthSessionUser } from "src/types/BetterAuthSessionUser";

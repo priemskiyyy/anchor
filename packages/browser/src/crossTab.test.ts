@@ -1,10 +1,9 @@
 import { Anchor } from "@priemskiyyy/anchor";
 import type { SessionAnswer } from "@priemskiyyy/anchor";
 import { createMockAdapter } from "@priemskiyyy/anchor/mock";
-import { afterEach, beforeEach, expect, test, vi } from "vitest";
-
 import { crossTab } from "src/crossTab";
 import { createFakeBroadcastChannel } from "src/fakeBroadcastChannel.fixture";
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
 type User = { name: string };
 

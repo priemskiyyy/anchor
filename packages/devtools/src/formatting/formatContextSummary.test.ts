@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { formatContextSummary } from "src/formatting/formatContextSummary";
+import { expect, test } from "vitest";
 
 test("a context is summarised as its named fields, in the order Anchor recorded them", () => {
   expect(formatContextSummary({ status: "signed-in" })).toBe(

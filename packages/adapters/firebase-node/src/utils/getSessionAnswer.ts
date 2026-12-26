@@ -1,5 +1,4 @@
 import type { SessionAnswer } from "@priemskiyyy/anchor";
-
 import type { FirebaseDecodedTokenLike } from "src/types/FirebaseDecodedTokenLike";
 import { SIGNED_OUT_ANSWER } from "src/utils/constants/answers";
 import {

@@ -1,6 +1,5 @@
 import { AnchorError } from "@priemskiyyy/anchor";
 import { createComponent } from "solid-js";
-
 import { Devtools } from "src/components/Devtools";
 import type { AnchorDevtoolsOptions } from "src/types/AnchorDevtoolsOptions";
 import type { ObservedAnchor } from "src/types/internal/ObservedAnchor";

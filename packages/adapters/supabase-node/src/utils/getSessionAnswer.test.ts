@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getSessionAnswer } from "src/utils/getSessionAnswer";
+import { expect, test } from "vitest";
 
 test("a Supabase user is signed in as its id under the supabase authority, a guest only when anonymous", () => {
   expect(

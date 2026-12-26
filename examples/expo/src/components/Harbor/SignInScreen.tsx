@@ -1,8 +1,7 @@
-import type React from "react";
-import { StyleSheet, Text, View } from "react-native";
-
 import { describeEndResult } from "example-shared/formatting/describeEndResult";
 import { PEOPLE, PERSON_IDS } from "example-shared/world/constants/people";
+import type React from "react";
+import { StyleSheet, Text, View } from "react-native";
 import { Button } from "src/components/Common/Button";
 import { NoticeLine } from "src/components/Common/NoticeLine";
 import { useLab } from "src/hooks/useLab";

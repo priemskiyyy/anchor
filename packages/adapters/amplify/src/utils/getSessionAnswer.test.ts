@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getSessionAnswer } from "src/utils/getSessionAnswer";
+import { expect, test } from "vitest";
 
 const ISSUER = "https://cognito-idp.us-east-1.amazonaws.com/us-east-1_Pool";
 

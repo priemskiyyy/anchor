@@ -1,5 +1,4 @@
 import type { EndRequest, EndResult } from "@priemskiyyy/anchor";
-
 import type { KeycloakLike } from "src/types/KeycloakLike";
 import {
   NOT_APPLICABLE_END_RESULT,

@@ -1,6 +1,5 @@
 import { AnchorError } from "@priemskiyyy/anchor";
 import type { AnchorErrorCode } from "@priemskiyyy/anchor";
-
 import { API_UNREACHABLE_MESSAGE } from "example-shared/harbor/constants/messages";
 
 const TOKEN_FAILURES: Partial<

@@ -1,5 +1,4 @@
 import { createMemo, createSignal } from "solid-js";
-
 import { PanelBody } from "src/components/Panel/PanelBody";
 import { PanelHeader } from "src/components/Panel/PanelHeader";
 import { usePreferences } from "src/hooks/usePreferences";

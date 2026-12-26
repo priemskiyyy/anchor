@@ -1,6 +1,5 @@
 import type { DiagnosticOperation } from "@priemskiyyy/anchor";
 import { expect, test } from "vitest";
-
 import { describeOperation } from "example-shared/formatting/describeOperation";
 
 const OPERATIONS: DiagnosticOperation[] = [

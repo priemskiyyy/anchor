@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { createFakeKeycloak } from "src/fakeKeycloak.fixture";
 import { chainKeycloakCallback } from "src/utils/chainKeycloakCallback";
+import { expect, test } from "vitest";
 
 test("the chained callback runs the handler, then what the application assigned, with its arguments and the instance as this", () => {
   const { sdk } = createFakeKeycloak();

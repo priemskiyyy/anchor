@@ -1,7 +1,6 @@
-import type React from "react";
-
 import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
 import { PEOPLE, PERSON_IDS } from "example-shared/world/constants/people";
+import type React from "react";
 import { Monogram } from "src/components/Common/Monogram";
 import { EndedNotice } from "src/components/Harbor/EndedNotice";
 import { HarborMark } from "src/components/Harbor/HarborMark";

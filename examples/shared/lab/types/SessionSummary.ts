@@ -1,5 +1,4 @@
 import type { Principal, SessionState } from "@priemskiyyy/anchor";
-
 import type { OrganizationId } from "example-shared/world/types/OrganizationId";
 
 /** What the lab compares between two session states to say why the key changed. */

@@ -1,14 +1,13 @@
-import { expect, test, vi } from "vitest";
-
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import type { AnchorDiagnosticEvent } from "src/types/AnchorDiagnosticEvent";
 import type { SessionAdapter } from "src/types/SessionAdapter";
 import { Anchor } from "src/utils/Anchor";
 import { signedIn, signedOut, tick } from "src/utils/answers.fixture";
 import type { User } from "src/utils/answers.fixture";
+import { expect, test, vi } from "vitest";
 
 const collectMicrotasks = () => {
-  const tasks: Array<() => void> = [];
+  const tasks: (() => void)[] = [];
 
   vi.spyOn(globalThis, "queueMicrotask").mockImplementation((task) => {
     tasks.push(task);
@@ -172,7 +171,7 @@ test("a subscriber that syncs while it is notified gets a read that starts after
 
   const anchor = new Anchor({ adapter: mock.adapter });
   const started = anchor.start();
-  const syncs: Array<Promise<void>> = [];
+  const syncs: Promise<void>[] = [];
 
   anchor.session.subscribe(() => {
     syncs.push(anchor.sync());

@@ -1,5 +1,4 @@
 import type { SessionAnswer } from "@priemskiyyy/anchor";
-
 import type { KeycloakTokenParsedLike } from "src/types/KeycloakTokenParsedLike";
 import { SIGNED_OUT_ANSWER } from "src/utils/constants/answers";
 import { getSessionContext } from "src/utils/getSessionContext";

@@ -1,5 +1,4 @@
 import type { AnchorDiagnosticType } from "@priemskiyyy/anchor";
-
 import type { DevtoolsControls } from "example-shared/lab/types/DevtoolsControls";
 import type { MisbehaviorId } from "example-shared/providers/types/MisbehaviorId";
 import type { OrganizationId } from "example-shared/world/types/OrganizationId";

@@ -1,6 +1,5 @@
 import { createEffect, onCleanup } from "solid-js";
 import type { Accessor } from "solid-js";
-
 import { useObservableValue } from "src/hooks/useObservableValue";
 import type { InspectorProps } from "src/types/internal/InspectorProps";
 

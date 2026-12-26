@@ -1,5 +1,4 @@
 import { testSessionAdapter } from "@priemskiyyy/anchor/testing";
-
 import { accessToken } from "src/accessToken";
 import { createFakeUserManager } from "src/fakeUserManager.fixture";
 import { oidc } from "src/oidc";

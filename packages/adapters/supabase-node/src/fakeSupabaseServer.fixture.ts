@@ -1,5 +1,4 @@
 import { AuthSessionMissingError } from "@supabase/supabase-js";
-
 import type { SupabaseCookieMethods } from "src/types/SupabaseCookieMethods";
 import type { SupabaseServerClientLike } from "src/types/SupabaseServerClientLike";
 

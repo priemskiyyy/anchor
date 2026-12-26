@@ -1,5 +1,4 @@
 import type { ObservableValue } from "@priemskiyyy/anchor";
-
 import type { RegisteredSessionState } from "../../types/Register.js";
 
 // Interned for a server render whose Anchor has already left initializing.

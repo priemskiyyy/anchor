@@ -7,13 +7,12 @@ import {
 } from "@testing-library/react";
 import { StrictMode } from "react";
 import type { PropsWithChildren } from "react";
-import { afterEach, expect, test, vi } from "vitest";
-
 import { AnchorProvider } from "src/context/AnchorProvider";
 import { createAnchor, signedIn } from "src/hooks/anchor.fixture";
 import { useAnchor } from "src/hooks/useAnchor";
 import { useSession } from "src/hooks/useSession";
 import type { RegisteredSessionState } from "src/types/Register";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(cleanup);
 

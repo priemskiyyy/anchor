@@ -1,11 +1,10 @@
 import { AnchorProvider } from "@priemskiyyy/anchor-react";
 import { createElement } from "react";
 import { renderToString } from "react-dom/server";
-import { expect, test } from "vitest";
-
 import { createAnchor } from "src/createAnchor.fixture";
 import { AnchorDevtools } from "src/react";
 import { spyOnAnchor } from "src/spyOnAnchor.fixture";
+import { expect, test } from "vitest";
 
 test("on a server the React wrapper renders only its empty host element and observes nothing", () => {
   const { mock, anchor } = createAnchor();

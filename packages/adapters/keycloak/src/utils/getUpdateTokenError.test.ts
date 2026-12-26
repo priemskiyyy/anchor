@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getUpdateTokenError } from "src/utils/getUpdateTokenError";
+import { expect, test } from "vitest";
 
 test("a refresh Keycloak refused with a 400 asks for the user with INTERACTION_REQUIRED and keeps keycloak-js's error as its cause", () => {
   const refused = Object.assign(

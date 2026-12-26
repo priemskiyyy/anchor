@@ -1,6 +1,5 @@
 import { AnchorError } from "@priemskiyyy/anchor";
 import type { SessionState } from "@priemskiyyy/anchor";
-
 import { describeSignOutFailure } from "example-shared/formatting/describeSignOutFailure";
 import { describeWorkspaceFailure } from "example-shared/formatting/describeWorkspaceFailure";
 import { formatShortKey } from "example-shared/formatting/formatShortKey";

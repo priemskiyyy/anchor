@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getFetchAuthSessionError } from "src/utils/getFetchAuthSessionError";
+import { expect, test } from "vitest";
 
 test.each([
   "NotAuthorizedException",

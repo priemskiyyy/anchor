@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { formatPrincipal } from "src/formatting/formatPrincipal";
+import { expect, test } from "vitest";
 
 test("a principal names its authority and subject, and its tenant when it has one", () => {
   expect(

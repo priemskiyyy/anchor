@@ -1,5 +1,4 @@
 import type { EndRequest, EndResult } from "@priemskiyyy/anchor";
-
 import type { HttpAdapterOptions } from "src/types/HttpAdapterOptions";
 import { ENDED_RESULT } from "src/utils/constants/answers";
 

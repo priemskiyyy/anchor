@@ -1,7 +1,6 @@
 import { testServerSessionAdapter } from "@priemskiyyy/anchor-server/testing";
 import { createServerClient } from "@supabase/ssr";
 import type { CookieMethodsServer } from "@supabase/ssr";
-
 import {
   createFakeSupabaseAuth,
   SUPABASE_ANON_KEY,

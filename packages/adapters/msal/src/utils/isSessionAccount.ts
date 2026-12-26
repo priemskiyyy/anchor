@@ -1,5 +1,4 @@
 import type { SessionIdentity } from "@priemskiyyy/anchor";
-
 import type { MsalAccountLike } from "src/types/MsalAccountLike";
 import { getSessionIdentity } from "src/utils/getSessionIdentity";
 

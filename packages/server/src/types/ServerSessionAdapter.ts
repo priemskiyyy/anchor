@@ -1,5 +1,4 @@
 import type { SessionAnswer } from "@priemskiyyy/anchor";
-
 import type { ServerSessionRequest } from "src/types/ServerSessionRequest";
 
 /**

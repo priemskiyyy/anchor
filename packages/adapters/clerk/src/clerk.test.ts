@@ -4,11 +4,10 @@ import type {
   AnchorSession,
   SessionState,
 } from "@priemskiyyy/anchor";
-import { expect, test, vi } from "vitest";
-
 import { clerk } from "src/clerk";
 import { createFakeClerk } from "src/fakeClerk.fixture";
 import { sessionToken } from "src/sessionToken";
+import { expect, test, vi } from "vitest";
 
 const create = (options: Parameters<typeof createFakeClerk>[0] = {}) => {
   const fake = createFakeClerk(options);
@@ -401,7 +400,7 @@ test("a sign-out Clerk fails rejects with END_FAILED and the error as its cause"
 
 test("dispose removes exactly the listener the adapter added, and the application's own keeps being called", async () => {
   const { fake, anchor } = create();
-  const heard: Array<string | null> = [];
+  const heard: (string | null)[] = [];
 
   fake.sdk.addListener(({ session }) => {
     heard.push(session?.user.id ?? null);

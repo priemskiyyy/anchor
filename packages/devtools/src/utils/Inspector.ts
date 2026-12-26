@@ -1,7 +1,6 @@
 import { createSignal } from "solid-js";
 import type { Accessor, JSX, Setter } from "solid-js";
 import { render } from "solid-js/web";
-
 import type { InspectorProps } from "src/types/internal/InspectorProps";
 import type { ObservedAnchor } from "src/types/internal/ObservedAnchor";
 import { EventLog } from "src/utils/EventLog";

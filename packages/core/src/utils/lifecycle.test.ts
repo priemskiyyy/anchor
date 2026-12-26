@@ -1,11 +1,10 @@
-import { afterEach, expect, test, vi } from "vitest";
-
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import type { AnchorDiagnosticEvent } from "src/types/AnchorDiagnosticEvent";
 import type { SessionObserver } from "src/types/SessionObserver";
 import { Anchor } from "src/utils/Anchor";
 import { signedIn, signedOut, tick } from "src/utils/answers.fixture";
 import type { User } from "src/utils/answers.fixture";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(() => {
   vi.useRealTimers();
@@ -268,7 +267,7 @@ test("a callback after dispose is ignored and recorded, never committed", async 
 });
 
 test("an adapter session whose dispose throws or rejects is reported, never thrown into the host", async () => {
-  const reported: Array<() => void> = [];
+  const reported: (() => void)[] = [];
 
   vi.spyOn(globalThis, "queueMicrotask").mockImplementation((task) => {
     reported.push(task);

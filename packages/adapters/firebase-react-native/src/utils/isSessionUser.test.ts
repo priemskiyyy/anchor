@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { createFakeFirebaseAuth } from "src/fakeFirebaseAuth.fixture";
 import { isSessionUser } from "src/utils/isSessionUser";
+import { expect, test } from "vitest";
 
 const identity = (subject: string, tenant: string | null = null) => ({
   principal: {

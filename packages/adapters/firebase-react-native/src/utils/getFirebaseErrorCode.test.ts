@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getFirebaseErrorCode } from "src/utils/getFirebaseErrorCode";
+import { expect, test } from "vitest";
 
 test("the code of a React Native Firebase error is read, even where the SDK defines it as a hidden property", () => {
   const hidden = new Error(

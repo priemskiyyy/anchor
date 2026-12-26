@@ -3,7 +3,6 @@ import type {
   AnchorDiagnosticType,
   ObservableValue,
 } from "@priemskiyyy/anchor";
-
 import { describeDiagnosticEvent } from "example-shared/formatting/describeDiagnosticEvent";
 import { describeSessionChange } from "example-shared/formatting/describeSessionChange";
 import { formatErrorCode } from "example-shared/formatting/formatErrorCode";
@@ -18,8 +17,8 @@ import { TOURS } from "example-shared/lab/constants/tours";
 import { getMisbehaviorAvailability } from "example-shared/lab/getMisbehaviorAvailability";
 import { getSessionSummary } from "example-shared/lab/getSessionSummary";
 import { isMisbehaviorOn } from "example-shared/lab/isMisbehaviorOn";
-import type { LabRuntime } from "example-shared/lab/types/LabRuntime";
 import type { LabNotice } from "example-shared/lab/types/LabNotice";
+import type { LabRuntime } from "example-shared/lab/types/LabRuntime";
 import type { SessionChange } from "example-shared/lab/types/SessionChange";
 import type { SessionLabOptions } from "example-shared/lab/types/SessionLabOptions";
 import type { SessionSummary } from "example-shared/lab/types/SessionSummary";

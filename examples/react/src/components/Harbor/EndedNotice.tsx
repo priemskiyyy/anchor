@@ -1,7 +1,6 @@
-import type React from "react";
-
 import { describeEndResult } from "example-shared/formatting/describeEndResult";
 import type { EndedSession } from "example-shared/harbor/types/EndedSession";
+import type React from "react";
 import { HighlightFrame } from "src/components/Common/HighlightFrame";
 import { LogoutPageLink } from "src/components/Harbor/LogoutPageLink";
 

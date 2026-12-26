@@ -1,11 +1,10 @@
 import { fireEvent, within } from "@testing-library/dom";
-import { afterEach, beforeEach, expect, test, vi } from "vitest";
-import { createApp } from "vue";
-
 import { createSessionLab } from "example-shared/lab/createSessionLab";
 import type { SessionLab } from "example-shared/lab/types/SessionLab";
 import { SLOW_LATENCY } from "example-shared/world/constants/world";
 import Application from "src/Application.vue";
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
+import { createApp } from "vue";
 
 const labs: SessionLab[] = [];
 const disposals: (() => void)[] = [];

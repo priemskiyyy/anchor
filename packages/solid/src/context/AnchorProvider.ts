@@ -1,6 +1,5 @@
 import { createComponent, createMemo } from "solid-js";
 import type { ParentProps } from "solid-js";
-
 import { AnchorContext } from "src/context/AnchorContext";
 import type { RegisteredAnchor } from "src/types/Register";
 

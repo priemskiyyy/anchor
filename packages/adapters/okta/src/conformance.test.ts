@@ -1,5 +1,4 @@
 import { testSessionAdapter } from "@priemskiyyy/anchor/testing";
-
 import { accessToken } from "src/accessToken";
 import { createFakeOktaAuth } from "src/fakeOktaAuth.fixture";
 import { okta } from "src/okta";

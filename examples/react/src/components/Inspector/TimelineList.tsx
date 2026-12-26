@@ -1,11 +1,10 @@
 import { Eraser } from "@phosphor-icons/react";
 import clsx from "clsx";
-import type React from "react";
-
 import { formatClockTime } from "example-shared/formatting/formatClockTime";
 import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
 import { CARD_CLASS_NAME } from "example-shared/ui/styles/cardStyles";
 import { dotStyles } from "example-shared/ui/styles/dotStyles";
+import type React from "react";
 import { HighlightFrame } from "src/components/Common/HighlightFrame";
 import { useLab } from "src/hooks/useLab";
 import { useObservable } from "src/hooks/useObservable";

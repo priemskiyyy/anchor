@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { createFakeSupabase } from "src/fakeSupabase.fixture";
 import { getCurrentSession } from "src/utils/getCurrentSession";
+import { expect, test } from "vitest";
 
 test("the current session is the one supabase-js holds, or null", async () => {
   const fake = createFakeSupabase();

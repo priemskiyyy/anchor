@@ -1,5 +1,4 @@
 import type { EndRequest, TokenRequest } from "@priemskiyyy/anchor";
-
 import {
   HTTP_ID,
   HTTP_SUBJECTS,

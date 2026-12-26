@@ -1,8 +1,3 @@
-import { expect, test, vi } from "vitest";
-import { createSSRApp, defineComponent, h } from "vue";
-import type { Component } from "vue";
-import { renderToString } from "vue/server-renderer";
-
 import { createAnchor, signedIn } from "src/composables/anchor.fixture";
 import { useSession } from "src/composables/useSession";
 import { AnchorProvider } from "src/context/AnchorProvider";
@@ -10,6 +5,10 @@ import type {
   RegisteredAnchor,
   RegisteredSessionState,
 } from "src/types/Register";
+import { expect, test, vi } from "vitest";
+import { createSSRApp, defineComponent, h } from "vue";
+import type { Component } from "vue";
+import { renderToString } from "vue/server-renderer";
 
 const renderOnServer = (anchor: RegisteredAnchor, child: Component) =>
   renderToString(

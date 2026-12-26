@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getAmplifySessionUser } from "src/utils/getAmplifySessionUser";
+import { expect, test } from "vitest";
 
 test("the default user is getCurrentUser's user under Amplify's names", () => {
   expect(

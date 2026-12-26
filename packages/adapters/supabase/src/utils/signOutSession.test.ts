@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { createFakeSupabase } from "src/fakeSupabase.fixture";
 import { signOutSession } from "src/utils/signOutSession";
+import { expect, test } from "vitest";
 
 const request = (subject: string) => ({
   session: {

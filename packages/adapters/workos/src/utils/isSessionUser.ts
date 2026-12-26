@@ -1,5 +1,4 @@
 import type { SessionIdentity } from "@priemskiyyy/anchor";
-
 import type { WorkosRefreshedSession } from "src/types/WorkosRefreshedSession";
 import type { WorkosUserLike } from "src/types/WorkosUserLike";
 import { getSessionContext } from "src/utils/getSessionContext";

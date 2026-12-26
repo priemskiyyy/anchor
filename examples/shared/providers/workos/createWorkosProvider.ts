@@ -3,7 +3,6 @@ import {
   workos,
   workosRefreshes,
 } from "@priemskiyyy/anchor-workos";
-
 import type { ProviderContext } from "example-shared/providers/types/ProviderContext";
 import type { SimulatedProvider } from "example-shared/providers/types/SimulatedProvider";
 import { WORKOS_ORGANIZATION_IDS } from "example-shared/providers/workos/constants/workos";

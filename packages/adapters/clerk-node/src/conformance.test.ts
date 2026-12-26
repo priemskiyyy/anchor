@@ -1,9 +1,8 @@
 import { testServerSessionAdapter } from "@priemskiyyy/anchor-server/testing";
-import { onTestFinished, vi } from "vitest";
-
 import { clerk } from "src/clerk";
 import { createClerkServer } from "src/fakeClerkApi.fixture";
 import { createFakeClerkBackend } from "src/fakeClerkBackend.fixture";
+import { onTestFinished, vi } from "vitest";
 
 testServerSessionAdapter({
   name: "clerk-node over the fake Clerk client",

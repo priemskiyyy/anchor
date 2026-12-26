@@ -1,11 +1,10 @@
 import { AnchorDevtools } from "@priemskiyyy/anchor-devtools/react";
 import { AnchorProvider } from "@priemskiyyy/anchor-react";
 import clsx from "clsx";
-import type React from "react";
-import { useState } from "react";
-
 import type { SessionLab } from "example-shared/lab/types/SessionLab";
 import { PAGE_CLASS_NAME } from "example-shared/ui/styles/pageStyles";
+import type React from "react";
+import { useState } from "react";
 import { DevtoolsPointer } from "src/components/Common/DevtoolsPointer";
 import { AppWindow } from "src/components/Harbor/AppWindow";
 import { HarborApp } from "src/components/Harbor/HarborApp";

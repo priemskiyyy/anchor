@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getClerkSessionUser } from "src/utils/getClerkSessionUser";
+import { expect, test } from "vitest";
 
 const user = {
   id: "user_ada",

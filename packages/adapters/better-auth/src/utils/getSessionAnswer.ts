@@ -1,5 +1,4 @@
 import type { SessionAnswer } from "@priemskiyyy/anchor";
-
 import type { BetterAuthSessionLike } from "src/types/BetterAuthSessionLike";
 import { SIGNED_OUT_ANSWER } from "src/utils/constants/answers";
 import { BETTER_AUTH_AUTHORITY } from "src/utils/constants/betterAuth";

@@ -1,11 +1,10 @@
-import { expect, test } from "vitest";
-
 import {
   KEYCLOAK_ISSUER,
   LOGOUT_ENDPOINT,
   createFakeKeycloak,
 } from "src/fakeKeycloak.fixture";
 import { signOutSession } from "src/utils/signOutSession";
+import { expect, test } from "vitest";
 
 const request = (subject: string) => ({
   session: {

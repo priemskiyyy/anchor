@@ -1,12 +1,11 @@
 import { AnchorError } from "@priemskiyyy/anchor";
 import type { SessionAnswer } from "@priemskiyyy/anchor";
 import type { ServerSessionRequest } from "@priemskiyyy/anchor-server";
-
 import type { ClerkLike } from "src/types/ClerkLike";
 import type { ClerkUserLike } from "src/types/ClerkUserLike";
+import { appendHeaders } from "src/utils/appendHeaders";
 import { SIGNED_OUT_ANSWER } from "src/utils/constants/answers";
 import { PENDING_AS_SIGNED_IN } from "src/utils/constants/clerk";
-import { appendHeaders } from "src/utils/appendHeaders";
 import { getSessionAnswer } from "src/utils/getSessionAnswer";
 import { isSignedOutReason } from "src/utils/isSignedOutReason";
 

@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { createFakeFirebaseAuth } from "src/fakeFirebaseAuth.fixture";
 import { getFirebaseSessionUser } from "src/utils/getFirebaseSessionUser";
+import { expect, test } from "vitest";
 
 test("the default user is a plain snapshot of the profile fields under Firebase's names, without the SDK's methods", () => {
   const fake = createFakeFirebaseAuth();

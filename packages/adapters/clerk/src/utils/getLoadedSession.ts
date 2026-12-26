@@ -1,5 +1,4 @@
 import { AnchorError } from "@priemskiyyy/anchor";
-
 import type { ClerkLike } from "src/types/ClerkLike";
 import type { ClerkSessionLike } from "src/types/ClerkSessionLike";
 

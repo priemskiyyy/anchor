@@ -1,5 +1,4 @@
 import type { ServerSessionAdapter } from "@priemskiyyy/anchor-server";
-
 import type { WorkosAdapterOptions } from "src/types/WorkosAdapterOptions";
 import type { WorkosLike } from "src/types/WorkosLike";
 import type { WorkosSessionUser } from "src/types/WorkosSessionUser";

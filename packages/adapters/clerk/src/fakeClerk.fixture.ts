@@ -42,8 +42,8 @@ const createUser = (subject: string): ClerkUserLike => ({
 // Modelled on clerk-js 6.32.1: addListener calls a new listener at once once the client has loaded, unless told to skip it, and removes it by replacing its list; load() emits the client's session before its status turns ready, and a failed load turns it to error; the status event bus calls its handlers from the live list, so removing one while they run skips the next; setActive() switches organization on the session itself, and it and signOut() emit an undefined session while they work; signOut() with one signed-in session removes every session on the client, whichever id it names, a removal emits the updated client, and offline a removal it could not send answers as if it had succeeded; getToken() records its options and answers a string.
 export const createFakeClerk = ({ loaded = true } = {}) => {
   const tokens: TokenCall[] = [];
-  const signOuts: Array<{ sessionId: string }> = [];
-  const handlers: Array<() => void> = [];
+  const signOuts: { sessionId: string }[] = [];
+  const handlers: (() => void)[] = [];
 
   const failures: FakeFailures = {
     token: null,

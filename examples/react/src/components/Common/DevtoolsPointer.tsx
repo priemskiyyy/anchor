@@ -1,5 +1,4 @@
 import type React from "react";
-
 import { useIsHighlighted } from "src/hooks/useIsHighlighted";
 
 // The devtools render in a shadow root of their own, so a tour points at their launcher from outside.

@@ -1,11 +1,10 @@
 import { fireEvent, waitFor } from "@testing-library/dom";
-import { afterEach, expect, test } from "vitest";
-
 import { AnchorDevtoolsPanel } from "src/AnchorDevtoolsPanel";
 import { createAnchor, signedIn } from "src/createAnchor.fixture";
 import { getPanelView } from "src/getPanelView.fixture";
 import { spyOnAnchor } from "src/spyOnAnchor.fixture";
 import { embeddedStyles, styles } from "src/styles";
+import { afterEach, expect, test } from "vitest";
 
 afterEach(() => {
   document.body.replaceChildren();

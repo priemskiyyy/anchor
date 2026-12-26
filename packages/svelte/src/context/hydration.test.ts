@@ -1,6 +1,5 @@
 import { flushSync, hydrate, unmount } from "svelte";
 import { afterEach, expect, test, vi } from "vitest";
-
 import { createAnchor, signedIn } from "../utilities/anchor.fixture.js";
 import SessionStatusHarness from "../utilities/SessionStatusHarness.fixture.svelte";
 import { SESSION_STATUS_MARKUP } from "./serverMarkup.fixture.js";

@@ -1,11 +1,10 @@
 import { Anchor } from "@priemskiyyy/anchor";
 import type { AnchorSession, SessionState } from "@priemskiyyy/anchor";
-import { afterEach, expect, test, vi } from "vitest";
-
 import { betterAuth } from "src/betterAuth";
-import { sessionToken } from "src/sessionToken";
 import { createFakeBetterAuthClient } from "src/fakeBetterAuthClient.fixture";
+import { sessionToken } from "src/sessionToken";
 import { END_REFRESH_BUDGET } from "src/utils/constants/betterAuth";
+import { afterEach, expect, test, vi } from "vitest";
 
 const create = ({
   expo,

@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getAuth0SessionUser } from "src/utils/getAuth0SessionUser";
+import { expect, test } from "vitest";
 
 test("the default user is the profile fields under react-native-auth0's names, leaving out the organization and the actor", () => {
   expect(

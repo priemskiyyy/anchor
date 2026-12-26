@@ -1,5 +1,4 @@
 import type { AnchorSnapshot } from "@priemskiyyy/anchor";
-
 import { OperationList } from "src/components/Operations/OperationList";
 import { Timeline } from "src/components/Timeline/Timeline";
 import { useEventFilters } from "src/hooks/useEventFilters";

@@ -9,10 +9,9 @@ import {
   signOut as signOutNatively,
 } from "@react-native-firebase/app/dist/module/internal/web/firebaseAuth";
 import { getAuth, signInAnonymously } from "@react-native-firebase/auth";
-import { afterAll, expect, test, vi } from "vitest";
-
 import { firebase } from "src/firebase";
 import { idToken } from "src/idToken";
+import { afterAll, expect, test, vi } from "vitest";
 
 const reactNative = vi.hoisted(() => {
   type Listener = (...args: unknown[]) => unknown;

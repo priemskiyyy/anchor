@@ -1,5 +1,4 @@
 import type { MsalAccountLike, MsalLike } from "@priemskiyyy/anchor-msal";
-
 import {
   MSAL_AUTHORITY_ORIGIN,
   MSAL_ENVIRONMENT,

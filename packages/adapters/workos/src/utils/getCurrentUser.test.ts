@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { createFakeAuthKitClient } from "src/fakeAuthKitClient.fixture";
 import { getCurrentUser } from "src/utils/getCurrentUser";
+import { expect, test } from "vitest";
 
 test("the user AuthKit holds is answered at once, without asking for a token", async () => {
   const fake = createFakeAuthKitClient();

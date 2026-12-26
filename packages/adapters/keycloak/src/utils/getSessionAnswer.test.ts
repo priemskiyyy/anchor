@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getSessionAnswer } from "src/utils/getSessionAnswer";
+import { expect, test } from "vitest";
 
 test("no held token is signed out", () => {
   expect(getSessionAnswer(undefined, (claims) => claims.sub)).toEqual({

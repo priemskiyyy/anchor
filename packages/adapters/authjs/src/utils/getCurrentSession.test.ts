@@ -1,6 +1,5 @@
-import { afterEach, expect, test, vi } from "vitest";
-
 import { getCurrentSession } from "src/utils/getCurrentSession";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(() => {
   vi.unstubAllGlobals();

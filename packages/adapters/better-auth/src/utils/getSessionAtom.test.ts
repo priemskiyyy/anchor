@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { createFakeBetterAuthClient } from "src/fakeBetterAuthClient.fixture";
 import { getSessionAtom } from "src/utils/getSessionAtom";
+import { expect, test } from "vitest";
 
 test("the session atom is the one in the client's store", () => {
   const fake = createFakeBetterAuthClient();

@@ -1,5 +1,4 @@
 import type React from "react";
-
 import { SectionHeading } from "src/components/Common/SectionHeading";
 import { ProviderCalls } from "src/components/Inspector/ProviderCalls";
 import { SessionCard } from "src/components/Inspector/SessionCard";

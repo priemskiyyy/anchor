@@ -1,10 +1,9 @@
 import { SignOut, UserSwitch } from "@phosphor-icons/react";
 import type { RegisteredSession } from "@priemskiyyy/anchor-react";
-import type React from "react";
-
 import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
 import { OTHER_PEOPLE, PEOPLE } from "example-shared/world/constants/people";
 import { getPersonByEmail } from "example-shared/world/getPersonByEmail";
+import type React from "react";
 import { HighlightFrame } from "src/components/Common/HighlightFrame";
 import { Monogram } from "src/components/Common/Monogram";
 import { HarborNoticeLine } from "src/components/Harbor/HarborNoticeLine";

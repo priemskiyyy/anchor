@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getMsalSessionUser } from "src/utils/getMsalSessionUser";
+import { expect, test } from "vitest";
 
 const account = {
   homeAccountId: "oid-ada.tenant-contoso",

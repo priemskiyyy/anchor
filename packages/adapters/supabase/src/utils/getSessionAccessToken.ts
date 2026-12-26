@@ -1,10 +1,9 @@
 import { AnchorError } from "@priemskiyyy/anchor";
 import type { Token, TokenRequest } from "@priemskiyyy/anchor";
-
 import type { SupabaseClientLike } from "src/types/SupabaseClientLike";
 import type { SupabaseSessionLike } from "src/types/SupabaseSessionLike";
-import { isSessionUser } from "src/utils/isSessionUser";
 import { getCurrentSession } from "src/utils/getCurrentSession";
+import { isSessionUser } from "src/utils/isSessionUser";
 
 const getRefreshedSession = async (sdk: SupabaseClientLike) => {
   const { data, error } = await sdk.auth.refreshSession();

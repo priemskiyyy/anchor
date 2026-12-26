@@ -4,9 +4,8 @@ import { getRequestSession } from "@priemskiyyy/anchor-server";
 import { betterAuth as createAuthServer } from "better-auth";
 import { memoryAdapter } from "better-auth/adapters/memory";
 import { createAuthClient } from "better-auth/client";
-import { expect, test } from "vitest";
-
 import { betterAuth } from "src/betterAuth";
+import { expect, test } from "vitest";
 
 const BASE_URL = "http://localhost:3000";
 

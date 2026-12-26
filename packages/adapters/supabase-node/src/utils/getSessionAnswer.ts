@@ -1,5 +1,4 @@
 import type { SessionAnswer } from "@priemskiyyy/anchor";
-
 import type { SupabaseUserLike } from "src/types/SupabaseUserLike";
 import { SUPABASE_AUTHORITY } from "src/utils/constants/supabase";
 

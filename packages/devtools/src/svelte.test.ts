@@ -1,11 +1,10 @@
 import { fireEvent, waitFor, within } from "@testing-library/dom";
 import { cleanup, render } from "@testing-library/svelte";
-import { tick } from "svelte";
-import { afterEach, expect, test } from "vitest";
-
 import { createAnchor } from "src/createAnchor.fixture";
 import { spyOnAnchor } from "src/spyOnAnchor.fixture";
 import Fixture from "src/svelte.fixture.svelte";
+import { tick } from "svelte";
+import { afterEach, expect, test } from "vitest";
 
 afterEach(() => {
   cleanup();

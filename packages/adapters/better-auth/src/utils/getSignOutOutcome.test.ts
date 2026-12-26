@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { createFakeBetterAuthClient } from "src/fakeBetterAuthClient.fixture";
 import { getSignOutOutcome } from "src/utils/getSignOutOutcome";
+import { expect, test } from "vitest";
 
 test("a sign-out Better Auth confirmed has not failed", async () => {
   const fake = createFakeBetterAuthClient();

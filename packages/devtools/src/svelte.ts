@@ -1,9 +1,8 @@
-import { AnchorDevtools as Devtools } from "@priemskiyyy/anchor-devtools";
 import { useAnchor } from "@priemskiyyy/anchor-svelte";
-import type { Attachment } from "svelte/attachments";
-
 import type { AnchorDevtoolsProps } from "src/types/AnchorDevtoolsProps";
 import { DEFAULT_MAX_EVENTS } from "src/utils/constants/defaults";
+import type { Attachment } from "svelte/attachments";
+import { AnchorDevtools as Devtools } from "@priemskiyyy/anchor-devtools";
 
 export type { AnchorDevtoolsProps } from "src/types/AnchorDevtoolsProps";
 

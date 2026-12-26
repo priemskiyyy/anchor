@@ -1,7 +1,6 @@
 import { FirebaseAuthError } from "firebase-admin/auth";
-import { expect, test } from "vitest";
-
 import { isSignedOutError } from "src/utils/isSignedOutError";
+import { expect, test } from "vitest";
 
 const createError = (code: string, message = "") =>
   new FirebaseAuthError({ code, message });

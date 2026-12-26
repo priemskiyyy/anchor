@@ -1,5 +1,4 @@
 import { createServer } from "node:http";
-
 import { createAuthServer } from "src/createAuthServer";
 import { createSessionHandler } from "src/createSessionHandler";
 import { SERVER_ORIGIN, SERVER_PORT } from "src/utils/constants/server";

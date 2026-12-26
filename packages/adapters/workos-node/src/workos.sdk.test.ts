@@ -1,8 +1,7 @@
 import { getRequestSession } from "@priemskiyyy/anchor-server";
-import { expect, test } from "vitest";
-
 import { COOKIE_PASSWORD, createWorkosServer } from "src/fakeWorkosApi.fixture";
 import { workos } from "src/workos";
+import { expect, test } from "vitest";
 
 const requestWithCookie = (cookie: string) =>
   new Request("https://app.example.com/", { headers: { cookie } });

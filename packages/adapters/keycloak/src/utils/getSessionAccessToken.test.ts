@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { KEYCLOAK_ISSUER, createFakeKeycloak } from "src/fakeKeycloak.fixture";
 import { getSessionAccessToken } from "src/utils/getSessionAccessToken";
+import { expect, test } from "vitest";
 
 const request = (subject: string, forceRefresh = false) => ({
   profile: "api",

@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { createFakeAuthKitClient } from "src/fakeAuthKitClient.fixture";
 import { getSessionAccessToken } from "src/utils/getSessionAccessToken";
+import { expect, test } from "vitest";
 
 const request = (subject: string, context: string, forceRefresh = false) => ({
   profile: "api",

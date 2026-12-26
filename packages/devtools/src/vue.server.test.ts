@@ -1,11 +1,10 @@
 import { AnchorProvider } from "@priemskiyyy/anchor-vue";
-import { expect, test } from "vitest";
-import { defineComponent, h } from "vue";
-import { renderToString } from "vue/server-renderer";
-
 import { createAnchor } from "src/createAnchor.fixture";
 import { spyOnAnchor } from "src/spyOnAnchor.fixture";
 import { AnchorDevtools } from "src/vue";
+import { expect, test } from "vitest";
+import { defineComponent, h } from "vue";
+import { renderToString } from "vue/server-renderer";
 
 test("on a server the Vue wrapper renders only its empty host element and observes nothing", async () => {
   const { mock, anchor } = createAnchor();

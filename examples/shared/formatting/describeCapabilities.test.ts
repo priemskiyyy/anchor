@@ -1,5 +1,4 @@
 import { expect, test } from "vitest";
-
 import { describeCapabilities } from "example-shared/formatting/describeCapabilities";
 import { AUTH0_PROVIDER } from "example-shared/providers/constants/auth0Provider";
 import { BETTER_AUTH_PROVIDER } from "example-shared/providers/constants/betterAuthProvider";

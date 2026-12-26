@@ -1,7 +1,6 @@
-import { afterEach, expect, test, vi } from "vitest";
-
 import { createFakeNextAuthReact } from "src/fakeNextAuthReact.fixture";
 import { signOutSession } from "src/utils/signOutSession";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(() => {
   vi.unstubAllGlobals();

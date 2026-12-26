@@ -1,12 +1,11 @@
 import { getRequestSession } from "@priemskiyyy/anchor-server";
 import { APIError } from "better-auth/api";
-import { expect, test } from "vitest";
-
 import { betterAuth } from "src/betterAuth";
 import {
   createFakeBetterAuthServer,
   requestWithSessionToken,
 } from "src/fakeBetterAuthServer.fixture";
+import { expect, test } from "vitest";
 
 test("creating the adapter reads and calls nothing on the server instance", () => {
   const fake = createFakeBetterAuthServer();

@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { isStructurallyEqual } from "src/utils/common/isStructurallyEqual";
+import { expect, test } from "vitest";
 
 test("plain data with the same content is equal whatever the key order", () => {
   expect(

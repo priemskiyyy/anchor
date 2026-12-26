@@ -1,9 +1,8 @@
 import { testServerSessionAdapter } from "@priemskiyyy/anchor-server/testing";
-import { onTestFinished, vi } from "vitest";
-
-import { createWorkosServer } from "src/fakeWorkosApi.fixture";
 import { COOKIE_PASSWORD, createFakeWorkos } from "src/fakeWorkos.fixture";
+import { createWorkosServer } from "src/fakeWorkosApi.fixture";
 import { workos } from "src/workos";
+import { onTestFinished, vi } from "vitest";
 
 const getSealedSession = (headers: Headers) =>
   (headers.get("cookie") ?? "").slice("wos-session=".length);

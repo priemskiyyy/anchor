@@ -1,9 +1,8 @@
 import { Anchor } from "@priemskiyyy/anchor";
 import type { AnchorSession, SessionState } from "@priemskiyyy/anchor";
-import { expect, test, vi } from "vitest";
-
 import { createFakeBackend } from "src/fakeBackend.fixture";
 import { http } from "src/http";
+import { expect, test, vi } from "vitest";
 
 const AUTHORITY = "https://api.example.com";
 

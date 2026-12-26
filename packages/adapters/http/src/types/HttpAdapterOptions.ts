@@ -1,5 +1,4 @@
 import type { EndRequest, ReadContext } from "@priemskiyyy/anchor";
-
 import type { HttpSessionAnswer } from "src/types/HttpSessionAnswer";
 import type { HttpTokenMinter } from "src/types/HttpTokenMinter";
 

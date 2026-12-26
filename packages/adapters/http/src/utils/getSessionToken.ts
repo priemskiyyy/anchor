@@ -1,6 +1,5 @@
 import { AnchorError } from "@priemskiyyy/anchor";
 import type { SessionIdentity, Token } from "@priemskiyyy/anchor";
-
 import type { HttpToken } from "src/types/HttpToken";
 import { DEFAULT_TOKEN_KIND } from "src/utils/constants/http";
 

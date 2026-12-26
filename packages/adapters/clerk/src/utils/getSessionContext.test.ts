@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { createFakeClerk } from "src/fakeClerk.fixture";
 import { getSessionContext } from "src/utils/getSessionContext";
+import { expect, test } from "vitest";
 
 test("the context fingerprints the active organization, the Clerk session and the actor", () => {
   const fake = createFakeClerk();

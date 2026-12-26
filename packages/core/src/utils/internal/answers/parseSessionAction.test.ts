@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { parseSessionAction } from "src/utils/internal/answers/parseSessionAction";
+import { expect, test } from "vitest";
 
 test("an action is a frozen copy of the provider's name for the step", () => {
   const action = parseSessionAction({ kind: "setup-mfa", factors: ["totp"] });

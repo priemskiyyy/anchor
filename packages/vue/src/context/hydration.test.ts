@@ -1,10 +1,9 @@
-import { afterEach, expect, test, vi } from "vitest";
-import { createSSRApp, defineComponent, h, nextTick } from "vue";
-import { renderToString } from "vue/server-renderer";
-
 import { createAnchor, signedIn } from "src/composables/anchor.fixture";
 import { useSession } from "src/composables/useSession";
 import { AnchorProvider } from "src/context/AnchorProvider";
+import { afterEach, expect, test, vi } from "vitest";
+import { createSSRApp, defineComponent, h, nextTick } from "vue";
+import { renderToString } from "vue/server-renderer";
 
 afterEach(() => {
   document.body.replaceChildren();

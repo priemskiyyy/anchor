@@ -1,8 +1,4 @@
 import { mount } from "@vue/test-utils";
-import { afterEach, expect, test, vi } from "vitest";
-import { defineComponent, h, nextTick, shallowRef } from "vue";
-import type { Component } from "vue";
-
 import { createAnchor, signedIn } from "src/composables/anchor.fixture";
 import { useAnchor } from "src/composables/useAnchor";
 import { useSession } from "src/composables/useSession";
@@ -11,6 +7,9 @@ import type {
   RegisteredAnchor,
   RegisteredSessionState,
 } from "src/types/Register";
+import { afterEach, expect, test, vi } from "vitest";
+import type { Component } from "vue";
+import { defineComponent, h, nextTick, shallowRef } from "vue";
 
 const views = new Set<{ unmount: () => void }>();
 

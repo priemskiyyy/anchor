@@ -12,10 +12,9 @@ import {
   initializeAuth,
   signInWithEmailAndPassword,
 } from "firebase/auth";
-import { expect, test } from "vitest";
-
 import { createEmulatorAuth, PROJECT_ID } from "src/fakeAuthEmulator.fixture";
 import { firebase } from "src/firebase";
+import { expect, test } from "vitest";
 
 test("one Firebase sign-in is the same principal, user, guest and impersonation to the client adapter and to the server adapter", async () => {
   const { auth: adminAuth, emulator } = await createEmulatorAuth();

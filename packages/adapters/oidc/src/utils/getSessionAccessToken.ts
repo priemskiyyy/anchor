@@ -1,6 +1,5 @@
 import { AnchorError } from "@priemskiyyy/anchor";
 import type { Token, TokenRequest } from "@priemskiyyy/anchor";
-
 import type { OidcUserLike } from "src/types/OidcUserLike";
 import type { OidcUserManagerLike } from "src/types/OidcUserManagerLike";
 import { getSigninSilentError } from "src/utils/getSigninSilentError";

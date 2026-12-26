@@ -1,10 +1,9 @@
-import { describe, expect, test } from "vitest";
-
 import { getRequestSession } from "src/getRequestSession";
 import type { ServerSessionAdapterConformanceOptions } from "src/testing/types/ServerSessionAdapterConformanceOptions";
 import type { ServerSessionAdapterFixture } from "src/testing/types/ServerSessionAdapterFixture";
 import type { RequestSessionState } from "src/types/RequestSessionState";
 import { CONFORMANCE_URL } from "src/utils/constants/conformance";
+import { describe, expect, test } from "vitest";
 
 const getSubject = <TUser>(state: RequestSessionState<TUser>) =>
   state.status === "signed-in" ? state.session.principal.subject : null;

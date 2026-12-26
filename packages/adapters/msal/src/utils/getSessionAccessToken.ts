@@ -1,6 +1,5 @@
 import { AnchorError } from "@priemskiyyy/anchor";
 import type { Token, TokenRequest } from "@priemskiyyy/anchor";
-
 import type { MsalAccessToken } from "src/types/MsalAccessToken";
 import type { MsalLike } from "src/types/MsalLike";
 import { getAcquireTokenError } from "src/utils/getAcquireTokenError";

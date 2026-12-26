@@ -1,5 +1,4 @@
 import type { SessionAnswer } from "@priemskiyyy/anchor";
-
 import type { WorkosSessionLike } from "src/types/WorkosSessionLike";
 import type { WorkosUserLike } from "src/types/WorkosUserLike";
 import { WORKOS_AUTHORITY } from "src/utils/constants/workos";

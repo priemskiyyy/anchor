@@ -2,14 +2,13 @@ import { AnchorProvider } from "@priemskiyyy/anchor-vue";
 import type { RegisteredAnchor } from "@priemskiyyy/anchor-vue";
 import { fireEvent, waitFor, within } from "@testing-library/dom";
 import { mount } from "@vue/test-utils";
-import { afterEach, expect, test } from "vitest";
-import { defineComponent, h, nextTick, shallowRef } from "vue";
-import type { ShallowRef } from "vue";
-
 import { createAnchor } from "src/createAnchor.fixture";
 import { spyOnAnchor } from "src/spyOnAnchor.fixture";
 import type { AnchorDevtoolsProps } from "src/types/AnchorDevtoolsProps";
 import { AnchorDevtools } from "src/vue";
+import { afterEach, expect, test } from "vitest";
+import type { ShallowRef } from "vue";
+import { defineComponent, h, nextTick, shallowRef } from "vue";
 
 afterEach(() => {
   localStorage.clear();

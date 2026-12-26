@@ -1,8 +1,7 @@
 import { crossTab, online, visibility } from "@priemskiyyy/anchor-browser";
+import { createSessionLab } from "example-shared/lab/createSessionLab";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-
-import { createSessionLab } from "example-shared/lab/createSessionLab";
 import { Application } from "src/Application";
 import { TanStackDevtoolsShell } from "src/components/Common/TanStackDevtoolsShell";
 import "src/styles.css";

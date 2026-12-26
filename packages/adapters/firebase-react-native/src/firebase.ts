@@ -1,5 +1,4 @@
 import type { SessionAdapter } from "@priemskiyyy/anchor";
-
 import type { FirebaseAdapterOptions } from "src/types/FirebaseAdapterOptions";
 import type { FirebaseAuthLike } from "src/types/FirebaseAuthLike";
 import type { FirebaseIdToken } from "src/types/FirebaseIdToken";

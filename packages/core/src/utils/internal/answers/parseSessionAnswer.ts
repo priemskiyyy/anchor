@@ -1,10 +1,10 @@
 import type { SessionAnswer } from "src/types/SessionAnswer";
 import { copyFrozen } from "src/utils/common/copyFrozen";
 import { SIGNED_OUT_SESSION_STATE } from "src/utils/constants/states";
-import { parseSessionAction } from "src/utils/internal/answers/parseSessionAction";
 import { createInvalidAnswerError } from "src/utils/internal/answers/createInvalidAnswerError";
-import { parsePrincipal } from "src/utils/internal/answers/parsePrincipal";
 import { getInvalidAnswerError } from "src/utils/internal/answers/getInvalidAnswerError";
+import { parsePrincipal } from "src/utils/internal/answers/parsePrincipal";
+import { parseSessionAction } from "src/utils/internal/answers/parseSessionAction";
 
 type SessionFields = {
   context?: unknown;

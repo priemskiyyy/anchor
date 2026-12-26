@@ -1,10 +1,9 @@
-import { expect, test } from "vitest";
-
 import {
   COGNITO_ISSUER,
   createFakeAmplifyAuth,
 } from "src/fakeAmplifyAuth.fixture";
 import { getCurrentSession } from "src/utils/getCurrentSession";
+import { expect, test } from "vitest";
 
 test("the signed-in user and the ID token of the same session are answered together", async () => {
   const fake = createFakeAmplifyAuth();

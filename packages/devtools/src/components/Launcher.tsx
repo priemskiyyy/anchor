@@ -1,5 +1,4 @@
 import type { AnchorSnapshot } from "@priemskiyyy/anchor";
-
 import { AnchorIcon } from "src/components/AnchorIcon";
 import { useAutoFocus } from "src/hooks/useAutoFocus";
 

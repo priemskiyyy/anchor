@@ -1,7 +1,4 @@
 import type { RegisteredSession } from "@priemskiyyy/anchor-solid";
-import type { Component } from "solid-js";
-import { For, Match, Show, Switch } from "solid-js";
-
 import { describeCredential } from "example-shared/formatting/describeCredential";
 import { describeSlowLoad } from "example-shared/formatting/describeSlowLoad";
 import { formatShortKey } from "example-shared/formatting/formatShortKey";
@@ -13,6 +10,8 @@ import {
 } from "example-shared/world/constants/organizations";
 import { OTHER_PEOPLE, PEOPLE } from "example-shared/world/constants/people";
 import { getPersonByEmail } from "example-shared/world/getPersonByEmail";
+import { For, Match, Show, Switch } from "solid-js";
+import type { Component } from "solid-js";
 import { NoticeLine } from "src/components/Harbor/NoticeLine";
 import { useLab } from "src/primitives/useLab";
 import { useObservable } from "src/primitives/useObservable";

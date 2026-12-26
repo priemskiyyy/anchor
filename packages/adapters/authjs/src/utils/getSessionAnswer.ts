@@ -1,5 +1,4 @@
 import type { SessionAnswer } from "@priemskiyyy/anchor";
-
 import type { AuthjsSessionLike } from "src/types/AuthjsSessionLike";
 import { SIGNED_OUT_ANSWER } from "src/utils/constants/answers";
 import { AUTHJS_AUTHORITY } from "src/utils/constants/authjs";

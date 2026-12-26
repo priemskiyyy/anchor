@@ -1,5 +1,4 @@
 import { accessToken, oidc } from "@priemskiyyy/anchor-oidc";
-
 import { OIDC_ORGANIZATIONS } from "example-shared/providers/oidc/constants/oidc";
 import { createSimulatedUserManager } from "example-shared/providers/oidc/createSimulatedUserManager";
 import type { ProviderContext } from "example-shared/providers/types/ProviderContext";

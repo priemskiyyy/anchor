@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { createFakeSupabase } from "src/fakeSupabase.fixture";
 import { getSessionAnswer } from "src/utils/getSessionAnswer";
+import { expect, test } from "vitest";
 
 test("no session is signed out", () => {
   expect(getSessionAnswer(null, (user) => user.id)).toEqual({

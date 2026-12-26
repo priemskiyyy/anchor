@@ -1,5 +1,4 @@
 import type { AnchorDiagnosticType } from "@priemskiyyy/anchor";
-
 import type { Tone } from "example-shared/types/Tone";
 
 /** One line of the lab's timeline: a diagnostic event of an Anchor, or what one of Harbor's own calls got back. */

@@ -1,7 +1,6 @@
+import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
 import type { Component } from "solid-js";
 import { Show } from "solid-js";
-
-import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
 import { NoticeLine } from "src/components/Harbor/NoticeLine";
 import { useLab } from "src/primitives/useLab";
 import { useObservable } from "src/primitives/useObservable";

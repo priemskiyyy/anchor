@@ -1,5 +1,4 @@
 import type { KeycloakLike } from "@priemskiyyy/anchor-keycloak";
-
 import {
   FORCED_REFRESH,
   KEYCLOAK_CLIENT_ID,

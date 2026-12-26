@@ -1,8 +1,7 @@
-import { afterEach, expect, test, vi } from "vitest";
-
 import { createFakeBetterAuthClient } from "src/fakeBetterAuthClient.fixture";
 import type { BetterAuthSessionLike } from "src/types/BetterAuthSessionLike";
 import { subscribeToSessionAnswers } from "src/utils/subscribeToSessionAnswers";
+import { afterEach, expect, test, vi } from "vitest";
 
 const TIMEOUT = 1_500;
 
@@ -10,7 +9,7 @@ const subscribe = (
   fake: ReturnType<typeof createFakeBetterAuthClient>,
   timeout: number | null,
 ) => {
-  const answers: Array<string | null> = [];
+  const answers: (string | null)[] = [];
 
   const unsubscribe = subscribeToSessionAnswers(
     fake.sdk.$store.atoms.session,

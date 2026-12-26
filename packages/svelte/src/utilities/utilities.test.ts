@@ -1,7 +1,6 @@
 import { cleanup, render } from "@testing-library/svelte";
 import { flushSync } from "svelte";
 import { afterEach, expect, test, vi } from "vitest";
-
 import type { ReadableValue } from "../types/ReadableValue.js";
 import type {
   RegisteredAnchor,

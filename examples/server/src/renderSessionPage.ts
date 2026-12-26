@@ -2,7 +2,6 @@ import type {
   RequestSessionState,
   SessionHydration,
 } from "@priemskiyyy/anchor-server";
-
 import type { PageUser } from "src/types/PageUser";
 import { MAXIMUM_NAME_LENGTH } from "src/utils/constants/server";
 import { getSessionSummary } from "src/utils/getSessionSummary";

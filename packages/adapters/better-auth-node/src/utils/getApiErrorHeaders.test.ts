@@ -1,8 +1,7 @@
 import { APIError } from "better-auth/api";
-import { expect, test } from "vitest";
-
 import { API_ERROR_HEADERS } from "src/utils/constants/betterAuth";
 import { getApiErrorHeaders } from "src/utils/getApiErrorHeaders";
+import { expect, test } from "vitest";
 
 test("an APIError answers the headers its endpoint set before it threw", () => {
   const headers = new Headers([

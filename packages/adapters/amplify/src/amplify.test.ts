@@ -4,8 +4,6 @@ import type {
   AnchorSession,
   SessionState,
 } from "@priemskiyyy/anchor";
-import { expect, test } from "vitest";
-
 import { accessToken } from "src/accessToken";
 import { amplify } from "src/amplify";
 import {
@@ -13,6 +11,7 @@ import {
   createFakeAmplifyAuth,
 } from "src/fakeAmplifyAuth.fixture";
 import { idToken } from "src/idToken";
+import { expect, test } from "vitest";
 
 const create = (options: Parameters<typeof createFakeAmplifyAuth>[0] = {}) => {
   const fake = createFakeAmplifyAuth(options);

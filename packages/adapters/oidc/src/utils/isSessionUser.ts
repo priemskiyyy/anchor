@@ -1,5 +1,4 @@
 import type { SessionIdentity } from "@priemskiyyy/anchor";
-
 import type { OidcUserLike } from "src/types/OidcUserLike";
 import { getSessionContext } from "src/utils/getSessionContext";
 

@@ -1,6 +1,5 @@
-import { expect, test, vi } from "vitest";
-
 import { handleAuthEvent } from "src/utils/handleAuthEvent";
+import { expect, test, vi } from "vitest";
 
 test("signedOut is Amplify's own word that this device holds no session, so signed-out is pushed without a read", () => {
   const observer = { session: vi.fn(), invalidate: vi.fn() };

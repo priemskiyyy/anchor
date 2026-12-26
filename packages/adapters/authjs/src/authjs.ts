@@ -1,5 +1,4 @@
 import type { SessionAdapter } from "@priemskiyyy/anchor";
-
 import type { AuthjsAdapterOptions } from "src/types/AuthjsAdapterOptions";
 import type { AuthjsClientLike } from "src/types/AuthjsClientLike";
 import type { AuthjsSessionOf } from "src/types/AuthjsSessionOf";

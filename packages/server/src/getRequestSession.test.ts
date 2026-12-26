@@ -1,10 +1,9 @@
-import { afterEach, expect, test, vi } from "vitest";
-
 import {
   createFakeServerAdapter,
   requestWithCookie,
 } from "src/fakeServerAdapter.fixture";
 import { getRequestSession } from "src/getRequestSession";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(() => {
   vi.useRealTimers();

@@ -1,6 +1,5 @@
 // @vitest-environment jsdom
 import { testSessionAdapter } from "@priemskiyyy/anchor/testing";
-
 import { authjs } from "src/authjs";
 import {
   countStorageListeners,

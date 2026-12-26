@@ -1,10 +1,9 @@
 import type { SessionAnswer } from "@priemskiyyy/anchor";
 import type { ServerSessionRequest } from "@priemskiyyy/anchor-server";
-
 import type { BetterAuthServerLike } from "src/types/BetterAuthServerLike";
 import type { BetterAuthSessionLike } from "src/types/BetterAuthSessionLike";
-import { SIGNED_OUT_ANSWER } from "src/utils/constants/answers";
 import { appendHeaders } from "src/utils/appendHeaders";
+import { SIGNED_OUT_ANSWER } from "src/utils/constants/answers";
 import { getApiErrorHeaders } from "src/utils/getApiErrorHeaders";
 import { getSessionAnswer } from "src/utils/getSessionAnswer";
 import { isUnauthorizedApiError } from "src/utils/isUnauthorizedApiError";

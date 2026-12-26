@@ -1,8 +1,7 @@
-import { expect, test } from "vitest";
-
 import { accessToken } from "src/accessToken";
 import { AUTH0_ISSUER, createFakeAuth0 } from "src/fakeAuth0.fixture";
 import { signOutSession } from "src/utils/signOutSession";
+import { expect, test } from "vitest";
 
 const tokens = {
   api: accessToken({ audience: "https://api.example.com", scope: "read" }),

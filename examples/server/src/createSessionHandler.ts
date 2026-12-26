@@ -3,7 +3,6 @@ import {
   getRequestSession,
   getSessionHydration,
 } from "@priemskiyyy/anchor-server";
-
 import { renderSessionPage } from "src/renderSessionPage";
 import type { AuthServer } from "src/types/AuthServer";
 import { getVisitorName } from "src/utils/getVisitorName";

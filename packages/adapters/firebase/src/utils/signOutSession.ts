@@ -1,5 +1,4 @@
 import type { EndRequest, EndResult } from "@priemskiyyy/anchor";
-
 import type { FirebaseAuthLike } from "src/types/FirebaseAuthLike";
 import {
   LOCAL_END_RESULT,

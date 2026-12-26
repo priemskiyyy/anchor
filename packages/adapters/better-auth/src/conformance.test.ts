@@ -1,5 +1,4 @@
 import { testSessionAdapter } from "@priemskiyyy/anchor/testing";
-
 import { betterAuth } from "src/betterAuth";
 import { createFakeBetterAuthClient } from "src/fakeBetterAuthClient.fixture";
 import { sessionToken } from "src/sessionToken";

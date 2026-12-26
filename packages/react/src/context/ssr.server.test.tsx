@@ -1,6 +1,4 @@
 import { renderToString } from "react-dom/server";
-import { expect, test, vi } from "vitest";
-
 import { AnchorProvider } from "src/context/AnchorProvider";
 import { createAnchor, signedIn } from "src/hooks/anchor.fixture";
 import { useSession } from "src/hooks/useSession";
@@ -8,6 +6,7 @@ import type {
   RegisteredAnchor,
   RegisteredSessionState,
 } from "src/types/Register";
+import { expect, test, vi } from "vitest";
 
 const Status = () => <span>{useSession().status}</span>;
 

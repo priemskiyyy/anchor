@@ -1,6 +1,5 @@
 import { AnchorError } from "@priemskiyyy/anchor";
 import type { Token, TokenRequest } from "@priemskiyyy/anchor";
-
 import type { AmplifyAccessToken } from "src/types/AmplifyAccessToken";
 import type { AmplifyIdToken } from "src/types/AmplifyIdToken";
 import type { AmplifyLike } from "src/types/AmplifyLike";

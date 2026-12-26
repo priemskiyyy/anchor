@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getAccessTokenError } from "src/utils/getAccessTokenError";
+import { expect, test } from "vitest";
 
 test("AuthKit's login-required error asks for the user with INTERACTION_REQUIRED and keeps it as its cause", () => {
   const error = new Error("No access token available");

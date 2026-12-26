@@ -1,5 +1,4 @@
 import type { IncomingMessage } from "node:http";
-
 import { MAXIMUM_BODY_SIZE, SERVER_ORIGIN } from "src/utils/constants/server";
 
 const readBody = async (request: IncomingMessage) => {

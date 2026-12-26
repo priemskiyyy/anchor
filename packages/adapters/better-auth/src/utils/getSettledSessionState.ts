@@ -1,5 +1,4 @@
 import { AnchorError } from "@priemskiyyy/anchor";
-
 import type { BetterAuthSessionAtomLike } from "src/types/BetterAuthSessionAtomLike";
 import type { BetterAuthSessionStateLike } from "src/types/BetterAuthSessionStateLike";
 import { isFetchSettled } from "src/utils/isFetchSettled";

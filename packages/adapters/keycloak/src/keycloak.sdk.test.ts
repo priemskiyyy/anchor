@@ -2,10 +2,9 @@
 import { Anchor } from "@priemskiyyy/anchor";
 import type { AnchorSession, SessionState } from "@priemskiyyy/anchor";
 import Keycloak from "keycloak-js";
-import { expect, test, vi } from "vitest";
-
 import { accessToken } from "src/accessToken";
 import { keycloak } from "src/keycloak";
+import { expect, test, vi } from "vitest";
 
 const SERVER = "https://sso.example.com";
 

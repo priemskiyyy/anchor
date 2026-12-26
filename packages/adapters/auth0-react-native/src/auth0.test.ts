@@ -1,7 +1,5 @@
 import { Anchor } from "@priemskiyyy/anchor";
 import type { AnchorSession, SessionState } from "@priemskiyyy/anchor";
-import { expect, test } from "vitest";
-
 import { accessToken } from "src/accessToken";
 import { auth0 } from "src/auth0";
 import {
@@ -9,6 +7,7 @@ import {
   AUTH0_ISSUER,
   createFakeAuth0,
 } from "src/fakeAuth0.fixture";
+import { expect, test } from "vitest";
 
 const API = "https://api.example.com";
 

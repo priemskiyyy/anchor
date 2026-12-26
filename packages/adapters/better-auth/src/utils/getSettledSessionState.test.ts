@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { createFakeBetterAuthClient } from "src/fakeBetterAuthClient.fixture";
 import { getSettledSessionState } from "src/utils/getSettledSessionState";
+import { expect, test } from "vitest";
 
 // A macrotask runs after every microtask the fake's atom queued.
 const settle = () =>

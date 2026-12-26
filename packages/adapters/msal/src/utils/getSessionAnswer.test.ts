@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getSessionAnswer } from "src/utils/getSessionAnswer";
+import { expect, test } from "vitest";
 
 test("no active account is signed out", () => {
   expect(getSessionAnswer(null, (account) => account.homeAccountId)).toEqual({

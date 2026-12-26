@@ -1,8 +1,7 @@
 import type { AnchorDiagnosticType } from "@priemskiyyy/anchor";
-import { expect, test } from "vitest";
-
 import type { RecordedEventGroup } from "src/types/internal/RecordedEventGroup";
 import { getEventGroup } from "src/utils/getEventGroup";
+import { expect, test } from "vitest";
 
 const CLOSED_LIST: [AnchorDiagnosticType, RecordedEventGroup][] = [
   ["anchor started", "LIFECYCLE"],

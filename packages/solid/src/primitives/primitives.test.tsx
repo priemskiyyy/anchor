@@ -1,8 +1,6 @@
 import { cleanup, render, screen } from "@solidjs/testing-library";
 import { createEffect, createSignal } from "solid-js";
 import type { JSX } from "solid-js";
-import { afterEach, expect, test, vi } from "vitest";
-
 import { AnchorProvider } from "src/context/AnchorProvider";
 import { createAnchor, signedIn } from "src/primitives/anchor.fixture";
 import { useAnchor } from "src/primitives/useAnchor";
@@ -11,6 +9,7 @@ import type {
   RegisteredAnchor,
   RegisteredSessionState,
 } from "src/types/Register";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(cleanup);
 

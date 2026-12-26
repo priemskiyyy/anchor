@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { AnchorError } from "src/utils/AnchorError";
+import { expect, test } from "vitest";
 
 test("an error carries its code, its message and the name consumers print", () => {
   const error = new AnchorError({

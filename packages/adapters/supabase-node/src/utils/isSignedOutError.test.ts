@@ -4,9 +4,8 @@ import {
   AuthSessionMissingError,
   AuthUnknownError,
 } from "@supabase/supabase-js";
-import { expect, test } from "vitest";
-
 import { isSignedOutError } from "src/utils/isSignedOutError";
+import { expect, test } from "vitest";
 
 test("only a missing session and Supabase Auth refusing the session's credentials are no session", () => {
   expect(isSignedOutError(new AuthSessionMissingError())).toBe(true);

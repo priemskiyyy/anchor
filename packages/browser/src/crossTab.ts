@@ -1,5 +1,4 @@
 import type { SyncHint } from "@priemskiyyy/anchor";
-
 import type { CrossTabOptions } from "src/types/CrossTabOptions";
 import {
   CHANNEL_PREFIX,

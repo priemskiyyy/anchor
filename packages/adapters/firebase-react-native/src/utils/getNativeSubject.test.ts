@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { createFakeFirebaseAuth } from "src/fakeFirebaseAuth.fixture";
 import { getNativeSubject } from "src/utils/getNativeSubject";
+import { expect, test } from "vitest";
 
 const getMirroredUser = (fake: ReturnType<typeof createFakeFirebaseAuth>) => {
   const user = fake.sdk.currentUser;

@@ -1,7 +1,5 @@
 import { Agent } from "node:https";
 import { getRequestSession } from "@priemskiyyy/anchor-server";
-import { expect, test } from "vitest";
-
 import {
   PROJECT_ID,
   createAuth,
@@ -9,6 +7,7 @@ import {
   mintCredential,
 } from "src/fakeAuthEmulator.fixture";
 import { firebase } from "src/firebase";
+import { expect, test } from "vitest";
 
 const withSessionCookie = (sessionCookie: string) =>
   new Request("https://app.example.com/", {

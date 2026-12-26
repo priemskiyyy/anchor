@@ -1,7 +1,6 @@
 import { APIError } from "better-auth/api";
-import { expect, test } from "vitest";
-
 import { isUnauthorizedApiError } from "src/utils/isUnauthorizedApiError";
+import { expect, test } from "vitest";
 
 test("only an API error with status code 401 is unauthorized", () => {
   expect(isUnauthorizedApiError(new APIError("UNAUTHORIZED"))).toBe(true);

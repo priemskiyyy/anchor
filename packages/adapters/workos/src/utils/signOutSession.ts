@@ -1,5 +1,4 @@
 import type { EndRequest, EndResult } from "@priemskiyyy/anchor";
-
 import type { WorkosClientLike } from "src/types/WorkosClientLike";
 import type { WorkosRefreshes } from "src/types/WorkosRefreshes";
 import {

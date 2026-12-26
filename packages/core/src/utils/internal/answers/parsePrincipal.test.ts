@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { parsePrincipal } from "src/utils/internal/answers/parsePrincipal";
+import { expect, test } from "vitest";
 
 test("a principal is a frozen copy of its authority, subject and tenant only", () => {
   const principal = parsePrincipal({

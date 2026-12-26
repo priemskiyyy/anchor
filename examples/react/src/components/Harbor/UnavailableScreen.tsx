@@ -1,7 +1,6 @@
 import { CloudX } from "@phosphor-icons/react";
-import type React from "react";
-
 import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
+import type React from "react";
 import { HarborNoticeLine } from "src/components/Harbor/HarborNoticeLine";
 import { useLab } from "src/hooks/useLab";
 import { useObservable } from "src/hooks/useObservable";

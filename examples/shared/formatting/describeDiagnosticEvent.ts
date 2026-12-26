@@ -2,7 +2,6 @@ import type {
   AnchorDiagnosticEvent,
   AnchorDiagnosticType,
 } from "@priemskiyyy/anchor";
-
 import { formatShortKey } from "example-shared/formatting/formatShortKey";
 import { getEventDetail } from "example-shared/formatting/getEventDetail";
 

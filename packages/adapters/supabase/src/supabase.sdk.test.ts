@@ -1,9 +1,8 @@
 import { Anchor } from "@priemskiyyy/anchor";
 import { createClient } from "@supabase/supabase-js";
-import { expect, test } from "vitest";
-
 import { accessToken } from "src/accessToken";
 import { supabase } from "src/supabase";
+import { expect, test } from "vitest";
 
 test("the real supabase-js client, with no stored session, resolves as signed out and unsubscribes on dispose", async () => {
   const client = createClient("http://127.0.0.1:54321", "anchor-anon-key", {

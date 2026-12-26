@@ -1,5 +1,4 @@
 import type { SessionAnswer } from "@priemskiyyy/anchor";
-
 import type { ClerkAuthLike } from "src/types/ClerkAuthLike";
 import { PENDING_SESSION_STATUS } from "src/utils/constants/clerk";
 

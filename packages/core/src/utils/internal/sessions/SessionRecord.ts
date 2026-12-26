@@ -9,9 +9,9 @@ import { AnchorError } from "src/utils/AnchorError";
 import { createDeferred } from "src/utils/common/createDeferred";
 import { DIAGNOSTIC_TYPES } from "src/utils/constants/diagnostics";
 import { NOT_APPLICABLE_END_RESULT } from "src/utils/constants/end";
+import { getInvalidAnswerError } from "src/utils/internal/answers/getInvalidAnswerError";
 import { parseEndResult } from "src/utils/internal/answers/parseEndResult";
 import { parseToken } from "src/utils/internal/answers/parseToken";
-import { getInvalidAnswerError } from "src/utils/internal/answers/getInvalidAnswerError";
 import type { Diagnostics } from "src/utils/internal/diagnostics/Diagnostics";
 import { createDisposedError } from "src/utils/internal/runtime/createDisposedError";
 import { unrefTimer } from "src/utils/internal/runtime/unrefTimer";
@@ -223,7 +223,7 @@ export class SessionRecord<TUser, TProfile extends string> {
       });
     }
 
-    if (signal !== undefined && signal.aborted) {
+    if (signal?.aborted === true) {
       return new AnchorError({
         code: "ABORTED",
         message: "The caller stopped waiting for the token.",

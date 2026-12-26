@@ -1,5 +1,4 @@
 import { useContext } from "react";
-
 import { LabContext } from "src/context/LabContext";
 
 /** The lab the app renders, from the nearest `LabContext` provider. */

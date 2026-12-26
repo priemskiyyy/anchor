@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { createAnchor } from "src/composables/anchor.fixture";
 import { getInitialSessionState } from "src/composables/internal/getInitialSessionState";
+import { expect, test } from "vitest";
 
 test("an Anchor still initializing answers its own state, so a mounted read changes no reference", () => {
   const { anchor } = createAnchor();

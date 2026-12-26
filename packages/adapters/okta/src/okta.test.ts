@@ -4,8 +4,6 @@ import type {
   AnchorSession,
   SessionState,
 } from "@priemskiyyy/anchor";
-import { expect, test } from "vitest";
-
 import { accessToken } from "src/accessToken";
 import {
   LOGOUT_URL,
@@ -13,6 +11,7 @@ import {
   createFakeOktaAuth,
 } from "src/fakeOktaAuth.fixture";
 import { okta } from "src/okta";
+import { expect, test } from "vitest";
 
 const create = (options: Parameters<typeof createFakeOktaAuth>[0] = {}) => {
   const fake = createFakeOktaAuth(options);

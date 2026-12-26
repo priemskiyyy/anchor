@@ -1,8 +1,7 @@
-import { expect, test } from "vitest";
-
 import * as api from "src/index";
 import * as mock from "src/mock";
 import * as testing from "src/testing";
+import { expect, test } from "vitest";
 
 test("every entry exports exactly its public runtime names", () => {
   expect(Object.keys(api).sort()).toEqual(["Anchor", "AnchorError"]);

@@ -1,5 +1,4 @@
 import { AnchorError } from "@priemskiyyy/anchor";
-
 import { USER_TOKEN_EXPIRED } from "src/utils/constants/firebase";
 
 export const getIdTokenError = (error: unknown) => {

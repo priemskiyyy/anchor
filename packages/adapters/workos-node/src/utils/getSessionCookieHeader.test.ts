@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getSessionCookieHeader } from "src/utils/getSessionCookieHeader";
+import { expect, test } from "vitest";
 
 test("a sealed session is set in its cookie, and no session deletes it, with the attributes of WorkOS's session guide", () => {
   expect(getSessionCookieHeader("wos-session", "Fe26.2*1*sealed~2")).toBe(

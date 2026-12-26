@@ -1,5 +1,4 @@
 import type { SessionIdentity } from "@priemskiyyy/anchor";
-
 import type { ClerkSessionLike } from "src/types/ClerkSessionLike";
 import { getSessionContext } from "src/utils/getSessionContext";
 

@@ -1,5 +1,4 @@
 import type { SessionAdapter } from "@priemskiyyy/anchor";
-
 import type { Auth0AccessToken } from "src/types/Auth0AccessToken";
 import type { Auth0AdapterOptions } from "src/types/Auth0AdapterOptions";
 import type { Auth0ClaimsOf } from "src/types/Auth0ClaimsOf";

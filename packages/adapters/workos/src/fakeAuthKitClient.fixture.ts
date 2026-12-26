@@ -49,8 +49,8 @@ const isTransientFailure = (error: unknown) =>
 // Modelled on authkit-js 0.20.2: the client keeps the user and the access token in memory and calls onRefresh whenever it stores them, after a sign-in, a refresh and an organization switch; getAccessToken() refreshes when forced, when the token is about to expire, before its first refresh and while it holds no token, and answers LoginRequiredError once WorkOS refused the refresh or there is nothing to refresh; a refresh WorkOS refuses clears the session and calls onRefreshFailure unless it was the first, while any other failure keeps the session and is thrown; signOut({ navigate: false }) clears the session, sends WorkOS a logout request whose answer it ignores, and leaves the client's state authenticated, so the next getAccessToken() refreshes.
 export const createFakeAuthKitClient = () => {
   const refreshes = workosRefreshes();
-  const logouts: Array<{ session: string; navigate: boolean }> = [];
-  const refreshRequests: Array<{ organizationId: string | undefined }> = [];
+  const logouts: { session: string; navigate: boolean }[] = [];
+  const refreshRequests: { organizationId: string | undefined }[] = [];
   const failures: FakeFailures = { refresh: null, logout: false };
   let subscribed = 0;
   let state: AuthKitState = "INITIAL";

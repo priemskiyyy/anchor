@@ -1,10 +1,9 @@
-import { expect, test } from "vitest";
-
 import {
   AUTH0_ISSUER,
   createFakeAuth0Client,
 } from "src/fakeAuth0Client.fixture";
 import { signOutSession } from "src/utils/signOutSession";
+import { expect, test } from "vitest";
 
 const request = (subject: string) => ({
   session: {

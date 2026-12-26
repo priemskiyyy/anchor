@@ -1,5 +1,4 @@
 import type { SessionState } from "@priemskiyyy/anchor";
-
 import type { Availability } from "example-shared/lab/types/Availability";
 import type { Misbehavior } from "example-shared/lab/types/Misbehavior";
 import type { LabProvider } from "example-shared/providers/types/LabProvider";

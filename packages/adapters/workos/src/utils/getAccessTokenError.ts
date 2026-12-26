@@ -1,5 +1,4 @@
 import { AnchorError } from "@priemskiyyy/anchor";
-
 import { isLoginRequiredError } from "src/utils/isLoginRequiredError";
 
 export const getAccessTokenError = (error: unknown) => {

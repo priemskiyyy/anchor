@@ -4,8 +4,6 @@ import type {
   AnchorSession,
   SessionState,
 } from "@priemskiyyy/anchor";
-import { expect, test } from "vitest";
-
 import { accessToken } from "src/accessToken";
 import {
   MSAL_ENVIRONMENT,
@@ -14,6 +12,7 @@ import {
   createFakePublicClientApplication,
 } from "src/fakePublicClientApplication.fixture";
 import { msal } from "src/msal";
+import { expect, test } from "vitest";
 
 const create = (
   options: Parameters<typeof createFakePublicClientApplication>[0] = {},

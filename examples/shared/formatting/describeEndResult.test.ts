@@ -1,5 +1,4 @@
 import { expect, test } from "vitest";
-
 import { describeEndResult } from "example-shared/formatting/describeEndResult";
 
 test("an ending reads as what it proved on this device and at the provider", () => {

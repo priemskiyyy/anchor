@@ -1,11 +1,10 @@
-import { expect, test, vi } from "vitest";
-
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import type { AnchorDiagnosticEvent } from "src/types/AnchorDiagnosticEvent";
 import type { AnchorSnapshot } from "src/types/AnchorSnapshot";
 import { Anchor } from "src/utils/Anchor";
 import { signedIn, tick } from "src/utils/answers.fixture";
 import type { User } from "src/utils/answers.fixture";
+import { expect, test, vi } from "vitest";
 
 const isDeepFrozen = (value: unknown): boolean => {
   if (typeof value !== "object" || value === null) {
@@ -168,7 +167,7 @@ test("no event or snapshot carries a token value, the user's data or a provider'
   });
 
   const anchor = new Anchor({ adapter: mock.adapter });
-  const seen: Array<AnchorDiagnosticEvent | AnchorSnapshot> = [];
+  const seen: (AnchorDiagnosticEvent | AnchorSnapshot)[] = [];
 
   anchor.diagnostics.events.subscribe((event) => {
     seen.push(event, anchor.diagnostics.get());

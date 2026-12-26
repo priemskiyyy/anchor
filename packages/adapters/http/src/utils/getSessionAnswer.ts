@@ -1,5 +1,4 @@
 import type { SessionAnswer } from "@priemskiyyy/anchor";
-
 import type { HttpSessionAnswer } from "src/types/HttpSessionAnswer";
 import { SIGNED_OUT_ANSWER } from "src/utils/constants/answers";
 

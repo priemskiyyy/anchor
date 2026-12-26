@@ -1,5 +1,4 @@
 import { testSessionAdapter } from "@priemskiyyy/anchor/testing";
-
 import { accessToken } from "src/accessToken";
 import { amplify } from "src/amplify";
 import { createFakeAmplifyAuth } from "src/fakeAmplifyAuth.fixture";

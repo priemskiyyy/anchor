@@ -5,13 +5,12 @@ import type {
   AnchorSession,
   SessionState,
 } from "@priemskiyyy/anchor";
-import { afterEach, expect, test, vi } from "vitest";
-
 import { authjs } from "src/authjs";
 import {
   countStorageListeners,
   createFakeNextAuthReact,
 } from "src/fakeNextAuthReact.fixture";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(() => {
   vi.unstubAllGlobals();

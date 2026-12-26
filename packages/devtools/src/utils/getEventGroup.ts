@@ -2,7 +2,6 @@ import type {
   AnchorDiagnosticEvent,
   AnchorDiagnosticType,
 } from "@priemskiyyy/anchor";
-
 import type { RecordedEventGroup } from "src/types/internal/RecordedEventGroup";
 import { getFieldValue } from "src/utils/getFieldValue";
 

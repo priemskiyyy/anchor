@@ -1,5 +1,4 @@
 import { accessToken, keycloak } from "@priemskiyyy/anchor-keycloak";
-
 import {
   KEYCLOAK_ORGANIZATIONS,
   ORGANIZATION_SCOPE,

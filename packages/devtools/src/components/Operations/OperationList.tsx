@@ -1,6 +1,5 @@
 import type { DiagnosticOperation } from "@priemskiyyy/anchor";
 import { Index, Show } from "solid-js";
-
 import { formatOperationLine } from "src/formatting/formatOperationLine";
 
 type OperationListProps = {

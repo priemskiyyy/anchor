@@ -1,9 +1,8 @@
-import { expect, test } from "vitest";
-
 import type { SessionAnswer } from "src/types/SessionAnswer";
 import { AnchorError } from "src/utils/AnchorError";
 import { SIGNED_OUT_SESSION_STATE } from "src/utils/constants/states";
 import { parseSessionAnswer } from "src/utils/internal/answers/parseSessionAnswer";
+import { expect, test } from "vitest";
 
 const principal = {
   authority: "https://securetoken.google.com/demo",

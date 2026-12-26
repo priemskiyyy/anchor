@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { copyFrozen } from "src/utils/common/copyFrozen";
+import { expect, test } from "vitest";
 
 test("plain data is copied at every level and every level of the copy is frozen", () => {
   const user = { name: "Ada", roles: ["admin", "owner"], team: { id: "t_1" } };

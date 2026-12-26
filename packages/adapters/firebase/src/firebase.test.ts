@@ -1,10 +1,9 @@
 import { Anchor } from "@priemskiyyy/anchor";
 import type { AnchorSession, SessionState } from "@priemskiyyy/anchor";
-import { expect, test } from "vitest";
-
 import { createFakeFirebaseAuth } from "src/fakeFirebaseAuth.fixture";
 import { firebase } from "src/firebase";
 import { idToken } from "src/idToken";
+import { expect, test } from "vitest";
 
 const tick = () => new Promise((resolve) => setTimeout(resolve, 0));
 

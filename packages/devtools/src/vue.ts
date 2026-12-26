@@ -1,5 +1,6 @@
-import { AnchorDevtools as Devtools } from "@priemskiyyy/anchor-devtools";
 import { useAnchor } from "@priemskiyyy/anchor-vue";
+import type { AnchorDevtoolsProps } from "src/types/AnchorDevtoolsProps";
+import { DEFAULT_MAX_EVENTS } from "src/utils/constants/defaults";
 import {
   defineComponent,
   h,
@@ -8,9 +9,7 @@ import {
   shallowRef,
   watch,
 } from "vue";
-
-import type { AnchorDevtoolsProps } from "src/types/AnchorDevtoolsProps";
-import { DEFAULT_MAX_EVENTS } from "src/utils/constants/defaults";
+import { AnchorDevtools as Devtools } from "@priemskiyyy/anchor-devtools";
 
 export type { AnchorDevtoolsProps } from "src/types/AnchorDevtoolsProps";
 

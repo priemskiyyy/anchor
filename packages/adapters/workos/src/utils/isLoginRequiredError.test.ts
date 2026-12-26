@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { isLoginRequiredError } from "src/utils/isLoginRequiredError";
+import { expect, test } from "vitest";
 
 test("only an error with authkit-js's login-required message says AuthKit holds no session", () => {
   expect(isLoginRequiredError(new Error("No access token available"))).toBe(

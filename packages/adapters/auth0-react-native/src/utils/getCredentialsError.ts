@@ -1,5 +1,4 @@
 import { AnchorError } from "@priemskiyyy/anchor";
-
 import { INTERACTION_ERRORS, NO_CREDENTIALS } from "src/utils/constants/auth0";
 import { getCredentialsErrorType } from "src/utils/getCredentialsErrorType";
 

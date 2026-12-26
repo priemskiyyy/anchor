@@ -1,5 +1,4 @@
 import type { EndRequest, EndResult } from "@priemskiyyy/anchor";
-
 import type { AuthjsClientLike } from "src/types/AuthjsClientLike";
 import {
   ENDED_RESULT,

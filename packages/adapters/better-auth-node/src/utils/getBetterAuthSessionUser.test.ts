@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getBetterAuthSessionUser } from "src/utils/getBetterAuthSessionUser";
+import { expect, test } from "vitest";
 
 test("the default user is the core user fields under Better Auth's names, without dates or plugin fields, and null for a missing image", () => {
   const user = {

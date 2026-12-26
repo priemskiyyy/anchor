@@ -1,5 +1,4 @@
 import type { SessionIdentity } from "@priemskiyyy/anchor";
-
 import type { AmplifyJwtLike } from "src/types/AmplifyJwtLike";
 import { getSessionContext } from "src/utils/getSessionContext";
 

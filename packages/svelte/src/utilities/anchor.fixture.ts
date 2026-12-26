@@ -2,7 +2,6 @@ import { Anchor } from "@priemskiyyy/anchor";
 import type { SessionAnswer } from "@priemskiyyy/anchor";
 import { createMockAdapter } from "@priemskiyyy/anchor/mock";
 import type { MockAdapterOptions } from "@priemskiyyy/anchor/mock";
-
 import type { RegisteredAnchor } from "../types/Register.js";
 
 export const signedIn = (

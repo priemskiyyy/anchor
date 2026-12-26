@@ -1,5 +1,4 @@
 import { accessToken, amplify } from "@priemskiyyy/anchor-amplify";
-
 import { USER_ALREADY_AUTHENTICATED_EXCEPTION } from "example-shared/providers/amplify/constants/amplify";
 import { createSimulatedAmplify } from "example-shared/providers/amplify/createSimulatedAmplify";
 import type { ProviderContext } from "example-shared/providers/types/ProviderContext";
