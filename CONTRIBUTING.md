@@ -62,6 +62,7 @@ packages/adapters/<name>/
   src/<name>.test.ts               mapping, identity, binding, ending, coldness, native
   src/<name>.contracts.ts          typecheck only, against the real SDK
   src/<name>.sdk.test.ts           the real SDK in Node or jsdom, where it runs there
+  src/regressions.test.ts          stories that were bugs once, over the real SDK where it runs
   src/conformance.test.ts          testSessionAdapter
   src/index.test.ts                expect(Object.keys(api)).toEqual([...])
   src/fake<Sdk>.fixture.ts         an in-process fake modelled on a named SDK version

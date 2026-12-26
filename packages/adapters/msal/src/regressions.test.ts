@@ -160,10 +160,7 @@ test("a guest tenant's session never mints a token of the home tenant when its c
     .then(({ value }) => value.split(".")[1])
     .catch(() => "refused");
 
-  expect(
-    minted,
-    "the token must be the session's own: the guest tenant's, or a rejection",
-  ).not.toBe(HOME_TENANT);
+  expect(minted, "the token must be the session's own").toBe(GUEST_TENANT);
 
   anchor.dispose();
 });

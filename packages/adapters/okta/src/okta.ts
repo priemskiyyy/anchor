@@ -7,9 +7,9 @@ import type { OktaClaimsOf } from "src/types/OktaClaimsOf";
 import type { OktaSessionUser } from "src/types/OktaSessionUser";
 import { OKTA_ADAPTER_NAME } from "src/utils/constants/okta";
 import { getCurrentAuthState } from "src/utils/getCurrentAuthState";
+import { getObservedAnswer } from "src/utils/getObservedAnswer";
 import { getOktaSessionUser } from "src/utils/getOktaSessionUser";
 import { getSessionAccessToken } from "src/utils/getSessionAccessToken";
-import { getObservedAnswer } from "src/utils/getObservedAnswer";
 import { pushSessionAnswer } from "src/utils/pushSessionAnswer";
 import { signOutSession } from "src/utils/signOutSession";
 

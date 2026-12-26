@@ -5,15 +5,15 @@ import type { BetterAuthSessionToken } from "src/types/BetterAuthSessionToken";
 import type { BetterAuthSessionUser } from "src/types/BetterAuthSessionUser";
 import type { BetterAuthUserOf } from "src/types/BetterAuthUserOf";
 import { BETTER_AUTH_ADAPTER_NAME } from "src/utils/constants/betterAuth";
+import { EndedSession } from "src/utils/EndedSession";
 import { getBetterAuthSessionUser } from "src/utils/getBetterAuthSessionUser";
 import { getRefreshedSession } from "src/utils/getRefreshedSession";
 import { getSessionAnswer } from "src/utils/getSessionAnswer";
 import { getSessionAtom } from "src/utils/getSessionAtom";
 import { getSessionToken } from "src/utils/getSessionToken";
+import { pushSessionAnswer } from "src/utils/pushSessionAnswer";
 import { signOutSession } from "src/utils/signOutSession";
 import { subscribeToSessionAnswers } from "src/utils/subscribeToSessionAnswers";
-import { EndedSession } from "src/utils/EndedSession";
-import { pushSessionAnswer } from "src/utils/pushSessionAnswer";
 
 /**
  * Better Auth sessions for Anchor over the Better Auth client your application

@@ -18,7 +18,7 @@ const requestAccessToken = async (
   forceRefresh: boolean,
 ) => {
   try {
-    return await requests.request(forceRefresh);
+    return await requests.request({ forceRefresh });
   } catch (error) {
     throw getAccessTokenError(error);
   }

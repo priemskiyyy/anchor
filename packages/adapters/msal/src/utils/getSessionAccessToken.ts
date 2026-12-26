@@ -3,10 +3,10 @@ import type { Token, TokenRequest } from "@priemskiyyy/anchor";
 import type { MsalAccessToken } from "src/types/MsalAccessToken";
 import type { MsalLike } from "src/types/MsalLike";
 import { getAcquireTokenError } from "src/utils/getAcquireTokenError";
-import { isSessionAccount } from "src/utils/isSessionAccount";
 import { getGuestAuthority } from "src/utils/getGuestAuthority";
 import { isFromCache } from "src/utils/isFromCache";
 import { isOtherTenant } from "src/utils/isOtherTenant";
+import { isSessionAccount } from "src/utils/isSessionAccount";
 
 const acquireAccessToken = async (
   sdk: MsalLike,

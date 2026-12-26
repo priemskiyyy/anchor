@@ -6,10 +6,10 @@ import {
   LOCALLY_ENDED_RESULT,
   NOT_APPLICABLE_END_RESULT,
 } from "src/utils/constants/answers";
+import type { EndedSession } from "src/utils/EndedSession";
 import { getRefreshedOrHeldSession } from "src/utils/getRefreshedOrHeldSession";
 import { getSignOutOutcome } from "src/utils/getSignOutOutcome";
 import { isSessionUser } from "src/utils/isSessionUser";
-import type { EndedSession } from "src/utils/EndedSession";
 
 export const signOutSession = async (
   sdk: BetterAuthClientLike,

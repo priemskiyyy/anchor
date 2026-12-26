@@ -1,6 +1,7 @@
 import type { SessionAdapter } from "@priemskiyyy/anchor";
 import type { ClerkAdapterOptions } from "src/types/ClerkAdapterOptions";
 import type { ClerkLike } from "src/types/ClerkLike";
+import type { ClerkSessionLike } from "src/types/ClerkSessionLike";
 import type { ClerkSessionToken } from "src/types/ClerkSessionToken";
 import type { ClerkSessionUser } from "src/types/ClerkSessionUser";
 import type { ClerkUserOf } from "src/types/ClerkUserOf";
@@ -11,7 +12,6 @@ import { getSessionAnswer } from "src/utils/getSessionAnswer";
 import { getSessionToken } from "src/utils/getSessionToken";
 import { pushSessionAnswer } from "src/utils/pushSessionAnswer";
 import { signOutSession } from "src/utils/signOutSession";
-import type { ClerkSessionLike } from "src/types/ClerkSessionLike";
 
 /**
  * Clerk sessions for Anchor over the Clerk instance your application loaded,

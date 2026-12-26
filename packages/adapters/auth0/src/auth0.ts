@@ -8,8 +8,8 @@ import { AUTH0_ADAPTER_NAME } from "src/utils/constants/auth0";
 import { getAuth0SessionUser } from "src/utils/getAuth0SessionUser";
 import { getSessionAccessToken } from "src/utils/getSessionAccessToken";
 import { getSessionAnswer } from "src/utils/getSessionAnswer";
-import { signOutSession } from "src/utils/signOutSession";
 import { SessionMints } from "src/utils/SessionMints";
+import { signOutSession } from "src/utils/signOutSession";
 
 /**
  * Auth0 sessions for Anchor over the auth0-spa-js client your application

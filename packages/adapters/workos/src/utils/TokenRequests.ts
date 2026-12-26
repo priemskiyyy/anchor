@@ -28,13 +28,13 @@ export class TokenRequests {
     this.#onStaleSettled = onStaleSettled;
   }
 
-  request = async (forceRefresh: boolean) => {
+  request = async (options: { forceRefresh: boolean }) => {
     const running: RunningRequest = { ended: null };
 
     this.#running.add(running);
 
     try {
-      return await this.#sdk.getAccessToken({ forceRefresh });
+      return await this.#sdk.getAccessToken(options);
     } finally {
       await this.#finish(running);
     }

@@ -1,5 +1,6 @@
 import type { EndRequest, EndResult } from "@priemskiyyy/anchor";
 import type { ClerkLike } from "src/types/ClerkLike";
+import type { ClerkSessionLike } from "src/types/ClerkSessionLike";
 import {
   ENDED_RESULT,
   NOT_APPLICABLE_END_RESULT,
@@ -7,7 +8,6 @@ import {
 } from "src/utils/constants/answers";
 import { getLoadedSession } from "src/utils/getLoadedSession";
 import { isSessionUser } from "src/utils/isSessionUser";
-import type { ClerkSessionLike } from "src/types/ClerkSessionLike";
 
 // clerk-js leaves its active session undefined when a sign-out failed, and never sets it again, so a second try finds it only by the id of the first.
 const getRefusedSession = (

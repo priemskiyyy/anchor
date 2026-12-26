@@ -34,7 +34,9 @@ export class SessionMints {
     } finally {
       // auth0-spa-js does not wait for its own sign-out before it rejects, and the caller need not wait for this look.
       setTimeout(() => {
-        this.#look(running).catch(() => {});
+        this.#look(running).catch(() => {
+          // Nobody asked for this look, and the next read says what is there.
+        });
       }, 0);
     }
   };

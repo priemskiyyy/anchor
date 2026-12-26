@@ -52,10 +52,13 @@ export class UserRenewals {
       this.#onStaleSettled();
     };
 
+    // Whoever asked for the renewal hears that it failed.
     renewal.promise
-      .catch(() => null)
-      .then(handleSettled)
-      .catch(() => this.#onStaleSettled());
+      .then(handleSettled, () => handleSettled(null))
+      .catch(() => {
+        // The user could not be removed again, so what is there is read.
+        this.#onStaleSettled();
+      });
 
     return renewal.promise;
   };
