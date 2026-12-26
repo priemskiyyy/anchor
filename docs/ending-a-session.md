@@ -42,7 +42,8 @@ A partial success is an answer, not an error: an adapter that cleared the local 
 3. The adapter ends the session through its SDK's narrowest sign-out, and only while the SDK still holds this session's identity: when it holds someone else, it signs nobody out and answers `not-applicable`. Its signal aborts if the session is replaced or Anchor is disposed meanwhile.
 4. When `local` is `completed` and the session is still current, Anchor publishes `signed-out` itself: the adapter's answer is the evidence. A read that was running then is repeated, because somebody else may have signed in meanwhile. Otherwise the session becomes usable again and Anchor reads the provider to reconcile.
 5. An adapter that throws rejects `end()` with `END_FAILED` and the SDK's error as its `cause`, and the session becomes usable again until a read says otherwise.
-6. An answer that arrives after the session was replaced resolves its caller and changes nothing.
+6. An `end()` that outlives the timeout rejects with `TIMEOUT`. When the SDK completes it later after all, Anchor reads the provider once more, so nobody stays signed in on the screen.
+7. An answer that arrives after the session was replaced resolves its caller and changes nothing.
 
 `dispose()` never ends a session.
 

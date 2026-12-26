@@ -407,6 +407,8 @@ export class SessionRecord<TUser, TProfile extends string> {
 
   #completeEnding(ending: Ending, answered: EndResult) {
     if (ending.settled) {
+      this.#handleLateEnding();
+
       return;
     }
 
@@ -434,6 +436,15 @@ export class SessionRecord<TUser, TProfile extends string> {
     }
 
     ending.resolve(result);
+  }
+
+  // The SDK may have signed out after its caller heard TIMEOUT, so whoever is still shown is read again.
+  #handleLateEnding() {
+    if (this.#state.state !== "OPEN") {
+      return;
+    }
+
+    this.#onEnded(null);
   }
 
   #failEnding(ending: Ending, error: AnchorError) {

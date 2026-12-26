@@ -4,7 +4,11 @@ import type { EndResult } from "src/types/EndResult";
 import { Anchor } from "src/utils/Anchor";
 import { signedIn, tick } from "src/utils/answers.fixture";
 import type { User } from "src/utils/answers.fixture";
-import { expect, test } from "vitest";
+import { afterEach, expect, test, vi } from "vitest";
+
+afterEach(() => {
+  vi.useRealTimers();
+});
 
 const start = async (hold: { read?: boolean; end?: boolean } = {}) => {
   const mock = createMockAdapter<User, "api">({
@@ -189,4 +193,55 @@ test("an end that nobody asked anything beside reads nothing", async () => {
 
   expect(anchor.session.get()).toEqual({ status: "signed-out" });
   expect(mock.reads).toHaveLength(1);
+});
+
+test("an end that completes after its timeout is read once, so nobody stays signed in on the screen", async () => {
+  vi.useFakeTimers();
+
+  const { mock, anchor } = await start({ end: true });
+
+  const ending = expect(getSignedInSession(anchor).end()).rejects.toMatchObject(
+    { code: "TIMEOUT" },
+  );
+
+  await vi.advanceTimersByTimeAsync(10_000);
+  await ending;
+
+  expect(anchor.session.get().status).toBe("signed-in");
+  expect(mock.reads).toHaveLength(2);
+
+  mock.ends[0]?.settle();
+  await vi.advanceTimersByTimeAsync(0);
+
+  expect(anchor.session.get()).toEqual({ status: "signed-out" });
+  expect(mock.reads).toHaveLength(3);
+});
+
+test("an end that fails after its timeout, or after its session was replaced, asks the provider for nothing more", async () => {
+  vi.useFakeTimers();
+
+  const { mock, anchor } = await start({ end: true });
+  const late = getSignedInSession(anchor)
+    .end()
+    .catch(() => null);
+
+  await vi.advanceTimersByTimeAsync(10_000);
+  await late;
+  mock.ends[0]?.fail(new Error("aborted"));
+  await vi.advanceTimersByTimeAsync(0);
+
+  expect(mock.reads).toHaveLength(2);
+
+  const replaced = getSignedInSession(anchor)
+    .end()
+    .catch(() => null);
+
+  mock.push(signedIn("grace"));
+  await vi.advanceTimersByTimeAsync(10_000);
+  await replaced;
+  mock.ends[1]?.settle(COMPLETED);
+  await vi.advanceTimersByTimeAsync(0);
+
+  expect(getSignedInSession(anchor).principal.subject).toBe("grace");
+  expect(mock.reads).toHaveLength(2);
 });

@@ -374,7 +374,8 @@ test("an end that outlives the timeout rejects with TIMEOUT, aborts the adapter'
   await Promise.resolve();
   await Promise.resolve();
 
-  expect(onEnded.mock.calls).toEqual([[null]]);
+  // The late answer ends nothing by itself. It has the provider read once more.
+  expect(onEnded.mock.calls).toEqual([[null], [null]]);
   expect(getTypes(events)).toEqual(["end started", "end failed"]);
 });
 
