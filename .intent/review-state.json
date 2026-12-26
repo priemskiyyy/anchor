@@ -453,39 +453,39 @@
       ]
     },
     "source:scripts/verify-packages.mjs": {
-      "fingerprint": "17c0ad42696289fdb4a081375f1840d7fae5b2c9283ac2fb9f7e8c88d838ae5d",
+      "fingerprint": "b45863c0e0c10dac2836762193fa44667fb611da38dc6b42481437894f649bde",
       "snapshot": {
-        "scripts/verify-packages.mjs": "07a17e5f66d20756772666442c3885647e501ab3b37c541f7179875b943ed9d4"
+        "scripts/verify-packages.mjs": "a5f56e13300928960fe7cedceb88e9c54ad11534d295e4b3ad2027319ae6b88b"
       },
-      "head": "05bc62425db3af0ecc96284852cf45ce98b4206e",
-      "outcome": "updated",
-      "reason": "First batch: 17 skills authored and checked against the package sources",
+      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
+      "outcome": "no-change",
+      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
       "evidence": [
-        "Changed: scripts/verify-packages.mjs at 05bc62425db3af0ecc96284852cf45ce98b4206e"
+        "Changed: scripts/verify-packages.mjs at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
       ]
     },
     "source:CONTRIBUTING.md": {
-      "fingerprint": "ba7a396e7303a868283e681343fc66a20993daeeea38db9d8f87ae4148070bce",
+      "fingerprint": "3208838140f991206ef5c7dace63057ac12a4344d9445acfe7f8e22d3c6698b5",
       "snapshot": {
-        "CONTRIBUTING.md": "ef2b153b6bfdfe08802ff421fc10fe6ae900b0e359ff502c488d6a4e1ded687e"
+        "CONTRIBUTING.md": "b35c09389bbd3a6a72b3eccb02f4cbcc93b3217f22b445824501cce7c63c4295"
       },
-      "head": "7209415dabf4d4b6095cd4e0810a2bb8046f61a0",
+      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
       "outcome": "no-change",
-      "reason": "Contributor guide and check script only; no skill teaches them",
+      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
       "evidence": [
-        "Changed: CONTRIBUTING.md at 7209415dabf4d4b6095cd4e0810a2bb8046f61a0"
+        "Changed: CONTRIBUTING.md at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
       ]
     },
     "source:pnpm-workspace.yaml": {
-      "fingerprint": "ebb7f24d2d31bec18d9be7c56802d66fa7739e0e41a113224ee135669eadb381",
+      "fingerprint": "db7f4eeafac9e2b7645f4a8568f6691f74cae1b1a582da49b53642c17b943e71",
       "snapshot": {
-        "pnpm-workspace.yaml": "96d612f90a6d798a0a52dea317719c95b84b0b6853c046853c82679e4e843b06"
+        "pnpm-workspace.yaml": "a9a240cacfbdf5011815a8f5857c2ebfa64ecd6dd24986e31257ef6eb965e7e4"
       },
-      "head": "9f1802a07e6fb6461353e57ba7dfedc1d5883018",
+      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
       "outcome": "no-change",
-      "reason": "Only versions of dependencies changed, and no skill names one of them.",
+      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
       "evidence": [
-        "Changed: pnpm-workspace.yaml at 9f1802a07e6fb6461353e57ba7dfedc1d5883018"
+        "Changed: pnpm-workspace.yaml at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
       ]
     },
     "source:scripts/snippets.modules.d.ts": {
@@ -513,15 +513,15 @@
       ]
     },
     "source:scripts/verify-snippets.mjs": {
-      "fingerprint": "1b76997a3ab1f66098c4e6ea8222d5b8697716469aba92cb46f67baec937a0cf",
+      "fingerprint": "a1121a4499d5c262b90112447f74a44a7e83f6f2297942e1ec479cf0a6ff7368",
       "snapshot": {
-        "scripts/verify-snippets.mjs": "2a638029cb788a7dc879693cd3203aa6bcbbc08e2f2f8d1e6773696dbce4c578"
+        "scripts/verify-snippets.mjs": "ef276bb03fe26617f5f719574938c52c117dc4b71dd8e92ba8a4c71ad9a88c4e"
       },
-      "head": "5d620f8e1b97418f7c17b8745f4b52eafbf717ec",
+      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
       "outcome": "no-change",
-      "reason": "Tooling only: verify-snippets now type-checks the skill fences against the built packages, and the TanStack Query adapters the skills import are installed for it; no skill content changes",
+      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
       "evidence": [
-        "Changed: scripts/verify-snippets.mjs at 5d620f8e1b97418f7c17b8745f4b52eafbf717ec"
+        "Changed: scripts/verify-snippets.mjs at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
       ]
     },
     "source:CHANGELOG.md": {
@@ -966,6 +966,678 @@
       "reason": "Only versions of dependencies changed, and no skill names one of them.",
       "evidence": [
         "Changed: packages/adapters/better-auth/src/fakeBetterAuthClient.fixture.ts at 9f1802a07e6fb6461353e57ba7dfedc1d5883018"
+      ]
+    },
+    "source:.github/workflows/docs.test.yml": {
+      "fingerprint": "c96635188edd31868872a0fa41c64be8931a9fa338aa0b2bfddded9793b0a5bd",
+      "snapshot": {
+        ".github/workflows/docs.test.yml": "3543361679b81268f9e1b888ad7fcfa68462ae7a1180a42bef1ff69e311db9f1"
+      },
+      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
+      "outcome": "no-change",
+      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
+      "evidence": [
+        "Changed: .github/workflows/docs.test.yml at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
+      ]
+    },
+    "source:.github/workflows/packages.test.yml": {
+      "fingerprint": "70a821abd57a0501b6b7ba971800ad0d7fc044bd5cb918c6d306b4c24174f2c4",
+      "snapshot": {
+        ".github/workflows/packages.test.yml": "29bc9ea7afdbc014a06ea48a7c4c569463c62d26f6356892a7229ff2720054d9"
+      },
+      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
+      "outcome": "no-change",
+      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
+      "evidence": [
+        "Changed: .github/workflows/packages.test.yml at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
+      ]
+    },
+    "source:.github/workflows/packages.verify.yml": {
+      "fingerprint": "3c74968cc1460064e7825d18dd9b30f5f41138b8c965be28a4d12bbf53193d2c",
+      "snapshot": {
+        ".github/workflows/packages.verify.yml": "ef39de374a21085e275c993170c73db2456c7b62a08bb234582f632a537166b5"
+      },
+      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
+      "outcome": "no-change",
+      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
+      "evidence": [
+        "Changed: .github/workflows/packages.verify.yml at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
+      ]
+    },
+    "source:.gitignore": {
+      "fingerprint": "5defdbd8d54cb0de8ac7d96a9f2f2b3792e3f76403eb4a4d9b973f2b1b4ca784",
+      "snapshot": {
+        ".gitignore": "8322b3b4e40eacbc245d739c93ec38c9c5954e40f6c1e18954850492e2853131"
+      },
+      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
+      "outcome": "no-change",
+      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
+      "evidence": [
+        "Changed: .gitignore at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
+      ]
+    },
+    "source:.prettierignore": {
+      "fingerprint": "9ca9d986d904df77a6c74b42747ef06f3966ba4cd19b90002d1163ffab2d354f",
+      "snapshot": {
+        ".prettierignore": "48d49b274063560cc44495784bd6e8dd753ef2fab8feed4c51eeb866d11e08d8"
+      },
+      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
+      "outcome": "no-change",
+      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
+      "evidence": [
+        "Changed: .prettierignore at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
+      ]
+    },
+    "source:docs/tsconfig.json": {
+      "fingerprint": "85d1635e5ce6ac67e33f0326fc05fbcfc12dc367a9ef970a629d8c859569aefe",
+      "snapshot": {
+        "docs/tsconfig.json": "a36edcf68a95b97158ad02a0d06f7163c345e6b5fe8e9313775309c025a43741"
+      },
+      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
+      "outcome": "no-change",
+      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
+      "evidence": [
+        "Changed: docs/tsconfig.json at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
+      ]
+    },
+    "source:examples/expo/tsconfig.json": {
+      "fingerprint": "02ea67bae86ddc1473b7e4c7e53094240c8a66649c9f3f0fa3920d7945373619",
+      "snapshot": {
+        "examples/expo/tsconfig.json": "1d63f361950f50f699f05c57d25d8b09339610f3f27dfdbbf211a7be0fbfdf93"
+      },
+      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
+      "outcome": "no-change",
+      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
+      "evidence": [
+        "Changed: examples/expo/tsconfig.json at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
+      ]
+    },
+    "source:examples/react/tsconfig.json": {
+      "fingerprint": "61735b67f295c2fe0db8baa1498beac9f122a853e7a278ba933649d5ff4df7f5",
+      "snapshot": {
+        "examples/react/tsconfig.json": "5cba47786b0c26b0f55cfaac40f02d90650102d3f64a96c01a7e13e4a8651dc2"
+      },
+      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
+      "outcome": "no-change",
+      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
+      "evidence": [
+        "Changed: examples/react/tsconfig.json at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
+      ]
+    },
+    "source:examples/server/tsconfig.json": {
+      "fingerprint": "07b2d953f9537ae511d6f54d2de506231fb5cf5f19a6426672696e83fdd9477c",
+      "snapshot": {
+        "examples/server/tsconfig.json": "c3b0841ca52e38ddee2aee9b87385cdf31568875d62894bbb92ce3398b4bae68"
+      },
+      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
+      "outcome": "no-change",
+      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
+      "evidence": [
+        "Changed: examples/server/tsconfig.json at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
+      ]
+    },
+    "source:examples/shared/tsconfig.json": {
+      "fingerprint": "71ad1565bc8ec04c85c064b63b67d5edaaf364cc82db8c0a4c9e58611481f893",
+      "snapshot": {
+        "examples/shared/tsconfig.json": "18fb7a9dd69ea065b79c06ec604c5bed3f6bfc7a10d66bcf5d1ef28d62e3a537"
+      },
+      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
+      "outcome": "no-change",
+      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
+      "evidence": [
+        "Changed: examples/shared/tsconfig.json at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
+      ]
+    },
+    "source:examples/solid/tsconfig.json": {
+      "fingerprint": "186c62f6e033c44752777f78b8ec2a610fd9fd814129e171f974d198f70825b2",
+      "snapshot": {
+        "examples/solid/tsconfig.json": "285ef1909f5f59d05177dbfc07b5c2dbfd2e87f99a3de5e0a0e328e2d3c6334b"
+      },
+      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
+      "outcome": "no-change",
+      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
+      "evidence": [
+        "Changed: examples/solid/tsconfig.json at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
+      ]
+    },
+    "source:examples/svelte/src/components/Harbor/SignInScreen.svelte": {
+      "fingerprint": "c4673b1092205293ff6f3bb204b5e44fcdcb3ccce0b4b36ceca687b020a88f54",
+      "snapshot": {
+        "examples/svelte/src/components/Harbor/SignInScreen.svelte": "983771618d3066aa34e8635905d4ce5657ef9c3bff780f177e69835a4e104efb"
+      },
+      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
+      "outcome": "no-change",
+      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
+      "evidence": [
+        "Changed: examples/svelte/src/components/Harbor/SignInScreen.svelte at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
+      ]
+    },
+    "source:examples/svelte/tsconfig.json": {
+      "fingerprint": "0d60a16c4c815dc8a3fb5e23572dcffec11dfaea7b47206aff0449307c61c9c4",
+      "snapshot": {
+        "examples/svelte/tsconfig.json": "3d976c6a8bbbc9f615cc4355aa64d9df48ac32c7811072e62e1736fac5a4e17a"
+      },
+      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
+      "outcome": "no-change",
+      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
+      "evidence": [
+        "Changed: examples/svelte/tsconfig.json at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
+      ]
+    },
+    "source:examples/vue/tsconfig.json": {
+      "fingerprint": "c415c8426df6c7cc3aef0a515b9e58d3b14616f71e01e547ef2be2d449b2e500",
+      "snapshot": {
+        "examples/vue/tsconfig.json": "a0379cdaf04691340764d733fe85860c837595c662a04ce2969fccfc33c2f6af"
+      },
+      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
+      "outcome": "no-change",
+      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
+      "evidence": [
+        "Changed: examples/vue/tsconfig.json at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
+      ]
+    },
+    "source:packages/adapters/amplify/tsconfig.json": {
+      "fingerprint": "e4611ee127373c5700dbca69bcde45270f9ca8f307b9b772c8105515ee3d4a50",
+      "snapshot": {
+        "packages/adapters/amplify/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
+      "outcome": "no-change",
+      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
+      "evidence": [
+        "Changed: packages/adapters/amplify/tsconfig.json at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
+      ]
+    },
+    "source:packages/adapters/auth0-react-native/tsconfig.json": {
+      "fingerprint": "dabba83cf7fadeddb1fe2272644b4db1569a004849721e38c12366d49ade1837",
+      "snapshot": {
+        "packages/adapters/auth0-react-native/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
+      "outcome": "no-change",
+      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
+      "evidence": [
+        "Changed: packages/adapters/auth0-react-native/tsconfig.json at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
+      ]
+    },
+    "source:packages/adapters/auth0/tsconfig.json": {
+      "fingerprint": "91df65c2467674479fb95fb5fa98a07223aa1e4caaaa4f9d8a4ab51b40079bb7",
+      "snapshot": {
+        "packages/adapters/auth0/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
+      "outcome": "no-change",
+      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
+      "evidence": [
+        "Changed: packages/adapters/auth0/tsconfig.json at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
+      ]
+    },
+    "source:packages/adapters/authjs/tsconfig.json": {
+      "fingerprint": "545d9f0d6f3ba84d4e2e4543b91caf4688a057db8daa68bf0113c47f85a6b1d4",
+      "snapshot": {
+        "packages/adapters/authjs/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
+      "outcome": "no-change",
+      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
+      "evidence": [
+        "Changed: packages/adapters/authjs/tsconfig.json at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
+      ]
+    },
+    "source:packages/adapters/better-auth-node/tsconfig.json": {
+      "fingerprint": "d4a557d049d61fb1281d256fb8626af708171f22a3f8b578ea46c09531a85708",
+      "snapshot": {
+        "packages/adapters/better-auth-node/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
+      "outcome": "no-change",
+      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
+      "evidence": [
+        "Changed: packages/adapters/better-auth-node/tsconfig.json at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
+      ]
+    },
+    "source:packages/adapters/better-auth/tsconfig.json": {
+      "fingerprint": "76d8756ae65015204e803dd255b7ae262647829caf7eae400b3b0fa6db1a977b",
+      "snapshot": {
+        "packages/adapters/better-auth/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
+      "outcome": "no-change",
+      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
+      "evidence": [
+        "Changed: packages/adapters/better-auth/tsconfig.json at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
+      ]
+    },
+    "source:packages/adapters/clerk-node/tsconfig.json": {
+      "fingerprint": "eb5b4a0aae7ec7378cee13d21e208cf37c63ac77dee2488469fecf787d5ba59e",
+      "snapshot": {
+        "packages/adapters/clerk-node/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
+      "outcome": "no-change",
+      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
+      "evidence": [
+        "Changed: packages/adapters/clerk-node/tsconfig.json at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
+      ]
+    },
+    "source:packages/adapters/clerk/tsconfig.json": {
+      "fingerprint": "5248433447d3164559052b950ffbadee817439cf22ea70f1f1cc35a28b37c9ba",
+      "snapshot": {
+        "packages/adapters/clerk/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
+      "outcome": "no-change",
+      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
+      "evidence": [
+        "Changed: packages/adapters/clerk/tsconfig.json at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
+      ]
+    },
+    "source:packages/adapters/firebase-node/src/fakeAuthEmulator.fixture.ts": {
+      "fingerprint": "1f7894bf653089d283f6518e872fcaa21b68a3dd5529f45c20eefe4919511a16",
+      "snapshot": {
+        "packages/adapters/firebase-node/src/fakeAuthEmulator.fixture.ts": "dcae78fc2b8ce56a19fdd45c98175200bb033a460e866ab0eabd9c7a3e20f1da"
+      },
+      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
+      "outcome": "no-change",
+      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
+      "evidence": [
+        "Changed: packages/adapters/firebase-node/src/fakeAuthEmulator.fixture.ts at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
+      ]
+    },
+    "source:packages/adapters/firebase-node/tsconfig.json": {
+      "fingerprint": "ba3cdd5088bf5a0d0b4f1deea6936bf6f77a25f77f70e9adc7081a4e84eea8ad",
+      "snapshot": {
+        "packages/adapters/firebase-node/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
+      "outcome": "no-change",
+      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
+      "evidence": [
+        "Changed: packages/adapters/firebase-node/tsconfig.json at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
+      ]
+    },
+    "source:packages/adapters/firebase-react-native/tsconfig.json": {
+      "fingerprint": "f3ee5e24414d50737b8aeb68672e14b00072f813fb2350bd26ad6821a8642fad",
+      "snapshot": {
+        "packages/adapters/firebase-react-native/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
+      "outcome": "no-change",
+      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
+      "evidence": [
+        "Changed: packages/adapters/firebase-react-native/tsconfig.json at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
+      ]
+    },
+    "source:packages/adapters/firebase/tsconfig.json": {
+      "fingerprint": "5d02b0bbcbd2ba370185d98ab7805c498b6ad0b4c6a384715c915338597c3a93",
+      "snapshot": {
+        "packages/adapters/firebase/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
+      "outcome": "no-change",
+      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
+      "evidence": [
+        "Changed: packages/adapters/firebase/tsconfig.json at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
+      ]
+    },
+    "source:packages/adapters/http/tsconfig.json": {
+      "fingerprint": "d1e6093cf760db2c9933cf30b04272f9d731712f5c6f54476006e3ac5ac32da1",
+      "snapshot": {
+        "packages/adapters/http/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
+      "outcome": "no-change",
+      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
+      "evidence": [
+        "Changed: packages/adapters/http/tsconfig.json at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
+      ]
+    },
+    "source:packages/adapters/keycloak/tsconfig.json": {
+      "fingerprint": "691a36f9586470af9efb2339f3e0e0a5d292a31b96389ecc9aa6cb745f018ba8",
+      "snapshot": {
+        "packages/adapters/keycloak/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
+      "outcome": "no-change",
+      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
+      "evidence": [
+        "Changed: packages/adapters/keycloak/tsconfig.json at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
+      ]
+    },
+    "source:packages/adapters/msal/tsconfig.json": {
+      "fingerprint": "ac4375ea94a897de912593a8fe9142aa4fcba291d38863cd68632b8396a95727",
+      "snapshot": {
+        "packages/adapters/msal/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
+      "outcome": "no-change",
+      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
+      "evidence": [
+        "Changed: packages/adapters/msal/tsconfig.json at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
+      ]
+    },
+    "source:packages/adapters/oidc/tsconfig.json": {
+      "fingerprint": "ff24d311452e4f02a056371e843c04b7b7a4ab262775894d465e9719ca237887",
+      "snapshot": {
+        "packages/adapters/oidc/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
+      "outcome": "no-change",
+      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
+      "evidence": [
+        "Changed: packages/adapters/oidc/tsconfig.json at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
+      ]
+    },
+    "source:packages/adapters/okta/tsconfig.json": {
+      "fingerprint": "8a91a980ba6bb61b9fb3d1d13ef1205d712cee0d5838b19ea4ccf84942d49b15",
+      "snapshot": {
+        "packages/adapters/okta/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
+      "outcome": "no-change",
+      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
+      "evidence": [
+        "Changed: packages/adapters/okta/tsconfig.json at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
+      ]
+    },
+    "source:packages/adapters/supabase-node/tsconfig.json": {
+      "fingerprint": "d318326af825530b36ecf965b18ec5982e47c98b07005595e1fd0e769d6de940",
+      "snapshot": {
+        "packages/adapters/supabase-node/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
+      "outcome": "no-change",
+      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
+      "evidence": [
+        "Changed: packages/adapters/supabase-node/tsconfig.json at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
+      ]
+    },
+    "source:packages/adapters/supabase/tsconfig.json": {
+      "fingerprint": "d67810fd9a55c35863162768958fd0997f72c8c351d16bfb127e4d58897a12ce",
+      "snapshot": {
+        "packages/adapters/supabase/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
+      "outcome": "no-change",
+      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
+      "evidence": [
+        "Changed: packages/adapters/supabase/tsconfig.json at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
+      ]
+    },
+    "source:packages/adapters/workos-node/tsconfig.json": {
+      "fingerprint": "1810d465955360798acd8d6cc8b88a112eaa4a8629f6d14cc232c3a7cac91034",
+      "snapshot": {
+        "packages/adapters/workos-node/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
+      "outcome": "no-change",
+      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
+      "evidence": [
+        "Changed: packages/adapters/workos-node/tsconfig.json at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
+      ]
+    },
+    "source:packages/adapters/workos/tsconfig.json": {
+      "fingerprint": "80bce59595c79c6baaa7a49282a2414c77b61412f9ed31f468c5c90be75ab7d1",
+      "snapshot": {
+        "packages/adapters/workos/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
+      "outcome": "no-change",
+      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
+      "evidence": [
+        "Changed: packages/adapters/workos/tsconfig.json at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
+      ]
+    },
+    "source:packages/browser/tsconfig.json": {
+      "fingerprint": "cea1f5dc924043d6d568424133d5dec908b6c9a0528b96426df359b925647b44",
+      "snapshot": {
+        "packages/browser/tsconfig.json": "9e7a9dd5ef471725a71aa3b519a8807482dadb41f59c6bff99ad4135b945b2b7"
+      },
+      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
+      "outcome": "no-change",
+      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
+      "evidence": [
+        "Changed: packages/browser/tsconfig.json at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
+      ]
+    },
+    "source:packages/core/tsconfig.json": {
+      "fingerprint": "55e0e31fc1c24dc89fab68289dcedd0dbfce877419c7fe5b5481a9a5842b4aae",
+      "snapshot": {
+        "packages/core/tsconfig.json": "9e7a9dd5ef471725a71aa3b519a8807482dadb41f59c6bff99ad4135b945b2b7"
+      },
+      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
+      "outcome": "no-change",
+      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
+      "evidence": [
+        "Changed: packages/core/tsconfig.json at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
+      ]
+    },
+    "source:packages/devtools/src/svelteModules.d.ts": {
+      "fingerprint": "e65f47355c4b88f16455a5df6c87aceaa17483fa3c521bb1dfe00d7c2f20fc73",
+      "snapshot": {
+        "packages/devtools/src/svelteModules.d.ts": "2db0ba778723552ad77c7fc8f00357d247bd66a00e184bf71ca918e2f2352c5b"
+      },
+      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
+      "outcome": "no-change",
+      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
+      "evidence": [
+        "Changed: packages/devtools/src/svelteModules.d.ts at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
+      ]
+    },
+    "source:packages/devtools/tsconfig.json": {
+      "fingerprint": "6840779ad3c1ddc814b71f183cc1cc2c1ef7417c7a6321db8e75e54e3de82480",
+      "snapshot": {
+        "packages/devtools/tsconfig.json": "fb5ef8893014cf03aff4236579606e7eb9f2e18d8af1f2cb421abc28b21d420a"
+      },
+      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
+      "outcome": "no-change",
+      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
+      "evidence": [
+        "Changed: packages/devtools/tsconfig.json at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
+      ]
+    },
+    "source:packages/devtools/tsdown.config.ts": {
+      "fingerprint": "c37b3df468c6c7b88e75fd0bdda5ac53d774d6e701ebe198b07b6c9702b18374",
+      "snapshot": {
+        "packages/devtools/tsdown.config.ts": "7a37ce747e126f9f227c518e0dc66091080cbcd864bc7814c2bad244bf9a9023"
+      },
+      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
+      "outcome": "no-change",
+      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
+      "evidence": [
+        "Changed: packages/devtools/tsdown.config.ts at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
+      ]
+    },
+    "source:packages/react-native/tsconfig.json": {
+      "fingerprint": "508a824a24c4b90b82b60ad8ebb7a1b5e1ac6a28614c0c60fdb74adf2b94e4a5",
+      "snapshot": {
+        "packages/react-native/tsconfig.json": "9e7a9dd5ef471725a71aa3b519a8807482dadb41f59c6bff99ad4135b945b2b7"
+      },
+      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
+      "outcome": "no-change",
+      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
+      "evidence": [
+        "Changed: packages/react-native/tsconfig.json at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
+      ]
+    },
+    "source:packages/react/tsconfig.json": {
+      "fingerprint": "56a4df9f342e3c1a0efd5f05167a66725e0e70d3e1dd80419233e1610d49c0e2",
+      "snapshot": {
+        "packages/react/tsconfig.json": "c1c982e23abc2a18b25b2edd3001142f63a0ea3203a173e7ed5dea82bb39fdb5"
+      },
+      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
+      "outcome": "no-change",
+      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
+      "evidence": [
+        "Changed: packages/react/tsconfig.json at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
+      ]
+    },
+    "source:packages/server/tsconfig.json": {
+      "fingerprint": "c6eb10c041db87cd2b873a7d2f61a62b691a43be2b5da163a512fffe08051b4b",
+      "snapshot": {
+        "packages/server/tsconfig.json": "9e7a9dd5ef471725a71aa3b519a8807482dadb41f59c6bff99ad4135b945b2b7"
+      },
+      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
+      "outcome": "no-change",
+      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
+      "evidence": [
+        "Changed: packages/server/tsconfig.json at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
+      ]
+    },
+    "source:packages/solid/tsconfig.json": {
+      "fingerprint": "052c64c53c4d25144d58000863668217ca0eff38445397c5198f91e0ae85332a",
+      "snapshot": {
+        "packages/solid/tsconfig.json": "30e5000d650ddb49502efe174f5c4524ad569ba9074b85f75be47bb8fb5e0911"
+      },
+      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
+      "outcome": "no-change",
+      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
+      "evidence": [
+        "Changed: packages/solid/tsconfig.json at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
+      ]
+    },
+    "source:packages/svelte/src/utilities/GreetingHarness.fixture.svelte": {
+      "fingerprint": "6d60ecfe7d7fb085adc274e30209b153a4d9d7af59d6ff80ab80d50d42b61c80",
+      "snapshot": {
+        "packages/svelte/src/utilities/GreetingHarness.fixture.svelte": "3ab40ac08fe85d0f64d9cefa3d5a7b030f7f00786a8eace8fd615491b3f7e0d9"
+      },
+      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
+      "outcome": "no-change",
+      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
+      "evidence": [
+        "Changed: packages/svelte/src/utilities/GreetingHarness.fixture.svelte at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
+      ]
+    },
+    "source:packages/svelte/src/utilities/NestedProvidersHarness.fixture.svelte": {
+      "fingerprint": "fc3dd9fd8a27e2c4a88548a52efaf189028068c7e58e6a2a2aba3656bc1992df",
+      "snapshot": {
+        "packages/svelte/src/utilities/NestedProvidersHarness.fixture.svelte": "cd7809eb62e9dc0d88c4faa395efb4f1ff827488585cb4f1273b86ad900899ae"
+      },
+      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
+      "outcome": "no-change",
+      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
+      "evidence": [
+        "Changed: packages/svelte/src/utilities/NestedProvidersHarness.fixture.svelte at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
+      ]
+    },
+    "source:packages/svelte/src/utilities/UtilityCallerHarness.fixture.svelte": {
+      "fingerprint": "93aacad5539ebbf646a3131f1a0dba6def53c8e2ac8594e8f6f52c02208dd2ce",
+      "snapshot": {
+        "packages/svelte/src/utilities/UtilityCallerHarness.fixture.svelte": "e65a16bb84c056e3d21f8681bf2075f57d03aa2229e39d1275197e5baf8eeff9"
+      },
+      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
+      "outcome": "no-change",
+      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
+      "evidence": [
+        "Changed: packages/svelte/src/utilities/UtilityCallerHarness.fixture.svelte at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
+      ]
+    },
+    "source:packages/svelte/tsconfig.json": {
+      "fingerprint": "496313d6f80e62628bbc621a5bde4854e39cdb43a8fa3b2cecc1540b874e359b",
+      "snapshot": {
+        "packages/svelte/tsconfig.json": "67af1ef541bc27e83ee507f3b89cda0860f3d19e463372c4e80fc3a1ddbdf0a0"
+      },
+      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
+      "outcome": "no-change",
+      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
+      "evidence": [
+        "Changed: packages/svelte/tsconfig.json at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
+      ]
+    },
+    "source:packages/vue/tsconfig.json": {
+      "fingerprint": "8ab398663b91618615beb797f2c9ed016799ab22bcb7c7d3cbefe0de430adc89",
+      "snapshot": {
+        "packages/vue/tsconfig.json": "9e7a9dd5ef471725a71aa3b519a8807482dadb41f59c6bff99ad4135b945b2b7"
+      },
+      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
+      "outcome": "no-change",
+      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
+      "evidence": [
+        "Changed: packages/vue/tsconfig.json at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
+      ]
+    },
+    "source:scripts/check.mjs": {
+      "fingerprint": "ce485c6ff7c8f4723fb56ab6410d03f922b4dec31621b2e8be83667d82a93fb0",
+      "snapshot": {
+        "scripts/check.mjs": "1e03e54118546cfa2dc4d01d51fe37bb145184b0096cfb9516c8b303582cc0e7"
+      },
+      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
+      "outcome": "no-change",
+      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
+      "evidence": [
+        "Changed: scripts/check.mjs at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
+      ]
+    },
+    "source:scripts/mutants.mjs": {
+      "fingerprint": "381df95fef86e13de527a2f4b88bf75563c7532f2afbda1f74840d64ae5a41ff",
+      "snapshot": {
+        "scripts/mutants.mjs": "87300e61938b4e6e917d747506e9e5df675b5b50ed693bcd036859007a1cc5fa"
+      },
+      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
+      "outcome": "no-change",
+      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
+      "evidence": [
+        "Changed: scripts/mutants.mjs at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
+      ]
+    },
+    "source:scripts/mutate.config.mjs": {
+      "fingerprint": "15adc3e524b0550bf3fa5b6217e035a0ceb6e372e9b65bc7a8c000f90694d52e",
+      "snapshot": {
+        "scripts/mutate.config.mjs": "db1b9791252b653fc97adeeec08c82d71b5ba3e7731bb4a6df704fcc3763213b"
+      },
+      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
+      "outcome": "no-change",
+      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
+      "evidence": [
+        "Changed: scripts/mutate.config.mjs at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
+      ]
+    },
+    "source:scripts/mutate.mjs": {
+      "fingerprint": "b481e92af0c7e1f3815a0d9a596cd1fbdbf463f2cc20964c43796b776fb75673",
+      "snapshot": {
+        "scripts/mutate.mjs": "e2612d514c64e76d99e8c068bcaa269796e422c00d11a6fef1d0a09b9949d814"
+      },
+      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
+      "outcome": "no-change",
+      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
+      "evidence": [
+        "Changed: scripts/mutate.mjs at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
+      ]
+    },
+    "source:scripts/packages.mjs": {
+      "fingerprint": "3c3475b8a0b12c419b3b518cca5afb6f2ecfabe2051b82c50151c8931e94c55b",
+      "snapshot": {
+        "scripts/packages.mjs": "232147ad4f8e4cd66a01e831ce7d8573c9b4928c838541da7a35f582a5f405b2"
+      },
+      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
+      "outcome": "no-change",
+      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
+      "evidence": [
+        "Changed: scripts/packages.mjs at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
+      ]
+    },
+    "source:scripts/verify-no-any.mjs": {
+      "fingerprint": "217d9dc49d061ebc4ff8bd7b162755415c969af00f7d4acb26733b43654ce5f1",
+      "snapshot": {
+        "scripts/verify-no-any.mjs": "5fca6651d954a6c02829997fbf64f1f12c72ac9938df1f926a6b02744109fb19"
+      },
+      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
+      "outcome": "no-change",
+      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
+      "evidence": [
+        "Changed: scripts/verify-no-any.mjs at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
+      ]
+    },
+    "source:vitest.config.ts": {
+      "fingerprint": "ddc98414fe6abbba197187289d160ea0879b1453dcab78ff4f8ee677722a7c13",
+      "snapshot": {
+        "vitest.config.ts": "afd30b521b412fd184dc83fd6630b45c72335f394fb34f548bc9d401e051abb0"
+      },
+      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
+      "outcome": "no-change",
+      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
+      "evidence": [
+        "Changed: vitest.config.ts at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
       ]
     }
   }

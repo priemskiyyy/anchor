@@ -13,7 +13,7 @@
 </script>
 
 <AnchorProvider anchor={props.outer}>
-  <AnchorProvider anchor={props.inner}
-    ><UtilityCaller callUtilities={props.callUtilities} /></AnchorProvider
-  >
+  <AnchorProvider anchor={props.inner}>
+    <UtilityCaller callUtilities={props.callUtilities} />
+  </AnchorProvider>
 </AnchorProvider>

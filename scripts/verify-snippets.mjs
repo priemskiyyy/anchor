@@ -236,9 +236,11 @@ writeFileSync(
     {
       compilerOptions: {
         ...sharedOptions,
-        baseUrl: workspace,
         paths: Object.fromEntries(
-          Object.entries(entries).map(([name, file]) => [name, [file]]),
+          Object.entries(entries).map(([name, file]) => [
+            name,
+            [path.join(workspace, file)],
+          ]),
         ),
       },
       include: ["*.ts", "*.tsx"],
@@ -456,8 +458,7 @@ for (const { skill, fences } of programs) {
     options: {
       ...skillOptions,
       ...(skill.startsWith("packages/solid/") ? solidOptions : {}),
-      baseUrl: folder,
-      paths: { ...skillPaths, "src/*": ["src/*"] },
+      paths: { ...skillPaths, "src/*": [path.join(folder, "src/*")] },
     },
     host,
   });

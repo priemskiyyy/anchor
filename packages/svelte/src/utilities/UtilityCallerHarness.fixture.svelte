@@ -12,9 +12,9 @@
   const props: Props = $props();
 </script>
 
-<AnchorProvider anchor={props.anchor}
-  ><UtilityCaller
+<AnchorProvider anchor={props.anchor}>
+  <UtilityCaller
     callUtilities={props.callUtilities}
     runInEffect={props.runInEffect}
-  /></AnchorProvider
->
+  />
+</AnchorProvider>

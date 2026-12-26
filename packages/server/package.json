@@ -38,13 +38,13 @@
   },
   "scripts": {
     "build": "tsdown",
-    "lint:typescript": "tsc --noEmit -p .",
+    "lint:typescript": "tsc --noEmit -p . && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit -p .",
     "lint:eslint": "eslint src",
     "test:unit": "vitest run --root ../.. --project server"
   },
   "peerDependencies": {
     "@priemskiyyy/anchor": ">=0.1.0 <0.2",
-    "vitest": ">=4.0.0 <5"
+    "vitest": ">=4.0.0 <6"
   },
   "devDependencies": {
     "@priemskiyyy/anchor": "workspace:*"

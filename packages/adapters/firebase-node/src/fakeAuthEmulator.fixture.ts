@@ -57,10 +57,11 @@ export const mintCredential = (
 };
 
 const readBody = async (request: IncomingMessage) => {
+  const received: AsyncIterable<Buffer, void, undefined> = request;
   const chunks: Buffer[] = [];
 
-  for await (const chunk of request) {
-    chunks.push(Buffer.from(chunk));
+  for await (const chunk of received) {
+    chunks.push(chunk);
   }
 
   const body: { localId?: string[]; idToken?: string; email?: string } =

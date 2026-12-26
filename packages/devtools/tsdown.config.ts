@@ -17,7 +17,7 @@ export default defineConfig([
   {
     entry: { index: "src/index.ts" },
     platform: "neutral",
-    dts: { emitDtsOnly: true },
+    dts: { dtsOnly: true },
     clean: false,
   },
   // A top-level banner also reaches the declarations, where the directive is TS1036 for consumers without skipLibCheck.

@@ -48,7 +48,7 @@
   },
   "scripts": {
     "build": "tsdown",
-    "lint:typescript": "tsc --noEmit -p .",
+    "lint:typescript": "tsc --noEmit -p . && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit -p .",
     "lint:eslint": "eslint src",
     "test:unit": "vitest run --root ../.. --project core"
   },
@@ -69,7 +69,7 @@
   ],
   "homepage": "https://priemskiyyy.github.io/anchor/",
   "peerDependencies": {
-    "vitest": ">=4.0.0 <5"
+    "vitest": ">=4.0.0 <6"
   },
   "peerDependenciesMeta": {
     "vitest": {

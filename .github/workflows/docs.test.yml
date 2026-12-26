@@ -10,7 +10,7 @@ on:
       - "pnpm-workspace.yaml"
       - "README.md"
       - ".github/actions/setup/**"
-      - ".github/workflows/docs.test.yml"
+      - ".github/workflows/**"
       - "docs/**"
       - "examples/**"
       - "packages/**"
