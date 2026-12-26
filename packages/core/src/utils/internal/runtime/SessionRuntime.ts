@@ -145,11 +145,13 @@ export class SessionRuntime<TUser, TNative, TProfile extends string> {
         throw this.#failStart("A sync hint could not install.", error);
       }
 
-      if (this.#isDisposed()) {
-        this.#removeHints();
-
-        return;
+      if (!this.#isDisposed()) {
+        continue;
       }
+
+      this.#removeHints();
+
+      return;
     }
 
     const observer: SessionObserver<TUser> = {
@@ -632,6 +634,7 @@ export class SessionRuntime<TUser, TNative, TProfile extends string> {
       isActionRequired: () => this.#isActionRequired(record),
       isDisposed: () => this.#isDisposed(),
       onEnded: (result) => this.#handleEnded(result),
+      onLateEnded: () => this.#handleLateEnded(),
     });
 
     return record;
@@ -725,6 +728,15 @@ export class SessionRuntime<TUser, TNative, TProfile extends string> {
       this.#commitAnswer(SIGNED_OUT_SESSION_STATE, this.#revision);
       this.#repeatRunningRead();
 
+      return;
+    }
+
+    this.#scheduleRead([]);
+  }
+
+  #handleLateEnded() {
+    // Nobody is shown, so nobody can be shown wrongly.
+    if (this.#record === null) {
       return;
     }
 

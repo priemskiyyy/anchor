@@ -357,7 +357,10 @@ test("an ending outside the contract is INVALID_ANSWER and reopens the session",
 test("an end that outlives the timeout rejects with TIMEOUT, aborts the adapter's signal and reopens the session", async () => {
   vi.useFakeTimers();
 
-  const { record, ends, onEnded, events } = createRecord({ timeout: 300 });
+  const { record, ends, onEnded, onLateEnded, events } = createRecord({
+    timeout: 300,
+  });
+
   const ending = record.end();
 
   vi.advanceTimersByTime(300);
@@ -375,7 +378,8 @@ test("an end that outlives the timeout rejects with TIMEOUT, aborts the adapter'
   await Promise.resolve();
 
   // The late answer ends nothing by itself. It has the provider read once more.
-  expect(onEnded.mock.calls).toEqual([[null], [null]]);
+  expect(onEnded.mock.calls).toEqual([[null]]);
+  expect(onLateEnded).toHaveBeenCalledTimes(1);
   expect(getTypes(events)).toEqual(["end started", "end failed"]);
 });
 

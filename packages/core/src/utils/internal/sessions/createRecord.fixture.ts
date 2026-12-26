@@ -42,6 +42,7 @@ export const createRecord = ({
   const ends: HeldCall<EndRequest, EndResult>[] = [];
   const events: AnchorDiagnosticEvent[] = [];
   const onEnded = vi.fn<(result: EndResult | null) => void>();
+  const onLateEnded = vi.fn<() => void>();
   const status = { blocked: false, disposed: false };
 
   const diagnostics = new Diagnostics({
@@ -101,9 +102,10 @@ export const createRecord = ({
     isActionRequired: () => status.blocked,
     isDisposed: () => status.disposed,
     onEnded,
+    onLateEnded,
   });
 
-  return { record, tokens, ends, events, onEnded, status };
+  return { record, tokens, ends, events, onEnded, onLateEnded, status };
 };
 
 export const getTypes = (events: AnchorDiagnosticEvent[]) =>

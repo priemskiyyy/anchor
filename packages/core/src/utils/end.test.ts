@@ -217,10 +217,11 @@ test("an end that completes after its timeout is read once, so nobody stays sign
   expect(mock.reads).toHaveLength(3);
 });
 
-test("an end that fails after its timeout, or after its session was replaced, asks the provider for nothing more", async () => {
+test("an end that fails after its timeout asks the provider for nothing more", async () => {
   vi.useFakeTimers();
 
   const { mock, anchor } = await start({ end: true });
+
   const late = getSignedInSession(anchor)
     .end()
     .catch(() => null);
@@ -230,18 +231,44 @@ test("an end that fails after its timeout, or after its session was replaced, as
   mock.ends[0]?.fail(new Error("aborted"));
   await vi.advanceTimersByTimeAsync(0);
 
+  expect(getSignedInSession(anchor).principal.subject).toBe("ada");
   expect(mock.reads).toHaveLength(2);
+});
 
-  const replaced = getSignedInSession(anchor)
-    .end()
-    .catch(() => null);
+test("an end of a replaced session that took the next one along is noticed", async () => {
+  const { mock, anchor } = await start({ end: true });
+  const ending = getSignedInSession(anchor).end();
 
   mock.push(signedIn("grace"));
-  await vi.advanceTimersByTimeAsync(10_000);
-  await replaced;
-  mock.ends[1]?.settle(COMPLETED);
-  await vi.advanceTimersByTimeAsync(0);
+  mock.change({ status: "signed-out" });
+  mock.ends[0]?.settle(COMPLETED);
+  await ending;
+  await tick();
+
+  expect(anchor.session.get()).toEqual({ status: "signed-out" });
+  expect(mock.reads).toHaveLength(2);
+});
+
+test("an end whose provider reported the sign-out first reads nothing, and neither does one that ended nothing", async () => {
+  const { mock, anchor } = await start({ end: true });
+  const ending = getSignedInSession(anchor).end();
+
+  mock.push({ status: "signed-out" });
+  mock.ends[0]?.settle(COMPLETED);
+  await ending;
+  await tick();
+
+  expect(mock.reads).toHaveLength(1);
+
+  mock.push(signedIn("ada"));
+
+  const replaced = getSignedInSession(anchor).end();
+
+  mock.push(signedIn("grace"));
+  mock.ends[1]?.settle();
+  await expect(replaced).resolves.toMatchObject({ local: "not-applicable" });
+  await tick();
 
   expect(getSignedInSession(anchor).principal.subject).toBe("grace");
-  expect(mock.reads).toHaveLength(2);
+  expect(mock.reads).toHaveLength(1);
 });
