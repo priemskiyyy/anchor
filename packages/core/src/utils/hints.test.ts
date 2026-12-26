@@ -279,3 +279,30 @@ test("a hint reads one view of the session until the state changes, and a new on
   expect(after).toMatchObject({ status: "signed-in" });
   expect(target.session.get()).toBe(after);
 });
+
+test("a hint that disposes the Anchor while it installs is removed, and nothing is opened after it", async () => {
+  const early = createRecordingHint();
+  const late = createRecordingHint();
+  const remove = vi.fn();
+  const mock = createMockAdapter<User>({ answer: signedOut });
+
+  const anchor: Anchor<User, unknown, never> = new Anchor({
+    adapter: mock.adapter,
+    hints: [
+      early.hint,
+      () => {
+        anchor.dispose();
+
+        return remove;
+      },
+      late.hint,
+    ],
+  });
+
+  await expect(anchor.start()).rejects.toMatchObject({ code: "DISPOSED" });
+
+  expect(early.remove).toHaveBeenCalledTimes(1);
+  expect(remove).toHaveBeenCalledTimes(1);
+  expect(late.targets).toEqual([]);
+  expect(mock.sessions).toEqual([]);
+});

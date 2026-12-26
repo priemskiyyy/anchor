@@ -144,6 +144,12 @@ export class SessionRuntime<TUser, TNative, TProfile extends string> {
       } catch (error) {
         throw this.#failStart("A sync hint could not install.", error);
       }
+
+      if (this.#isDisposed()) {
+        this.#removeHints();
+
+        return;
+      }
     }
 
     const observer: SessionObserver<TUser> = {
@@ -159,7 +165,7 @@ export class SessionRuntime<TUser, TNative, TProfile extends string> {
       throw this.#failStart("The adapter could not open.", error);
     }
 
-    if (this.#phase.phase === "DISPOSED") {
+    if (this.#isDisposed()) {
       isolate(() => session.dispose?.());
 
       return;
@@ -266,6 +272,10 @@ export class SessionRuntime<TUser, TNative, TProfile extends string> {
     return [...reads, ...(this.#record?.operations() ?? [])];
   };
 
+  #isDisposed() {
+    return this.#phase.phase === "DISPOSED";
+  }
+
   #handlePush(answer: SessionAnswer<TUser>) {
     if (this.#phase.phase === "DISPOSED") {
       this.#recordIgnoredCallback("session");
@@ -343,7 +353,7 @@ export class SessionRuntime<TUser, TNative, TProfile extends string> {
   }
 
   #removeHints() {
-    for (const remove of this.#hintRemovals) {
+    for (const remove of this.#hintRemovals.splice(0)) {
       isolate(remove);
     }
   }
@@ -608,7 +618,7 @@ export class SessionRuntime<TUser, TNative, TProfile extends string> {
       timeout: this.#timeout,
       diagnostics: this.#diagnostics,
       isActionRequired: () => this.#isActionRequired(record),
-      isDisposed: () => this.#phase.phase === "DISPOSED",
+      isDisposed: () => this.#isDisposed(),
       onEnded: (result) => this.#handleEnded(result),
     });
 
