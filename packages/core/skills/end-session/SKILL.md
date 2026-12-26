@@ -335,7 +335,7 @@ export const handleSignOutPress = () => {
 
 ### MEDIUM: Treating `remote: "unknown"` as a failure
 
-Firebase answers `remote: "not-applicable"`, and several adapters answer `remote: "unknown"` by design. When `local` is `completed` the device is signed out: do not show an error or retry. Only `local` speaks for the device. Amplify answers `local: "unknown"` when its `signOut()` returned without signing the device out. Source: docs/ending-a-session.md#the-result.
+Firebase answers `remote: "not-applicable"`, and several adapters answer `remote: "unknown"` by design. When `local` is `completed` the device is signed out: do not show an error or retry. Only `local` speaks for the device. Amplify answers `local: "unknown"` when its `signOut()` returned without signing the device out, and react-native-auth0 when the device still holds the login after it was deleted. Source: docs/ending-a-session.md#the-result.
 
 ### MEDIUM: An unhandled `end()` in a click handler
 
