@@ -12,6 +12,8 @@ import { getSessionAtom } from "src/utils/getSessionAtom";
 import { getSessionToken } from "src/utils/getSessionToken";
 import { signOutSession } from "src/utils/signOutSession";
 import { subscribeToSessionAnswers } from "src/utils/subscribeToSessionAnswers";
+import { EndedSession } from "src/utils/EndedSession";
+import { pushSessionAnswer } from "src/utils/pushSessionAnswer";
 
 /**
  * Better Auth sessions for Anchor over the Better Auth client your application
@@ -73,18 +75,25 @@ export function betterAuth({
     tokens,
     open: (observer) => {
       const atom = getSessionAtom(sdk);
+      const ended = new EndedSession();
 
       const unsubscribe = subscribeToSessionAnswers(
         atom,
         confirmation?.timeout ?? null,
-        (data) => observer.session(getSessionAnswer(data, user)),
+        (data) =>
+          pushSessionAnswer(observer, () =>
+            getSessionAnswer(ended.exclude(data), user),
+          ),
       );
 
       return {
         read: async ({ signal }) =>
-          getSessionAnswer(await getRefreshedSession(atom, signal), user),
+          getSessionAnswer(
+            ended.exclude(await getRefreshedSession(atom, signal)),
+            user,
+          ),
         getToken: (request) => getSessionToken(atom, request),
-        end: (request) => signOutSession(sdk, atom, request),
+        end: (request) => signOutSession(sdk, { atom, ended }, request),
         dispose: unsubscribe,
       };
     },
