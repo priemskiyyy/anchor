@@ -34,6 +34,7 @@ Read anchor-runtime first. An adapter translates one provider SDK onto the sessi
 - Answer `signed-out` only when the provider says so, and throw from `read` when it cannot tell. See [Answer only what the provider proves](#answer-only-what-the-provider-proves).
 - Mint and end only for the session the request names, and throw `SESSION_CHANGED` otherwise. See [Bind tokens and endings to the session they name](#bind-tokens-and-endings-to-the-session-they-name).
 - End with the SDK's narrowest sign-out. See [Bind tokens and endings to the session they name](#bind-tokens-and-endings-to-the-session-they-name).
+- Look at what the SDK holds after each call, because a call that resolves may have failed. See [Believing a call because it resolved](#high-believing-a-call-because-it-resolved).
 - Pass `testSessionAdapter` with `observes` set truthfully. See [Pass the conformance suite](#pass-the-conformance-suite).
 
 ## Setup
@@ -468,6 +469,15 @@ export const toAnswer = (
 ```
 
 An SDK user instance is not plain data, so it is kept by reference instead of copied and frozen, and it changes under the application. Map it to a plain snapshot, and leave out values that differ on every read, such as `Date` objects, or every read publishes an update. Source: docs/writing-an-adapter.md#the-rules (rule 5), docs/adapters/better-auth.md.
+
+### HIGH: Believing a call because it resolved
+
+Many SDKs log a failure and resolve: a refresh that could not reach the server, a sign-out that the server refused. After the call, ask the SDK what it holds now, and answer that. A sign-out after which the SDK still holds the session throws or answers `local: "unknown"`. A refresh that failed throws from `read`, although the SDK still names a user. Source: docs/writing-an-adapter.md#what-an-sdk-does-behind-your-back.
+
+### HIGH: Trusting what a token refresh leaves behind
+
+- A read that makes the SDK refresh can cause an event, and `invalidate()` on that event reads again, without an end while the server is down. Ask only for events that say something new, and count the requests of one read in a test with a server that is down.
+- A refresh that still runs when `end` completes can put the ended session back into the SDK. Remember which session ended while your own call ran, do not push it, and clear it again when it arrives. Never clear anybody who signed in since, which can be the same person: the late answer may have replaced their login in the SDK, so keep what the SDK reported and store it again.
 
 ### MEDIUM: A volatile `context`
 

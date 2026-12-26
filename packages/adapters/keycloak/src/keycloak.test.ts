@@ -537,3 +537,42 @@ test.each([
     });
   },
 );
+
+test("whoever signs in after a sign-out keeps the tokens of the first refresh", async () => {
+  const { fake, anchor } = create();
+
+  fake.login("ada");
+  await anchor.start();
+  await getSignedInSession(anchor.session.get()).end();
+  fake.login("grace");
+
+  await expect(
+    getSignedInSession(anchor.session.get()).getToken("api", {
+      forceRefresh: true,
+    }),
+  ).resolves.toMatchObject({ kind: "access-token" });
+
+  expect(getSignedInSession(anchor.session.get()).principal.subject).toBe(
+    "grace",
+  );
+  expect(fake.sdk.tokenParsed?.sub).toBe("grace");
+
+  anchor.dispose();
+});
+
+test("an init() that failed without any stored token says nothing about who is signed in, however often it is asked", async () => {
+  const fake = createFakeKeycloak();
+  const initialized = Promise.reject(new Error("The realm is unreachable."));
+
+  const anchor = new Anchor({
+    adapter: keycloak({ sdk: fake.sdk, initialized }),
+  });
+
+  await anchor.start();
+  expect(anchor.session.get().status).toBe("unavailable");
+
+  await expect(anchor.sync()).rejects.toMatchObject({ code: "READ_FAILED" });
+  expect(anchor.session.get().status).toBe("unavailable");
+
+  anchor.dispose();
+});

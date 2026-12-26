@@ -29,8 +29,11 @@ export const useResize = ({
     return assertUnreachable(current);
   };
 
+  // A pointer can stand between two pixels, and only a whole size is remembered.
   const clampSize = (value: number) =>
-    Math.min(Math.max(value, MIN_SIZE), getAvailableSpace() - EDGE_MARGIN);
+    Math.round(
+      Math.min(Math.max(value, MIN_SIZE), getAvailableSpace() - EDGE_MARGIN),
+    );
 
   const getDragDistance = (start: PointerEvent, move: PointerEvent) => {
     const current = position();

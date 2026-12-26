@@ -27,6 +27,7 @@
     "test:inside": "vitest run --project core packages/core/src/laws/reentry",
     "test:stories": "vitest run --project core packages/core/src/laws/session.oracle.property.test.ts",
     "test:tear": "node scripts/tear.mjs",
+    "test:evals": "node evals/run.mjs prove",
     "attack": "node scripts/attack.mjs",
     "test:mutation": "node scripts/mutate.mjs",
     "build:docs": "vitepress build docs && node scripts/build-demo.mjs",

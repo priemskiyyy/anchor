@@ -454,6 +454,66 @@ export const mutants = [
     describes: "a late token response that a read saw taken for a new login",
   },
   {
+    file: "packages/adapters/oidc/src/utils/UserRenewals.ts",
+    find: "find(({ ended }) => ended === null)",
+    replace: "find(() => true)",
+    describes: "a new login that shares the renewal of an ended session",
+  },
+  {
+    file: "packages/adapters/oidc/src/utils/UserRenewals.ts",
+    find: "current?.access_token !== user.access_token",
+    replace: "current === user",
+    describes: "whoever was stored after a late renewal removed with it",
+  },
+  {
+    file: "packages/adapters/oidc/src/utils/UserRenewals.ts",
+    find: "renewal.ended = renewal.ended ?? session;",
+    replace: "renewal.ended = session;",
+    describes: "a renewal that forgets which session ended first",
+  },
+  {
+    file: "packages/adapters/oidc/src/utils/UserRenewals.ts",
+    find: "        // The user could not be removed again, so what is there is read.\n        this.#onStaleSettled();",
+    replace: "",
+    describes: "a late user that could not be removed never looked at",
+  },
+  {
+    file: "packages/adapters/keycloak/src/keycloak.ts",
+    find: "      const handleLogin = () => {\n        progress.isLoggedOut = false;",
+    replace: "      const handleLogin = () => {",
+    describes: "a login after a sign-out thrown away by its first refresh",
+  },
+  {
+    file: "packages/adapters/keycloak/src/keycloak.ts",
+    find: "!progress.hasFailed || sdk.tokenParsed === undefined",
+    replace: "!progress.hasFailed",
+    describes: "somebody signed out because Keycloak could not be reached",
+  },
+  {
+    file: "packages/adapters/workos/src/utils/TokenRequests.ts",
+    find: "if (this.#holds(ended)) {",
+    replace: "if (this.#sdk !== null) {",
+    describes: "a late WorkOS request that signs out whoever is there",
+  },
+  {
+    file: "packages/adapters/workos/src/utils/TokenRequests.ts",
+    find: "    this.#running.delete(running);\n    this.#onStaleSettled();",
+    replace: "    this.#running.delete(running);",
+    describes: "what a late WorkOS request left never looked at",
+  },
+  {
+    file: "packages/adapters/okta/src/utils/isStranded.ts",
+    find: "(accessToken === undefined || idToken === undefined)",
+    replace: "accessToken === undefined",
+    describes: "an Okta login without its ID token taken for a whole one",
+  },
+  {
+    file: "packages/adapters/clerk/src/utils/signOutSession.ts",
+    find: "  refusals.session = null;\n",
+    replace: "",
+    describes: "a session that Clerk has signed out remembered as refused",
+  },
+  {
     file: "packages/adapters/firebase/src/utils/pushSessionAnswer.ts",
     find: "  } catch {\n    observer.invalidate();\n  }",
     replace: "  } finally {\n    observer.invalidate();\n  }",
@@ -690,5 +750,50 @@ export const mutants = [
     find: "    holdsUsableTokens(sdk, authState)\n",
     replace: "    false\n",
     describes: "a transformAuthState that refuses the user ignored",
+  },
+  {
+    file: "packages/react/src/hooks/internal/useObservableValue.ts",
+    find: "() => memo.getSelection(getServerSnapshot()),",
+    replace: "() => memo.getSelection(value.get()),",
+    describes:
+      "a server render that knows the session before the page does (React)",
+  },
+  {
+    file: "packages/react/src/hooks/internal/SelectionMemo.ts",
+    find: "if (this.#memo !== null && Object.is(this.#memo.snapshot, snapshot)) {",
+    replace: "if (this.#memo !== null) {",
+    describes: "a selection of the person from before (React)",
+  },
+  {
+    file: "packages/vue/src/composables/internal/useObservableValue.ts",
+    find: "onMounted(() => scope?.run(follow));",
+    replace: "onMounted(follow);",
+    describes:
+      "a shared composable that stops with the component that called first (Vue)",
+  },
+  {
+    file: "packages/vue/src/composables/internal/useObservableValue.ts",
+    find: "        );\n        snapshot.value = current.get();\n",
+    replace: "        );\n",
+    describes: "a component that never shows the session it mounted with (Vue)",
+  },
+  {
+    file: "packages/solid/src/primitives/internal/useObservableValue.ts",
+    find: "    setSnapshot(() => observable().get());\n",
+    replace: "",
+    describes: "a component that finds initializing in its own onMount (Solid)",
+  },
+  {
+    file: "packages/solid/src/primitives/internal/useObservableValue.ts",
+    find: "onCleanup(current.subscribe(() => setSnapshot(() => current.get())));",
+    replace: "current.subscribe(() => setSnapshot(() => current.get()));",
+    describes: "a subscription that outlives its component (Solid)",
+  },
+  {
+    file: "packages/devtools/src/hooks/useResize.ts",
+    find: "    Math.round(\n      Math.min(Math.max(value, MIN_SIZE), getAvailableSpace() - EDGE_MARGIN),\n    );",
+    replace:
+      "    Math.min(Math.max(value, MIN_SIZE), getAvailableSpace() - EDGE_MARGIN);",
+    describes: "a panel size that the next visit forgets",
   },
 ];
