@@ -19,10 +19,13 @@ import { crossTab } from "src/crossTab";
  * asked for it, a sign-out ends only its own session, also when somebody else signed in from the other
  * tab, and once every message is heard and every read answered, both tabs show who is stored.
  *
- * Two limits follow from the rule in the docs that a tab posts when its status or key changes. The first
- * resolution of a tab posts nothing, so both have resolved before the story begins. And whoever signs in
+ * Three limits follow from the rule in the docs that a tab posts when its status or key changes. The first
+ * resolution of a tab posts nothing, so both have resolved before the story begins. Whoever signs in
  * again in a tab that still shows them changes nothing there, so the other tab hears nothing, although
- * it may have stored somebody else a moment before. It is `untold` until it reads.
+ * it may have stored somebody else a moment before. And a sign-out that lands late, when its tab shows
+ * nobody already, changes nothing there either, although it signs out who came back in the other tab.
+ * And a tab whose read fails does not know what it should tell. The other one is `untold` until a
+ * message reaches it or it reads.
  */
 
 type Person = "ada" | "bob";
@@ -228,6 +231,9 @@ const createApp = () => {
       miss: () => {
         isUntold = true;
       },
+      hear: () => {
+        isUntold = false;
+      },
       signOut: () => {
         getSession()
           ?.end()
@@ -319,17 +325,38 @@ const createApp = () => {
     } else if (act.op === "sign out") {
       tab.signOut();
     } else if (act.op === "sign out works") {
+      const { shows } = tab.observe();
+      const before = stored.who;
+
       tab.answer.end();
+
+      if (before !== stored.who && shows === "signed-out") {
+        tabs[act.tab === 0 ? 1 : 0]?.miss();
+      }
     } else if (act.op === "token") {
       tab.requestToken();
     } else if (act.op === "token works") {
       tab.answer.token();
     } else if (act.op === "read") {
       tab.answer.read(act.how);
+
+      if (
+        act.how === "fails" &&
+        tab.observe().shows !== (stored.who ?? "signed-out")
+      ) {
+        tabs[act.tab === 0 ? 1 : 0]?.miss();
+      }
     } else if (act.op === "sync") {
       tab.sync();
     } else {
-      takeFirst(mail[act.tab])?.();
+      const deliver = takeFirst(mail[act.tab]);
+
+      if (deliver === undefined) {
+        return;
+      }
+
+      tab.hear();
+      deliver();
     }
   };
 
@@ -427,11 +454,14 @@ export default test<Act, undefined, { application: typeof application }>({
     expect(seen.problems, "nobody gets what is somebody else's").toEqual([]);
 
     const isQuiet =
-      seen.mail === 0 &&
-      seen.tabs.every(({ open, isBlind }) => open === 0 && !isBlind);
+      seen.mail === 0 && seen.tabs.every(({ open }) => open === 0);
 
+    // One tab that cannot know says nothing about the other one.
     assert(
-      !isQuiet || shown.every((one) => one === seen.stored),
+      !isQuiet ||
+        seen.tabs.every(
+          ({ isBlind, shows }) => isBlind || shows === seen.stored,
+        ),
       `everything is heard, ${seen.stored} is stored, and the tabs show ${shown.join(" and ")}`,
     );
   },
