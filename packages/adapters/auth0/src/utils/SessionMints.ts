@@ -7,6 +7,8 @@ import { isSessionUser } from "src/utils/isSessionUser";
 type RunningMint = {
   session: SessionIdentity;
   isEnded: boolean;
+  /** auth0-spa-js stores a login only when it answers. */
+  isAnswered: boolean;
   /** Whom a read found after the session ended and while this still ran. */
   next: Auth0ClaimsLike | null;
 };
@@ -32,12 +34,21 @@ export class SessionMints {
     session: SessionIdentity,
     mint: () => Promise<TValue>,
   ) => {
-    const running: RunningMint = { session, isEnded: false, next: null };
+    const running: RunningMint = {
+      session,
+      isEnded: false,
+      isAnswered: false,
+      next: null,
+    };
 
     this.#running.add(running);
 
     try {
-      return await mint();
+      const value = await mint();
+
+      running.isAnswered = true;
+
+      return value;
     } finally {
       // auth0-spa-js does not wait for its own sign-out before it rejects, and the caller need not wait for this look.
       setTimeout(() => {
@@ -53,6 +64,8 @@ export class SessionMints {
   noteEnded = () => {
     for (const running of this.#running) {
       running.isEnded = true;
+      // Whoever signed in since has signed out as well.
+      running.next = null;
     }
   };
 
@@ -66,7 +79,7 @@ export class SessionMints {
     }
   };
 
-  async #look({ session, isEnded, next }: RunningMint) {
+  async #look({ session, isEnded, isAnswered, next }: RunningMint) {
     const claims = await this.#sdk.getIdTokenClaims();
     const isHeld = isSessionUser(claims, session);
 
@@ -74,6 +87,13 @@ export class SessionMints {
       if (!isHeld) {
         this.#onSessionLost();
       }
+
+      return;
+    }
+
+    // Nothing was stored, so whoever is there signed in by themselves.
+    if (!isAnswered) {
+      this.#onSessionLost();
 
       return;
     }

@@ -247,7 +247,10 @@ test("a refresh in flight when the session ends does not bring it back into the 
 });
 
 // Ada's refresh hangs, she signs out, and somebody signs in on the same page before Auth0 has answered it.
-const playLateRefresh = async (next: Claims) => {
+const playLateRefresh = async (
+  next: Claims,
+  { isRefused = false, isEndedAgain = false } = {},
+) => {
   const endpoint = serveTokenEndpoint();
 
   endpoint.grant = async () => grantTokens({ sub: "auth0|ada", sid: "sid_1" });
@@ -271,7 +274,9 @@ const playLateRefresh = async (next: Claims) => {
       resolve();
       await answered;
 
-      return grantTokens({ sub: "auth0|ada", sid: "sid_1" });
+      return isRefused
+        ? Response.json({ error: "invalid_grant" }, { status: 403 })
+        : grantTokens({ sub: "auth0|ada", sid: "sid_1" });
     };
   });
 
@@ -285,7 +290,12 @@ const playLateRefresh = async (next: Claims) => {
   await login(client);
   await anchor.sync();
 
-  const { subject } = getSignedInSession(anchor.session.get()).principal;
+  const current = getSignedInSession(anchor.session.get());
+  const { subject } = current.principal;
+
+  if (isEndedAgain) {
+    await current.end();
+  }
 
   release();
   await wait(100);
@@ -308,6 +318,37 @@ test.each(["sid_1", "sid_2"])(
 
     expect(subject).toBe("auth0|ada");
     expect(getSignedInSession(state).principal.subject).toBe("auth0|ada");
+    expect(isAuthenticated).toBe(true);
+  },
+);
+
+test.each(["sid_1", "sid_2"])(
+  "the same user, who signed in again with %s and signed out again before the refresh of the first session ended, stays signed out",
+  async (sid) => {
+    const { state, isAuthenticated } = await playLateRefresh(
+      { sub: "auth0|ada", sid },
+      { isEndedAgain: true },
+    );
+
+    expect({ status: state.status, isAuthenticated }).toEqual({
+      status: "signed-out",
+      isAuthenticated: false,
+    });
+  },
+);
+
+test.each([
+  { sub: "auth0|ada", sid: "sid_1" },
+  { sub: "auth0|ada", sid: "sid_2" },
+  { sub: "auth0|grace", sid: "sid_2" },
+])(
+  "$sub, who signed in with $sid before the refresh of the ended session was refused, stays signed in",
+  async (next) => {
+    const { state, isAuthenticated } = await playLateRefresh(next, {
+      isRefused: true,
+    });
+
+    expect(getSignedInSession(state).principal.subject).toBe(next.sub);
     expect(isAuthenticated).toBe(true);
   },
 );
