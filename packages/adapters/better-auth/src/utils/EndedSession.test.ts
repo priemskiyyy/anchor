@@ -34,3 +34,15 @@ test("ending nothing leaves what was ended before", () => {
 
   expect(ended.exclude(first)).toBe(null);
 });
+
+test("a fetch from before two endings brings neither of the ended sessions back", () => {
+  const ended = new EndedSession();
+  const first = createSession("session_1");
+  const second = createSession("session_2");
+
+  ended.note(first);
+  ended.note(second);
+
+  expect(ended.exclude(first)).toBe(null);
+  expect(ended.exclude(second)).toBe(null);
+});
