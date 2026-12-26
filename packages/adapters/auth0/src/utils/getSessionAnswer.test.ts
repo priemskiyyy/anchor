@@ -26,7 +26,7 @@ test("an ID token is signed in as its issuer and subject, impersonated when it n
       tenant: null,
     },
     user: { id: "auth0|ada" },
-    context: '[null,"sid_1"]',
+    context: '[null,"sid_1",{"sub":"auth0|support"}]',
     guest: false,
     impersonated: true,
   });
