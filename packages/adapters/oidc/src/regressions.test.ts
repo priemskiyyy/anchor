@@ -14,19 +14,20 @@ const ISSUER = "https://id.example.com";
 const encodeSegment = (value: object) =>
   Buffer.from(JSON.stringify(value)).toString("base64url");
 
-const ID_TOKEN = [
-  encodeSegment({ alg: "none", typ: "JWT" }),
-  encodeSegment({
-    iss: ISSUER,
-    aud: "anchor-client",
-    sub: "ada",
-    sid: "sid_1",
-    iat: 1_700_000_000,
-    exp: 4_102_444_800,
-    name: "Ada Lovelace",
-  }),
-  "",
-].join(".");
+const createIdToken = (sub: string, sid: string) =>
+  [
+    encodeSegment({ alg: "none", typ: "JWT" }),
+    encodeSegment({
+      iss: ISSUER,
+      aud: "anchor-client",
+      sub,
+      sid,
+      iat: 1_700_000_000,
+      exp: 4_102_444_800,
+      name: "Ada Lovelace",
+    }),
+    "",
+  ].join(".");
 
 const createUserManager = () =>
   new UserManager({
@@ -48,6 +49,7 @@ const answerTokenEndpoint = () => {
   const spent = new Set<string>();
   const waiting: (() => void)[] = [];
   const grants: string[] = [];
+  const login = { sid: "sid_1" };
   let issued = 0;
 
   vi.spyOn(globalThis, "fetch").mockImplementation(async (_input, init) => {
@@ -66,6 +68,14 @@ const answerTokenEndpoint = () => {
       );
     }
 
+    // Who asks, and in which session of the provider, is settled when the request is made.
+    const { sid } = login;
+
+    const sub =
+      refreshToken === null
+        ? String(body.get("username"))
+        : String(refreshToken.split(".")[1]);
+
     if (refreshToken !== null) {
       spent.add(refreshToken);
       await new Promise<void>((resolve) => {
@@ -76,10 +86,10 @@ const answerTokenEndpoint = () => {
     issued += 1;
 
     return Response.json({
-      access_token: `access.ada.${issued}`,
+      access_token: `access.${sub}.${issued}`,
       token_type: "Bearer",
-      id_token: ID_TOKEN,
-      refresh_token: `refresh.ada.${issued}`,
+      id_token: createIdToken(sub, sid),
+      refresh_token: `refresh.${sub}.${issued}`,
       expires_in: 3600,
       scope: "openid profile",
     });
@@ -87,6 +97,7 @@ const answerTokenEndpoint = () => {
 
   return {
     grants,
+    login,
     release: () => {
       for (const resolve of waiting.splice(0)) {
         resolve();
@@ -173,4 +184,69 @@ test("a caller that aborts a renewal and asks again shares it, instead of spendi
   expect(endpoint.grants).toEqual(["password", "refresh_token"]);
 
   anchor.dispose();
+});
+
+test.each([
+  { who: "ada", sid: "sid_1" },
+  { who: "ada", sid: "sid_2" },
+  { who: "grace", sid: "sid_2" },
+])(
+  "$who, who signs in with $sid while a renewal of the ended session still runs, is shown and stays",
+  async ({ who, sid }) => {
+    const { endpoint, userManager, anchor } = await startSignedIn();
+    const ended = getSignedInSession(anchor.session.get());
+
+    ended.getToken("api", { forceRefresh: true }).catch(() => {});
+    await expect.poll(() => endpoint.grants).toContain("refresh_token");
+    await ended.end();
+
+    endpoint.login.sid = sid;
+
+    const login = await userManager.signinResourceOwnerCredentials({
+      username: who,
+      password: "correct horse",
+    });
+
+    await waitForLateWork();
+
+    const { key } = getSignedInSession(anchor.session.get());
+
+    endpoint.release();
+    await waitForLateWork();
+    await anchor.sync();
+
+    const current = getSignedInSession(anchor.session.get());
+    const stored = await userManager.getUser();
+
+    anchor.dispose();
+
+    expect(current.principal.subject).toBe(who);
+    expect(current.key, "nothing happened to the new login").toBe(key);
+    expect(stored?.access_token).toBe(login.access_token);
+  },
+);
+
+test("somebody who signs in and out again while a renewal of an older session still runs stays signed out", async () => {
+  const { endpoint, userManager, anchor } = await startSignedIn();
+  const ended = getSignedInSession(anchor.session.get());
+
+  ended.getToken("api", { forceRefresh: true }).catch(() => {});
+  await expect.poll(() => endpoint.grants).toContain("refresh_token");
+  await ended.end();
+  await userManager.signinResourceOwnerCredentials({
+    username: "ada",
+    password: "correct horse",
+  });
+  await waitForLateWork();
+  await getSignedInSession(anchor.session.get()).end();
+
+  endpoint.release();
+  await waitForLateWork();
+
+  const stored = await userManager.getUser();
+  const { status } = anchor.session.get();
+
+  anchor.dispose();
+
+  expect({ status, stored }).toEqual({ status: "signed-out", stored: null });
 });

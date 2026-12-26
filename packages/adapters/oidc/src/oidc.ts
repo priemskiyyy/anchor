@@ -74,16 +74,19 @@ export function oidc({
       });
 
       const handleUserLoaded = (loaded: OidcUserLike) => {
-        if (renewals.isStale(loaded)) {
-          return;
-        }
+        renewals.admit(loaded, (admitted) =>
+          pushSessionAnswer(observer, () => getSessionAnswer(admitted, user)),
+        );
+      };
 
-        pushSessionAnswer(observer, () => getSessionAnswer(loaded, user));
+      const handleUserUnloaded = () => {
+        renewals.noteUnloaded();
+        observer.session(SIGNED_OUT_ANSWER);
       };
 
       const removals = [
         sdk.events.addUserLoaded(handleUserLoaded),
-        sdk.events.addUserUnloaded(() => observer.session(SIGNED_OUT_ANSWER)),
+        sdk.events.addUserUnloaded(handleUserUnloaded),
         sdk.events.addUserSignedOut(() => observer.invalidate()),
       ];
 

@@ -9,17 +9,23 @@ type Renewal = {
   ended: SessionIdentity | null;
 };
 
+// Every UserManager has it. `OidcUserManagerLike` does not ask for it, so one without it loses a login that a late renewal replaced.
+type Sdk = OidcUserManagerLike & {
+  storeUser?: (user: OidcUserLike) => Promise<void>;
+};
+
 type UserRenewalsOptions = {
-  sdk: OidcUserManagerLike;
+  sdk: Sdk;
   /** Everything that was not trusted in the meantime can be looked at again. */
   onStaleSettled: () => void;
 };
 
-// oidc-client-ts starts a renewal for every caller, and stores what it brings also for a user that was removed meanwhile.
+// oidc-client-ts starts a renewal for every caller, and stores what it brings also for a user that was removed meanwhile, or over one that signed in since.
 export class UserRenewals {
-  #sdk: OidcUserManagerLike;
+  #sdk: Sdk;
   #onStaleSettled: () => void;
   #running = new Set<Renewal>();
+  #loaded: OidcUserLike[] = [];
 
   constructor({ sdk, onStaleSettled }: UserRenewalsOptions) {
     this.#sdk = sdk;
@@ -40,7 +46,7 @@ export class UserRenewals {
 
     const handleSettled = async (user: OidcUserLike | null) => {
       try {
-        await this.#removeStale(renewal, user);
+        await this.#undoStale(renewal, user);
       } finally {
         this.#running.delete(renewal);
       }
@@ -69,20 +75,59 @@ export class UserRenewals {
     }
   };
 
-  isStale = (user: OidcUserLike) =>
-    [...this.#running].some(
-      ({ ended }) => ended !== null && isSessionUser(user, ended),
+  noteUnloaded = () => {
+    this.#loaded = [];
+  };
+
+  /** Hands over a user who was loaded, unless a renewal of an ended session brought them. */
+  admit = (user: OidcUserLike, handleUser: (user: OidcUserLike) => void) => {
+    const ended = [...this.#running].flatMap((renewal) =>
+      renewal.ended === null ? [] : [renewal.ended],
     );
 
-  async #removeStale({ ended }: Renewal, user: OidcUserLike | null) {
+    if (ended.length === 0) {
+      this.#loaded = [];
+      handleUser(user);
+
+      return;
+    }
+
+    this.#loaded.push(user);
+
+    if (!ended.some((session) => isSessionUser(user, session))) {
+      handleUser(user);
+
+      return;
+    }
+
+    // oidc-client-ts tells of the user of a renewal right before the renewal itself ends, and of a login without any. So one task later a late user is not here any more.
+    setTimeout(() => {
+      if (this.#loaded.at(-1) !== user) {
+        return;
+      }
+
+      handleUser(user);
+    }, 0);
+  };
+
+  async #undoStale({ ended }: Renewal, user: OidcUserLike | null) {
     if (ended === null || user === null) {
       return;
     }
 
+    this.#loaded = this.#loaded.filter((loaded) => loaded !== user);
+
+    const login = this.#loaded.at(-1);
     const current = await this.#sdk.getUser();
 
-    // Whoever signed in since holds other tokens.
+    // Whoever signed in after that holds other tokens.
     if (current?.access_token !== user.access_token) {
+      return;
+    }
+
+    if (login !== undefined && this.#sdk.storeUser !== undefined) {
+      await this.#sdk.storeUser(login);
+
       return;
     }
 
