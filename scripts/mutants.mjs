@@ -430,6 +430,25 @@ export const mutants = [
   },
   {
     file: "packages/adapters/auth0/src/utils/SessionMints.ts",
+    find: "running.next = null;",
+    replace: "",
+    describes:
+      "somebody who signed in again and out again brought back by a late token response",
+  },
+  {
+    file: "packages/adapters/auth0/src/utils/SessionMints.ts",
+    find: "if (!isAnswered) {",
+    replace: "if (isAnswered && !isAnswered) {",
+    describes: "a new login signed out because an older request was refused",
+  },
+  {
+    file: "packages/adapters/better-auth/src/utils/EndedSession.ts",
+    find: "this.#ids.add(data.session.id);",
+    replace: "this.#ids = new Set([data.session.id]);",
+    describes: "only the last of two ended sessions kept out",
+  },
+  {
+    file: "packages/adapters/auth0/src/utils/SessionMints.ts",
     find: "!isSameIdToken(next, claims)",
     replace: "next !== undefined",
     describes: "a late token response that a read saw taken for a new login",
@@ -517,7 +536,7 @@ export const mutants = [
   },
   {
     file: "packages/adapters/better-auth/src/utils/EndedSession.ts",
-    find: "data !== null && data.session.id === this.#id ? null : data",
+    find: "data !== null && this.#ids.has(data.session.id) ? null : data",
     replace: "data",
     describes: "an ended Better Auth session answered again",
   },
