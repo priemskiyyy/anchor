@@ -11,6 +11,7 @@ Use Node 22.18 or newer and the pnpm version in `package.json`. Run `pnpm instal
 - `examples/*`: the Session Lab, one mock-powered lab of the races Anchor handles, for every binding.
 - `docs/`: the VitePress site.
 - `scripts/`: the repository checks. `verify-lint-rules.mjs` lints probes with the real ESLint config and proves every rule in both directions; `verify-no-any.mjs` fails on every name, written type and answer that TypeScript made an `any`.
+- `evals/`: small apps with a ticket that an agent solves with the skills or without them. `evals/README.md` says what came out.
 - `tools/typescript-7`: the next compiler, which `lint:typescript` runs beside the one of the workspace.
 
 Runtime owners and helpers live in `src/utils/`, shared helpers in `src/utils/common/`, constants in `src/utils/constants/<topic>.ts` as UPPER_SNAKE values, and public types in `src/types/`, one type per file. Internal contracts belong in each folder's `internal/` directory, so `src/types/internal/` holds the types no consumer sees and `src/utils/internal/<topic>/` the machinery no consumer may import. The core's mock adapter lives in `src/mock/` and its conformance suite in `src/testing/`. Typecheck-only expectations sit beside their sources as `*.contracts.ts`, and `tests/types/` holds the consumer-view type tests that the root `tsc` checks.
