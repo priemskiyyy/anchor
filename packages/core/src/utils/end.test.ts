@@ -217,6 +217,32 @@ test("an end that completes after its timeout is read once, so nobody stays sign
   expect(mock.reads).toHaveLength(3);
 });
 
+test("an end that completes late while the next one runs leaves the reading to that one", async () => {
+  vi.useFakeTimers();
+
+  const { mock, anchor } = await start({ end: true });
+  const session = getSignedInSession(anchor);
+  const late = session.end().catch(() => null);
+
+  await vi.advanceTimersByTimeAsync(10_000);
+  await late;
+
+  const next = session.end();
+
+  mock.ends[0]?.settle();
+  await vi.advanceTimersByTimeAsync(0);
+
+  expect(mock.reads).toHaveLength(2);
+
+  mock.ends[1]?.settle();
+
+  await expect(next).resolves.toMatchObject({ local: "not-applicable" });
+  await vi.advanceTimersByTimeAsync(0);
+
+  expect(anchor.session.get()).toEqual({ status: "signed-out" });
+  expect(mock.reads).toHaveLength(3);
+});
+
 test("an end that fails after its timeout asks the provider for nothing more", async () => {
   vi.useFakeTimers();
 

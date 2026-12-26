@@ -130,4 +130,257 @@ export const mutants = [
     describes:
       "a cookie the provider rotated before its read failed lost from the response",
   },
+  {
+    file: "packages/core/src/utils/internal/runtime/SessionRuntime.ts",
+    find: '  #handlePush(answer: SessionAnswer<TUser>) {\n    if (this.#phase.phase === "DISPOSED") {\n      this.#recordIgnoredCallback("session");\n\n      return;\n    }\n',
+    replace: "  #handlePush(answer: SessionAnswer<TUser>) {\n",
+    describes:
+      "an answer pushed into a start that is over recorded as if it counted (invariant 5)",
+  },
+  {
+    file: "packages/core/src/utils/common/ValueStore.ts",
+    find: "if (snapshot !== this.#snapshot) {",
+    replace: "if (false) {",
+    describes:
+      "a listener hearing one state twice after a newer one (invariant 6)",
+  },
+  {
+    file: "packages/core/src/utils/internal/sessions/SessionRecord.ts",
+    find: "    ending?.controller.abort();\n",
+    replace: "",
+    describes:
+      "an ending of a replaced session never told to stop (invariant 7)",
+  },
+  {
+    file: "packages/core/src/utils/internal/sessions/SessionRecord.ts",
+    find: 'return state.state === "ENDING" && state.ending === ending;',
+    replace: "return true;",
+    describes: "an ending of A signing out B (invariant 7)",
+  },
+  {
+    file: "packages/core/src/utils/internal/sessions/SessionRecord.ts",
+    find: '    if (state.state === "CLOSED") {\n      return Promise.resolve(NOT_APPLICABLE_END_RESULT);\n    }\n',
+    replace: "",
+    describes:
+      "a stale reference ending whoever the provider holds now (invariant 8)",
+  },
+  {
+    file: "packages/core/src/utils/internal/sessions/SessionRecord.ts",
+    find: '    if (state.state === "CLOSED") {\n      return state.error;\n    }\n',
+    replace: "",
+    describes:
+      "a stale reference minting for whoever the provider holds now (invariant 8)",
+  },
+  {
+    file: "packages/core/src/mock/createMockAdapter.ts",
+    find: "if (!holdsSession(provider.answer, request.session)) {",
+    replace: 'if (provider.answer.status === "signed-out") {',
+    describes: "the mock minting for whoever it holds now (invariant 3)",
+  },
+  {
+    file: "packages/core/src/utils/internal/runtime/SessionRuntime.ts",
+    find: "      this.#repeatRunningRead();\n",
+    replace: "",
+    describes: "somebody who signs in while a session ends never seen",
+  },
+  {
+    file: "packages/core/src/utils/internal/runtime/SessionRuntime.ts",
+    find: "this.#scheduleRead(read.waiters.splice(0));",
+    replace: "this.#scheduleRead([]);",
+    describes: "a sync() resolving before who signed in is known",
+  },
+  {
+    file: "packages/core/src/utils/internal/sessions/SessionRecord.ts",
+    find: "    if (ending.settled) {\n      this.#handleLateEnding();\n",
+    replace: "    if (ending.settled) {\n",
+    describes:
+      "a sign-out that completes late leaving the person signed in on the screen",
+  },
+  {
+    file: "packages/core/src/utils/internal/sessions/SessionRecord.ts",
+    find: 'if (this.#state.state === "ENDING") {\n      return;\n    }\n\n    this.#onLate',
+    replace: "this.#onLate",
+    describes: "a late ending asking the provider although the next one will",
+  },
+  {
+    file: "packages/core/src/utils/internal/runtime/SessionRuntime.ts",
+    find: "    if (this.#record === null) {\n      return;\n    }\n\n    this.#scheduleRead([]);",
+    replace: "    this.#scheduleRead([]);",
+    describes: "an ordinary sign-out asking the provider again",
+  },
+  {
+    file: "packages/core/src/utils/internal/sessions/SessionRecord.ts",
+    find: '} else if (result.local === "completed") {\n      this.#handleLateEnding();\n    }',
+    replace: "}",
+    describes: "a sign-out that took the next person along never noticed",
+  },
+  {
+    file: "packages/core/src/utils/internal/runtime/SessionRuntime.ts",
+    find: "    for (const waiter of this.#nextReadWaiters ?? []) {\n      waiter.reject(failure);\n    }\n",
+    replace: "",
+    describes: "a sync() made while a failing start opened waiting for ever",
+  },
+  {
+    file: "packages/core/src/utils/internal/runtime/SessionRuntime.ts",
+    find: "if (!this.#isDisposed()) {\n        continue;",
+    replace: "if (true) {\n        continue;",
+    describes: "a hint that disposes the Anchor staying installed",
+  },
+  {
+    file: "packages/core/src/utils/internal/runtime/SessionRuntime.ts",
+    find: "if (this.#activeRead !== null) {\n      this.#activeRead.waiters.push(...waiters);",
+    replace: "if (false) {\n      this.#activeRead.waiters.push(...waiters);",
+    describes: "two first reads at once",
+  },
+  {
+    file: "packages/core/src/utils/internal/runtime/SessionRuntime.ts",
+    find: "if (!this.#isDisposed() && this.#store.get()",
+    replace: "if (this.#store.get()",
+    describes: "a state that changes after the end",
+  },
+  {
+    file: "packages/core/src/utils/internal/runtime/SessionRuntime.ts",
+    find: '      this.#publishState(Object.freeze({ status: "unavailable", error }), {',
+    replace: "      this.#publishState(SIGNED_OUT_SESSION_STATE, {",
+    describes: "somebody signed out because the provider cannot be reached",
+  },
+  {
+    file: "packages/core/src/utils/internal/runtime/SessionRuntime.ts",
+    find: 'if (!this.#isDisposed() && this.#store.get().status === "initializing") {',
+    replace: "if (!this.#isDisposed()) {",
+    describes: "a failed read taking a session away",
+  },
+  {
+    file: "packages/core/src/utils/internal/runtime/SessionRuntime.ts",
+    find: "      queued.push(...read.waiters);\n",
+    replace: "",
+    describes: "a sync() that dispose leaves waiting",
+  },
+  {
+    file: "packages/core/src/utils/internal/runtime/SessionRuntime.ts",
+    find: "const waiting = this.#nextReadWaiters ?? [];",
+    replace: "const waiting = [];",
+    describes: "a sync() from inside of open waiting for ever",
+  },
+  {
+    file: "packages/core/src/utils/internal/sessions/TokenRequest.ts",
+    find: "    if (this.#waiters.size > 0) {\n      this.#onWaiterReleased();\n\n      return;\n    }\n",
+    replace: "",
+    describes: "one caller that stops waiting ending the token of the others",
+  },
+  {
+    file: "packages/core/src/utils/internal/sessions/getOperationError.ts",
+    find: "  SESSION_CHANGED: true,\n",
+    replace: "",
+    describes: "an adapter's SESSION_CHANGED reported as a failed token",
+  },
+  {
+    file: "packages/core/src/utils/internal/runtime/SessionRuntime.ts",
+    find: "    this.#markReadSettled(read);\n\n    if (this.#activeRead === read) {",
+    replace:
+      "    this.#markReadSettled(read);\n    this.#revision += 1;\n    read.revision = this.#revision;\n\n    if (this.#activeRead === read) {",
+    describes: "a read counting from when it lands (invariant 1)",
+  },
+  {
+    file: "packages/core/src/utils/internal/sessions/SessionRecord.ts",
+    find: '      this.#state = { state: "CLOSED", error };\n      this.#rejectPendingTokens(error);\n',
+    replace: "",
+    describes: "a replaced session going on with its work (invariant 2)",
+  },
+  {
+    file: "packages/core/src/utils/internal/answers/getSecurityContextFingerprint.ts",
+    find: "    context,\n    guest,\n",
+    replace: "    guest,\n",
+    describes: "another organization keeping the session key (invariant 4)",
+  },
+  {
+    file: "packages/core/src/utils/internal/runtime/SessionRuntime.ts",
+    find: '    this.#phase = { phase: "DISPOSED", session };\n',
+    replace: "",
+    describes: "a disposed Anchor listening on (invariant 5)",
+  },
+  {
+    file: "packages/core/src/utils/internal/runtime/SessionRuntime.ts",
+    find: "      this.#recordEvent({ type: DIAGNOSTIC_TYPES.READ_SUPERSEDED });\n    }\n",
+    replace:
+      "      this.#recordEvent({ type: DIAGNOSTIC_TYPES.READ_SUPERSEDED });\n\n      if (read.revision === 1) {\n        this.#scheduleRead([]);\n      }\n    }\n",
+    describes: "a stale answer asking the provider again (invariant 9)",
+  },
+  {
+    file: "packages/core/src/utils/internal/sessions/SessionRecord.ts",
+    find: "const requestKey = JSON.stringify([profile, forceRefresh]);",
+    replace:
+      "const requestKey = JSON.stringify([profile, forceRefresh, this.#pendingTokens.size]);",
+    describes: "each caller minting a token of its own",
+  },
+  {
+    file: "packages/core/src/utils/Anchor.ts",
+    find: '        this.#lifecycle = { state: "IDLE" };\n',
+    replace: "",
+    describes: "a failed start that can never be tried again",
+  },
+  {
+    file: "packages/core/src/utils/internal/runtime/SessionRuntime.ts",
+    find: '    this.#removeHints();\n    this.#phase = { phase: "DISPOSED", session: null };\n',
+    replace:
+      '    this.#removeHints();\n    this.#store.set(SIGNED_OUT_SESSION_STATE);\n    this.#phase = { phase: "DISPOSED", session: null };\n',
+    describes: "somebody signed out because the adapter could not open",
+  },
+  {
+    file: "packages/core/src/utils/internal/runtime/SessionRuntime.ts",
+    find: "    this.#ready.reject(disposed);\n",
+    replace: "",
+    describes: "a start that dispose leaves waiting",
+  },
+  {
+    file: "packages/core/src/utils/common/ValueStore.ts",
+    find: "      isolate(listener);",
+    replace: "      listener();",
+    describes: "a listener that throws stopping the others",
+  },
+  {
+    file: "packages/core/src/utils/internal/runtime/SessionRuntime.ts",
+    find: 'if (result !== null && result.local === "completed") {',
+    replace: 'if (result !== null && result.remote === "completed") {',
+    describes:
+      "somebody signed out on this device still shown, because the server said nothing",
+  },
+  {
+    file: "packages/core/src/utils/internal/runtime/SessionRuntime.ts",
+    find: 'if (this.#store.get().status === "signed-out") {',
+    replace: 'if (this.#store.get().status !== "signed-in") {',
+    describes: "a first answer that nobody is signed in never told",
+  },
+  {
+    file: "packages/core/src/utils/internal/runtime/SessionRuntime.ts",
+    find: "    this.#startFirstRead(waiting);\n",
+    replace: "",
+    describes: "a start that never reads",
+  },
+  {
+    file: "packages/core/src/utils/constants/states.ts",
+    find: '  status: "initializing",',
+    replace: '  status: "signed-out",',
+    describes: "somebody whose session is still restored shown as signed out",
+  },
+  {
+    file: "packages/core/src/utils/internal/runtime/SessionRuntime.ts",
+    find: "if (isSameSessionState(current, next)) {",
+    replace: "if (false) {",
+    describes: "a change that changes nothing told to everybody",
+  },
+  {
+    file: "packages/core/src/utils/internal/runtime/SessionRuntime.ts",
+    find: "const identity = getSecurityContextFingerprint(answer);",
+    replace:
+      "const identity = getSecurityContextFingerprint(answer) + answer.status;",
+    describes: "a step that the provider asks for replacing the session",
+  },
+  {
+    file: "packages/core/src/utils/Anchor.ts",
+    find: "  #getDiagnosticSnapshot(): AnchorSnapshot {\n",
+    replace:
+      "  #getDiagnosticSnapshot(): AnchorSnapshot {\n    this.start().catch(() => {});\n",
+    describes: "looking at the diagnostics starting the Anchor",
+  },
 ];

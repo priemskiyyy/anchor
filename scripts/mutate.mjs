@@ -84,7 +84,8 @@ const run = (project, number) =>
       ],
       {
         cwd: workspace,
-        env: { ...process.env, ANCHOR_MUTANT: number },
+        // Short stories are enough here, and each mistake plays all of them.
+        env: { ...process.env, ANCHOR_MUTANT: number, ANCHOR_DEPTH: "3" },
         stdio: "ignore",
         detached: true,
       },

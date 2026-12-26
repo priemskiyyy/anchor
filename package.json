@@ -23,6 +23,11 @@
     "test:unit:watch": "vitest",
     "test:examples": "pnpm build && playwright test -c examples/playwright.config.ts",
     "test:package": "node scripts/verify-packages.mjs",
+    "test:orders": "vitest run --project core packages/core/src/laws/orders",
+    "test:inside": "vitest run --project core packages/core/src/laws/reentry",
+    "test:stories": "vitest run --project core packages/core/src/laws/session.oracle.property.test.ts",
+    "test:tear": "node scripts/tear.mjs",
+    "attack": "node scripts/attack.mjs",
     "test:mutation": "node scripts/mutate.mjs",
     "build:docs": "vitepress build docs && node scripts/build-demo.mjs",
     "verify:docs": "node scripts/verify-docs.mjs",
@@ -32,6 +37,7 @@
     "check:release": "pnpm check && pnpm build:docs && pnpm verify:docs && pnpm test:package && pnpm -r --if-present --filter './examples/*' build && pnpm test:mutation"
   },
   "devDependencies": {
+    "@anomaly/tear": "0.4.0",
     "@auth0/auth0-spa-js": "2.27.0",
     "@azure/msal-browser": "5.22.0",
     "@better-auth/expo": "1.7.31",
@@ -54,6 +60,7 @@
     "@tailwindcss/vite": "4.3.3",
     "@tanstack/devtools": "0.17.0",
     "@tanstack/intent": "0.5.7",
+    "@tanstack/oracles": "0.0.9",
     "@tanstack/react-devtools": "0.10.15",
     "@tanstack/react-query": "5.108.7",
     "@tanstack/solid-query": "5.108.7",
