@@ -70,14 +70,14 @@ Amplify v6 runs these same functions on React Native, so this adapter serves it.
 
 ## Capabilities
 
-| Capability           | Amplify                                                                                                                                              |
-| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Observation          | Through `Hub.listen("auth")`: `signedOut` is pushed as `signed-out`; `signedIn`, `tokenRefresh`, `tokenRefresh_failure` and the rest ask for a read. |
-| Token profiles       | `accessToken()` and `idToken()`: the session's Cognito tokens.                                                                                       |
-| Forced refresh       | Yes: `fetchAuthSession({ forceRefresh: true })`.                                                                                                     |
-| End                  | Local: `signOut({ global: false })`, this device only. Remote: unknown, because Amplify goes on when revoking the refresh token fails.               |
-| Navigation after end | No: with the hosted UI, Amplify opens Cognito's logout page itself.                                                                                  |
-| Runtimes             | Browsers, React Native and Expo with `@aws-amplify/react-native`, Node.                                                                              |
+| Capability           | Amplify                                                                                                                                                                                                  |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Observation          | Through `Hub.listen("auth")`: `signedOut` is pushed as `signed-out`; `signedIn`, `tokenRefresh` and the rest ask for a read; `tokenRefresh_failure` does so only when Amplify cleared its tokens for it. |
+| Token profiles       | `accessToken()` and `idToken()`: the session's Cognito tokens.                                                                                                                                           |
+| Forced refresh       | Yes: `fetchAuthSession({ forceRefresh: true })`.                                                                                                                                                         |
+| End                  | Local: `signOut({ global: false })`, this device only. Remote: unknown, because Amplify goes on when revoking the refresh token fails.                                                                   |
+| Navigation after end | No: with the hosted UI, Amplify opens Cognito's logout page itself.                                                                                                                                      |
+| Runtimes             | Browsers, React Native and Expo with `@aws-amplify/react-native`, Node.                                                                                                                                  |
 
 ## How a session is mapped
 
@@ -111,7 +111,7 @@ On the web, after a hosted UI sign-in, `signOut()` clears the tokens and then na
 - A read asks `getCurrentUser()`: its `UserUnAuthenticatedException` is Amplify's word that no user is signed in, so `signed-out`. Only with a user does it call `fetchAuthSession()` for the ID token, which also fetches the identity pool's AWS credentials when one is configured, so a failure there fails the read. A user that changes between the two calls fails that read instead of mixing two users; the sign-in's own event reads again.
 - `fetchAuthSession()` answers no tokens as readily for an Amplify without a user pool as for no user, so the adapter never takes it as evidence; an Amplify without a user pool fails the read with `AuthUserPoolException` and the first state is `unavailable`.
 - A user whose tokens carry no ID token, from a hosted UI flow without the `openid` scope, cannot be named and fails the read; an ID token without `iss` or `sub` is outside the contract. Either way the first state is then `unavailable`.
-- Every Hub auth event but `signedOut` asks for a read, and `signedOut` is pushed as `signed-out`.
+- Every Hub auth event but `signedOut` asks for a read, and `signedOut` is pushed as `signed-out`. A `tokenRefresh_failure` that left Amplify's tokens alone, as when Cognito cannot be reached, asks for none: a read of an expired session refreshes itself, so it would ask again for ever. Add `online()` to read once the network is back.
 - `dispose()` stops exactly the adapter's own Hub listener, never yours.
 
 ## What Anchor does not normalize

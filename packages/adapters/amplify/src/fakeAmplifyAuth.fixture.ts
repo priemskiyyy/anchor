@@ -56,13 +56,15 @@ export const createFakeAmplifyAuth = ({
   let sessions = 0;
   let held: FakeSession | null = null;
 
-  const dispatch = (event: string) => {
+  const dispatch = (event: string, data?: { error: unknown }) => {
+    const payload = { event, data };
+
     for (const { channel, callback } of [...listeners]) {
       if (channel !== "auth") {
         continue;
       }
 
-      callback({ payload: { event } });
+      callback({ payload });
     }
   };
 
@@ -136,7 +138,7 @@ export const createFakeAmplifyAuth = ({
       held = null;
     }
 
-    dispatch("tokenRefresh_failure");
+    dispatch("tokenRefresh_failure", { error: failure });
 
     if (failure instanceof Error && failure.name === "NotAuthorizedException") {
       return null;

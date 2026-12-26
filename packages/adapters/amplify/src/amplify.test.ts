@@ -146,7 +146,16 @@ test("a sign-in, a token refresh and a failed refresh ask for a read through the
   fake.dispatch("tokenRefresh");
   await expect.poll(() => countReads(events)).toBe(reads + 2);
 
-  fake.dispatch("tokenRefresh_failure");
+  // Amplify keeps the tokens of a refresh that could not reach Cognito, so there is nothing new to read.
+  fake.dispatch("tokenRefresh_failure", { error: new TypeError("offline") });
+  await flushMicrotasks();
+  expect(countReads(events)).toBe(reads + 2);
+
+  fake.dispatch("tokenRefresh_failure", {
+    error: Object.assign(new Error("revoked"), {
+      name: "TokenRevokedException",
+    }),
+  });
   await expect.poll(() => countReads(events)).toBe(reads + 3);
   await expect.poll(() => events.at(-1)).toBe("read completed");
 
