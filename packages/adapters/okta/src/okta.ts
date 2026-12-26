@@ -6,9 +6,10 @@ import type { OktaAuthStateLike } from "src/types/OktaAuthStateLike";
 import type { OktaClaimsOf } from "src/types/OktaClaimsOf";
 import type { OktaSessionUser } from "src/types/OktaSessionUser";
 import { OKTA_ADAPTER_NAME } from "src/utils/constants/okta";
+import { getCurrentAuthState } from "src/utils/getCurrentAuthState";
 import { getOktaSessionUser } from "src/utils/getOktaSessionUser";
 import { getSessionAccessToken } from "src/utils/getSessionAccessToken";
-import { getSessionAnswer } from "src/utils/getSessionAnswer";
+import { getObservedAnswer } from "src/utils/getObservedAnswer";
 import { pushSessionAnswer } from "src/utils/pushSessionAnswer";
 import { signOutSession } from "src/utils/signOutSession";
 
@@ -65,14 +66,22 @@ export function okta({
     native: sdk,
     tokens,
     open: (observer) => {
-      const handleAuthStateChange = (authState: OktaAuthStateLike) =>
-        pushSessionAnswer(observer, () => getSessionAnswer(authState, user));
+      const handleAuthStateChange = (authState: OktaAuthStateLike) => {
+        // okta-auth-js emits each failure of `transformAuthState` as a new state, so a read for it would fail and emit the next one, without an end.
+        if (authState.error !== undefined) {
+          return;
+        }
+
+        pushSessionAnswer(observer, () =>
+          getObservedAnswer(sdk, authState, user),
+        );
+      };
 
       sdk.authStateManager.subscribe(handleAuthStateChange);
 
       return {
         read: async () =>
-          getSessionAnswer(await sdk.authStateManager.updateAuthState(), user),
+          getObservedAnswer(sdk, await getCurrentAuthState(sdk), user),
         getToken: (request) => getSessionAccessToken(sdk, request),
         end: (request) => signOutSession(sdk, request),
         dispose: () => sdk.authStateManager.unsubscribe(handleAuthStateChange),

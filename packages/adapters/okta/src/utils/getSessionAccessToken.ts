@@ -2,9 +2,10 @@ import { AnchorError } from "@priemskiyyy/anchor";
 import type { SessionIdentity, Token, TokenRequest } from "@priemskiyyy/anchor";
 import type { OktaAuthLike } from "src/types/OktaAuthLike";
 import type { OktaTokensLike } from "src/types/OktaTokensLike";
-import { ACCESS_TOKEN_KEY } from "src/utils/constants/okta";
 import { getRenewTokenError } from "src/utils/getRenewTokenError";
 import { isSessionUser } from "src/utils/isSessionUser";
+import { isStranded } from "src/utils/isStranded";
+import { renewAccessToken } from "src/utils/renewAccessToken";
 
 const getSessionTokens = (sdk: OktaAuthLike, session: SessionIdentity) => {
   const tokens = sdk.tokenManager.getTokensSync();
@@ -28,12 +29,9 @@ const getAccessToken = ({
   scheme: tokenType,
 });
 
-const renewAccessToken = async (sdk: OktaAuthLike) => {
+const renewTokens = async (sdk: OktaAuthLike) => {
   try {
-    await sdk.tokenManager.renew(
-      sdk.tokenManager.getStorageKeyByType(ACCESS_TOKEN_KEY) ??
-        ACCESS_TOKEN_KEY,
-    );
+    await renewAccessToken(sdk);
   } catch (error) {
     throw getRenewTokenError(error);
   }
@@ -43,17 +41,24 @@ export const getSessionAccessToken = async (
   sdk: OktaAuthLike,
   { forceRefresh, session }: TokenRequest<string>,
 ): Promise<Token> => {
+  const wasStranded = isStranded(sdk.tokenManager.getTokensSync());
+
+  // Without an ID token nothing says whose the refresh token is until it is spent.
+  if (wasStranded) {
+    await renewTokens(sdk);
+  }
+
   const { accessToken } = getSessionTokens(sdk, session);
 
   if (
-    !forceRefresh &&
+    (wasStranded || !forceRefresh) &&
     accessToken !== undefined &&
     !sdk.tokenManager.hasExpired(accessToken)
   ) {
     return getAccessToken(accessToken);
   }
 
-  await renewAccessToken(sdk);
+  await renewTokens(sdk);
 
   const renewed = getSessionTokens(sdk, session).accessToken;
 
