@@ -1,6 +1,15 @@
 import { createFakeAuthKitClient } from "src/fakeAuthKitClient.fixture";
 import { getSessionAccessToken } from "src/utils/getSessionAccessToken";
+import { TokenRequests } from "src/utils/TokenRequests";
 import { expect, test } from "vitest";
+
+const createParts = ({
+  sdk,
+  refreshes,
+}: Pick<ReturnType<typeof createFakeAuthKitClient>, "sdk" | "refreshes">) => ({
+  refreshes,
+  requests: new TokenRequests({ sdk, refreshes, onStaleSettled: () => {} }),
+});
 
 const request = (subject: string, context: string, forceRefresh = false) => ({
   profile: "api",
@@ -20,7 +29,7 @@ test("the access token AuthKit holds is answered as a bearer token, and a forced
   await expect(
     getSessionAccessToken(
       fake.sdk,
-      fake.refreshes,
+      createParts(fake),
       request("user_ada", '["org_acme",null]'),
     ),
   ).resolves.toEqual({
@@ -33,7 +42,7 @@ test("the access token AuthKit holds is answered as a bearer token, and a forced
   await expect(
     getSessionAccessToken(
       fake.sdk,
-      fake.refreshes,
+      createParts(fake),
       request("user_ada", '["org_acme",null]', true),
     ),
   ).resolves.toMatchObject({ value: "access.user_ada.2" });
@@ -54,7 +63,7 @@ test.each([
     await expect(
       getSessionAccessToken(
         fake.sdk,
-        fake.refreshes,
+        createParts(fake),
         request(subject, context, true),
       ),
     ).rejects.toMatchObject({ code: "SESSION_CHANGED" });
@@ -77,7 +86,7 @@ test("an organization switch while AuthKit mints is SESSION_CHANGED, never the o
   await expect(
     getSessionAccessToken(
       fake.sdk,
-      fake.refreshes,
+      createParts(fake),
       request("user_ada", '["org_acme",null]'),
     ),
   ).rejects.toMatchObject({ code: "SESSION_CHANGED" });
@@ -92,7 +101,7 @@ test("a refresh WorkOS refuses asks for the user with INTERACTION_REQUIRED", asy
   await expect(
     getSessionAccessToken(
       fake.sdk,
-      fake.refreshes,
+      createParts(fake),
       request("user_ada", "[null,null]", true),
     ),
   ).rejects.toMatchObject({
@@ -116,7 +125,7 @@ test("a failure AuthKit keeps the session through is thrown as it is", async () 
   await expect(
     getSessionAccessToken(
       fake.sdk,
-      fake.refreshes,
+      createParts(fake),
       request("user_ada", "[null,null]", true),
     ),
   ).rejects.toBe(failure);

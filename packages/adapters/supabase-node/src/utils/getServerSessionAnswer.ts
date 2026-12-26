@@ -5,9 +5,9 @@ import type { SupabaseServerClientLike } from "src/types/SupabaseServerClientLik
 import type { SupabaseUserLike } from "src/types/SupabaseUserLike";
 import { SIGNED_OUT_ANSWER } from "src/utils/constants/answers";
 import { getRequestCookies } from "src/utils/getRequestCookies";
+import { getServerUser } from "src/utils/getServerUser";
 import { getSessionAnswer } from "src/utils/getSessionAnswer";
 import { getSetCookieHeader } from "src/utils/getSetCookieHeader";
-import { isSignedOutError } from "src/utils/isSignedOutError";
 
 export const getServerSessionAnswer = async <TUser>(
   sdk: (cookies: SupabaseCookieMethods) => SupabaseServerClientLike,
@@ -33,15 +33,7 @@ export const getServerSessionAnswer = async <TUser>(
     },
   });
 
-  const result = await client.auth.getUser();
+  const user = await getServerUser(client);
 
-  if (result.error === null) {
-    return getSessionAnswer(result.data.user, mapUser);
-  }
-
-  if (!isSignedOutError(result.error)) {
-    throw result.error;
-  }
-
-  return SIGNED_OUT_ANSWER;
+  return user === null ? SIGNED_OUT_ANSWER : getSessionAnswer(user, mapUser);
 };

@@ -71,15 +71,15 @@ Anchor is `initializing` until `initialized` settles, then answers the active ac
 
 ## How a session is mapped
 
-| Session               | From the active account (`getActiveAccount()`)                                                      |
-| --------------------- | --------------------------------------------------------------------------------------------------- |
-| `principal.authority` | `environment`, the cloud MSAL caches the account under, such as `login.windows.net`                 |
-| `principal.subject`   | `homeAccountId`, the account's id in its home tenant, which MSAL keys its cache by                  |
-| `principal.tenant`    | `tenantId`, the tenant this account profile is signed in to, or `null` outside Microsoft Entra ID   |
-| context               | `idTokenClaims.sid`: another sign-in of the same account is a new session                           |
-| `user`                | `{ homeAccountId, environment, tenantId, username, localAccountId, name }`, or your mapper's result |
-| `guest`               | `false`                                                                                             |
-| `impersonated`        | `false`                                                                                             |
+| Session               | From the active account (`getActiveAccount()`)                                                       |
+| --------------------- | ---------------------------------------------------------------------------------------------------- |
+| `principal.authority` | `environment`, the cloud MSAL caches the account under, such as `login.windows.net`                  |
+| `principal.subject`   | `homeAccountId`, the account's id in its home tenant, which MSAL keys its cache by                   |
+| `principal.tenant`    | `tenantId`, the tenant this account profile is signed in to, the policy with Azure AD B2C, or `null` |
+| context               | `idTokenClaims.sid`: another sign-in of the same account is a new session                            |
+| `user`                | `{ homeAccountId, environment, tenantId, username, localAccountId, name }`, or your mapper's result  |
+| `guest`               | `false`                                                                                              |
+| `impersonated`        | `false`                                                                                              |
 
 The principal is MSAL's own key for the account, so it never depends on the ID token claims, which MSAL can lack for a tenant profile. The same user in their home tenant and as a guest in another tenant is two sessions, one per tenant. When the ID token carries no `sid`, the context is `null`.
 
@@ -113,7 +113,7 @@ When MSAL holds another active account, or none, the adapter clears nothing and 
 
 - The factory is cold: creating the adapter touches nothing on the client.
 - A read waits for `initialized` and answers `getActiveAccount()`: no active account is `signed-out`, even while MSAL caches accounts, because only your application chooses which one is signed in.
-- Without `initialized`, start Anchor after `initialize()` resolved. A read before it on a `localStorage` cache fails with MSAL's `uninitialized_public_client_application` error, so the first state is `unavailable`, never `signed-out`, until `msal:initializeEnd` reads again. An `initialized` that rejects makes the first state `unavailable`.
+- Without `initialized`, start Anchor after `initialize()` resolved. A read before it on a `localStorage` cache fails with MSAL's `uninitialized_public_client_application` error, so the first state is `unavailable`, never `signed-out`, until `msal:initializeEnd` reads again. An `initialized` that rejects makes the first state `unavailable`, and only the reads that waited for it fail with it: a login after a redirect that was cancelled is found.
 - `msal:initializeEnd`, `msal:activeAccountChanged`, `msal:loginSuccess` and `msal:acquireTokenSuccess` each ask Anchor to read. With a `localStorage` cache, MSAL broadcasts an active account change to your other tabs, so a sign-in or sign-out in one tab reaches the others.
 - Outside a browser, as in a server render, MSAL registers no event callback, so the adapter observes nothing there and `anchor.sync()` reads.
 - `dispose()` removes exactly the adapter's own event callback, never yours.

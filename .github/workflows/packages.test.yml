@@ -94,3 +94,26 @@ jobs:
 
       - name: Examples in Chromium
         run: pnpm test:examples
+
+  # The night in small, on a clean machine, so that it cannot be broken for a day without a sign.
+  attack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup workspace
+        uses: ./.github/actions/setup
+
+      # Tear runs under Bun.
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.5"
+
+      - name: Attack
+        run: pnpm attack orders inside stories tabs
+        env:
+          ANCHOR_DEPTH: "5"
+          ANCHOR_RUNS: "1000"

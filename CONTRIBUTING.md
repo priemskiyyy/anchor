@@ -62,6 +62,7 @@ packages/adapters/<name>/
   src/<name>.test.ts               mapping, identity, binding, ending, coldness, native
   src/<name>.contracts.ts          typecheck only, against the real SDK
   src/<name>.sdk.test.ts           the real SDK in Node or jsdom, where it runs there
+  src/regressions.test.ts          stories that were bugs once, over the real SDK where it runs
   src/conformance.test.ts          testSessionAdapter
   src/index.test.ts                expect(Object.keys(api)).toEqual([...])
   src/fake<Sdk>.fixture.ts         an in-process fake modelled on a named SDK version
@@ -78,6 +79,8 @@ Its `package.json` has no `dependencies`: the core is a peer at `>=0.1.0 <0.2` p
 `pnpm test:unit` runs one Vitest project per package, each with a `src` alias onto its own source. Every folder under `packages/adapters` with a `package.json` is a project without being listed, and the bindings, devtools and examples join once their `package.json` exists. Adapter and binding tests import the core by its package name, so run `pnpm build` first.
 
 `pnpm test:mutation` plants the mistakes of `scripts/mutants.mjs`, one at a time, and expects a red test for each. A mistake exists only in what Vitest loads, so no source file changes, not even when the run is stopped. `pnpm test:mutation firebase` runs only those that say so or that are in a file with that name. Each `find` fits exactly one place, so a rename has to update it.
+
+`packages/core/src/laws` holds what stays true whatever the order was. `truth/foldStory.ts` is written from the docs and never from the runtime: when the two differ, read the docs first, because the checker is wrong as often as the code. `pnpm attack` runs what takes minutes, and the nightly workflow calls the same command: `orders`, `inside`, `stories`, `tabs`, which needs Bun, and `mistakes`. `pnpm attack tabs` runs one of them.
 
 A new test is watched failing once before it is trusted. When the implementation came first, break it on purpose and confirm the test goes red. A bare `toHaveBeenCalled()` is not an assertion; assert the calls with their arguments. A `@ts-expect-error <reason>` suppresses only the next line, so on a multi-line literal it sits on the line where the error is reported; TS2578 is a failing negative case, and a negative case counts only when the whole file compiles to exit 0. Assert the property, never a bound on it, and never through a call that returns `any` (`Reflect.apply`, `JSON.parse`): call directly with `@ts-expect-error <reason>`. A fake that does not implement the behavior under test makes that test vacuous.
 

@@ -197,7 +197,7 @@ test("an auth state that carries a transform error is no evidence: the first sta
   });
 });
 
-test("a pushed auth state that carries a transform error asks for a read and leaves the session as it was", async () => {
+test("a pushed auth state that carries a transform error leaves the session as it was, and asks for no read, which would fail and push the next one", async () => {
   const { fake, anchor, events } = create();
 
   await fake.signIn("ada");
@@ -207,8 +207,9 @@ test("a pushed auth state that carries a transform error asks for a read and lea
 
   fake.failures.transform = new Error("transformAuthState failed");
   fake.sdk.tokenManager.clear();
+  await new Promise((resolve) => setTimeout(resolve, 0));
 
-  await expect.poll(() => events.includes("read failed")).toBe(true);
+  expect(events).not.toContain("read failed");
   expect(getSignedInSession(anchor.session.get()).key).toBe(ada.key);
 });
 

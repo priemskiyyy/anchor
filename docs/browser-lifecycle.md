@@ -40,6 +40,15 @@ Hiding the page, going offline and a tab's own messages read nothing. Outside a 
 
 The message is the string `invalidate` and nothing else: no token, no key, no user and no state. A tab therefore never takes another tab's word for who is signed in; it asks its own provider. Give each application on an origin its own `name`, so two of them never wake each other.
 
+Only a change of status or key is told, so four things are not, and the other tab goes on showing what it knew until it reads again:
+
+- **A first resolution.** A tab that comes back from a login page finds the new session at its start, and says nothing.
+- **The same person again.** When somebody signs in again in a tab that still shows them, nothing changes there, although another account was signed in elsewhere a moment before.
+- **A sign-out that lands late.** Two tabs sign Ada out, and she signs in again in one of them. When the older sign-out of the other tab reaches the provider only now, it signs her out again. That tab shows nobody already, so nothing changes there.
+- **What a tab could not read.** When its read fails, it does not know that something changed, and tells nobody.
+
+`visibility()` beside it repairs all four as soon as somebody looks at the other tab.
+
 Use it for providers that keep tabs apart, such as auth0-spa-js with its memory cache or a cookie session behind the `http` adapter. Firebase, Supabase and Better Auth already tell their own tabs. MSAL with a `localStorage` cache broadcasts an active account change to the other tabs, and next-auth broadcasts its session changes, which the Auth.js adapter hears.
 
 ## Write a hint of your own

@@ -16,14 +16,21 @@ export const getSettledSessionState = (
       return;
     }
 
+    const aborted = new AnchorError({
+      code: "ABORTED",
+      message: "The read stopped waiting for Better Auth's session fetch.",
+    });
+
+    // The signal that aborted before says nothing any more, so a listener would stay.
+    if (signal.aborted) {
+      reject(aborted);
+
+      return;
+    }
+
     const handleAbort = () => {
       unlisten();
-      reject(
-        new AnchorError({
-          code: "ABORTED",
-          message: "The read stopped waiting for Better Auth's session fetch.",
-        }),
-      );
+      reject(aborted);
     };
 
     const unlisten = atom.listen((value) => {

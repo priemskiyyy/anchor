@@ -1,9 +1,14 @@
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import type { AnchorSession } from "src/types/AnchorSession";
 import { Anchor } from "src/utils/Anchor";
-import { actionRequired, signedIn, tick } from "src/utils/answers.fixture";
+import {
+  actionRequired,
+  signedIn,
+  signedOut,
+  tick,
+} from "src/utils/answers.fixture";
 import type { User } from "src/utils/answers.fixture";
-import { expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
 
 type Held = { read?: boolean; getToken?: boolean; end?: boolean };
 
@@ -293,4 +298,55 @@ test("a status change within one security context keeps the same session object"
 
   expect(anchor.session.get().status).toBe("signed-in");
   expect(getSession(anchor)).toBe(before);
+});
+
+test("a sync() from the first diagnostics event shares the first read, and dispose settles it", async () => {
+  const mock = createMockAdapter<User>({ answer: signedOut, hold: true });
+  const anchor = new Anchor({ adapter: mock.adapter });
+  const synced: Promise<void>[] = [];
+
+  anchor.diagnostics.events.subscribe(({ type }) => {
+    if (type !== "anchor started") {
+      return;
+    }
+
+    synced.push(anchor.sync());
+  });
+
+  const started = anchor.start();
+
+  expect(mock.reads).toHaveLength(1);
+
+  anchor.dispose();
+
+  await expect(started).rejects.toMatchObject({ code: "DISPOSED" });
+  await expect(
+    Promise.race([synced[0], tick().then(() => "still waiting")]),
+  ).rejects.toMatchObject({ code: "DISPOSED" });
+  expect(mock.reads[0]?.context.signal.aborted).toBe(true);
+});
+
+test("a diagnostics listener that disposes the Anchor when the first read fails leaves the state as it was", async () => {
+  const mock = createMockAdapter<User>({ answer: signedOut, hold: true });
+  const anchor = new Anchor({ adapter: mock.adapter });
+  const heard = vi.fn();
+
+  anchor.session.subscribe(heard);
+  anchor.diagnostics.events.subscribe(({ type }) => {
+    if (type !== "read failed") {
+      return;
+    }
+
+    anchor.dispose();
+  });
+
+  const started = anchor.start();
+
+  mock.reads[0]?.fail(new Error("offline"));
+
+  await expect(started).rejects.toMatchObject({ code: "DISPOSED" });
+  await tick();
+
+  expect(anchor.session.get()).toEqual({ status: "initializing" });
+  expect(heard).not.toHaveBeenCalled();
 });

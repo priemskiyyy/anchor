@@ -7,6 +7,9 @@ export const AUTH_CHANNEL = "auth";
 /** The Hub event Amplify dispatches once it cleared this device's session. */
 export const SIGNED_OUT_EVENT = "signedOut";
 
+/** The Hub event Amplify dispatches for every refresh that failed, with its error. */
+export const REFRESH_FAILED_EVENT = "tokenRefresh_failure";
+
 /** The error `getCurrentUser()` throws when Amplify holds no signed-in user. */
 export const USER_UNAUTHENTICATED_EXCEPTION = "UserUnAuthenticatedException";
 

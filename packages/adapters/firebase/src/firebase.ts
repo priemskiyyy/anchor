@@ -8,6 +8,7 @@ import { getFirebaseSessionUser } from "src/utils/getFirebaseSessionUser";
 import { getSessionAnswer } from "src/utils/getSessionAnswer";
 import { getSessionIdToken } from "src/utils/getSessionIdToken";
 import { getTokenIssuer } from "src/utils/getTokenIssuer";
+import { pushSessionAnswer } from "src/utils/pushSessionAnswer";
 import { signOutSession } from "src/utils/signOutSession";
 
 /**
@@ -65,7 +66,9 @@ export function firebase({
       const authority = getTokenIssuer(sdk);
 
       const unsubscribe = sdk.onIdTokenChanged((current) =>
-        observer.session(getSessionAnswer(current, authority, user)),
+        pushSessionAnswer(observer, () =>
+          getSessionAnswer(current, authority, user),
+        ),
       );
 
       return {

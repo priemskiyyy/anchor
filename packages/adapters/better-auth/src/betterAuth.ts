@@ -5,11 +5,13 @@ import type { BetterAuthSessionToken } from "src/types/BetterAuthSessionToken";
 import type { BetterAuthSessionUser } from "src/types/BetterAuthSessionUser";
 import type { BetterAuthUserOf } from "src/types/BetterAuthUserOf";
 import { BETTER_AUTH_ADAPTER_NAME } from "src/utils/constants/betterAuth";
+import { EndedSession } from "src/utils/EndedSession";
 import { getBetterAuthSessionUser } from "src/utils/getBetterAuthSessionUser";
 import { getRefreshedSession } from "src/utils/getRefreshedSession";
 import { getSessionAnswer } from "src/utils/getSessionAnswer";
 import { getSessionAtom } from "src/utils/getSessionAtom";
 import { getSessionToken } from "src/utils/getSessionToken";
+import { pushSessionAnswer } from "src/utils/pushSessionAnswer";
 import { signOutSession } from "src/utils/signOutSession";
 import { subscribeToSessionAnswers } from "src/utils/subscribeToSessionAnswers";
 
@@ -73,18 +75,25 @@ export function betterAuth({
     tokens,
     open: (observer) => {
       const atom = getSessionAtom(sdk);
+      const ended = new EndedSession();
 
       const unsubscribe = subscribeToSessionAnswers(
         atom,
         confirmation?.timeout ?? null,
-        (data) => observer.session(getSessionAnswer(data, user)),
+        (data) =>
+          pushSessionAnswer(observer, () =>
+            getSessionAnswer(ended.exclude(data), user),
+          ),
       );
 
       return {
         read: async ({ signal }) =>
-          getSessionAnswer(await getRefreshedSession(atom, signal), user),
+          getSessionAnswer(
+            ended.exclude(await getRefreshedSession(atom, signal)),
+            user,
+          ),
         getToken: (request) => getSessionToken(atom, request),
-        end: (request) => signOutSession(sdk, atom, request),
+        end: (request) => signOutSession(sdk, { atom, ended }, request),
         dispose: unsubscribe,
       };
     },

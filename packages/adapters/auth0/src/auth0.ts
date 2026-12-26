@@ -8,6 +8,7 @@ import { AUTH0_ADAPTER_NAME } from "src/utils/constants/auth0";
 import { getAuth0SessionUser } from "src/utils/getAuth0SessionUser";
 import { getSessionAccessToken } from "src/utils/getSessionAccessToken";
 import { getSessionAnswer } from "src/utils/getSessionAnswer";
+import { SessionMints } from "src/utils/SessionMints";
 import { signOutSession } from "src/utils/signOutSession";
 
 /**
@@ -66,10 +67,34 @@ export function auth0({
     name: AUTH0_ADAPTER_NAME,
     native: sdk,
     tokens,
-    open: () => ({
-      read: async () => getSessionAnswer(await sdk.getIdTokenClaims(), user),
-      getToken: (request) => getSessionAccessToken(sdk, tokens, request),
-      end: (request) => signOutSession(sdk, returnTo, request),
-    }),
+    open: (observer) => {
+      const mints = new SessionMints({
+        sdk,
+        onSessionLost: () => observer.invalidate(),
+      });
+
+      return {
+        read: async () => {
+          const claims = await sdk.getIdTokenClaims();
+
+          mints.noteRead(claims);
+
+          return getSessionAnswer(claims, user);
+        },
+        getToken: (request) =>
+          mints.run(request.session, () =>
+            getSessionAccessToken(sdk, tokens, request),
+          ),
+        end: async (request) => {
+          const result = await signOutSession(sdk, returnTo, request);
+
+          if (result.local === "completed") {
+            mints.noteEnded();
+          }
+
+          return result;
+        },
+      };
+    },
   };
 }

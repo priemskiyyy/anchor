@@ -93,11 +93,11 @@ anchor.start().catch(reportError);
 | authority      | The ID token's `iss`                                                                        |
 | subject        | The ID token's `sub`                                                                        |
 | tenant         | Always `null`                                                                               |
-| context        | The `org_id` and `sid` claims                                                               |
+| context        | The `org_id`, `sid` and `act` claims                                                        |
 | `user`         | `sub`, `name`, `nickname`, `picture`, `email` and `email_verified`, or your mapper's result |
 | `impersonated` | `true` when the token carries an `act` claim                                                |
 
-A subject looks like `auth0|42`. Another organization or a new Auth0 session (a new `sid`) is a new session with a new key.
+A subject looks like `auth0|42`. Another organization, a new Auth0 session (a new `sid`) or another impersonator (another `act`) is a new session with a new key.
 
 ## Core Patterns
 
@@ -146,6 +146,7 @@ export const getApiToken = async <TUser>(
 
 - `getToken` checks that the cached ID token still belongs to the session, then calls `getTokenSilently` with the profile's audience and scope.
 - It checks again once the token arrives, because the silent iframe mints for whoever Auth0's cookie names now. A login in another tab meanwhile rejects with `SESSION_CHANGED`.
+- When Auth0 refuses and auth0-spa-js signs itself out, the session becomes `signed-out` by itself.
 - These Auth0 errors reject with `INTERACTION_REQUIRED`: `login_required`, `consent_required`, `interaction_required`, `mfa_required` and `missing_refresh_token`. Any other failure rejects with `TOKEN_FAILED` and the Auth0 error as `cause`.
 - `forceRefresh: true` maps to `cacheMode: "off"`. The token's `scheme` is the `token_type` Auth0 answers, `Bearer` or `DPoP`; with DPoP the request also needs a proof, which stays with auth0-spa-js through `anchor.native`.
 

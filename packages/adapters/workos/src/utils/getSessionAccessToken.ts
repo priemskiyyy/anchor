@@ -5,6 +5,7 @@ import type { WorkosRefreshes } from "src/types/WorkosRefreshes";
 import { ACCESS_TOKEN_SCHEME } from "src/utils/constants/workos";
 import { getAccessTokenError } from "src/utils/getAccessTokenError";
 import { isSessionUser } from "src/utils/isSessionUser";
+import type { TokenRequests } from "src/utils/TokenRequests";
 
 const createSessionChangedError = () =>
   new AnchorError({
@@ -13,11 +14,11 @@ const createSessionChangedError = () =>
   });
 
 const requestAccessToken = async (
-  sdk: WorkosClientLike,
+  requests: TokenRequests,
   forceRefresh: boolean,
 ) => {
   try {
-    return await sdk.getAccessToken({ forceRefresh });
+    return await requests.request({ forceRefresh });
   } catch (error) {
     throw getAccessTokenError(error);
   }
@@ -25,14 +26,17 @@ const requestAccessToken = async (
 
 export const getSessionAccessToken = async (
   sdk: WorkosClientLike,
-  refreshes: WorkosRefreshes,
+  {
+    refreshes,
+    requests,
+  }: { refreshes: WorkosRefreshes; requests: TokenRequests },
   { forceRefresh, session }: TokenRequest<string>,
 ): Promise<Token> => {
   if (!isSessionUser(sdk.getUser(), refreshes.getLatestRefresh(), session)) {
     throw createSessionChangedError();
   }
 
-  const value = await requestAccessToken(sdk, forceRefresh);
+  const value = await requestAccessToken(requests, forceRefresh);
 
   // A refresh while the token is minted may switch the organization, as switchToOrganization() does.
   if (!isSessionUser(sdk.getUser(), refreshes.getLatestRefresh(), session)) {

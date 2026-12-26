@@ -1,5 +1,5 @@
 ---
-description: "The races Anchor handles and how: the commit rule that orders pushes and reads, the eight invariants that keep work inside its session, each with the test that holds it, and what Anchor cannot promise."
+description: "The races Anchor handles and how: the commit rule that orders pushes and reads, the nine invariants that keep work inside its session, each with the test that holds it, and what Anchor cannot promise."
 ---
 
 # Race conditions and guarantees
@@ -43,7 +43,9 @@ Invariant 3 is the adapter's half of the contract: every token and end request c
 
 - **Twenty-five scenarios** from the specification run as named tests in `packages/core/src/utils/scenarios.test.ts`, `scenario 1` to `scenario 25`.
 - **A property sweep** in `packages/core/src/utils/interleavings.test.ts` runs 300 seeded interleavings of pushes, silent changes, invalidations, syncs, reads, tokens, ends and disposal, and checks every time that a superseded read changes nothing, a key belongs to one identity, a token resolves only for the current signed-in session, a sync waits for a later read, the state never returns to `initializing` or changes after dispose, and the state converges on what the provider holds.
-- **Mutation testing** in `scripts/mutate.mjs` breaks sixteen rules on purpose, from the commit rule to an adapter that ends another user's session, and requires a test to fail for each.
+- **The laws** in `packages/core/src/laws` compare Anchor with the simple truth: the list of what the provider said, whose newest entry is the session. Every order of four events after four beginnings is played, about 88,000 stories, and every order of six at night. Random long stories follow the same truth. A third law does one more thing from inside of every callback that a listener, a hint or an adapter has.
+- **Two tabs** in `packages/browser/src/laws/tabs.tear.ts` share one stored session through `crossTab()`, while their messages, reads and sign-outs cross each other.
+- **Mutation testing** plants the mistakes of `scripts/mutants.mjs`, at least one for each invariant and scenario, and requires a test to fail for each.
 
 ## The principles behind them
 

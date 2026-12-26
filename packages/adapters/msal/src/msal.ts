@@ -72,6 +72,10 @@ export function msal({
     native: sdk,
     tokens,
     open: (observer) => {
+      const startUp: { pending: PromiseLike<unknown> | undefined } = {
+        pending: initialized,
+      };
+
       const callbackId = sdk.addEventCallback(
         () => observer.invalidate(),
         [...SESSION_EVENT_TYPES],
@@ -79,7 +83,14 @@ export function msal({
 
       return {
         read: async () => {
-          await initialized;
+          try {
+            await startUp.pending;
+          } catch (error) {
+            // Only the reads that waited for it fail with it: somebody can still sign in after a redirect that was cancelled.
+            startUp.pending = undefined;
+
+            throw error;
+          }
 
           return getSessionAnswer(sdk.getActiveAccount(), user);
         },

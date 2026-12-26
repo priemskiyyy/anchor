@@ -4,6 +4,7 @@ import type { OidcUserLike } from "src/types/OidcUserLike";
 import type { OidcUserManagerLike } from "src/types/OidcUserManagerLike";
 import { getSigninSilentError } from "src/utils/getSigninSilentError";
 import { isSessionUser } from "src/utils/isSessionUser";
+import type { UserRenewals } from "src/utils/UserRenewals";
 
 const createSessionChangedError = () =>
   new AnchorError({
@@ -20,9 +21,9 @@ const getUserAccessToken = ({
   scheme: token_type,
 });
 
-const renewUser = async (sdk: OidcUserManagerLike) => {
+const renewUser = async (renewals: UserRenewals) => {
   try {
-    return await sdk.signinSilent();
+    return await renewals.renew();
   } catch (error) {
     throw getSigninSilentError(error);
   }
@@ -30,6 +31,7 @@ const renewUser = async (sdk: OidcUserManagerLike) => {
 
 export const getSessionAccessToken = async (
   sdk: OidcUserManagerLike,
+  renewals: UserRenewals,
   { forceRefresh, session }: TokenRequest<string>,
 ): Promise<Token> => {
   const user = await sdk.getUser();
@@ -42,7 +44,7 @@ export const getSessionAccessToken = async (
     return getUserAccessToken(user);
   }
 
-  const renewed = await renewUser(sdk);
+  const renewed = await renewUser(renewals);
 
   if (!isSessionUser(renewed, session)) {
     throw createSessionChangedError();

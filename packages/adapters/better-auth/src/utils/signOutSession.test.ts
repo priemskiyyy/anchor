@@ -1,5 +1,6 @@
 import { createFakeBetterAuthClient } from "src/fakeBetterAuthClient.fixture";
 import { END_REFRESH_BUDGET } from "src/utils/constants/betterAuth";
+import { EndedSession } from "src/utils/EndedSession";
 import { signOutSession } from "src/utils/signOutSession";
 import { afterEach, expect, test, vi } from "vitest";
 
@@ -25,7 +26,7 @@ test("the session's own Better Auth session is signed out, on the server and her
   await expect(
     signOutSession(
       fake.sdk,
-      fake.sdk.$store.atoms.session,
+      { atom: fake.sdk.$store.atoms.session, ended: new EndedSession() },
       request("user_ada", ADA_CONTEXT),
     ),
   ).resolves.toEqual({
@@ -46,7 +47,7 @@ test("another session, as the refreshed atom holds it, is never signed out", asy
   await expect(
     signOutSession(
       fake.sdk,
-      fake.sdk.$store.atoms.session,
+      { atom: fake.sdk.$store.atoms.session, ended: new EndedSession() },
       request("user_ada", ADA_CONTEXT),
     ),
   ).resolves.toEqual({
@@ -67,7 +68,7 @@ test("a failed sign-out that left the session on the client is thrown as it is",
   await expect(
     signOutSession(
       fake.sdk,
-      fake.sdk.$store.atoms.session,
+      { atom: fake.sdk.$store.atoms.session, ended: new EndedSession() },
       request("user_ada", ADA_CONTEXT),
     ),
   ).rejects.toBe(failure);
@@ -82,7 +83,7 @@ test("a failed sign-out after the Expo plugin cleared the session on the device 
   await expect(
     signOutSession(
       fake.sdk,
-      fake.sdk.$store.atoms.session,
+      { atom: fake.sdk.$store.atoms.session, ended: new EndedSession() },
       request("user_ada", ADA_CONTEXT),
     ),
   ).resolves.toEqual({
@@ -103,7 +104,7 @@ test("a refresh that does not settle within the budget is given up on, and the s
 
   const ending = signOutSession(
     fake.sdk,
-    fake.sdk.$store.atoms.session,
+    { atom: fake.sdk.$store.atoms.session, ended: new EndedSession() },
     request("user_ada", ADA_CONTEXT),
   );
 
@@ -130,7 +131,7 @@ test("a refresh that does not settle within the budget still signs nobody out wh
 
   const ending = signOutSession(
     fake.sdk,
-    fake.sdk.$store.atoms.session,
+    { atom: fake.sdk.$store.atoms.session, ended: new EndedSession() },
     request("user_ada", ADA_CONTEXT),
   );
 
@@ -151,7 +152,7 @@ test("a refresh that fails while the atom holds no session ends nothing", async 
   await expect(
     signOutSession(
       fake.sdk,
-      fake.sdk.$store.atoms.session,
+      { atom: fake.sdk.$store.atoms.session, ended: new EndedSession() },
       request("user_ada", ADA_CONTEXT),
     ),
   ).resolves.toEqual({

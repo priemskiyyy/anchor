@@ -1,6 +1,7 @@
 import type { SessionAdapter } from "@priemskiyyy/anchor";
 import type { ClerkAdapterOptions } from "src/types/ClerkAdapterOptions";
 import type { ClerkLike } from "src/types/ClerkLike";
+import type { ClerkSessionLike } from "src/types/ClerkSessionLike";
 import type { ClerkSessionToken } from "src/types/ClerkSessionToken";
 import type { ClerkSessionUser } from "src/types/ClerkSessionUser";
 import type { ClerkUserOf } from "src/types/ClerkUserOf";
@@ -66,6 +67,8 @@ export function clerk({
     native: sdk,
     tokens,
     open: (observer) => {
+      const refusals: { session: ClerkSessionLike | null } = { session: null };
+
       const removeListener = sdk.addListener(({ session }) => {
         // Clerk emits an undefined session while it loads, switches or signs out, which says nothing yet.
         if (session === undefined) {
@@ -85,7 +88,7 @@ export function clerk({
             user,
           ),
         getToken: (request) => getSessionToken(sdk, tokens, request),
-        end: (request) => signOutSession(sdk, request),
+        end: (request) => signOutSession(sdk, refusals, request),
         dispose: removeListener,
       };
     },

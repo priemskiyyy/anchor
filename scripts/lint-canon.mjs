@@ -137,8 +137,11 @@ const eslint = new ESLint({
       rules: { "canon/no-partial-union-checks": "off" },
     },
     {
-      // The record's own options close over it, which TypeScript infers only with the type on the left.
-      files: ["packages/core/src/utils/internal/runtime/SessionRuntime.ts"],
+      // Its own options close over it, which TypeScript infers only with the type on the left.
+      files: [
+        "packages/core/src/utils/internal/runtime/SessionRuntime.ts",
+        "packages/core/src/utils/*.test.ts",
+      ],
       rules: { "@typescript-eslint/consistent-generic-constructors": "off" },
     },
     {
@@ -166,8 +169,11 @@ const eslint = new ESLint({
       rules: { "canon/no-boolean-parameters": "off" },
     },
     {
-      // It sorts lists of its own, and has to run where there is no toSorted.
-      files: ["packages/core/src/testing/testSessionAdapter.ts"],
+      // They sort and empty lists of their own, and have to run where there is no toSorted.
+      files: [
+        "packages/core/src/testing/testSessionAdapter.ts",
+        "packages/core/src/utils/internal/runtime/SessionRuntime.ts",
+      ],
       rules: { "canon/no-array-mutation": "off" },
     },
     {
@@ -192,6 +198,16 @@ const eslint = new ESLint({
       // A callback of the application may be async. The store observes its rejection.
       files: ["packages/*/src/**/internal/useObservableValue*.ts"],
       rules: { "@typescript-eslint/no-misused-promises": "off" },
+    },
+    {
+      // A model and what it plays: it takes from lists of its own, swallows what is not under test, and its last step is what is left of the union.
+      files: ["packages/*/src/laws/**/*.ts"],
+      rules: {
+        "canon/no-array-mutation": "off",
+        "canon/no-swallowed-errors": "off",
+        "canon/no-partial-union-checks": "off",
+        "@typescript-eslint/no-unsafe-argument": "off",
+      },
     },
     {
       files: ["**/*.test.{ts,tsx}", "**/*.fixture.ts"],

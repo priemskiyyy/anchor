@@ -70,7 +70,7 @@ Supabase exposes neither the project URL nor the session id outside the access t
 
 ## Ending the session
 
-`session.end()` calls `auth.signOut({ scope: "local" })` only while supabase-js still holds the session's user, and answers `{ local: "completed", remote: "completed", navigation: null }`. When it holds someone else, it signs nobody out and answers `not-applicable`. A sign-out Supabase answers with an error rejects with `END_FAILED`, and the session stays signed in until a read says otherwise. To sign the user out on every device, call `anchor.native.auth.signOut({ scope: "global" })` yourself.
+`session.end()` calls `auth.signOut({ scope: "local" })` only while supabase-js still holds the session's user, and answers `{ local: "completed", remote: "completed", navigation: null }`. When it holds someone else, it signs nobody out and answers `not-applicable`. A sign-out Supabase answers with an error rejects with `END_FAILED`, although supabase-js drops the session before it answers one, so the state is `signed-out` and only the server may still know the session. supabase-js signs out whichever user it holds when Supabase has answered, so a sign-in that lands in between is signed out too. To sign the user out on every device, call `anchor.native.auth.signOut({ scope: "global" })` yourself.
 
 ## Behavior
 

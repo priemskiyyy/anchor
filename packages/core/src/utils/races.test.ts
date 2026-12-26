@@ -209,6 +209,7 @@ test("invariant 9: ignoring a stale answer undoes nothing the provider stored it
 
   expect(getSignedInSession(anchor).principal.subject).toBe("grace");
   expect(mock.current()).toEqual(signedIn("ada"));
+  expect(mock.reads).toHaveLength(1);
   expect(mock.tokens).toEqual([]);
   expect(mock.ends).toEqual([]);
 });

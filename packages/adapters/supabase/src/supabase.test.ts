@@ -230,7 +230,7 @@ test("ending a session Supabase no longer holds signs nobody out", async () => {
   expect(fake.signOuts).toEqual([]);
 });
 
-test("a sign-out Supabase answers with an error rejects END_FAILED and leaves the session signed in", async () => {
+test("a sign-out Supabase answers with an error rejects END_FAILED, although supabase-js has dropped the session and it is signed out", async () => {
   const { fake, anchor } = create();
 
   fake.signIn("ada");
@@ -250,7 +250,7 @@ test("a sign-out Supabase answers with an error rejects END_FAILED and leaves th
     code: "END_FAILED",
     cause: failure,
   });
-  expect(anchor.session.get().status).toBe("signed-in");
+  expect(anchor.session.get()).toEqual({ status: "signed-out" });
 });
 
 test("a first read Supabase answers with an error is unavailable, never signed out, though INITIAL_SESSION says null", async () => {

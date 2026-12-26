@@ -13,7 +13,7 @@ export type MsalAccountLike = {
   environment: string;
   /** The account's id in its home tenant, which MSAL keys its cache by. */
   homeAccountId: string;
-  /** The tenant this account profile is signed in to, or an empty string outside Microsoft Entra ID. */
+  /** The tenant this account profile is signed in to, the policy with Azure AD B2C, or an empty string where MSAL knows neither. */
   tenantId: string;
   localAccountId: string;
   username: string;

@@ -9,7 +9,7 @@ import { workspace } from "./packages.mjs";
 // `pnpm test:mutation firebase` runs only the mistakes that say so, or that are in a file with that name.
 const [, , wanted = ""] = process.argv;
 
-// Long enough for all tests of a package on a slow machine. Tests that hang on a mistake have noticed it.
+// Long enough for all tests of a package on a slow machine.
 const PATIENCE = 60_000;
 
 for (const { file, find, describes } of mutants) {
@@ -42,9 +42,18 @@ for (const signal of ["SIGINT", "SIGTERM"]) {
   process.on(signal, () => process.exit(1));
 }
 
+const TIMED_OUT = /^(?:\w*Error: )?(?:Test|Hook) timed out in /;
+
+// A test that ran out of time says that the machine is slow, or that the mistake hangs. Only one that saw something wrong has noticed it.
 const countFailures = (report) => {
   try {
-    return JSON.parse(readFileSync(report, "utf8")).numFailedTests;
+    return JSON.parse(readFileSync(report, "utf8"))
+      .testResults.flatMap(({ assertionResults }) => assertionResults)
+      .filter(
+        ({ status, failureMessages }) =>
+          status === "failed" &&
+          !failureMessages.every((message) => TIMED_OUT.test(message)),
+      ).length;
   } catch {
     return null;
   }
@@ -57,7 +66,7 @@ const getProject = (file) => {
   return group === "adapters" ? adapter : `${group}*`;
 };
 
-const run = (project, number) =>
+const run = (project, number, extra = []) =>
   new Promise((resolve) => {
     const report = path.join(
       reports,
@@ -79,12 +88,14 @@ const run = (project, number) =>
         // What a random story notices today, it can miss tomorrow. A mistake counts only when a fixed test sees it.
         "--exclude",
         "**/*.oracle.property.test.ts",
+        ...extra,
         "--maxWorkers",
         "1",
       ],
       {
         cwd: workspace,
-        env: { ...process.env, ANCHOR_MUTANT: number },
+        // Short stories are enough here, and each mistake plays all of them.
+        env: { ...process.env, ANCHOR_MUTANT: number, ANCHOR_DEPTH: "3" },
         stdio: "ignore",
         detached: true,
       },
@@ -106,22 +117,35 @@ const run = (project, number) =>
     });
   });
 
-const waiting = [...mutants.entries()].filter(([, { file, describes }]) =>
+// A run for every core. More of them at once are so slow that healthy tests time out.
+const runEach = async (entries, handleEntry) => {
+  const waiting = [...entries];
+
+  const work = async () => {
+    for (let next = waiting.shift(); next; next = waiting.shift()) {
+      await handleEntry(next);
+    }
+  };
+
+  await Promise.all(Array.from({ length: availableParallelism() }, work));
+};
+
+const planted = [...mutants.entries()].filter(([, { file, describes }]) =>
   `${file}: ${describes}`.includes(wanted),
 );
 
-const count = waiting.length;
+const count = planted.length;
 
-const projects = [...new Set(waiting.map(([, { file }]) => getProject(file)))];
+const projects = new Set(planted.map(([, { file }]) => getProject(file)));
 
-const baselines = await Promise.all(
-  projects.map((project) => run(project, undefined)),
-);
+const red = [];
 
-const red = projects.filter((_, index) => {
-  const { code, failures } = baselines[index];
+await runEach(projects, async (project) => {
+  const { code, failures } = await run(project, undefined);
 
-  return code !== 0 || failures !== 0;
+  if (code !== 0 || failures !== 0) {
+    red.push(project);
+  }
 });
 
 if (red.length > 0) {
@@ -135,28 +159,32 @@ console.log(`Baseline green. Planting ${count} mistakes.\n`);
 
 const survivors = [];
 
-const work = async () => {
-  for (let next = waiting.shift(); next; next = waiting.shift()) {
-    const [number, { file, describes }] = next;
-    const { hangs, failures } = await run(getProject(file), `${number}`);
+await runEach(planted, async ([number, { file, describes }]) => {
+  const project = getProject(file);
+  const first = await run(project, `${number}`);
 
-    if (hangs) {
-      console.log(`caught   ${describes} (the tests hang)`);
-      continue;
-    }
+  // Laws and sweeps are patient, so they wait for a mistake that hangs. The other tests say what is wrong with it, and none that only waits counts, so they may be cut short.
+  const { failures } = first.hangs
+    ? await run(project, `${number}`, [
+        "--exclude",
+        "**/laws/**",
+        "--exclude",
+        "**/interleavings.test.ts",
+        "--testTimeout",
+        "100",
+      ])
+    : first;
 
-    // A run also fails when the mistake does not compile, and then no test has noticed it.
-    if (failures > 0) {
-      console.log(`caught   ${describes} (${failures} tests went red)`);
-      continue;
-    }
+  // A run also fails when the mistake does not compile, and then no test has noticed it.
+  if (failures > 0) {
+    console.log(`caught   ${describes} (${failures} tests went red)`);
 
-    survivors.push(describes);
-    console.log(`SURVIVED ${describes}`);
+    return;
   }
-};
 
-await Promise.all(Array.from({ length: availableParallelism() }, work));
+  survivors.push(describes);
+  console.log(`SURVIVED ${describes}`);
+});
 
 console.log(`\n${count - survivors.length} of ${count} mutants caught.`);
 

@@ -84,7 +84,7 @@ okta-auth-js removes the access token when a renewal fails, for any reason, and 
 
 ## Ending the session
 
-`session.end()` acts only while the token manager holds the session's ID token. It revokes the refresh token, when there is one, then the access token, handing `revokeRefreshToken()` and `revokeAccessToken()` the tokens themselves; then it clears the token manager and answers `{ local: "completed", remote: "unknown", navigation: { url } }` with the page `getSignOutRedirectUrl()` builds from the ID token. Revoking ends the tokens at Okta, but Okta's session survives until the browser opens that page:
+`session.end()` acts only while the token manager holds the session's ID token. It revokes the refresh token, when there is one, then the access token, and the refresh token of a renewal that ran meanwhile, handing `revokeRefreshToken()` and `revokeAccessToken()` the tokens themselves; then it clears the token manager and answers `{ local: "completed", remote: "unknown", navigation: { url } }` with the page `getSignOutRedirectUrl()` builds from the ID token. Revoking ends the tokens at Okta, but Okta's session survives until the browser opens that page:
 
 ```ts
 const result = await session.end();
@@ -99,8 +99,8 @@ A revocation that fails rejects with `END_FAILED` and clears nothing, as okta-au
 ## Behavior
 
 - The factory is cold: creating the adapter touches nothing on `OktaAuth`.
-- A read asks `authStateManager.updateAuthState()` for the auth state, as `start()` does, and answers it: not authenticated is `signed-out` once no refresh token is left, and a read that fails while okta-auth-js still holds one, because it could not renew the others. The update may renew an expired token first, as okta-auth-js does whenever it computes the state, and every subscriber, yours included, hears the state it computes.
-- The auth state okta-auth-js emits is pushed as it is. A state that carries a `transformAuthState` error is no evidence either way: pushed, it asks for a read; read, it fails the read, so the first state is then `unavailable`.
+- A read asks `authStateManager.updateAuthState()` for the auth state, as `start()` does, and answers it: not authenticated is `signed-out` once no refresh token is left, and a read that fails while okta-auth-js still holds one, because it could not renew the others. okta-auth-js never renews a token it has dropped, so the next read, token or ending asks for it with the refresh token; with `autoRenew: false` only a token or an ending does. A `transformAuthState` that refuses tokens which are all there is `signed-out`. The update may renew an expired token first, as okta-auth-js does whenever it computes the state, and every subscriber, yours included, hears the state it computes.
+- The auth state okta-auth-js emits is pushed as it is. A state that carries a `transformAuthState` error is no evidence either way: pushed, it changes nothing and asks for nothing, because the read would fail and push the next one; read, it fails the read, so the first state is then `unavailable`.
 - okta-auth-js emits inside its auth state update and turns a subscriber's throw into an error state for every subscriber, so a `user` mapper that throws there asks Anchor for a read instead; the failed read is a diagnostic.
 - An authenticated state without an ID token, from a flow without the `openid` scope or a `transformAuthState` that authenticates without one, cannot be named and fails the read; an ID token without `iss` or `sub` is outside the contract. Either way the first state is then `unavailable`.
 - `dispose()` unsubscribes exactly its own handler, never yours.

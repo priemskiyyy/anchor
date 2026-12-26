@@ -41,6 +41,18 @@ test("start is idempotent: concurrent and repeated starts share one open, one fi
   expect(mock.sessions).toHaveLength(1);
 });
 
+test("a first answer that nobody is signed in is a state of its own, and is told once", async () => {
+  const { mock, anchor } = createHeld();
+  const heard: string[] = [];
+
+  anchor.session.subscribe(() => heard.push(anchor.session.get().status));
+  anchor.start().catch(() => {});
+  mock.reads[0]?.settle(signedOut);
+  await tick();
+
+  expect(heard).toEqual(["signed-out"]);
+});
+
 test("start resolves at the first known state, and a push can be that state before the first read lands", async () => {
   const { mock, anchor } = createHeld();
   const started = vi.fn();
@@ -429,4 +441,25 @@ test("background reads never return the state to initializing", async () => {
   await synced;
 
   expect(statuses).toEqual(["signed-in"]);
+});
+
+test("a sync() called while the adapter opens rejects when that open fails", async () => {
+  const synced: Promise<void>[] = [];
+
+  const mock = createMockAdapter<User>({
+    onOpen: () => {
+      synced.push(anchor.sync());
+
+      throw new Error("not initialized");
+    },
+  });
+
+  const anchor: Anchor<User, unknown, never> = new Anchor({
+    adapter: mock.adapter,
+  });
+
+  await expect(anchor.start()).rejects.toMatchObject({ code: "START_FAILED" });
+  await expect(
+    Promise.race([synced[0], tick().then(() => "still waiting")]),
+  ).rejects.toMatchObject({ code: "START_FAILED" });
 });

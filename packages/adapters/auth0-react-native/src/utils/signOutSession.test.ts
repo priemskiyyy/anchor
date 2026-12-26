@@ -36,6 +36,7 @@ test("the session's own login is cleared with every declared audience's API cred
     ["clearApiCredentials", "https://api.example.com", "read"],
     ["clearApiCredentials", "https://reports.example.com", undefined],
     ["clearCredentials"],
+    ["hasValidCredentials", undefined],
   ]);
   expect(fake.stored()).toBe(null);
 });

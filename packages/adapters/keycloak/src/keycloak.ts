@@ -91,16 +91,68 @@ export function keycloak({
           getSessionAnswer(sdk.tokenParsed, user),
         );
 
+      const progress = {
+        isRestoring: initialized !== undefined,
+        hasFailed: false,
+        isLoggedOut: false,
+      };
+
+      const handleLogin = () => {
+        progress.isLoggedOut = false;
+        handleSessionChange();
+      };
+
+      const handleRefresh = () => {
+        // A refresh that ran while the tokens were cleared brings back the session that was ended.
+        if (progress.isLoggedOut) {
+          sdk.clearToken();
+
+          return;
+        }
+
+        handleSessionChange();
+      };
+
+      const handleLogout = () => {
+        progress.isLoggedOut = true;
+
+        // init() drops stored tokens that Keycloak refuses, and may still find the login afterwards.
+        if (progress.isRestoring) {
+          return;
+        }
+
+        handleSessionChange();
+      };
+
+      initialized?.then(
+        () => {
+          progress.isRestoring = false;
+        },
+        () => {
+          progress.isRestoring = false;
+          progress.hasFailed = true;
+
+          if (!progress.isLoggedOut) {
+            return;
+          }
+
+          handleSessionChange();
+        },
+      );
+
       const restores = [
         chainKeycloakCallback(sdk, "onReady", () => markReady()),
-        chainKeycloakCallback(sdk, "onAuthSuccess", handleSessionChange),
-        chainKeycloakCallback(sdk, "onAuthRefreshSuccess", handleSessionChange),
-        chainKeycloakCallback(sdk, "onAuthLogout", handleSessionChange),
+        chainKeycloakCallback(sdk, "onAuthSuccess", handleLogin),
+        chainKeycloakCallback(sdk, "onAuthRefreshSuccess", handleRefresh),
+        chainKeycloakCallback(sdk, "onAuthLogout", handleLogout),
       ];
 
       return {
         read: async () => {
-          await (initialized ?? readied);
+          // init() cannot run twice, and keeps the stored tokens when it fails on the way, so only the read that saw it fail may fail for it.
+          if (!progress.hasFailed || sdk.tokenParsed === undefined) {
+            await (initialized ?? readied);
+          }
 
           return getSessionAnswer(sdk.tokenParsed, user);
         },

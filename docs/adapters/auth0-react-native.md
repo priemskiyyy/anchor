@@ -96,7 +96,7 @@ On iOS and Android `webAuth.authorize()` saves nothing by itself: the `Auth0Prov
 | `principal.authority` | `https://<domain>/`, from the `domain` option: the `iss` Auth0 writes into that domain's ID tokens |
 | `principal.subject`   | `sub`, as `parseIdToken` reads it from the ID token                                                |
 | `principal.tenant`    | `null`                                                                                             |
-| context               | `org_id`: another organization is a new session                                                    |
+| context               | `org_id` and `act`: another organization, or another impersonator, is a new session                |
 | `user`                | `{ sub, name, nickname, picture, email, emailVerified }`, or your mapper's result                  |
 | `guest`               | `false`                                                                                            |
 | `impersonated`        | `true` when the ID token carries an `act` claim                                                    |

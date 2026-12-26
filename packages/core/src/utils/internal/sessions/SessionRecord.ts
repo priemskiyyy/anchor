@@ -48,6 +48,7 @@ type SessionRecordOptions<TUser, TProfile extends string> = {
   isActionRequired: () => boolean;
   isDisposed: () => boolean;
   onEnded: (result: EndResult | null) => void;
+  onLateEnded: () => void;
 };
 
 export class SessionRecord<TUser, TProfile extends string> {
@@ -60,6 +61,7 @@ export class SessionRecord<TUser, TProfile extends string> {
   #isActionRequired: () => boolean;
   #isDisposed: () => boolean;
   #onEnded: (result: EndResult | null) => void;
+  #onLateEnded: () => void;
   #state: State = { state: "OPEN" };
   #runningEnding: Ending | null = null;
   #pendingTokens = new Map<string, PendingToken<TProfile>>();
@@ -74,6 +76,7 @@ export class SessionRecord<TUser, TProfile extends string> {
     isActionRequired,
     isDisposed,
     onEnded,
+    onLateEnded,
   }: SessionRecordOptions<TUser, TProfile>) {
     this.key = key;
     this.#identity = identity;
@@ -84,6 +87,7 @@ export class SessionRecord<TUser, TProfile extends string> {
     this.#isActionRequired = isActionRequired;
     this.#isDisposed = isDisposed;
     this.#onEnded = onEnded;
+    this.#onLateEnded = onLateEnded;
   }
 
   getToken = (
@@ -407,6 +411,8 @@ export class SessionRecord<TUser, TProfile extends string> {
 
   #completeEnding(ending: Ending, answered: EndResult) {
     if (ending.settled) {
+      this.#handleLateEnding();
+
       return;
     }
 
@@ -431,9 +437,20 @@ export class SessionRecord<TUser, TProfile extends string> {
 
       this.#diagnostics.changed();
       this.#onEnded(result);
+    } else if (result.local === "completed") {
+      this.#handleLateEnding();
     }
 
     ending.resolve(result);
+  }
+
+  // The SDK signed out after its caller heard TIMEOUT, or after somebody else came, whom it may have signed out instead.
+  #handleLateEnding() {
+    if (this.#state.state === "ENDING") {
+      return;
+    }
+
+    this.#onLateEnded();
   }
 
   #failEnding(ending: Ending, error: AnchorError) {

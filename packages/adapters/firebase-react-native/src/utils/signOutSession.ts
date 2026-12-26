@@ -24,6 +24,11 @@ export const signOutSession = async (
     return NOT_APPLICABLE_END_RESULT;
   }
 
+  // Somebody else may have signed in while the native SDK was asked.
+  if (!isSessionUser(sdk.currentUser, session)) {
+    return NOT_APPLICABLE_END_RESULT;
+  }
+
   try {
     await sdk.signOut();
   } catch (error) {

@@ -157,6 +157,8 @@ Sign-in methods, social and magic-link flows, email verification, two-factor cha
 - Every read is the atom's own `refetch()`, never a second request beside it, so the atom and the session never disagree. A read that fails while the client holds no session makes the first state `unavailable`, never `signed-out`; one that fails while the client still holds a session, the one it answered last or the Expo plugin's cache, answers that session.
 - A 401 is no session: Better Auth answers it after deleting a session cookie it could not refresh, and its own atom reads it the same way.
 - The atom's pending and refetching values repeat the data it held before the fetch, and a failed fetch keeps it, so none of them is published, unless a `confirmation` timeout answers a held session whose fetch is still in flight. Only a settled fetch ever answers no session.
+- The atom keeps the session that `session.end()` ended until a fetch after it has succeeded, and a slow fetch from before can bring it back. The adapter remembers that session's id and answers it as no session. A new login has another id.
+- A `user` mapper that throws changes nothing when Better Auth reports a session, and fails the next read.
 - A read that outlives Anchor's timeout stops waiting for the atom and leaves no listener behind.
 - `dispose()` unsubscribes from the session atom.
 

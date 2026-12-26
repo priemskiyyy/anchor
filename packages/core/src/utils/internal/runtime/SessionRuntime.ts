@@ -144,6 +144,14 @@ export class SessionRuntime<TUser, TNative, TProfile extends string> {
       } catch (error) {
         throw this.#failStart("A sync hint could not install.", error);
       }
+
+      if (!this.#isDisposed()) {
+        continue;
+      }
+
+      this.#removeHints();
+
+      return;
     }
 
     const observer: SessionObserver<TUser> = {
@@ -159,7 +167,7 @@ export class SessionRuntime<TUser, TNative, TProfile extends string> {
       throw this.#failStart("The adapter could not open.", error);
     }
 
-    if (this.#phase.phase === "DISPOSED") {
+    if (this.#isDisposed()) {
       isolate(() => session.dispose?.());
 
       return;
@@ -178,7 +186,7 @@ export class SessionRuntime<TUser, TNative, TProfile extends string> {
     this.#nextReadWaiters = null;
 
     // The first read starts before the buffered push commits, so a sync() from a subscriber of that commit waits behind it.
-    this.#startRead(waiting);
+    this.#startFirstRead(waiting);
 
     if (opening === null) {
       return;
@@ -266,6 +274,10 @@ export class SessionRuntime<TUser, TNative, TProfile extends string> {
     return [...reads, ...(this.#record?.operations() ?? [])];
   };
 
+  #isDisposed() {
+    return this.#phase.phase === "DISPOSED";
+  }
+
   #handlePush(answer: SessionAnswer<TUser>) {
     if (this.#phase.phase === "DISPOSED") {
       this.#recordIgnoredCallback("session");
@@ -332,13 +344,18 @@ export class SessionRuntime<TUser, TNative, TProfile extends string> {
 
     const failure = new AnchorError({ code: "START_FAILED", message, cause });
 
+    for (const waiter of this.#nextReadWaiters ?? []) {
+      waiter.reject(failure);
+    }
+
+    this.#nextReadWaiters = null;
     this.#ready.reject(failure);
 
     return failure;
   }
 
   #removeHints() {
-    for (const remove of this.#hintRemovals) {
+    for (const remove of this.#hintRemovals.splice(0)) {
       isolate(remove);
     }
   }
@@ -361,6 +378,17 @@ export class SessionRuntime<TUser, TNative, TProfile extends string> {
     if (this.#phase.phase === "OPENING" || this.#activeRead !== null) {
       this.#nextReadWaiters = [...(this.#nextReadWaiters ?? []), ...waiters];
       this.#diagnostics.changed();
+
+      return;
+    }
+
+    this.#startRead(waiters);
+  }
+
+  #startFirstRead(waiters: Deferred<void>[]) {
+    // A listener of the diagnostic just recorded may have asked for it already.
+    if (this.#activeRead !== null) {
+      this.#activeRead.waiters.push(...waiters);
 
       return;
     }
@@ -508,7 +536,8 @@ export class SessionRuntime<TUser, TNative, TProfile extends string> {
       context: { code: error.code },
     });
 
-    if (this.#store.get().status === "initializing") {
+    // The abort or the diagnostic above may have disposed the Anchor, whose state then stays as it was.
+    if (!this.#isDisposed() && this.#store.get().status === "initializing") {
       this.#committed = read.revision;
       this.#publishState(Object.freeze({ status: "unavailable", error }), {
         type: DIAGNOSTIC_TYPES.SESSION_UNAVAILABLE,
@@ -603,8 +632,9 @@ export class SessionRuntime<TUser, TNative, TProfile extends string> {
       timeout: this.#timeout,
       diagnostics: this.#diagnostics,
       isActionRequired: () => this.#isActionRequired(record),
-      isDisposed: () => this.#phase.phase === "DISPOSED",
+      isDisposed: () => this.#isDisposed(),
       onEnded: (result) => this.#handleEnded(result),
+      onLateEnded: () => this.#handleLateEnded(),
     });
 
     return record;
@@ -696,11 +726,32 @@ export class SessionRuntime<TUser, TNative, TProfile extends string> {
     if (result !== null && result.local === "completed") {
       this.#revision += 1;
       this.#commitAnswer(SIGNED_OUT_SESSION_STATE, this.#revision);
+      this.#repeatRunningRead();
 
       return;
     }
 
     this.#scheduleRead([]);
+  }
+
+  #handleLateEnded() {
+    // Nobody is shown, and no read runs that may still have seen somebody, so nobody can be shown wrongly.
+    if (this.#record === null && this.#activeRead === null) {
+      return;
+    }
+
+    this.#scheduleRead([]);
+  }
+
+  // The ending says that its own session is gone, and not that nobody came meanwhile, which only the superseded read could have seen.
+  #repeatRunningRead() {
+    const read = this.#activeRead;
+
+    if (read === null) {
+      return;
+    }
+
+    this.#scheduleRead(read.waiters.splice(0));
   }
 
   #isLatestCommit(revision: number) {

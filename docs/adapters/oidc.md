@@ -97,6 +97,8 @@ A provider that publishes no `end_session_endpoint` answers `{ local: "completed
 
 - The factory is cold: creating the adapter touches nothing on the `UserManager`.
 - A read answers from `getUser()`: no stored user is `signed-out`. Reading never raises `userLoaded`.
+- Everybody who asks for a renewal while one runs shares it, because a rotating refresh token may be spent only once. A renewal that ends after `session.end()` puts the user back into the store, and the adapter removes it again. Whoever signed in on this page meanwhile stays: the adapter stores their user again with `storeUser()`. A renewal that the `UserManager` started by itself is outside of its reach.
+- When the provider refuses a refresh, the `cause` of the error is oidc-client-ts's own `ErrorResponse`, and its `form` is the request that was sent, with the refresh token in it. Log `cause.error`, never the whole `cause`.
 - `userLoaded` and `userUnloaded` push the new state, the renewal `signinSilent()` stores included. `userSignedOut` asks for a read instead, because the `UserManager` keeps the user until you remove it, and the session monitor also raises it when it merely fails to reach the provider.
 - oidc-client-ts awaits its event callbacks and fails its own operation when one throws, so a `user` mapper that throws while the SDK signs someone in asks Anchor for a read instead: the sign-in succeeds, and the failed read is a diagnostic.
 - A profile without `iss` or `sub`, from an OAuth flow without the `openid` scope, is outside the contract; the first state is then `unavailable`.

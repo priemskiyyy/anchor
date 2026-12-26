@@ -120,14 +120,11 @@ export const createFakeSupabase = () => {
       signOut: async (options: { scope: "local" }) => {
         signOuts.push(options);
 
-        if (failures.signOut !== null) {
-          return { error: failures.signOut };
-        }
-
+        // supabase-js drops the session first, and then answers what the server said.
         current = null;
         emit("SIGNED_OUT");
 
-        return { error: null };
+        return { error: failures.signOut };
       },
     },
   } satisfies SupabaseClientLike;

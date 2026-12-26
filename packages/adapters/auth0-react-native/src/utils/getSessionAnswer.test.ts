@@ -24,7 +24,7 @@ test("a stored user is signed in as the domain's issuer and the subject, with th
     status: "signed-in",
     principal: { authority: AUTHORITY, subject: "auth0|ada", tenant: null },
     user: { id: "auth0|ada" },
-    context: "org_acme",
+    context: '["org_acme",{"sub":"auth0|support"}]',
     guest: false,
     impersonated: true,
   });
