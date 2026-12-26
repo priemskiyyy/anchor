@@ -1569,15 +1569,15 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "4a4adf2654c624ce68614506abedd3253f6b5c60bc7a9939921a7c2ae2536a0e",
+      "fingerprint": "a1f2f1582d4050c999397cdb18206b2dced92ef08d9d293d569fc17afd066d10",
       "snapshot": {
-        "scripts/mutants.mjs": "4cc5bd49eb9fb91daf558e13232eae9d8d7d830cfb2d709ed6f3583ab6febb33"
+        "scripts/mutants.mjs": "c859ac625c1290c5b5868fb8f7a1a96563dffe56337508e912856c8209d5aa62"
       },
-      "head": "cfb998e6c21d0fd7a3045a14396aa0b4745f734a",
+      "head": "5f1fa2a500419e25e5d4dc2d137714d1926ef457",
       "outcome": "no-change",
-      "reason": "Logins that cross a late token response, and Azure AD B2C. The skills say neither.",
+      "reason": "Sessions that end while an older request runs. The skills say nothing else.",
       "evidence": [
-        "Changed: scripts/mutants.mjs at cfb998e6c21d0fd7a3045a14396aa0b4745f734a"
+        "Changed: scripts/mutants.mjs at 5f1fa2a500419e25e5d4dc2d137714d1926ef457"
       ]
     },
     "source:scripts/mutate.config.mjs": {
@@ -9633,27 +9633,27 @@
       ]
     },
     "source:packages/adapters/auth0/src/regressions.test.ts": {
-      "fingerprint": "cf3f2b308f1c9651a68ce44b6e8b7e7fe1cadab440fec6561763c4d1a2e899c3",
+      "fingerprint": "18d06d95670d51ffef2c36646d3062e88fdf5b8465aaeb21936c6ef8c3e53e59",
       "snapshot": {
-        "packages/adapters/auth0/src/regressions.test.ts": "42a875b556a49a63ffdcaaf98ca3a00fb52e6308ec0f9bdd5779da0524e90042"
+        "packages/adapters/auth0/src/regressions.test.ts": "4e7d1dee28d6fd1df8a7969d785fa7b20343124a0f01bd9bf6bbf80fc33fd9aa"
       },
-      "head": "cfb998e6c21d0fd7a3045a14396aa0b4745f734a",
+      "head": "5f1fa2a500419e25e5d4dc2d137714d1926ef457",
       "outcome": "no-change",
-      "reason": "Logins that cross a late token response, and Azure AD B2C. The skills say neither.",
+      "reason": "Sessions that end while an older request runs. The skills say nothing else.",
       "evidence": [
-        "Changed: packages/adapters/auth0/src/regressions.test.ts at cfb998e6c21d0fd7a3045a14396aa0b4745f734a"
+        "Changed: packages/adapters/auth0/src/regressions.test.ts at 5f1fa2a500419e25e5d4dc2d137714d1926ef457"
       ]
     },
     "source:packages/adapters/auth0/src/utils/SessionMints.ts": {
-      "fingerprint": "d84d592131a16035c770c7a860dea974b4d699a2f226b0115d35a61dc68b771b",
+      "fingerprint": "cb2f01a3c796aebba7682d254f15240468fbe82daf9648505d88570d9211a2d5",
       "snapshot": {
-        "packages/adapters/auth0/src/utils/SessionMints.ts": "5a293b39a322208578c7e4f5342ef88883c10bbd7fd593aa7bd01ffa88f796d3"
+        "packages/adapters/auth0/src/utils/SessionMints.ts": "f60e9b3c26376f8c07ca567b7b53129c96fe351b4208f621df7582ab971350aa"
       },
-      "head": "cfb998e6c21d0fd7a3045a14396aa0b4745f734a",
+      "head": "5f1fa2a500419e25e5d4dc2d137714d1926ef457",
       "outcome": "no-change",
-      "reason": "Logins that cross a late token response, and Azure AD B2C. The skills say neither.",
+      "reason": "Sessions that end while an older request runs. The skills say nothing else.",
       "evidence": [
-        "Changed: packages/adapters/auth0/src/utils/SessionMints.ts at cfb998e6c21d0fd7a3045a14396aa0b4745f734a"
+        "Changed: packages/adapters/auth0/src/utils/SessionMints.ts at 5f1fa2a500419e25e5d4dc2d137714d1926ef457"
       ]
     },
     "source:packages/adapters/auth0/src/utils/getSessionContext.ts": {
@@ -9705,27 +9705,27 @@
       ]
     },
     "source:packages/adapters/better-auth/src/utils/EndedSession.test.ts": {
-      "fingerprint": "c842dccab563d35284e757e33cb39b491171fb56e5ba81a042bac614fec353e5",
+      "fingerprint": "a6a3b1797247b82870d67141f861279665148352209e7af97e95539cd95179f2",
       "snapshot": {
-        "packages/adapters/better-auth/src/utils/EndedSession.test.ts": "0ec11f9fbd279d63ab9bf39deec13ab41a86878b5e4295a9c72b5460d45585ae"
+        "packages/adapters/better-auth/src/utils/EndedSession.test.ts": "745e325ccf95b780be36cb754afc6d5baed4cb08a8e840f939ee76df79468028"
       },
-      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
-      "outcome": "updated",
-      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "head": "5f1fa2a500419e25e5d4dc2d137714d1926ef457",
+      "outcome": "no-change",
+      "reason": "Sessions that end while an older request runs. The skills say nothing else.",
       "evidence": [
-        "Changed: packages/adapters/better-auth/src/utils/EndedSession.test.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+        "Changed: packages/adapters/better-auth/src/utils/EndedSession.test.ts at 5f1fa2a500419e25e5d4dc2d137714d1926ef457"
       ]
     },
     "source:packages/adapters/better-auth/src/utils/EndedSession.ts": {
-      "fingerprint": "f943ecd2e19678c643c390bf2f4e720876858a9bea410a8872f01a692f7b19f5",
+      "fingerprint": "4b46cf3dec018da6b5f7260a4e83dac57882355994774725c2ac6c9baa435e21",
       "snapshot": {
-        "packages/adapters/better-auth/src/utils/EndedSession.ts": "357cd5f3c05a1df72eda4663e91efab3129b93e32e2b03f7e2cb21e4b1403ac2"
+        "packages/adapters/better-auth/src/utils/EndedSession.ts": "606139ce8c065c2d46c5ca661103cce0ac96125072c47bdb02ccdc19067f8e6a"
       },
-      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
-      "outcome": "updated",
-      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "head": "5f1fa2a500419e25e5d4dc2d137714d1926ef457",
+      "outcome": "no-change",
+      "reason": "Sessions that end while an older request runs. The skills say nothing else.",
       "evidence": [
-        "Changed: packages/adapters/better-auth/src/utils/EndedSession.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+        "Changed: packages/adapters/better-auth/src/utils/EndedSession.ts at 5f1fa2a500419e25e5d4dc2d137714d1926ef457"
       ]
     },
     "source:packages/adapters/better-auth/src/utils/pushSessionAnswer.test.ts": {
