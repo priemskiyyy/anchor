@@ -1,11 +1,10 @@
-import { expect, test } from "vitest";
-
 import {
   END_SESSION_ENDPOINT,
   OIDC_ISSUER,
   createFakeUserManager,
 } from "src/fakeUserManager.fixture";
 import { signOutSession } from "src/utils/signOutSession";
+import { expect, test } from "vitest";
 
 const request = (subject: string) => ({
   session: {

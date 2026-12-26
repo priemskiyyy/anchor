@@ -1,5 +1,4 @@
 import type { SessionAdapter } from "@priemskiyyy/anchor";
-
 import type { MsalAccessToken } from "src/types/MsalAccessToken";
 import type { MsalAccountOf } from "src/types/MsalAccountOf";
 import type { MsalAdapterOptions } from "src/types/MsalAdapterOptions";

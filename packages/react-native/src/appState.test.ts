@@ -1,9 +1,8 @@
 import { Anchor } from "@priemskiyyy/anchor";
 import { createMockAdapter } from "@priemskiyyy/anchor/mock";
-import { expect, test } from "vitest";
-
 import { appState } from "src/appState";
 import { createFakeAppState } from "src/fakeAppState.fixture";
+import { expect, test } from "vitest";
 
 type User = { name: string };
 

@@ -1,13 +1,12 @@
-import { Anchor } from "@priemskiyyy/anchor";
-import type { SessionState } from "@priemskiyyy/anchor";
 import { expo } from "@better-auth/expo";
 import { expoClient } from "@better-auth/expo/client";
+import { Anchor } from "@priemskiyyy/anchor";
+import type { SessionState } from "@priemskiyyy/anchor";
 import { betterAuth as createAuthServer } from "better-auth";
 import { memoryAdapter } from "better-auth/adapters/memory";
 import { createAuthClient } from "better-auth/react";
-import { afterEach, beforeEach, expect, test, vi } from "vitest";
-
 import { betterAuth } from "src/betterAuth";
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
 // Only the native modules the Expo plugin imports are replaced; the plugin itself, the client and the server are real.
 vi.mock("react-native", () => ({

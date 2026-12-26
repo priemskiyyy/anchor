@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getRequestCredential } from "src/utils/getRequestCredential";
+import { expect, test } from "vitest";
 
 const credentialOf = (headers: Record<string, string>, cookie = "__session") =>
   getRequestCredential(new Headers(headers), cookie);

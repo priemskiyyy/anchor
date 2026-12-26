@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import type { IdentifiedAnswer } from "src/types/internal/IdentifiedAnswer";
 import { getSecurityContextFingerprint } from "src/utils/internal/answers/getSecurityContextFingerprint";
+import { expect, test } from "vitest";
 
 const answer: IdentifiedAnswer<{ name: string }> = {
   status: "signed-in",

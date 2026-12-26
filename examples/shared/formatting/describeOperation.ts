@@ -1,6 +1,5 @@
 import type { DiagnosticOperation } from "@priemskiyyy/anchor";
 import { match } from "ts-pattern";
-
 import { formatShortKey } from "example-shared/formatting/formatShortKey";
 
 const formatWaiters = (waiters: number) =>

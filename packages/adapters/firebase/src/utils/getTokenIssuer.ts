@@ -1,5 +1,4 @@
 import { AnchorError } from "@priemskiyyy/anchor";
-
 import type { FirebaseAuthLike } from "src/types/FirebaseAuthLike";
 import { FIREBASE_ISSUER } from "src/utils/constants/firebase";
 

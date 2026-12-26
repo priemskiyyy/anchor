@@ -1,7 +1,4 @@
 import { useAnchor, useSession } from "@priemskiyyy/anchor-solid";
-import type { Component } from "solid-js";
-import { For, Show } from "solid-js";
-
 import { STATUS_LABELS } from "example-shared/lab/constants/labels";
 import { CARD_CLASS_NAME } from "example-shared/ui/styles/cardStyles";
 import {
@@ -9,6 +6,8 @@ import {
   FIELD_VALUE_CLASS_NAME,
 } from "example-shared/ui/styles/fieldStyles";
 import { getAcceptedSession } from "example-shared/utils/getAcceptedSession";
+import { For, Show } from "solid-js";
+import type { Component } from "solid-js";
 import { useLab } from "src/primitives/useLab";
 import { useObservable } from "src/primitives/useObservable";
 

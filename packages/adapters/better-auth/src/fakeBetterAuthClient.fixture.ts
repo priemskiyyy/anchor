@@ -70,7 +70,7 @@ export const createFakeBetterAuthClient = ({
   omitToken = false,
 } = {}) => {
   const listeners = new Set<Listener>();
-  const held: Array<() => void> = [];
+  const held: (() => void)[] = [];
 
   const failures: FakeFailures = {
     fetch: null,

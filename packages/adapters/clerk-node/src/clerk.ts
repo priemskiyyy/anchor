@@ -1,5 +1,4 @@
 import type { ServerSessionAdapter } from "@priemskiyyy/anchor-server";
-
 import type { ClerkAdapterOptions } from "src/types/ClerkAdapterOptions";
 import type { ClerkLike } from "src/types/ClerkLike";
 import type { ClerkSessionUser } from "src/types/ClerkSessionUser";

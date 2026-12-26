@@ -1,5 +1,4 @@
 import type { SessionIdentity } from "@priemskiyyy/anchor";
-
 import type { BetterAuthSessionLike } from "src/types/BetterAuthSessionLike";
 import { getSessionContext } from "src/utils/getSessionContext";
 

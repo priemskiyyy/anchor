@@ -1,13 +1,12 @@
 import { getRequestSession } from "@priemskiyyy/anchor-server";
 import { createServerClient } from "@supabase/ssr";
-import { expect, test, vi } from "vitest";
-
 import {
   createFakeSupabaseAuth,
   SUPABASE_ANON_KEY,
   SUPABASE_URL,
 } from "src/fakeSupabaseAuth.fixture";
 import { supabase } from "src/supabase";
+import { expect, test, vi } from "vitest";
 
 const createAdapter = (auth: ReturnType<typeof createFakeSupabaseAuth>) =>
   supabase({

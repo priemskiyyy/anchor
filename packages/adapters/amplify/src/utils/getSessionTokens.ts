@@ -1,5 +1,4 @@
 import type { SessionIdentity } from "@priemskiyyy/anchor";
-
 import type { AmplifyLike } from "src/types/AmplifyLike";
 import { isSessionUser } from "src/utils/isSessionUser";
 

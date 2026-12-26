@@ -1,5 +1,4 @@
 import type { EndRequest, EndResult } from "@priemskiyyy/anchor";
-
 import type { AmplifyLike } from "src/types/AmplifyLike";
 import { AUTH_CHANNEL, SIGNED_OUT_EVENT } from "src/utils/constants/amplify";
 import {

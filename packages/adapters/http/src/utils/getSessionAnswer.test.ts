@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getSessionAnswer } from "src/utils/getSessionAnswer";
+import { expect, test } from "vitest";
 
 const AUTHORITY = "https://api.example.com";
 

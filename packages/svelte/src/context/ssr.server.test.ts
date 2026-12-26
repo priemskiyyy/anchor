@@ -1,6 +1,5 @@
 import { render } from "svelte/server";
 import { expect, test, vi } from "vitest";
-
 import type { RegisteredSessionState } from "../types/Register.js";
 import { createAnchor, signedIn } from "../utilities/anchor.fixture.js";
 import SessionStatusHarness from "../utilities/SessionStatusHarness.fixture.svelte";

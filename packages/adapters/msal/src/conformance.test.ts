@@ -1,5 +1,4 @@
 import { testSessionAdapter } from "@priemskiyyy/anchor/testing";
-
 import { accessToken } from "src/accessToken";
 import { createFakePublicClientApplication } from "src/fakePublicClientApplication.fixture";
 import { msal } from "src/msal";

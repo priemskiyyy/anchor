@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { accessToken } from "src/accessToken";
+import { expect, test } from "vitest";
 
 test("a profile keeps the audience and scope it is given, and leaves out the ones it is not", () => {
   const profile = accessToken({

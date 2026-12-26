@@ -1,8 +1,7 @@
-import { expect, test } from "vitest";
-
 import type { AnchorErrorCode } from "src/types/AnchorErrorCode";
 import { AnchorError } from "src/utils/AnchorError";
 import { getOperationError } from "src/utils/internal/sessions/getOperationError";
+import { expect, test } from "vitest";
 
 const ADAPTER_CODES: AnchorErrorCode[] = [
   "SESSION_CHANGED",

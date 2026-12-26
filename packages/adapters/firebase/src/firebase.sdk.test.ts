@@ -1,10 +1,9 @@
 import { Anchor } from "@priemskiyyy/anchor";
 import { deleteApp, initializeApp } from "firebase/app";
 import { inMemoryPersistence, initializeAuth } from "firebase/auth";
-import { expect, test } from "vitest";
-
 import { firebase } from "src/firebase";
 import { idToken } from "src/idToken";
+import { expect, test } from "vitest";
 
 test("the real Firebase Auth SDK, restored with no user, resolves as signed out and ends nothing", async () => {
   const app = initializeApp(

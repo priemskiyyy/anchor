@@ -1,6 +1,5 @@
 import type { SessionAnswer } from "@priemskiyyy/anchor";
 import type { ServerSessionRequest } from "@priemskiyyy/anchor-server";
-
 import type { SupabaseCookieMethods } from "src/types/SupabaseCookieMethods";
 import type { SupabaseServerClientLike } from "src/types/SupabaseServerClientLike";
 import type { SupabaseUserLike } from "src/types/SupabaseUserLike";

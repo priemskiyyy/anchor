@@ -1,5 +1,4 @@
 import { AnchorError } from "@priemskiyyy/anchor";
-
 import { INTERACTION_REQUIRED_ERROR_NAME } from "src/utils/constants/msal";
 
 export const getAcquireTokenError = (error: unknown) => {

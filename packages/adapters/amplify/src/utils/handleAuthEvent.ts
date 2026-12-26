@@ -1,5 +1,4 @@
 import type { SessionObserver } from "@priemskiyyy/anchor";
-
 import { SIGNED_OUT_EVENT } from "src/utils/constants/amplify";
 import { SIGNED_OUT_ANSWER } from "src/utils/constants/answers";
 

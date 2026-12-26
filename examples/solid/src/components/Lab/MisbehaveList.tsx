@@ -1,10 +1,9 @@
 import { useSession } from "@priemskiyyy/anchor-solid";
-import type { Component } from "solid-js";
-import { For } from "solid-js";
-
 import { getMisbehaviorRows } from "example-shared/lab/getMisbehaviorRows";
 import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
 import { CARD_CLASS_NAME } from "example-shared/ui/styles/cardStyles";
+import { For } from "solid-js";
+import type { Component } from "solid-js";
 import { useLab } from "src/primitives/useLab";
 import { useObservable } from "src/primitives/useObservable";
 

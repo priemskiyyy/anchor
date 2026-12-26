@@ -1,6 +1,5 @@
 import { AnchorError } from "@priemskiyyy/anchor";
 import type { Token, TokenRequest } from "@priemskiyyy/anchor";
-
 import type { HttpTokenMinter } from "src/types/HttpTokenMinter";
 import { getSessionToken } from "src/utils/getSessionToken";
 

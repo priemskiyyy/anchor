@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getFirebaseSessionUser } from "src/utils/getFirebaseSessionUser";
+import { expect, test } from "vitest";
 
 test("the default user is the profile claims under the client adapter's field names, with null for a missing one", () => {
   expect(

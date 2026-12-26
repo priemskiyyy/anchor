@@ -1,5 +1,3 @@
-import { afterEach, expect, test, vi } from "vitest";
-
 import type { EndResult } from "src/types/EndResult";
 import { AnchorError } from "src/utils/AnchorError";
 import { NOT_APPLICABLE_END_RESULT } from "src/utils/constants/end";
@@ -9,6 +7,7 @@ import {
   identity,
   token,
 } from "src/utils/internal/sessions/createRecord.fixture";
+import { afterEach, expect, test, vi } from "vitest";
 
 const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
 

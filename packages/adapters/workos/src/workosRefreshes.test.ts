@@ -1,6 +1,5 @@
-import { expect, test, vi } from "vitest";
-
 import { workosRefreshes } from "src/workosRefreshes";
+import { expect, test, vi } from "vitest";
 
 test("a refresh keeps its organization and impersonator, frozen, never its token, and tells every listener", () => {
   const refreshes = workosRefreshes();

@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getAccessTokenError } from "src/utils/getAccessTokenError";
+import { expect, test } from "vitest";
 
 test.each([
   "login_required",

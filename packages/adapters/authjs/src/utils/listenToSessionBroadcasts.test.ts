@@ -1,7 +1,6 @@
 // @vitest-environment jsdom
-import { afterEach, expect, test, vi } from "vitest";
-
 import { listenToSessionBroadcasts } from "src/utils/listenToSessionBroadcasts";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(() => {
   vi.unstubAllGlobals();

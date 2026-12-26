@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { isAnsweredSessionState } from "src/utils/isAnsweredSessionState";
+import { expect, test } from "vitest";
 
 const settled = {
   data: null,

@@ -1,12 +1,11 @@
 import { getRequestSession } from "@priemskiyyy/anchor-server";
-import { expect, test } from "vitest";
-
 import {
   COOKIE_PASSWORD,
   createFakeWorkos,
   requestWithCookie,
 } from "src/fakeWorkos.fixture";
 import { workos } from "src/workos";
+import { expect, test } from "vitest";
 
 test("creating the adapter reads and calls nothing on the WorkOS client", () => {
   const fake = createFakeWorkos();

@@ -4,8 +4,6 @@ import type {
   AnchorSession,
   SessionState,
 } from "@priemskiyyy/anchor";
-import { expect, test } from "vitest";
-
 import { accessToken } from "src/accessToken";
 import {
   END_SESSION_ENDPOINT,
@@ -13,6 +11,7 @@ import {
   createFakeUserManager,
 } from "src/fakeUserManager.fixture";
 import { oidc } from "src/oidc";
+import { expect, test } from "vitest";
 
 const create = (options: Parameters<typeof createFakeUserManager>[0] = {}) => {
   const fake = createFakeUserManager(options);

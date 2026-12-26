@@ -1,16 +1,15 @@
-import {
-  AnchorDevtools as Devtools,
-  AnchorDevtoolsPanel as DevtoolsPanel,
-} from "@priemskiyyy/anchor-devtools";
 import { useAnchor } from "@priemskiyyy/anchor-react";
 import { createElement, useCallback, useEffect, useState } from "react";
-
 import type { AnchorDevtoolsPanelOptions } from "src/types/AnchorDevtoolsPanelOptions";
 import type { AnchorDevtoolsPanelProps } from "src/types/AnchorDevtoolsPanelProps";
 import type { AnchorDevtoolsProps } from "src/types/AnchorDevtoolsProps";
 import type { AnchorDevtoolsTheme } from "src/types/AnchorDevtoolsTheme";
 import { DEFAULT_MAX_EVENTS } from "src/utils/constants/defaults";
 import { getPluginPanel } from "src/utils/internal/tanstack/getPluginPanel";
+import {
+  AnchorDevtools as Devtools,
+  AnchorDevtoolsPanel as DevtoolsPanel,
+} from "@priemskiyyy/anchor-devtools";
 
 export type { AnchorDevtoolsPanelProps } from "src/types/AnchorDevtoolsPanelProps";
 export type { AnchorDevtoolsProps } from "src/types/AnchorDevtoolsProps";

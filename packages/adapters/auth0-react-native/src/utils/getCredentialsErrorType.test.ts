@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getCredentialsErrorType } from "src/utils/getCredentialsErrorType";
+import { expect, test } from "vitest";
 
 test("the normalized type of a credentials manager error is read, whatever native code it came with", () => {
   expect(

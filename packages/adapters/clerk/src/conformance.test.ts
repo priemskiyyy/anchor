@@ -1,5 +1,4 @@
 import { testSessionAdapter } from "@priemskiyyy/anchor/testing";
-
 import { clerk } from "src/clerk";
 import { createFakeClerk } from "src/fakeClerk.fixture";
 import { sessionToken } from "src/sessionToken";

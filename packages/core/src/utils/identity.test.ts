@@ -1,5 +1,3 @@
-import { expect, test, vi } from "vitest";
-
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import type { AnchorSession } from "src/types/AnchorSession";
 import type { SessionAnswer } from "src/types/SessionAnswer";
@@ -11,6 +9,7 @@ import {
   signedOut,
 } from "src/utils/answers.fixture";
 import type { User } from "src/utils/answers.fixture";
+import { expect, test, vi } from "vitest";
 
 const UUID =
   /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;

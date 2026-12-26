@@ -1,9 +1,8 @@
 import { useAnchor } from "@priemskiyyy/anchor-react";
 import clsx from "clsx";
-import type React from "react";
-
 import { describeOperation } from "example-shared/formatting/describeOperation";
 import { CARD_CLASS_NAME } from "example-shared/ui/styles/cardStyles";
+import type React from "react";
 import { HighlightFrame } from "src/components/Common/HighlightFrame";
 import { useObservable } from "src/hooks/useObservable";
 

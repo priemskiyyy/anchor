@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { createFakeSupabase } from "src/fakeSupabase.fixture";
 import { isSessionUser } from "src/utils/isSessionUser";
+import { expect, test } from "vitest";
 
 const identity = (subject: string) => ({
   principal: { authority: "supabase", subject, tenant: null },

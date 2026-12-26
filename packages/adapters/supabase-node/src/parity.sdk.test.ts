@@ -1,15 +1,14 @@
 import { Anchor } from "@priemskiyyy/anchor";
-import { supabase as supabaseClient } from "@priemskiyyy/anchor-supabase";
 import { getRequestSession } from "@priemskiyyy/anchor-server";
+import { supabase as supabaseClient } from "@priemskiyyy/anchor-supabase";
 import { createBrowserClient, createServerClient } from "@supabase/ssr";
-import { expect, test } from "vitest";
-
 import {
   createFakeSupabaseAuth,
   SUPABASE_ANON_KEY,
   SUPABASE_URL,
 } from "src/fakeSupabaseAuth.fixture";
 import { supabase } from "src/supabase";
+import { expect, test } from "vitest";
 
 test("one Supabase sign-in is the same principal, user, guest and impersonation to the client adapter and to the server adapter", async () => {
   const auth = createFakeSupabaseAuth();

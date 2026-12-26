@@ -1,8 +1,7 @@
 import { serializeCookieHeader } from "@supabase/ssr";
-import { expect, test } from "vitest";
-
 import type { SupabaseCookieOptions } from "src/types/SupabaseCookieOptions";
 import { getSetCookieHeader } from "src/utils/getSetCookieHeader";
+import { expect, test } from "vitest";
 
 test("a cookie Supabase sets is the Set-Cookie header @supabase/ssr's serializeCookieHeader writes for it", () => {
   const cookies: [string, string, SupabaseCookieOptions][] = [

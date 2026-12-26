@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { createFakeAuth0 } from "src/fakeAuth0.fixture";
 import { getStoredCredentials } from "src/utils/getStoredCredentials";
+import { expect, test } from "vitest";
 
 test("valid credentials are answered as the credentials manager stores them", async () => {
   const fake = createFakeAuth0();

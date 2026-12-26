@@ -1,6 +1,5 @@
 import type { AnchorDiagnosticType } from "@priemskiyyy/anchor";
 import { expect, test } from "vitest";
-
 import { describeDiagnosticEvent } from "example-shared/formatting/describeDiagnosticEvent";
 
 const KEY = { key: "3f2a9c1b-5d6e-4f70-8a9b-0c1d2e3f4a5b" };

@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getSigninSilentError } from "src/utils/getSigninSilentError";
+import { expect, test } from "vitest";
 
 test.each([
   "login_required",

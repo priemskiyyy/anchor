@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { createFakeAuth0 } from "src/fakeAuth0.fixture";
 import { getStoredUser } from "src/utils/getStoredUser";
+import { expect, test } from "vitest";
 
 test("the stored ID token is read with the parseIdToken given, and no credentials is no user", async () => {
   const fake = createFakeAuth0();

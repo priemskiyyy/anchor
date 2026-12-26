@@ -1,8 +1,7 @@
-import { expect, test } from "vitest";
-
 import { createAuthServer } from "src/createAuthServer";
 import { createSessionHandler } from "src/createSessionHandler";
 import { SERVER_ORIGIN } from "src/utils/constants/server";
+import { expect, test } from "vitest";
 
 const startServer = () => {
   const auth = createAuthServer();

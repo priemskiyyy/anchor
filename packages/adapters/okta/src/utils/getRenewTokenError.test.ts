@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getRenewTokenError } from "src/utils/getRenewTokenError";
+import { expect, test } from "vitest";
 
 test.each([
   "login_required",

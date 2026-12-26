@@ -1,12 +1,11 @@
 import { fireEvent, within } from "@testing-library/dom";
-import { createComponent } from "solid-js";
-import { render } from "solid-js/web";
-import { afterEach, beforeEach, expect, test, vi } from "vitest";
-
 import { createSessionLab } from "example-shared/lab/createSessionLab";
 import type { SessionLab } from "example-shared/lab/types/SessionLab";
 import { SLOW_LATENCY } from "example-shared/world/constants/world";
+import { createComponent } from "solid-js";
+import { render } from "solid-js/web";
 import { Application } from "src/Application";
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
 const labs: SessionLab[] = [];
 const disposals: (() => void)[] = [];

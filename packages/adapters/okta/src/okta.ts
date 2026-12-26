@@ -1,5 +1,4 @@
 import type { SessionAdapter } from "@priemskiyyy/anchor";
-
 import type { OktaAccessToken } from "src/types/OktaAccessToken";
 import type { OktaAdapterOptions } from "src/types/OktaAdapterOptions";
 import type { OktaAuthLike } from "src/types/OktaAuthLike";

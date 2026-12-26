@@ -1,8 +1,7 @@
 import { Anchor } from "@priemskiyyy/anchor";
 import { createMockAdapter } from "@priemskiyyy/anchor/mock";
-import { afterEach, expect, test, vi } from "vitest";
-
 import { online } from "src/online";
+import { afterEach, expect, test, vi } from "vitest";
 
 type User = { name: string };
 

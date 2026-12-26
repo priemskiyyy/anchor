@@ -1,8 +1,7 @@
-import { vi } from "vitest";
-
 import type { AuthjsClientLike } from "src/types/AuthjsClientLike";
 import type { AuthjsSessionLike } from "src/types/AuthjsSessionLike";
 import { SESSION_BROADCAST_KEY } from "src/utils/constants/authjs";
+import { vi } from "vitest";
 
 type FakeSignIn = {
   /** Leaves the id out of the client session, as Auth.js does without a session callback that adds it. */
@@ -49,9 +48,9 @@ const broadcastFromAnotherTab = (trigger: "signout" | "getSession") => {
 
 // Modelled on next-auth 4.24.15's next-auth/react and its REST API: GET {basePath}/session answers the session, or an empty object for none, and getSession() fetches it, answers null both for none and for a request that failed, and broadcasts to the other tabs unless told not to; signOut({ redirect: false }) posts the CSRF token it fetched, the server clears the session cookie only when that token is valid and answers its sign-out page otherwise, and either way the client broadcasts and resolves the page it was given.
 export const createFakeNextAuthReact = () => {
-  const sessionRequests: Array<{ broadcast: boolean }> = [];
-  const broadcasts: Array<"signout" | "getSession"> = [];
-  const signOuts: Array<{ redirect: boolean }> = [];
+  const sessionRequests: { broadcast: boolean }[] = [];
+  const broadcasts: ("signout" | "getSession")[] = [];
+  const signOuts: { redirect: boolean }[] = [];
   const endpointRequests: string[] = [];
 
   const failures: FakeFailures = {

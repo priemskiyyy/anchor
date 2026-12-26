@@ -1,6 +1,5 @@
-import { inject } from "vue";
-
 import { LAB_KEY } from "src/utils/constants/lab";
+import { inject } from "vue";
 
 /** The lab the page renders, as `Application.vue` provides it. */
 export const useLab = () => {

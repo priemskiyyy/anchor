@@ -1,9 +1,8 @@
 import clsx from "clsx";
-import type React from "react";
-import type { ReactNode } from "react";
-
 import type { HighlightTarget } from "example-shared/lab/types/HighlightTarget";
 import { highlightStyles } from "example-shared/ui/styles/highlightStyles";
+import type React from "react";
+import type { ReactNode } from "react";
 import { useIsHighlighted } from "src/hooks/useIsHighlighted";
 
 type HighlightFrameProps = {

@@ -1,10 +1,9 @@
-import type { Component } from "solid-js";
-import { For, Show } from "solid-js";
-
 import { describeEndResult } from "example-shared/formatting/describeEndResult";
 import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
 import { monogramStyles } from "example-shared/ui/styles/monogramStyles";
 import { PEOPLE, PERSON_IDS } from "example-shared/world/constants/people";
+import { For, Show } from "solid-js";
+import type { Component } from "solid-js";
 import { NoticeLine } from "src/components/Harbor/NoticeLine";
 import { useLab } from "src/primitives/useLab";
 import { useObservable } from "src/primitives/useObservable";

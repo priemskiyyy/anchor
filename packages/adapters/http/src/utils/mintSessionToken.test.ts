@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { createFakeBackend } from "src/fakeBackend.fixture";
 import { mintSessionToken } from "src/utils/mintSessionToken";
+import { expect, test } from "vitest";
 
 const request = (profile: string) => ({
   profile,

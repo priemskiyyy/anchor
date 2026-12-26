@@ -1,6 +1,5 @@
 import type { ObservableValue } from "@priemskiyyy/anchor";
 import { useMemo, useSyncExternalStore } from "react";
-
 import { SelectionMemo } from "src/hooks/internal/SelectionMemo";
 
 export const useObservableValue = <TValue, TSelection>(

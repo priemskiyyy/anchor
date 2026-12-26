@@ -1,8 +1,7 @@
-import { afterEach, expect, test, vi } from "vitest";
-
 import { createFakeBetterAuthClient } from "src/fakeBetterAuthClient.fixture";
 import { END_REFRESH_BUDGET } from "src/utils/constants/betterAuth";
 import { getRefreshedOrHeldSession } from "src/utils/getRefreshedOrHeldSession";
+import { afterEach, expect, test, vi } from "vitest";
 
 const signal = () => new AbortController().signal;
 

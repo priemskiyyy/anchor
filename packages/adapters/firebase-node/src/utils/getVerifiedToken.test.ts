@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { createFakeFirebaseAuth } from "src/fakeFirebaseAuth.fixture";
 import { getVerifiedToken } from "src/utils/getVerifiedToken";
+import { expect, test } from "vitest";
 
 test("an ID token and a session cookie are each verified by their own call, revocation checked as asked", async () => {
   const fake = createFakeFirebaseAuth();

@@ -1,7 +1,6 @@
-import { computed, defineComponent, provide } from "vue";
-
 import { ANCHOR_CONTEXT } from "src/context/AnchorContext";
 import type { RegisteredAnchor } from "src/types/Register";
+import { computed, defineComponent, provide } from "vue";
 
 /**
  * The props of `AnchorProvider`: the Anchor it publishes to the components

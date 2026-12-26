@@ -1,5 +1,4 @@
 import type { SyncHint } from "@priemskiyyy/anchor";
-
 import type { DevtoolsControls } from "example-shared/lab/types/DevtoolsControls";
 import type { LabProvider } from "example-shared/providers/types/LabProvider";
 

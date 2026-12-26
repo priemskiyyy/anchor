@@ -1,5 +1,4 @@
 import type { SessionAnswer } from "@priemskiyyy/anchor";
-
 import type { WorkosRefreshedSession } from "src/types/WorkosRefreshedSession";
 import type { WorkosUserLike } from "src/types/WorkosUserLike";
 import { SIGNED_OUT_ANSWER } from "src/utils/constants/answers";

@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { parseToken } from "src/utils/internal/answers/parseToken";
+import { expect, test } from "vitest";
 
 test("a token is a frozen copy of its value, kind and scheme, so nothing else an adapter attached is handed over", () => {
   const answered = {

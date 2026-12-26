@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { formatSessionKey } from "src/formatting/formatSessionKey";
+import { expect, test } from "vitest";
 
 test("a session key is shortened for a row, and absent when the row belongs to no session", () => {
   expect(

@@ -2,11 +2,10 @@
 import { Anchor } from "@priemskiyyy/anchor";
 import type { AnchorSession, SessionState } from "@priemskiyyy/anchor";
 import { createClient } from "@workos-inc/authkit-js";
-import { afterEach, expect, test, vi } from "vitest";
-
 import { accessToken } from "src/accessToken";
 import { workos } from "src/workos";
 import { workosRefreshes } from "src/workosRefreshes";
+import { afterEach, expect, test, vi } from "vitest";
 
 type WorkosCall = {
   method: string;
@@ -134,7 +133,7 @@ const getSignedInSession = <TUser, TProfile extends string>(
   return state.session;
 };
 
-const clients: Array<{ dispose: () => void }> = [];
+const clients: { dispose: () => void }[] = [];
 
 afterEach(() => {
   for (const client of clients.splice(0)) {

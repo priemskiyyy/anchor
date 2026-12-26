@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { formatSessionLine } from "src/formatting/formatSessionLine";
+import { expect, test } from "vitest";
 
 test("the header names the adapter, the session status and the generation, then the whole session key while there is one", () => {
   expect(

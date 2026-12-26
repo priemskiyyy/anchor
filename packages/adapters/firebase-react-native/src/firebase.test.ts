@@ -4,11 +4,10 @@ import type {
   AnchorSession,
   SessionState,
 } from "@priemskiyyy/anchor";
-import { expect, test } from "vitest";
-
 import { createFakeFirebaseAuth } from "src/fakeFirebaseAuth.fixture";
 import { firebase } from "src/firebase";
 import { idToken } from "src/idToken";
+import { expect, test } from "vitest";
 
 const create = (options: Parameters<typeof createFakeFirebaseAuth>[0] = {}) => {
   const fake = createFakeFirebaseAuth(options);

@@ -1,6 +1,5 @@
 import { AnchorError } from "@priemskiyyy/anchor";
 import type { Token, TokenRequest } from "@priemskiyyy/anchor";
-
 import type { ClerkLike } from "src/types/ClerkLike";
 import type { ClerkSessionToken } from "src/types/ClerkSessionToken";
 import { SESSION_TOKEN_SCHEME } from "src/utils/constants/clerk";

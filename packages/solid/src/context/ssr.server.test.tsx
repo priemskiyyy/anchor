@@ -1,12 +1,11 @@
 import { renderToString } from "solid-js/web";
-import { expect, test, vi } from "vitest";
-
 import { AnchorProvider } from "src/context/AnchorProvider";
 import { SESSION_STATUS_MARKUP } from "src/context/serverMarkup.fixture";
 import { SessionStatus } from "src/context/SessionStatus.fixture";
 import { createAnchor, signedIn } from "src/primitives/anchor.fixture";
 import { useSession } from "src/primitives/useSession";
 import type { RegisteredSessionState } from "src/types/Register";
+import { expect, test, vi } from "vitest";
 
 test("a server render reads initializing and subscribes to nothing, whatever the Anchor holds, with no window", async () => {
   const { anchor, live } = createAnchor({ answer: signedIn("ada") });

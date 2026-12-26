@@ -1,6 +1,5 @@
-import { expect, test, vi } from "vitest";
-
 import { pushSessionAnswer } from "src/utils/pushSessionAnswer";
+import { expect, test, vi } from "vitest";
 
 test("an answer is pushed to the observer as it is", () => {
   const observer = { session: vi.fn(), invalidate: vi.fn() };

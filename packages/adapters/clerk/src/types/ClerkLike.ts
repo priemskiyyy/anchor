@@ -19,7 +19,7 @@ export type ClerkLike = {
   frontendApi: string;
   /** The active session, `null` without one, or `undefined` while Clerk loads or switches sessions. */
   session: ClerkSessionLike | null | undefined;
-  client: { signedInSessions: Array<{ id: string }> } | undefined;
+  client: { signedInSessions: { id: string }[] } | undefined;
   addListener: (
     listener: (resources: {
       session?: ClerkSessionLike | null | undefined;

@@ -1,5 +1,4 @@
 import { expect, test } from "vitest";
-
 import { describeSessionChange } from "example-shared/formatting/describeSessionChange";
 import type { SessionSummary } from "example-shared/lab/types/SessionSummary";
 

@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getSessionAnswer } from "src/utils/getSessionAnswer";
+import { expect, test } from "vitest";
 
 test("no session is signed out", () => {
   expect(getSessionAnswer(null, () => "user")).toEqual({

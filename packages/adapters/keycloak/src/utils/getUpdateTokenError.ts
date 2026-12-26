@@ -1,5 +1,4 @@
 import { AnchorError } from "@priemskiyyy/anchor";
-
 import { REFRESH_REFUSED_STATUS } from "src/utils/constants/keycloak";
 
 export const getUpdateTokenError = (error: unknown) => {

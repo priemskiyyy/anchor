@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { ApiCredentialsCaches } from "src/utils/ApiCredentialsCaches";
+import { expect, test } from "vitest";
 
 test("a cache belongs only to the login it was filled for", () => {
   const caches = new ApiCredentialsCaches();

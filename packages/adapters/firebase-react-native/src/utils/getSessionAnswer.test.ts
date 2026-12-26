@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { createFakeFirebaseAuth } from "src/fakeFirebaseAuth.fixture";
 import { getSessionAnswer } from "src/utils/getSessionAnswer";
+import { expect, test } from "vitest";
 
 const AUTHORITY = "https://securetoken.google.com/demo";
 

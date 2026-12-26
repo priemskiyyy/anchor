@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getOktaSessionUser } from "src/utils/getOktaSessionUser";
+import { expect, test } from "vitest";
 
 test("the default user is the profile claims under Okta's names, leaving out the protocol claims", () => {
   expect(

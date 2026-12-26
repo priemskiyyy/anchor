@@ -1,9 +1,8 @@
 import { useSession } from "@priemskiyyy/anchor-react";
 import clsx from "clsx";
-import type React from "react";
-
 import { getMisbehaviorRows } from "example-shared/lab/getMisbehaviorRows";
 import { CARD_CLASS_NAME } from "example-shared/ui/styles/cardStyles";
+import type React from "react";
 import { HighlightFrame } from "src/components/Common/HighlightFrame";
 import { SectionHeading } from "src/components/Common/SectionHeading";
 import { MisbehaviorItem } from "src/components/Misbehave/MisbehaviorItem";

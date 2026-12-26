@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getSessionContext } from "src/utils/getSessionContext";
+import { expect, test } from "vitest";
 
 test("the context is the refresh token's origin_jti, and null without one", () => {
   expect(getSessionContext({ sub: "ada", origin_jti: "origin_1" })).toBe(

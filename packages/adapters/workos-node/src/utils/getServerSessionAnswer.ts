@@ -1,6 +1,5 @@
 import type { SessionAnswer } from "@priemskiyyy/anchor";
 import type { ServerSessionRequest } from "@priemskiyyy/anchor-server";
-
 import type { WorkosLike } from "src/types/WorkosLike";
 import type { WorkosUserLike } from "src/types/WorkosUserLike";
 import { SIGNED_OUT_ANSWER } from "src/utils/constants/answers";

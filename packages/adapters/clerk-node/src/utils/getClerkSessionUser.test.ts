@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getClerkSessionUser } from "src/utils/getClerkSessionUser";
+import { expect, test } from "vitest";
 
 test("the default user is the profile fields under Clerk's names, with the primary email address and phone number as strings, or null", () => {
   const user = {

@@ -1,8 +1,7 @@
 import { CheckCircle, Warning, X } from "@phosphor-icons/react";
 import clsx from "clsx";
-import type React from "react";
-
 import type { LabNotice } from "example-shared/lab/types/LabNotice";
+import type React from "react";
 
 type NoticeCardProps = { notice: LabNotice; onDismiss: () => void };
 

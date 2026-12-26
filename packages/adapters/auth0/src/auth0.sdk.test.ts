@@ -1,10 +1,9 @@
 // @vitest-environment jsdom
-import { Anchor } from "@priemskiyyy/anchor";
 import { Auth0Client } from "@auth0/auth0-spa-js";
-import { expect, test } from "vitest";
-
+import { Anchor } from "@priemskiyyy/anchor";
 import { accessToken } from "src/accessToken";
 import { auth0 } from "src/auth0";
+import { expect, test } from "vitest";
 
 test("the real auth0-spa-js client, with nothing cached, resolves as signed out and ends nothing", async () => {
   const client = new Auth0Client({

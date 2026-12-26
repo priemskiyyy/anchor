@@ -1,5 +1,4 @@
 import { expect, test } from "vitest";
-
 import { MISBEHAVIORS } from "example-shared/lab/constants/misbehaviors";
 import { getMisbehaviorAvailability } from "example-shared/lab/getMisbehaviorAvailability";
 import { AUTH0_PROVIDER } from "example-shared/providers/constants/auth0Provider";

@@ -1,9 +1,8 @@
 import { AnchorError } from "@priemskiyyy/anchor";
-import { inject } from "vue";
-import type { ComputedRef } from "vue";
-
 import { ANCHOR_CONTEXT } from "src/context/AnchorContext";
 import type { RegisteredAnchor } from "src/types/Register";
+import { inject } from "vue";
+import type { ComputedRef } from "vue";
 
 export const useProvidedAnchorRef = (): ComputedRef<RegisteredAnchor> => {
   const anchor = inject(ANCHOR_CONTEXT, undefined);

@@ -1,7 +1,6 @@
-import { createApp } from "vue";
-
 import { createSessionLab } from "example-shared/lab/createSessionLab";
 import Application from "src/Application.vue";
+import { createApp } from "vue";
 import "src/styles.css";
 
 const root = document.getElementById("root");

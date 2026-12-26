@@ -1,13 +1,12 @@
 import { AnchorError } from "@priemskiyyy/anchor";
 import type { SessionAdapter } from "@priemskiyyy/anchor";
-
 import type { KeycloakAccessToken } from "src/types/KeycloakAccessToken";
 import type { KeycloakAdapterOptions } from "src/types/KeycloakAdapterOptions";
 import type { KeycloakClaimsOf } from "src/types/KeycloakClaimsOf";
 import type { KeycloakLike } from "src/types/KeycloakLike";
 import type { KeycloakSessionUser } from "src/types/KeycloakSessionUser";
-import { KEYCLOAK_ADAPTER_NAME } from "src/utils/constants/keycloak";
 import { chainKeycloakCallback } from "src/utils/chainKeycloakCallback";
+import { KEYCLOAK_ADAPTER_NAME } from "src/utils/constants/keycloak";
 import { getKeycloakSessionUser } from "src/utils/getKeycloakSessionUser";
 import { getSessionAccessToken } from "src/utils/getSessionAccessToken";
 import { getSessionAnswer } from "src/utils/getSessionAnswer";

@@ -1,11 +1,10 @@
-import { expect, test } from "vitest";
-
 import {
   LOGOUT_URL,
   OKTA_ISSUER,
   createFakeOktaAuth,
 } from "src/fakeOktaAuth.fixture";
 import { signOutSession } from "src/utils/signOutSession";
+import { expect, test } from "vitest";
 
 const request = (subject: string) => ({
   session: {

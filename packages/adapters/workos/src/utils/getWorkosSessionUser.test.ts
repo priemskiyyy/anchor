@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getWorkosSessionUser } from "src/utils/getWorkosSessionUser";
+import { expect, test } from "vitest";
 
 test("the default user is the profile fields under AuthKit's names, without its dates, and null for a missing external id", () => {
   const user = {

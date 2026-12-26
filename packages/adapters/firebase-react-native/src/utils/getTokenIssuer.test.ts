@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { createFakeFirebaseAuth } from "src/fakeFirebaseAuth.fixture";
 import { getTokenIssuer } from "src/utils/getTokenIssuer";
+import { expect, test } from "vitest";
 
 test("the authority is the issuer of the project's ID tokens", () => {
   expect(

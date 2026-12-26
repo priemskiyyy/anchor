@@ -1,6 +1,5 @@
 import { FirebaseAuthError } from "firebase-admin/auth";
 import type { DecodedIdToken } from "firebase-admin/auth";
-
 import type { FirebaseAuthLike } from "src/types/FirebaseAuthLike";
 
 type CredentialKind = "session-cookie" | "id-token";

@@ -1,10 +1,9 @@
-import { expect, test, vi } from "vitest";
-
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import { Anchor } from "src/utils/Anchor";
 import { signedIn } from "src/utils/answers.fixture";
 import type { User } from "src/utils/answers.fixture";
 import { INITIALIZING_SESSION_STATE } from "src/utils/constants/states";
+import { expect, test, vi } from "vitest";
 
 test("constructing an Anchor opens nothing, reads nothing and reads initializing", () => {
   const onOpen = vi.fn();

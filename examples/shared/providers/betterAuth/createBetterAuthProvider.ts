@@ -1,5 +1,4 @@
 import { betterAuth } from "@priemskiyyy/anchor-better-auth";
-
 import { createSimulatedBetterAuthClient } from "example-shared/providers/betterAuth/createSimulatedBetterAuthClient";
 import type { ProviderContext } from "example-shared/providers/types/ProviderContext";
 import type { SimulatedProvider } from "example-shared/providers/types/SimulatedProvider";

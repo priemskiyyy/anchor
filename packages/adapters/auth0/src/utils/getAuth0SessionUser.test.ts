@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getAuth0SessionUser } from "src/utils/getAuth0SessionUser";
+import { expect, test } from "vitest";
 
 test("the default user is the profile claims under Auth0's names, with null for a claim the token lacks", () => {
   expect(

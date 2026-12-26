@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { createFakeClerk } from "src/fakeClerk.fixture";
 import { isSessionUser } from "src/utils/isSessionUser";
+import { expect, test } from "vitest";
 
 const identity = (subject: string, context: string) => ({
   principal: { authority: "https://clerk.example.com", subject, tenant: null },

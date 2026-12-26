@@ -4,8 +4,6 @@ import type {
   AnchorSession,
   SessionState,
 } from "@priemskiyyy/anchor";
-import { expect, test } from "vitest";
-
 import { accessToken } from "src/accessToken";
 import {
   KEYCLOAK_ISSUER,
@@ -13,6 +11,7 @@ import {
   createFakeKeycloak,
 } from "src/fakeKeycloak.fixture";
 import { keycloak } from "src/keycloak";
+import { expect, test } from "vitest";
 
 const create = (options: Parameters<typeof createFakeKeycloak>[0] = {}) => {
   const fake = createFakeKeycloak(options);

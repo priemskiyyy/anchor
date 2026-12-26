@@ -1,5 +1,4 @@
 import type { SessionAdapter } from "@priemskiyyy/anchor";
-
 import type { BetterAuthAdapterOptions } from "src/types/BetterAuthAdapterOptions";
 import type { BetterAuthClientLike } from "src/types/BetterAuthClientLike";
 import type { BetterAuthSessionToken } from "src/types/BetterAuthSessionToken";

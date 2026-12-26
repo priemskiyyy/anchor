@@ -1,10 +1,9 @@
 import { useSession } from "@priemskiyyy/anchor-solid";
-import type { Component } from "solid-js";
-import { Match, Switch } from "solid-js";
-
 import { describeCapabilities } from "example-shared/formatting/describeCapabilities";
 import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
 import { CARD_CLASS_NAME } from "example-shared/ui/styles/cardStyles";
+import { Match, Switch } from "solid-js";
+import type { Component } from "solid-js";
 import { RestoringScreen } from "src/components/Harbor/RestoringScreen";
 import { SignInScreen } from "src/components/Harbor/SignInScreen";
 import { TwoFactorScreen } from "src/components/Harbor/TwoFactorScreen";

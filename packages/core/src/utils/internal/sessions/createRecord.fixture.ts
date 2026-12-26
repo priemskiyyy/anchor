@@ -1,5 +1,3 @@
-import { vi } from "vitest";
-
 import type { AdapterSession } from "src/types/AdapterSession";
 import type { AnchorDiagnosticEvent } from "src/types/AnchorDiagnosticEvent";
 import type { EndRequest } from "src/types/EndRequest";
@@ -10,6 +8,7 @@ import type { TokenRequest } from "src/types/TokenRequest";
 import { createDeferred } from "src/utils/common/createDeferred";
 import { Diagnostics } from "src/utils/internal/diagnostics/Diagnostics";
 import { SessionRecord } from "src/utils/internal/sessions/SessionRecord";
+import { vi } from "vitest";
 
 type Profile = "api" | "reports";
 

@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getOidcSessionUser } from "src/utils/getOidcSessionUser";
+import { expect, test } from "vitest";
 
 test("the default user is the profile claims under their OpenID Connect names, leaving out the protocol claims", () => {
   expect(

@@ -1,11 +1,10 @@
 import { getRequestSession } from "@priemskiyyy/anchor-server";
-import { expect, test } from "vitest";
-
 import { clerk } from "src/clerk";
 import {
   createFakeClerkBackend,
   requestWith,
 } from "src/fakeClerkBackend.fixture";
+import { expect, test } from "vitest";
 
 test("creating the adapter reads and calls nothing on the Clerk client", () => {
   const fake = createFakeClerkBackend();

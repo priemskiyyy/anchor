@@ -1,5 +1,4 @@
 import type { SessionAdapter } from "@priemskiyyy/anchor";
-
 import type { ClerkAdapterOptions } from "src/types/ClerkAdapterOptions";
 import type { ClerkLike } from "src/types/ClerkLike";
 import type { ClerkSessionToken } from "src/types/ClerkSessionToken";

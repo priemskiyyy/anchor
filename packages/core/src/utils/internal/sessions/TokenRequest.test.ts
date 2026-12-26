@@ -1,9 +1,8 @@
-import { afterEach, expect, test, vi } from "vitest";
-
 import type { Token } from "src/types/Token";
 import { AnchorError } from "src/utils/AnchorError";
 import { createDeferred } from "src/utils/common/createDeferred";
 import { TokenRequest } from "src/utils/internal/sessions/TokenRequest";
+import { afterEach, expect, test, vi } from "vitest";
 
 const token: Token = Object.freeze({
   value: "eyJ.access",

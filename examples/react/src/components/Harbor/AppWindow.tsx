@@ -1,11 +1,10 @@
 import { ArrowClockwise } from "@phosphor-icons/react";
 import clsx from "clsx";
-import type React from "react";
-import type { ReactNode } from "react";
-
 import { describeCapabilities } from "example-shared/formatting/describeCapabilities";
 import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
 import { CARD_CLASS_NAME } from "example-shared/ui/styles/cardStyles";
+import type { ReactNode } from "react";
+import type React from "react";
 import { HighlightFrame } from "src/components/Common/HighlightFrame";
 import { SectionHeading } from "src/components/Common/SectionHeading";
 import { useLab } from "src/hooks/useLab";

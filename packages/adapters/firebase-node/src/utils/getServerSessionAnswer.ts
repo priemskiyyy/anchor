@@ -1,5 +1,4 @@
 import type { SessionAnswer } from "@priemskiyyy/anchor";
-
 import type { FirebaseAuthLike } from "src/types/FirebaseAuthLike";
 import type { FirebaseDecodedTokenLike } from "src/types/FirebaseDecodedTokenLike";
 import { getRequestCredential } from "src/utils/getRequestCredential";

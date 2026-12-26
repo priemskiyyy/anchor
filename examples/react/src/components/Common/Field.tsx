@@ -1,10 +1,9 @@
-import type React from "react";
-import { useId } from "react";
-
 import {
   FIELD_LABEL_CLASS_NAME,
   FIELD_VALUE_CLASS_NAME,
 } from "example-shared/ui/styles/fieldStyles";
+import type React from "react";
+import { useId } from "react";
 
 type FieldProps = { label: string; value: string };
 

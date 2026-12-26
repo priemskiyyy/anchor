@@ -1,5 +1,4 @@
 import { testSessionAdapter } from "@priemskiyyy/anchor/testing";
-
 import { accessToken } from "src/accessToken";
 import { createFakeKeycloak } from "src/fakeKeycloak.fixture";
 import { keycloak } from "src/keycloak";

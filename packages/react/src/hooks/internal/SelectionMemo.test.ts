@@ -1,6 +1,5 @@
-import { expect, test, vi } from "vitest";
-
 import { SelectionMemo } from "src/hooks/internal/SelectionMemo";
+import { expect, test, vi } from "vitest";
 
 test("a selection is computed once per snapshot, and again for a new one", () => {
   const select = vi.fn((value: { count: number }) => ({

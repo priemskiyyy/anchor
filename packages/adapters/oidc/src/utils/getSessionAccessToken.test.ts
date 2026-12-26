@@ -1,10 +1,9 @@
-import { expect, test } from "vitest";
-
 import {
   OIDC_ISSUER,
   createFakeUserManager,
 } from "src/fakeUserManager.fixture";
 import { getSessionAccessToken } from "src/utils/getSessionAccessToken";
+import { expect, test } from "vitest";
 
 const request = (subject: string, forceRefresh = false) => ({
   profile: "api",

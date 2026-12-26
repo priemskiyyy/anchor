@@ -1,6 +1,5 @@
 import { AnchorError } from "@priemskiyyy/anchor";
 import type { Token, TokenRequest } from "@priemskiyyy/anchor";
-
 import type { FirebaseAuthLike } from "src/types/FirebaseAuthLike";
 import type { FirebaseUserLike } from "src/types/FirebaseUserLike";
 import { ID_TOKEN_SCHEME } from "src/utils/constants/firebase";

@@ -1,5 +1,4 @@
 import type { ServerSessionAdapter } from "@priemskiyyy/anchor-server";
-
 import type { SupabaseAdapterOptions } from "src/types/SupabaseAdapterOptions";
 import type { SupabaseCookieMethods } from "src/types/SupabaseCookieMethods";
 import type { SupabaseServerClientLike } from "src/types/SupabaseServerClientLike";

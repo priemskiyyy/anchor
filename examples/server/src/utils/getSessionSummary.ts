@@ -1,5 +1,4 @@
 import type { RequestSessionState } from "@priemskiyyy/anchor-server";
-
 import { escapeHtml } from "src/utils/escapeHtml";
 
 /** One escaped sentence for the page about the request's session. */

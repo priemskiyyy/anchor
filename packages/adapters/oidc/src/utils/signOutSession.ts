@@ -1,5 +1,4 @@
 import type { EndRequest, EndResult } from "@priemskiyyy/anchor";
-
 import type { OidcUserManagerLike } from "src/types/OidcUserManagerLike";
 import {
   NO_END_SESSION_END_RESULT,

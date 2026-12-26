@@ -1,6 +1,5 @@
 import { AnchorError } from "@priemskiyyy/anchor";
 import { expect, test } from "vitest";
-
 import { describeWorkspaceFailure } from "example-shared/formatting/describeWorkspaceFailure";
 
 test("a failed load says what failed in the provider's name, and never shows a provider's own error", () => {

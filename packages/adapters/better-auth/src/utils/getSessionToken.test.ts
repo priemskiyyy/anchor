@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { createFakeBetterAuthClient } from "src/fakeBetterAuthClient.fixture";
 import { getSessionToken } from "src/utils/getSessionToken";
+import { expect, test } from "vitest";
 
 const request = (subject: string, context: string, forceRefresh = false) => ({
   profile: "api",

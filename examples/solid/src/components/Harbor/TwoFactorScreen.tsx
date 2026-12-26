@@ -1,6 +1,5 @@
-import type { Component } from "solid-js";
-
 import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
+import type { Component } from "solid-js";
 import { useLab } from "src/primitives/useLab";
 import { useObservable } from "src/primitives/useObservable";
 

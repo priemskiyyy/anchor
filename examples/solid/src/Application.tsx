@@ -1,10 +1,9 @@
 import { AnchorDevtools } from "@priemskiyyy/anchor-devtools/solid";
 import { AnchorProvider } from "@priemskiyyy/anchor-solid";
-import type { Component } from "solid-js";
-import { Show } from "solid-js";
-
 import type { SessionLab } from "example-shared/lab/types/SessionLab";
 import { PAGE_CLASS_NAME } from "example-shared/ui/styles/pageStyles";
+import type { Component } from "solid-js";
+import { Show } from "solid-js";
 import { AppWindow } from "src/components/Harbor/AppWindow";
 import { MisbehaveList } from "src/components/Lab/MisbehaveList";
 import { SessionCard } from "src/components/Lab/SessionCard";

@@ -1,5 +1,4 @@
 import { testSessionAdapter } from "@priemskiyyy/anchor/testing";
-
 import { accessToken } from "src/accessToken";
 import { createFakeSupabase } from "src/fakeSupabase.fixture";
 import { supabase } from "src/supabase";

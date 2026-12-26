@@ -1,9 +1,8 @@
-import { expect, test, vi } from "vitest";
-
-import type { DiagnosticRecord } from "src/types/internal/DiagnosticRecord";
 import type { AnchorDiagnosticEvent } from "src/types/AnchorDiagnosticEvent";
 import type { AnchorSnapshot } from "src/types/AnchorSnapshot";
+import type { DiagnosticRecord } from "src/types/internal/DiagnosticRecord";
 import { Diagnostics } from "src/utils/internal/diagnostics/Diagnostics";
+import { expect, test, vi } from "vitest";
 
 const snapshotOf = (generation: number): AnchorSnapshot => ({
   state: "started",

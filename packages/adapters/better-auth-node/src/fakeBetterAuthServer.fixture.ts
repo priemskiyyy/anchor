@@ -1,5 +1,4 @@
 import { APIError } from "better-auth/api";
-
 import type { BetterAuthServerLike } from "src/types/BetterAuthServerLike";
 
 type FakeSession = {

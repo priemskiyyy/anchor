@@ -1,20 +1,19 @@
 // @vitest-environment jsdom
+import { TextDecoder, TextEncoder } from "node:util";
 import { Anchor } from "@priemskiyyy/anchor";
+import { getRequestSession } from "@priemskiyyy/anchor-server";
 import {
   workos as workosClient,
   workosRefreshes,
 } from "@priemskiyyy/anchor-workos";
-import { getRequestSession } from "@priemskiyyy/anchor-server";
 import { createClient } from "@workos-inc/authkit-js";
-import { TextDecoder, TextEncoder } from "node:util";
-import { afterEach, beforeEach, expect, test, vi } from "vitest";
-
 import {
   CLIENT_ID,
   COOKIE_PASSWORD,
   createWorkosServer,
 } from "src/fakeWorkosApi.fixture";
 import { workos } from "src/workos";
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
 // The sealing of @workos-inc/node checks for Node's Uint8Array and ArrayBuffer, which Vitest's jsdom environment replaces with jsdom's.
 beforeEach(() => {

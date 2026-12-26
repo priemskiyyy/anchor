@@ -1,7 +1,6 @@
 import { AnchorError } from "@priemskiyyy/anchor";
 import { useContext } from "solid-js";
 import type { Accessor } from "solid-js";
-
 import { AnchorContext } from "src/context/AnchorContext";
 import type { RegisteredAnchor } from "src/types/Register";
 

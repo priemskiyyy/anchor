@@ -1,16 +1,15 @@
 // @vitest-environment jsdom
+import { Clerk } from "@clerk/clerk-js";
 import { Anchor } from "@priemskiyyy/anchor";
 import { clerk as clerkClient, sessionToken } from "@priemskiyyy/anchor-clerk";
 import { getRequestSession } from "@priemskiyyy/anchor-server";
-import { Clerk } from "@clerk/clerk-js";
-import { expect, test } from "vitest";
-
 import { clerk } from "src/clerk";
 import {
   createClerkServer,
   FRONTEND_API,
   PUBLISHABLE_KEY,
 } from "src/fakeClerkApi.fixture";
+import { expect, test } from "vitest";
 
 test("one Clerk sign-in is the same principal, user, guest and impersonation to the client adapter and to the server adapter", async () => {
   const server = createClerkServer();

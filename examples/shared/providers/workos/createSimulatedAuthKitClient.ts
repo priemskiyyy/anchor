@@ -2,7 +2,6 @@ import type {
   WorkosRefreshLike,
   WorkosUserLike,
 } from "@priemskiyyy/anchor-workos";
-
 import {
   WORKOS_ID,
   WORKOS_ORGANIZATION_IDS,

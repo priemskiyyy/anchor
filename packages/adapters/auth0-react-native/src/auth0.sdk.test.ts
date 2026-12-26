@@ -4,10 +4,9 @@ import Auth0, {
   CredentialsManagerError,
   parseIdToken,
 } from "react-native-auth0";
-import { beforeEach, expect, test, vi } from "vitest";
-
 import { accessToken } from "src/accessToken";
 import { auth0 } from "src/auth0";
+import { beforeEach, expect, test, vi } from "vitest";
 
 type NativeCredentials = {
   idToken: string;

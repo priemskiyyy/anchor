@@ -1,5 +1,4 @@
 import { createComponent } from "solid-js";
-
 import { EmbeddedDevtools } from "src/components/EmbeddedDevtools";
 import type { AnchorDevtoolsPanelOptions } from "src/types/AnchorDevtoolsPanelOptions";
 import type { AnchorDevtoolsTheme } from "src/types/AnchorDevtoolsTheme";

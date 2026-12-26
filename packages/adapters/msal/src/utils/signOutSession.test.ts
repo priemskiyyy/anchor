@@ -1,11 +1,10 @@
-import { expect, test } from "vitest";
-
 import {
   MSAL_ENVIRONMENT,
   MSAL_TENANT,
   createFakePublicClientApplication,
 } from "src/fakePublicClientApplication.fixture";
 import { signOutSession } from "src/utils/signOutSession";
+import { expect, test } from "vitest";
 
 const request = (subject: string) => ({
   session: {

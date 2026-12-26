@@ -1,5 +1,3 @@
-import { expect, test, vi } from "vitest";
-
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import type { AnchorDiagnosticEvent } from "src/types/AnchorDiagnosticEvent";
 import type { SyncHint } from "src/types/SyncHint";
@@ -7,6 +5,7 @@ import type { SyncHintTarget } from "src/types/SyncHintTarget";
 import { Anchor } from "src/utils/Anchor";
 import { signedIn, signedOut } from "src/utils/answers.fixture";
 import type { User } from "src/utils/answers.fixture";
+import { expect, test, vi } from "vitest";
 
 const createRecordingHint = () => {
   const targets: SyncHintTarget[] = [];
@@ -218,7 +217,7 @@ test("a hint's sync from a start that failed reads nothing and is recorded as an
 });
 
 test("a hint whose removal throws stops neither dispose nor the other removals, and the failure is rethrown outside", async () => {
-  const tasks: Array<() => void> = [];
+  const tasks: (() => void)[] = [];
   const failure = new Error("listener already removed");
   const recording = createRecordingHint();
   const mock = createMockAdapter<User>({ answer: signedOut });

@@ -1,5 +1,4 @@
 import { accessToken, msal } from "@priemskiyyy/anchor-msal";
-
 import {
   MSAL_API_SCOPES,
   MSAL_AUTHORITY_ORIGIN,

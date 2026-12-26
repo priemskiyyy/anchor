@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { createFakeClerk } from "src/fakeClerk.fixture";
 import { getLoadedSession } from "src/utils/getLoadedSession";
+import { expect, test } from "vitest";
 
 const signal = new AbortController().signal;
 

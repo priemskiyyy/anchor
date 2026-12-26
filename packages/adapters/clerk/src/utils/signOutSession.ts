@@ -1,5 +1,4 @@
 import type { EndRequest, EndResult } from "@priemskiyyy/anchor";
-
 import type { ClerkLike } from "src/types/ClerkLike";
 import {
   ENDED_RESULT,

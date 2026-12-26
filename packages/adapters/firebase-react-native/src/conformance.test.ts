@@ -1,5 +1,4 @@
 import { testSessionAdapter } from "@priemskiyyy/anchor/testing";
-
 import { createFakeFirebaseAuth } from "src/fakeFirebaseAuth.fixture";
 import { firebase } from "src/firebase";
 import { idToken } from "src/idToken";

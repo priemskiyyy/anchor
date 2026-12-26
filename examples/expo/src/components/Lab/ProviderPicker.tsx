@@ -1,6 +1,5 @@
 import type React from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
-
 import { useLab } from "src/hooks/useLab";
 import { useObservable } from "src/hooks/useObservable";
 import { TONE_COLORS } from "src/utils/constants/colors";

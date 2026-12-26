@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { isFetchSettled } from "src/utils/isFetchSettled";
+import { expect, test } from "vitest";
 
 const settled = {
   data: null,

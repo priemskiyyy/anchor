@@ -1,5 +1,4 @@
 import type { SessionAnswer } from "@priemskiyyy/anchor";
-
 import type { SupabaseSessionLike } from "src/types/SupabaseSessionLike";
 import type { SupabaseUserLike } from "src/types/SupabaseUserLike";
 import { SIGNED_OUT_ANSWER } from "src/utils/constants/answers";

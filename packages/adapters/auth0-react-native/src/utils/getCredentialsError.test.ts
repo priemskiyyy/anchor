@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getCredentialsError } from "src/utils/getCredentialsError";
+import { expect, test } from "vitest";
 
 const createCredentialsManagerError = (type: string, code = type) =>
   Object.assign(new Error(type), { name: code, code, type });

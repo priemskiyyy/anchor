@@ -1,5 +1,4 @@
 import type { PropsWithChildren } from "react";
-
 import { AnchorContext } from "src/context/AnchorContext";
 import type { RegisteredAnchor } from "src/types/Register";
 

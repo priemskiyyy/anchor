@@ -6,13 +6,12 @@ import {
   screen,
   within,
 } from "@testing-library/react";
-import { afterEach, beforeEach, expect, test, vi } from "vitest";
-
 import { createSessionLab } from "example-shared/lab/createSessionLab";
 import type { SessionLab } from "example-shared/lab/types/SessionLab";
 import { SLOW_LATENCY } from "example-shared/world/constants/world";
 import { Application } from "src/Application";
 import { createDevtoolsControls } from "src/utils/createDevtoolsControls";
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
 const labs: SessionLab[] = [];
 

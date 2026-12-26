@@ -1,12 +1,11 @@
 // @vitest-environment jsdom
 // @vitest-environment-options {"url": "https://app.example.com/"}
+import { PublicClientApplication } from "@azure/msal-browser";
 import { Anchor } from "@priemskiyyy/anchor";
 import type { AnchorSession, SessionState } from "@priemskiyyy/anchor";
-import { PublicClientApplication } from "@azure/msal-browser";
-import { expect, test, vi } from "vitest";
-
 import { accessToken } from "src/accessToken";
 import { msal } from "src/msal";
+import { expect, test, vi } from "vitest";
 
 const TENANT = "8f0b5f2e-6c7d-4d0f-9e33-5b6a2f6c1a11";
 

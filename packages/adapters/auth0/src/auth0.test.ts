@@ -1,13 +1,12 @@
 import { Anchor } from "@priemskiyyy/anchor";
 import type { AnchorSession, SessionState } from "@priemskiyyy/anchor";
-import { expect, test } from "vitest";
-
 import { accessToken } from "src/accessToken";
 import { auth0 } from "src/auth0";
 import {
   AUTH0_ISSUER,
   createFakeAuth0Client,
 } from "src/fakeAuth0Client.fixture";
+import { expect, test } from "vitest";
 
 const create = (returnTo?: string) => {
   const fake = createFakeAuth0Client();

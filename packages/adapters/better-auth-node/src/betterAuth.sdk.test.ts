@@ -1,9 +1,8 @@
 import { getRequestSession } from "@priemskiyyy/anchor-server";
 import { betterAuth as createAuthServer } from "better-auth";
 import { memoryAdapter } from "better-auth/adapters/memory";
-import { expect, test } from "vitest";
-
 import { betterAuth } from "src/betterAuth";
+import { expect, test } from "vitest";
 
 const createServer = () =>
   createAuthServer({

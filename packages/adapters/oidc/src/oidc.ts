@@ -1,5 +1,4 @@
 import type { SessionAdapter } from "@priemskiyyy/anchor";
-
 import type { OidcAccessToken } from "src/types/OidcAccessToken";
 import type { OidcAdapterOptions } from "src/types/OidcAdapterOptions";
 import type { OidcProfileOf } from "src/types/OidcProfileOf";

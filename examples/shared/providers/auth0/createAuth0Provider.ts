@@ -1,5 +1,4 @@
 import { accessToken, auth0 } from "@priemskiyyy/anchor-auth0";
-
 import { AUTH0_ORGANIZATIONS } from "example-shared/providers/auth0/constants/auth0";
 import { createSimulatedAuth0Client } from "example-shared/providers/auth0/createSimulatedAuth0Client";
 import type { ProviderContext } from "example-shared/providers/types/ProviderContext";

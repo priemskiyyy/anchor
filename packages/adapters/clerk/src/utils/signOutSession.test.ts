@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { createFakeClerk } from "src/fakeClerk.fixture";
 import { signOutSession } from "src/utils/signOutSession";
+import { expect, test } from "vitest";
 
 const request = (subject: string, context: string) => ({
   session: {

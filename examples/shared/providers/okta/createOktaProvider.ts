@@ -1,5 +1,4 @@
 import { accessToken, okta } from "@priemskiyyy/anchor-okta";
-
 import { createSimulatedOktaAuth } from "example-shared/providers/okta/createSimulatedOktaAuth";
 import type { ProviderContext } from "example-shared/providers/types/ProviderContext";
 import type { SimulatedProvider } from "example-shared/providers/types/SimulatedProvider";

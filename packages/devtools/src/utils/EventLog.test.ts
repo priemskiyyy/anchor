@@ -2,9 +2,8 @@ import type {
   AnchorDiagnosticEvent,
   AnchorDiagnosticType,
 } from "@priemskiyyy/anchor";
-import { expect, test } from "vitest";
-
 import { EventLog } from "src/utils/EventLog";
+import { expect, test } from "vitest";
 
 const KEY = "5f0c1c9e-6b1e-4a53-9d0e-2f6a1d0c7b11";
 

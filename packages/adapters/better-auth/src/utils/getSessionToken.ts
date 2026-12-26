@@ -1,6 +1,5 @@
 import { AnchorError } from "@priemskiyyy/anchor";
 import type { Token, TokenRequest } from "@priemskiyyy/anchor";
-
 import type { BetterAuthSessionAtomLike } from "src/types/BetterAuthSessionAtomLike";
 import { getRefreshedSession } from "src/utils/getRefreshedSession";
 import { isSessionUser } from "src/utils/isSessionUser";

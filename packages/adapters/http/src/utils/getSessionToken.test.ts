@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getSessionToken } from "src/utils/getSessionToken";
+import { expect, test } from "vitest";
 
 const identity = {
   principal: {

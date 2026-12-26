@@ -1,5 +1,4 @@
 import { clerk, sessionToken } from "@priemskiyyy/anchor-clerk";
-
 import {
   CLERK_API_TEMPLATE,
   CLERK_ORGANIZATION_IDS,

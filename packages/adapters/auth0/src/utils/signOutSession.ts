@@ -1,5 +1,4 @@
 import type { EndRequest, EndResult } from "@priemskiyyy/anchor";
-
 import type { Auth0ClientLike } from "src/types/Auth0ClientLike";
 import { NOT_APPLICABLE_END_RESULT } from "src/utils/constants/answers";
 import { isSessionUser } from "src/utils/isSessionUser";

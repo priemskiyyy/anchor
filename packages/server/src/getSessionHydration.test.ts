@@ -1,8 +1,7 @@
 import { AnchorError } from "@priemskiyyy/anchor";
-import { expect, test } from "vitest";
-
 import { getSessionHydration } from "src/getSessionHydration";
 import type { RequestSession } from "src/types/RequestSession";
+import { expect, test } from "vitest";
 
 type User = { id: string; name: string; email: string };
 

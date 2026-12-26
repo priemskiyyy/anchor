@@ -4,10 +4,9 @@ import { betterAuth as createAuthServer } from "better-auth";
 import { memoryAdapter } from "better-auth/adapters/memory";
 import { createAuthClient } from "better-auth/client";
 import { bearer } from "better-auth/plugins";
-import { expect, test } from "vitest";
-
 import { betterAuth } from "src/betterAuth";
 import { sessionToken } from "src/sessionToken";
+import { expect, test } from "vitest";
 
 const BASE_URL = "http://localhost:3000";
 

@@ -1,11 +1,10 @@
-import type React from "react";
-import { match, P } from "ts-pattern";
-
 import { describeCredential } from "example-shared/formatting/describeCredential";
 import { describeSlowLoad } from "example-shared/formatting/describeSlowLoad";
 import type { WorkspaceView } from "example-shared/harbor/types/WorkspaceView";
+import type React from "react";
 import { useLab } from "src/hooks/useLab";
 import { useObservable } from "src/hooks/useObservable";
+import { match, P } from "ts-pattern";
 
 type ProjectsBodyProps = { workspace: WorkspaceView | undefined };
 

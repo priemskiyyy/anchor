@@ -1,12 +1,11 @@
 // @vitest-environment jsdom
+import { randomUUID } from "node:crypto";
+import { Clerk } from "@clerk/clerk-js";
 import { Anchor } from "@priemskiyyy/anchor";
 import type { AnchorSession, SessionState } from "@priemskiyyy/anchor";
-import { Clerk } from "@clerk/clerk-js";
-import { randomUUID } from "node:crypto";
-import { expect, test, vi } from "vitest";
-
 import { clerk } from "src/clerk";
 import { sessionToken } from "src/sessionToken";
+import { expect, test, vi } from "vitest";
 
 const PUBLISHABLE_KEY = `pk_live_${Buffer.from("clerk.example.com$").toString("base64")}`;
 

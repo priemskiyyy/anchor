@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { isSessionUser } from "src/utils/isSessionUser";
+import { expect, test } from "vitest";
 
 const user = (iss: string, sub: string, sid: string) => ({
   access_token: "access",

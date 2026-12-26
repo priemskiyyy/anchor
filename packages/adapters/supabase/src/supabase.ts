@@ -1,5 +1,4 @@
 import type { SessionAdapter } from "@priemskiyyy/anchor";
-
 import type { SupabaseAccessToken } from "src/types/SupabaseAccessToken";
 import type { SupabaseAdapterOptions } from "src/types/SupabaseAdapterOptions";
 import type { SupabaseClientLike } from "src/types/SupabaseClientLike";
@@ -8,10 +7,10 @@ import {
   INITIAL_SESSION_EVENT,
   SUPABASE_ADAPTER_NAME,
 } from "src/utils/constants/supabase";
-import { signOutSession } from "src/utils/signOutSession";
+import { getCurrentSession } from "src/utils/getCurrentSession";
 import { getSessionAccessToken } from "src/utils/getSessionAccessToken";
 import { getSessionAnswer } from "src/utils/getSessionAnswer";
-import { getCurrentSession } from "src/utils/getCurrentSession";
+import { signOutSession } from "src/utils/signOutSession";
 
 const keepSupabaseUser = <TUser>(user: TUser) => user;
 

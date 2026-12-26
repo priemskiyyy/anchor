@@ -1,5 +1,4 @@
 import { expect, test } from "vitest";
-
 import { createAnchor } from "../anchor.fixture.js";
 import { getInitialSessionState } from "./getInitialSessionState.js";
 

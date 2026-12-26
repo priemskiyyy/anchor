@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { createFakeBackend } from "src/fakeBackend.fixture";
 import { signOutSession } from "src/utils/signOutSession";
+import { expect, test } from "vitest";
 
 const request = {
   session: {

@@ -1,5 +1,4 @@
 import type { Accessor } from "solid-js";
-
 import { getInitialSessionState } from "src/primitives/internal/getInitialSessionState";
 import { useObservableValue } from "src/primitives/internal/useObservableValue";
 import { useProvidedAnchorAccessor } from "src/primitives/internal/useProvidedAnchorAccessor";

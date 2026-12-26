@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { createFakeFirebaseAuth } from "src/fakeFirebaseAuth.fixture";
 import { getSessionIdToken } from "src/utils/getSessionIdToken";
+import { expect, test } from "vitest";
 
 const request = (subject: string, forceRefresh = false) => ({
   profile: "api",

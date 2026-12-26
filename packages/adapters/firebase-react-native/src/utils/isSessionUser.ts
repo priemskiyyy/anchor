@@ -1,5 +1,4 @@
 import type { SessionIdentity } from "@priemskiyyy/anchor";
-
 import type { FirebaseUserLike } from "src/types/FirebaseUserLike";
 
 export const isSessionUser = (

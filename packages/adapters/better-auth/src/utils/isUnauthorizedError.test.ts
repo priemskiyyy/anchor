@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { isUnauthorizedError } from "src/utils/isUnauthorizedError";
+import { expect, test } from "vitest";
 
 test("only an error with status 401 is unauthorized", () => {
   expect(isUnauthorizedError({ status: 401, statusText: "Unauthorized" })).toBe(

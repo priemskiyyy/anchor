@@ -1,7 +1,6 @@
 import { Anchor } from "@priemskiyyy/anchor";
 import type { EndStep, SessionState } from "@priemskiyyy/anchor";
 import { afterEach, expect, test } from "vitest";
-
 import { PROVIDER_CATALOG } from "example-shared/providers/constants/catalog";
 import type { LabAdapter } from "example-shared/providers/types/LabAdapter";
 import type { LabAnchor } from "example-shared/providers/types/LabAnchor";

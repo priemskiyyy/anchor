@@ -1,12 +1,11 @@
 import { getRequestSession } from "@priemskiyyy/anchor-server";
 import { AuthApiError, AuthRetryableFetchError } from "@supabase/supabase-js";
-import { expect, test } from "vitest";
-
 import {
   createFakeSupabaseServer,
   requestWithSessionCookie,
 } from "src/fakeSupabaseServer.fixture";
 import { supabase } from "src/supabase";
+import { expect, test } from "vitest";
 
 test("creating the adapter creates no server client and reads nothing", () => {
   const fake = createFakeSupabaseServer();

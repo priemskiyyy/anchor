@@ -1,5 +1,4 @@
 import { accessToken, supabase } from "@priemskiyyy/anchor-supabase";
-
 import { createSimulatedSupabase } from "example-shared/providers/supabase/createSimulatedSupabase";
 import type { ProviderContext } from "example-shared/providers/types/ProviderContext";
 import type { SimulatedProvider } from "example-shared/providers/types/SimulatedProvider";

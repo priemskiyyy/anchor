@@ -1,10 +1,9 @@
 import { Anchor } from "@priemskiyyy/anchor";
 import type { AnchorSession, SessionState } from "@priemskiyyy/anchor";
-import { expect, test, vi } from "vitest";
-
 import { accessToken } from "src/accessToken";
 import { createFakeSupabase } from "src/fakeSupabase.fixture";
 import { supabase } from "src/supabase";
+import { expect, test, vi } from "vitest";
 
 const create = () => {
   const fake = createFakeSupabase();

@@ -1,13 +1,12 @@
 import fc from "fast-check";
-import { expect, test } from "vitest";
-
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import type { SessionAnswer } from "src/types/SessionAnswer";
 import type { SessionState } from "src/types/SessionState";
 import { Anchor } from "src/utils/Anchor";
-import { assertUnreachable } from "src/utils/assertUnreachable.fixture";
 import { actionRequired, signedIn, signedOut } from "src/utils/answers.fixture";
 import type { User } from "src/utils/answers.fixture";
+import { assertUnreachable } from "src/utils/assertUnreachable.fixture";
+import { expect, test } from "vitest";
 
 const ANSWERS: SessionAnswer<User>[] = [
   signedOut,

@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { parseEndResult } from "src/utils/internal/answers/parseEndResult";
+import { expect, test } from "vitest";
 
 test("an ending is a frozen copy of its steps and its navigation", () => {
   const result = parseEndResult({

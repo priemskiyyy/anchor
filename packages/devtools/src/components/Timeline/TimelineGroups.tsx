@@ -1,5 +1,4 @@
 import { For, createMemo } from "solid-js";
-
 import { useTimeline } from "src/components/Timeline/useTimeline";
 import type { RecordedEventGroup } from "src/types/internal/RecordedEventGroup";
 import { countEventsByGroup } from "src/utils/countEventsByGroup";

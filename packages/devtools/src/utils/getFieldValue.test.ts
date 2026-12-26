@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getFieldValue } from "src/utils/getFieldValue";
+import { expect, test } from "vitest";
 
 test("an own field is read, even one named after a prototype member", () => {
   expect(getFieldValue({ operation: "token" }, "operation")).toBe("token");

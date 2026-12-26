@@ -1,5 +1,3 @@
-import { expect, test } from "vitest";
-
 import { accessToken } from "src/accessToken";
 import {
   COGNITO_ISSUER,
@@ -7,6 +5,7 @@ import {
 } from "src/fakeAmplifyAuth.fixture";
 import { idToken } from "src/idToken";
 import { getSessionToken } from "src/utils/getSessionToken";
+import { expect, test } from "vitest";
 
 const tokens = { api: accessToken(), identity: idToken() };
 

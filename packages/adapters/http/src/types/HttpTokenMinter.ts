@@ -1,5 +1,4 @@
 import type { TokenRequest } from "@priemskiyyy/anchor";
-
 import type { HttpToken } from "src/types/HttpToken";
 
 /**

@@ -1,5 +1,4 @@
 import { AnchorError } from "@priemskiyyy/anchor";
-
 import { INTERACTION_ERRORS } from "src/utils/constants/amplify";
 
 export const getFetchAuthSessionError = (error: unknown) => {

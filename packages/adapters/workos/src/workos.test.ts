@@ -4,12 +4,11 @@ import type {
   AnchorSession,
   SessionState,
 } from "@priemskiyyy/anchor";
-import { expect, test } from "vitest";
-
 import { accessToken } from "src/accessToken";
 import { createFakeAuthKitClient } from "src/fakeAuthKitClient.fixture";
 import { workos } from "src/workos";
 import { workosRefreshes } from "src/workosRefreshes";
+import { expect, test } from "vitest";
 
 const create = () => {
   const fake = createFakeAuthKitClient();

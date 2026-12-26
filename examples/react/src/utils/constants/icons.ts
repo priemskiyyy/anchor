@@ -9,7 +9,6 @@ import {
   WifiSlash,
 } from "@phosphor-icons/react";
 import type { Icon } from "@phosphor-icons/react";
-
 import type { MisbehaviorId } from "example-shared/providers/types/MisbehaviorId";
 
 /** Each misbehavior's icon in the panel. */

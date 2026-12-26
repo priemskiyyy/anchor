@@ -1,5 +1,4 @@
 import type { SessionAnswer } from "@priemskiyyy/anchor";
-
 import type { AmplifyJwtLike } from "src/types/AmplifyJwtLike";
 import type { AmplifyUserLike } from "src/types/AmplifyUserLike";
 import { SIGNED_OUT_ANSWER } from "src/utils/constants/answers";

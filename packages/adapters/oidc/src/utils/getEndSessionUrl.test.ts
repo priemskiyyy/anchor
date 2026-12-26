@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getEndSessionUrl } from "src/utils/getEndSessionUrl";
+import { expect, test } from "vitest";
 
 const ENDPOINT = "https://id.example.com/logout";
 

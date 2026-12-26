@@ -1,7 +1,6 @@
 import { parseCookieHeader } from "@supabase/ssr";
-import { expect, test } from "vitest";
-
 import { getRequestCookies } from "src/utils/getRequestCookies";
+import { expect, test } from "vitest";
 
 test("a request's cookies are the ones @supabase/ssr's parseCookieHeader reads from its Cookie header", () => {
   const headers = [

@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getSessionIdentity } from "src/utils/getSessionIdentity";
+import { expect, test } from "vitest";
 
 const account = {
   homeAccountId: "oid-ada.tenant-contoso",

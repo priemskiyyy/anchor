@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getSessionContext } from "src/utils/getSessionContext";
+import { expect, test } from "vitest";
 
 test("the context is the organization of the login, or null without one", () => {
   expect(getSessionContext({ sub: "auth0|ada", org_id: "org_acme" })).toBe(

@@ -1,12 +1,11 @@
 // @vitest-environment jsdom
+import { TextDecoder, TextEncoder } from "node:util";
 import { Anchor } from "@priemskiyyy/anchor";
 import type { AnchorSession, SessionState } from "@priemskiyyy/anchor";
 import type { AuthOptions } from "next-auth";
 import * as nextAuth from "next-auth/react";
-import { TextDecoder, TextEncoder } from "node:util";
-import { afterEach, beforeEach, expect, test, vi } from "vitest";
-
 import { authjs } from "src/authjs";
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
 type ServerOptions = {
   /** Adds the user id to the client session, as the README's session callback does. */

@@ -1,12 +1,11 @@
 import type { RegisteredSession } from "@priemskiyyy/anchor-react";
-import type React from "react";
-import type { ChangeEvent } from "react";
-import { useId } from "react";
-
 import {
   ORGANIZATION_IDS,
   ORGANIZATIONS,
 } from "example-shared/world/constants/organizations";
+import type React from "react";
+import type { ChangeEvent } from "react";
+import { useId } from "react";
 import { useLab } from "src/hooks/useLab";
 import { useObservable } from "src/hooks/useObservable";
 

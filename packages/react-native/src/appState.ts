@@ -1,5 +1,4 @@
 import type { SyncHint } from "@priemskiyyy/anchor";
-
 import type { AppStateHintOptions } from "src/types/AppStateHintOptions";
 import { ACTIVE_STATE } from "src/utils/constants/appState";
 

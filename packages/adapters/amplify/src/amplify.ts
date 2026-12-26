@@ -1,5 +1,4 @@
 import type { SessionAdapter } from "@priemskiyyy/anchor";
-
 import type { AmplifyAccessToken } from "src/types/AmplifyAccessToken";
 import type { AmplifyAdapterOptions } from "src/types/AmplifyAdapterOptions";
 import type { AmplifyIdToken } from "src/types/AmplifyIdToken";

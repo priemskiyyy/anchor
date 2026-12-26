@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getKeycloakSessionUser } from "src/utils/getKeycloakSessionUser";
+import { expect, test } from "vitest";
 
 test("the default user is the profile claims under Keycloak's names, leaving out roles and protocol claims", () => {
   expect(

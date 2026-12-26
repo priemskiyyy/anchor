@@ -1,6 +1,5 @@
 import { AnchorError } from "@priemskiyyy/anchor";
 import type { Token, TokenRequest } from "@priemskiyyy/anchor";
-
 import type { WorkosClientLike } from "src/types/WorkosClientLike";
 import type { WorkosRefreshes } from "src/types/WorkosRefreshes";
 import { ACCESS_TOKEN_SCHEME } from "src/utils/constants/workos";

@@ -1,6 +1,5 @@
 import { AnchorError } from "@priemskiyyy/anchor";
 import { useContext } from "react";
-
 import { AnchorContext } from "src/context/AnchorContext";
 import type { RegisteredAnchor } from "src/types/Register";
 

@@ -1,8 +1,7 @@
 import { AnchorError } from "@priemskiyyy/anchor";
 import type { SessionState } from "@priemskiyyy/anchor";
-import { expect, test } from "vitest";
-
 import { getRequestSessionState } from "src/utils/getRequestSessionState";
+import { expect, test } from "vitest";
 
 test("a state still initializing was never read, so it is unavailable, never signed out", () => {
   expect(getRequestSessionState({ status: "initializing" })).toMatchObject({

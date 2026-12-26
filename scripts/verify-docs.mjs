@@ -7,6 +7,14 @@ import { JSDOM } from "jsdom";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const relative = (file) => path.relative(root, file);
 
+const getTargetFile = (route) => {
+  if (route === "" || route.endsWith("/")) {
+    return `${route}index.html`;
+  }
+
+  return path.extname(route) === "" ? `${route}.html` : route;
+};
+
 // The sidebar's own groups, flattened. A page outside this list is
 // unreachable from the sidebar, and a sidebar entry with no page here is a
 // dead link the moment it ships.
@@ -319,12 +327,7 @@ for (const file of files) {
 
     const route = decodeURIComponent(target.pathname.slice(base.length));
 
-    const targetFile =
-      route.endsWith("/") || route === ""
-        ? `${route}index.html`
-        : path.extname(route)
-          ? route
-          : `${route}.html`;
+    const targetFile = getTargetFile(route);
 
     assert.ok(
       existsSync(path.join(output, targetFile)),

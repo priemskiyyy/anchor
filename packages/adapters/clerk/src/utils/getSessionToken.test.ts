@@ -1,8 +1,7 @@
-import { expect, test } from "vitest";
-
 import { createFakeClerk } from "src/fakeClerk.fixture";
 import { sessionToken } from "src/sessionToken";
 import { getSessionToken } from "src/utils/getSessionToken";
+import { expect, test } from "vitest";
 
 const tokens = {
   api: sessionToken(),

@@ -1,5 +1,4 @@
 import type { AnchorSession } from "@priemskiyyy/anchor";
-
 import type { RequestSession } from "src/types/RequestSession";
 
 export const getRequestSessionOf = <TUser, TProfile extends string>({

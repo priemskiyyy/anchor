@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { formatContextText } from "src/formatting/formatContextText";
+import { expect, test } from "vitest";
 
 test("the context is shown as indented JSON, and an absent one by name", () => {
   expect(formatContextText({ profile: "api", forceRefresh: false })).toBe(

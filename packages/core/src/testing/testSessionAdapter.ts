@@ -1,5 +1,3 @@
-import { describe, expect, test } from "vitest";
-
 import type { SessionAdapterConformanceOptions } from "src/testing/types/SessionAdapterConformanceOptions";
 import type { SessionAdapterFixture } from "src/testing/types/SessionAdapterFixture";
 import type { AnchorDiagnosticEvent } from "src/types/AnchorDiagnosticEvent";
@@ -8,6 +6,7 @@ import type { EndResult } from "src/types/EndResult";
 import type { SessionState } from "src/types/SessionState";
 import { Anchor } from "src/utils/Anchor";
 import { AnchorError } from "src/utils/AnchorError";
+import { describe, expect, test } from "vitest";
 
 const getSignedInSession = <TUser, TProfile extends string>(
   state: SessionState<TUser, TProfile>,

@@ -7,10 +7,9 @@ import {
   WebStorageStateStore,
 } from "oidc-client-ts";
 import type { INavigator } from "oidc-client-ts";
-import { expect, test, vi } from "vitest";
-
 import { accessToken } from "src/accessToken";
 import { oidc } from "src/oidc";
+import { expect, test, vi } from "vitest";
 
 const ISSUER = "https://id.example.com";
 

@@ -1,5 +1,4 @@
 import { testSessionAdapter } from "@priemskiyyy/anchor/testing";
-
 import { accessToken } from "src/accessToken";
 import { createFakeAuthKitClient } from "src/fakeAuthKitClient.fixture";
 import { workos } from "src/workos";

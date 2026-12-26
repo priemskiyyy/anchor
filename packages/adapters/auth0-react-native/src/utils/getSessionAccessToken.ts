@@ -1,6 +1,5 @@
 import { AnchorError } from "@priemskiyyy/anchor";
 import type { SessionIdentity, Token, TokenRequest } from "@priemskiyyy/anchor";
-
 import type { Auth0AccessToken } from "src/types/Auth0AccessToken";
 import type { Auth0IdTokenParserLike } from "src/types/Auth0IdTokenParserLike";
 import type { Auth0Like } from "src/types/Auth0Like";

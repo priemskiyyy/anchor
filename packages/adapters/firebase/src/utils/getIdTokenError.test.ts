@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getIdTokenError } from "src/utils/getIdTokenError";
+import { expect, test } from "vitest";
 
 test("an expired user credential becomes INTERACTION_REQUIRED with the Firebase error as its cause", () => {
   const expired = { code: "auth/user-token-expired" };

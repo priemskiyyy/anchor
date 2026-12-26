@@ -1,10 +1,9 @@
-import { expect, test } from "vitest";
-
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import type { AnchorSession } from "src/types/AnchorSession";
 import { Anchor } from "src/utils/Anchor";
 import { signedIn, tick } from "src/utils/answers.fixture";
 import type { User } from "src/utils/answers.fixture";
+import { expect, test } from "vitest";
 
 const start = async (hold: { read?: boolean; end?: boolean } = {}) => {
   const mock = createMockAdapter<User, "api">({

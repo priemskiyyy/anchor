@@ -1,5 +1,4 @@
 import type { SessionAnswer } from "@priemskiyyy/anchor";
-
 import type { OktaAuthStateLike } from "src/types/OktaAuthStateLike";
 import type { OktaClaimsLike } from "src/types/OktaClaimsLike";
 import { SIGNED_OUT_ANSWER } from "src/utils/constants/answers";

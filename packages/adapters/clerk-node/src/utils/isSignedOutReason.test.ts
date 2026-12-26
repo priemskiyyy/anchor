@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { isSignedOutReason } from "src/utils/isSignedOutReason";
+import { expect, test } from "vitest";
 
 test("only the reasons that say the request carries no session are signed out, and a refresh that failed on the way never is", () => {
   for (const reason of [

@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getAcquireTokenError } from "src/utils/getAcquireTokenError";
+import { expect, test } from "vitest";
 
 test("InteractionRequiredAuthError asks for the user with INTERACTION_REQUIRED and keeps MSAL's error as its cause", () => {
   const error = Object.assign(new Error("interaction_required: AADSTS50076"), {

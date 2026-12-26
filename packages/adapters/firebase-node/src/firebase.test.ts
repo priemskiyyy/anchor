@@ -1,12 +1,11 @@
 import { getRequestSession } from "@priemskiyyy/anchor-server";
 import { FirebaseAuthError } from "firebase-admin/auth";
-import { expect, test } from "vitest";
-
 import {
   createFakeFirebaseAuth,
   requestWith,
 } from "src/fakeFirebaseAuth.fixture";
 import { firebase } from "src/firebase";
+import { expect, test } from "vitest";
 
 test("creating the adapter reads and calls nothing on the Auth instance", () => {
   const fake = createFakeFirebaseAuth();

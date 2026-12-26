@@ -1,10 +1,9 @@
-import { expect, test } from "vitest";
-
 import {
   COGNITO_ISSUER,
   createFakeAmplifyAuth,
 } from "src/fakeAmplifyAuth.fixture";
 import { signOutSession } from "src/utils/signOutSession";
+import { expect, test } from "vitest";
 
 const request = (subject: string) => ({
   session: {

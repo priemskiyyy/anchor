@@ -1,5 +1,4 @@
 import type { SessionAnswer } from "@priemskiyyy/anchor";
-
 import type { OidcProfileLike } from "src/types/OidcProfileLike";
 import type { OidcUserLike } from "src/types/OidcUserLike";
 import { SIGNED_OUT_ANSWER } from "src/utils/constants/answers";

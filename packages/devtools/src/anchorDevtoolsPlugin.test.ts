@@ -1,8 +1,6 @@
 import { TanStackDevtoolsCore } from "@tanstack/devtools";
 import type { TanStackDevtoolsPlugin } from "@tanstack/devtools";
 import { waitFor } from "@testing-library/dom";
-import { afterEach, beforeEach, expect, test, vi } from "vitest";
-
 import { anchorDevtoolsPlugin } from "src/anchorDevtoolsPlugin";
 import { createAnchor, signedIn } from "src/createAnchor.fixture";
 import { spyOnAnchor } from "src/spyOnAnchor.fixture";
@@ -12,6 +10,7 @@ import {
   stubResizeObserver,
   waitForPluginPane,
 } from "src/tanstackShell.fixture";
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
 beforeEach(stubResizeObserver);
 

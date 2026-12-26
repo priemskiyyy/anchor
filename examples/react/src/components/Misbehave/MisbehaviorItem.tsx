@@ -1,10 +1,9 @@
 import clsx from "clsx";
-import type React from "react";
-import { useId } from "react";
-
 import type { LabNotice } from "example-shared/lab/types/LabNotice";
 import type { Misbehavior } from "example-shared/lab/types/Misbehavior";
 import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
+import { useId } from "react";
+import type React from "react";
 import { NoticeCard } from "src/components/Common/NoticeCard";
 import { MISBEHAVIOR_ICONS } from "src/utils/constants/icons";
 

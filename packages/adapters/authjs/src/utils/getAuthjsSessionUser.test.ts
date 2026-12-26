@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getAuthjsSessionUser } from "src/utils/getAuthjsSessionUser";
+import { expect, test } from "vitest";
 
 test("the default user is the session's user under Auth.js's names, with null for a field it lacks", () => {
   expect(

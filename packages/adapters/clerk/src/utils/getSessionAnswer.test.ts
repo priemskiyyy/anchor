@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { CLERK_FRONTEND_API, createFakeClerk } from "src/fakeClerk.fixture";
 import { getSessionAnswer } from "src/utils/getSessionAnswer";
+import { expect, test } from "vitest";
 
 test("no active session is signed out", () => {
   expect(getSessionAnswer(CLERK_FRONTEND_API, null, ({ id }) => id)).toEqual({

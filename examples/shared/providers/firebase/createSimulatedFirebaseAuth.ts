@@ -2,7 +2,6 @@ import type {
   FirebaseAuthLike,
   FirebaseUserLike,
 } from "@priemskiyyy/anchor-firebase";
-
 import {
   FIREBASE_ID,
   FIREBASE_PROJECT_ID,

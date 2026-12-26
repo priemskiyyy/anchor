@@ -1,7 +1,6 @@
 import { ArrowSquareOut } from "@phosphor-icons/react";
-import type React from "react";
-
 import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
+import type React from "react";
 import { useLab } from "src/hooks/useLab";
 
 type LogoutPageLinkProps = { url: string; label: string; opened: boolean };

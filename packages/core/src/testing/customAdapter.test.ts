@@ -1,9 +1,8 @@
-import { expect, test } from "vitest";
-
 // Keep adapter construction on public exports to catch gaps in the authoring API.
 import { Anchor, AnchorError } from "src/index";
 import type { EndResult, SessionAdapter, SessionAnswer } from "src/index";
 import { testSessionAdapter } from "src/testing";
+import { expect, test } from "vitest";
 
 type TinyUser = { id: string; name: string };
 

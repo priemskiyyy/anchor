@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { accessToken } from "src/accessToken";
+import { expect, test } from "vitest";
 
 test("a profile keeps a frozen copy of its scopes, so a later change to the array given changes nothing", () => {
   const scopes = ["User.Read", "Mail.Read"];

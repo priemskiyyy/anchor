@@ -1,5 +1,4 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
-
 import { createSessionLab } from "example-shared/lab/createSessionLab";
 import type { SessionLab } from "example-shared/lab/types/SessionLab";
 import { PROVIDER_CATALOG } from "example-shared/providers/constants/catalog";

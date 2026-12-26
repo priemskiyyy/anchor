@@ -1,8 +1,7 @@
 import { useSession } from "@priemskiyyy/anchor-react";
+import { getMisbehaviorRows } from "example-shared/lab/getMisbehaviorRows";
 import type React from "react";
 import { StyleSheet, Text, View } from "react-native";
-
-import { getMisbehaviorRows } from "example-shared/lab/getMisbehaviorRows";
 import { Button } from "src/components/Common/Button";
 import { Panel } from "src/components/Common/Panel";
 import { useLab } from "src/hooks/useLab";

@@ -1,5 +1,4 @@
 import type { AnchorDiagnosticType, SessionState } from "@priemskiyyy/anchor";
-
 import type { Tone } from "example-shared/types/Tone";
 
 /** The tone each session status is shown in. */

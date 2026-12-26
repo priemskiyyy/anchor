@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getRequestCookie } from "src/utils/getRequestCookie";
+import { expect, test } from "vitest";
 
 test("a cookie is the first of its name in the Cookie header, decoded, or null", () => {
   const headers = new Headers({

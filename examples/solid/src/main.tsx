@@ -1,6 +1,5 @@
-import { render } from "solid-js/web";
-
 import { createSessionLab } from "example-shared/lab/createSessionLab";
+import { render } from "solid-js/web";
 import { Application } from "src/Application";
 import "src/styles.css";
 

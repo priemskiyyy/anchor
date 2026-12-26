@@ -1,11 +1,10 @@
 import { act } from "@testing-library/react";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
-import { expect, test, vi } from "vitest";
-
 import { AnchorProvider } from "src/context/AnchorProvider";
 import { createAnchor, signedIn } from "src/hooks/anchor.fixture";
 import { useSession } from "src/hooks/useSession";
+import { expect, test, vi } from "vitest";
 
 const Status = () => <span>{useSession().status}</span>;
 

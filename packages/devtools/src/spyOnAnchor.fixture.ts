@@ -1,6 +1,5 @@
-import { vi } from "vitest";
-
 import type { ObservedAnchor } from "src/types/internal/ObservedAnchor";
+import { vi } from "vitest";
 
 type Subscription = "diagnostics" | "diagnostics.events";
 

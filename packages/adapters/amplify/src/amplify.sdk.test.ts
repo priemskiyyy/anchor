@@ -3,11 +3,10 @@ import type { AnchorSession, SessionState } from "@priemskiyyy/anchor";
 import { Amplify } from "aws-amplify";
 import * as auth from "aws-amplify/auth";
 import { Hub } from "aws-amplify/utils";
-import { expect, test, vi } from "vitest";
-
 import { accessToken } from "src/accessToken";
 import { amplify } from "src/amplify";
 import { idToken } from "src/idToken";
+import { expect, test, vi } from "vitest";
 
 const USER_POOL_ID = "us-east-1_AnchorPool";
 

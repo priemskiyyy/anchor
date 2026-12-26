@@ -1,5 +1,4 @@
 import type React from "react";
-
 import { NoticeCard } from "src/components/Common/NoticeCard";
 import { useLab } from "src/hooks/useLab";
 import { useObservable } from "src/hooks/useObservable";

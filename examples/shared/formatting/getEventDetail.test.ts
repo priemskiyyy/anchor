@@ -1,5 +1,4 @@
 import { expect, test } from "vitest";
-
 import { getEventDetail } from "example-shared/formatting/getEventDetail";
 
 test("one field of an event's detail reads as text, and a missing field or detail as null", () => {

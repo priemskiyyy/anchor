@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getSessionContext } from "src/utils/getSessionContext";
+import { expect, test } from "vitest";
 
 test("the context fingerprints the organization, the provider session and the actor, and is null without any of them", () => {
   expect(

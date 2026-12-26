@@ -1,11 +1,10 @@
 import { AnchorProvider } from "@priemskiyyy/anchor-solid";
 import { createComponent } from "solid-js";
 import { renderToString } from "solid-js/web";
-import { expect, test } from "vitest";
-
 import { createAnchor } from "src/createAnchor.fixture";
 import { AnchorDevtools } from "src/solid";
 import { spyOnAnchor } from "src/spyOnAnchor.fixture";
+import { expect, test } from "vitest";
 
 test("on a server the Solid wrapper renders only its empty host element and observes nothing", () => {
   const { mock, anchor } = createAnchor();

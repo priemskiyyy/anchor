@@ -1,5 +1,4 @@
 import type { SessionIdentity } from "@priemskiyyy/anchor";
-
 import type { SupabaseSessionLike } from "src/types/SupabaseSessionLike";
 
 export const isSessionUser = (

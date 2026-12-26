@@ -1,8 +1,7 @@
-import { afterEach, expect, test, vi } from "vitest";
-
 import { createFakeBetterAuthClient } from "src/fakeBetterAuthClient.fixture";
 import { END_REFRESH_BUDGET } from "src/utils/constants/betterAuth";
 import { signOutSession } from "src/utils/signOutSession";
+import { afterEach, expect, test, vi } from "vitest";
 
 const request = (subject: string, context: string) => ({
   session: {

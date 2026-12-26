@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { createFakeBetterAuthClient } from "src/fakeBetterAuthClient.fixture";
 import { getRefreshedSession } from "src/utils/getRefreshedSession";
+import { expect, test } from "vitest";
 
 const signal = new AbortController().signal;
 

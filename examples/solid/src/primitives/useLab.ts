@@ -1,5 +1,4 @@
 import { useContext } from "solid-js";
-
 import { LabContext } from "src/context/LabContext";
 
 /** The lab the page renders, from the nearest `LabContext` provider. */

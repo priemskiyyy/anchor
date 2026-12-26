@@ -1,5 +1,4 @@
 import type { EndRequest, EndResult } from "@priemskiyyy/anchor";
-
 import type { OktaAuthLike } from "src/types/OktaAuthLike";
 import {
   NOT_APPLICABLE_END_RESULT,

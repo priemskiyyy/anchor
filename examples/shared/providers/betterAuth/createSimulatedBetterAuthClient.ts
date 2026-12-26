@@ -2,7 +2,6 @@ import type {
   BetterAuthSessionLike,
   BetterAuthSessionStateLike,
 } from "@priemskiyyy/anchor-better-auth";
-
 import {
   BETTER_AUTH_ID,
   BETTER_AUTH_USER_IDS,

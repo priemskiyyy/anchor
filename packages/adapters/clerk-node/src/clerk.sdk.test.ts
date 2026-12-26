@@ -1,8 +1,7 @@
 import { getRequestSession } from "@priemskiyyy/anchor-server";
-import { expect, test } from "vitest";
-
 import { clerk } from "src/clerk";
 import { createClerkServer, FRONTEND_API } from "src/fakeClerkApi.fixture";
+import { expect, test } from "vitest";
 
 const APP_URL = "https://app.anchor.example/dashboard";
 
