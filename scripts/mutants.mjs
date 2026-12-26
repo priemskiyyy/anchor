@@ -691,4 +691,49 @@ export const mutants = [
     replace: "    false\n",
     describes: "a transformAuthState that refuses the user ignored",
   },
+  {
+    file: "packages/react/src/hooks/internal/useObservableValue.ts",
+    find: "() => memo.getSelection(getServerSnapshot()),",
+    replace: "() => memo.getSelection(value.get()),",
+    describes:
+      "a server render that knows the session before the page does (React)",
+  },
+  {
+    file: "packages/react/src/hooks/internal/SelectionMemo.ts",
+    find: "if (this.#memo !== null && Object.is(this.#memo.snapshot, snapshot)) {",
+    replace: "if (this.#memo !== null) {",
+    describes: "a selection of the person from before (React)",
+  },
+  {
+    file: "packages/vue/src/composables/internal/useObservableValue.ts",
+    find: "onMounted(() => scope?.run(follow));",
+    replace: "onMounted(follow);",
+    describes:
+      "a shared composable that stops with the component that called first (Vue)",
+  },
+  {
+    file: "packages/vue/src/composables/internal/useObservableValue.ts",
+    find: "        );\n        snapshot.value = current.get();\n",
+    replace: "        );\n",
+    describes: "a component that never shows the session it mounted with (Vue)",
+  },
+  {
+    file: "packages/solid/src/primitives/internal/useObservableValue.ts",
+    find: "    setSnapshot(() => observable().get());\n",
+    replace: "",
+    describes: "a component that finds initializing in its own onMount (Solid)",
+  },
+  {
+    file: "packages/solid/src/primitives/internal/useObservableValue.ts",
+    find: "onCleanup(current.subscribe(() => setSnapshot(() => current.get())));",
+    replace: "current.subscribe(() => setSnapshot(() => current.get()));",
+    describes: "a subscription that outlives its component (Solid)",
+  },
+  {
+    file: "packages/devtools/src/hooks/useResize.ts",
+    find: "    Math.round(\n      Math.min(Math.max(value, MIN_SIZE), getAvailableSpace() - EDGE_MARGIN),\n    );",
+    replace:
+      "    Math.min(Math.max(value, MIN_SIZE), getAvailableSpace() - EDGE_MARGIN);",
+    describes: "a panel size that the next visit forgets",
+  },
 ];
