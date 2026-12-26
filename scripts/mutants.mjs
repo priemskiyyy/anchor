@@ -197,6 +197,13 @@ export const mutants = [
       "a sign-out that completes late leaving the person signed in on the screen",
   },
   {
+    file: "packages/core/src/utils/internal/runtime/SessionRuntime.ts",
+    find: "this.#record === null && this.#activeRead === null",
+    replace: "this.#record === null",
+    describes:
+      "a read that saw the next person, whom a late ending took along, believed",
+  },
+  {
     file: "packages/core/src/utils/internal/sessions/SessionRecord.ts",
     find: 'if (this.#state.state === "ENDING") {\n      return;\n    }\n\n    this.#onLate',
     replace: "this.#onLate",
@@ -204,7 +211,7 @@ export const mutants = [
   },
   {
     file: "packages/core/src/utils/internal/runtime/SessionRuntime.ts",
-    find: "    if (this.#record === null) {\n      return;\n    }\n\n    this.#scheduleRead([]);",
+    find: "    if (this.#record === null && this.#activeRead === null) {\n      return;\n    }\n\n    this.#scheduleRead([]);",
     replace: "    this.#scheduleRead([]);",
     describes: "an ordinary sign-out asking the provider again",
   },

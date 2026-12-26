@@ -9,7 +9,7 @@ import { workspace } from "./packages.mjs";
 // `pnpm test:mutation firebase` runs only the mistakes that say so, or that are in a file with that name.
 const [, , wanted = ""] = process.argv;
 
-// Long enough for all tests of a package on a slow machine. Tests that hang on a mistake have noticed it.
+// Long enough for all tests of a package on a slow machine.
 const PATIENCE = 60_000;
 
 for (const { file, find, describes } of mutants) {
@@ -42,9 +42,18 @@ for (const signal of ["SIGINT", "SIGTERM"]) {
   process.on(signal, () => process.exit(1));
 }
 
+const TIMED_OUT = /^(?:\w*Error: )?(?:Test|Hook) timed out in /;
+
+// A test that ran out of time says that the machine is slow, or that the mistake hangs. Only one that saw something wrong has noticed it.
 const countFailures = (report) => {
   try {
-    return JSON.parse(readFileSync(report, "utf8")).numFailedTests;
+    return JSON.parse(readFileSync(report, "utf8"))
+      .testResults.flatMap(({ assertionResults }) => assertionResults)
+      .filter(
+        ({ status, failureMessages }) =>
+          status === "failed" &&
+          !failureMessages.every((message) => TIMED_OUT.test(message)),
+      ).length;
   } catch {
     return null;
   }
@@ -57,7 +66,7 @@ const getProject = (file) => {
   return group === "adapters" ? adapter : `${group}*`;
 };
 
-const run = (project, number) =>
+const run = (project, number, extra = []) =>
   new Promise((resolve) => {
     const report = path.join(
       reports,
@@ -79,6 +88,7 @@ const run = (project, number) =>
         // What a random story notices today, it can miss tomorrow. A mistake counts only when a fixed test sees it.
         "--exclude",
         "**/*.oracle.property.test.ts",
+        ...extra,
         "--maxWorkers",
         "1",
       ],
@@ -150,13 +160,20 @@ console.log(`Baseline green. Planting ${count} mistakes.\n`);
 const survivors = [];
 
 await runEach(planted, async ([number, { file, describes }]) => {
-  const { hangs, failures } = await run(getProject(file), `${number}`);
+  const project = getProject(file);
+  const first = await run(project, `${number}`);
 
-  if (hangs) {
-    console.log(`caught   ${describes} (the tests hang)`);
-
-    return;
-  }
+  // Laws and sweeps are patient, so they wait for a mistake that hangs. The other tests say what is wrong with it, and none that only waits counts, so they may be cut short.
+  const { failures } = first.hangs
+    ? await run(project, `${number}`, [
+        "--exclude",
+        "**/laws/**",
+        "--exclude",
+        "**/interleavings.test.ts",
+        "--testTimeout",
+        "100",
+      ])
+    : first;
 
   // A run also fails when the mistake does not compile, and then no test has noticed it.
   if (failures > 0) {
