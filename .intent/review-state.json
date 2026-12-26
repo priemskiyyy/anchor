@@ -3,46 +3,46 @@
   "baseline": "a6551f5788a91224ab45090acd7d1b7e754e0ad6",
   "items": {
     "skill:packages/adapters/auth0/skills/auth0-adapter/SKILL.md": {
-      "fingerprint": "3ae467237b15c884c6fc5aa5ac89b8b8703f1db59c83565d6297652cca1a4107",
+      "fingerprint": "644b22404e1506a0fd37a09960be1583df58a65c3c73d6b0700a99296c52783a",
       "snapshot": {
-        "docs/adapters/auth0.md": "dffeba4930870630645627272abb6dbf85f603fb2b877e3049d018548c39752c",
-        "packages/adapters/auth0/skills/auth0-adapter/SKILL.md": "79934026c2840db9b23e050b3c8c3f9b2e952b29674898b3cda005c55c3ed01a",
-        "packages/adapters/auth0/src/auth0.ts": "767162f59867e44ce9ef1879d55d11b222fc8dcc304e0c3aa9f667776754b7c5"
+        "docs/adapters/auth0.md": "62c5d0f330b648c3e6286f8e38e76b53e79333aa06947637f12aee6ea2048e51",
+        "packages/adapters/auth0/skills/auth0-adapter/SKILL.md": "ffaabdb3280c69d7e7ee2cbbf0fa08f836325b6da36e4d93abe01231117e234f",
+        "packages/adapters/auth0/src/auth0.ts": "3f81c9224b429f7b6a9cdd7c5567bfba2e37d61cdbf28e2ddb6421516811fc85"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
       "evidence": [
-        "Changed: packages/adapters/auth0/src/auth0.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: docs/adapters/auth0.md, packages/adapters/auth0/skills/auth0-adapter/SKILL.md, packages/adapters/auth0/src/auth0.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
       ]
     },
     "skill:packages/adapters/clerk/skills/clerk-adapter/SKILL.md": {
-      "fingerprint": "89eb853389ce888c37be7dd2fa8f27d296760324b00a2b39bc26411e1c0d4ca6",
+      "fingerprint": "d98ecab2f8b8c0be67e98e2595ac04ec3e27e1464b4050f63fdea90e44978798",
       "snapshot": {
-        "docs/adapters/clerk.md": "4c159296f723a1aaf9bcb4f13fc24eb736bef6e141004524ee9aef8730189a88",
+        "docs/adapters/clerk.md": "d43f7d18d10d72c5a3d19573db8147b1d17eaa32dc045c55d49e1d56d0159ae6",
         "packages/adapters/clerk/skills/clerk-adapter/SKILL.md": "ef44c5cb300a606bf14161a9846f607ae0925f8ddd590c9167cd1f08589d853e",
-        "packages/adapters/clerk/src/clerk.ts": "fb58a5242b7cfe4a2697efbb7e23a0348de88a0bdeb6c8d4966e2d7be4d12e7d"
+        "packages/adapters/clerk/src/clerk.ts": "6c737691d353045daab5053c341b8787d0d3b67ded956369151dec9c91dcb430"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
       "evidence": [
-        "Changed: packages/adapters/clerk/src/clerk.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: docs/adapters/clerk.md, packages/adapters/clerk/src/clerk.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
       ]
     },
     "skill:packages/adapters/firebase/skills/firebase-adapter/SKILL.md": {
-      "fingerprint": "d211c4e7f5b0113d78cea427342e5bb9dab32e6eee1c5a19ccc452dba748b265",
+      "fingerprint": "2ce05503112430aadd6a618989e306f505ed7bbf21d6eefb1d072606eb04352d",
       "snapshot": {
         "docs/adapters/firebase.md": "6fe3327d58add9de4d1dd26ca583f6e7bb84461be5b5ffa45094e4561aa250f5",
         "packages/adapters/firebase/skills/firebase-adapter/SKILL.md": "c20f241a19595a5796b19a9e0681f0edff7c217db27d2086eba0e80968131813",
-        "packages/adapters/firebase/src/firebase.ts": "5022b85327903842fab85ff027a4581a12984d4a44840b74d76e9c90c3c00c09",
+        "packages/adapters/firebase/src/firebase.ts": "f3e0271228de3eba3534ed1aead8de9f15518519df6172d96099627a06d7776e",
         "packages/adapters/firebase/src/types/FirebaseSessionUser.ts": "aa96dd81f793d2d6615f26083a15a1d0cffa643749fccf9f60dd6bf0f32b7a2c"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
       "evidence": [
-        "Changed: packages/adapters/firebase/src/firebase.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/firebase/src/firebase.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
       ]
     },
     "skill:packages/adapters/http/skills/http-adapter/SKILL.md": {
@@ -62,17 +62,17 @@
       ]
     },
     "skill:packages/adapters/supabase/skills/supabase-adapter/SKILL.md": {
-      "fingerprint": "8aca15221db493674425b5e9af6761bd44d085e4fa8cedc455800e598c1e5ca5",
+      "fingerprint": "87d3876cb2be2680da1a044c2cdb5f3796ef6f94d3ce61b001642aa102b66409",
       "snapshot": {
-        "docs/adapters/supabase.md": "a6e57c436fc630c56833c4db88c9fe44727806e2d33122b131656cc948fa5902",
+        "docs/adapters/supabase.md": "60275dd20b23c3e0a722428346c70b9fbf4024d533dd2bb877688e5aefa854d8",
         "packages/adapters/supabase/skills/supabase-adapter/SKILL.md": "2352ac5738042eae614eada360acb8d9b27d22edd05ad562b67af1a89f9292e2",
-        "packages/adapters/supabase/src/supabase.ts": "09b9271b8c2dd2fc28911ed7e8f2bd4b293c287c9b3e7515b85973af14122b44"
+        "packages/adapters/supabase/src/supabase.ts": "9642dfe67067185775acf8388f5fe10f240139f49970daf76db1d8e1050e8e6e"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
       "evidence": [
-        "Changed: packages/adapters/supabase/src/supabase.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: docs/adapters/supabase.md, packages/adapters/supabase/src/supabase.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
       ]
     },
     "skill:packages/core/skills/anchor-runtime/SKILL.md": {
@@ -96,18 +96,18 @@
       ]
     },
     "skill:packages/core/skills/end-session/SKILL.md": {
-      "fingerprint": "6ef3a2dca2ea7ef0de4750ac0475bbbbdafa9b538036a6cadbf71b20e5733f63",
+      "fingerprint": "787d9f4944d0db7fda893cbc35bad37f47c1b8752f5b4452b39b524416f05309",
       "snapshot": {
-        "docs/ending-a-session.md": "afc8e5657f320c306f7eda1c2054f2564f8a5df4725c785189b298b5d6f1024e",
-        "packages/core/skills/end-session/SKILL.md": "6d53d3a1ea9aeb4a7e43cb42e66952abde27b2971f7228e139ed68112dd34f23",
+        "docs/ending-a-session.md": "25740be860355f6b9a5eea0cd4e98bb1078f6166db8baaf2b859776bc1e7e59f",
+        "packages/core/skills/end-session/SKILL.md": "ec9c8982d17f75a8dfd35c57a5ba6f6cae84181a7ae7e45cd7021d9be7c52088",
         "packages/core/src/types/EndResult.ts": "b57753aa2529fbbc39507295bd3c3a9602a34f2c866b4de326dde9f8212eb0ad",
         "packages/core/src/types/EndStep.ts": "85ad5bb462e7e5bd03100e4f2f73c50bff948620c57d09ac2a28fcebcfb2f710"
       },
-      "head": "df18fd365c3fa3c76e517c7ebd8b948f05b848e2",
-      "outcome": "no-change",
-      "reason": "Bug fixes of races inside the core and its tests. The exports, types and documented answers that the skills describe are the same.",
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
       "evidence": [
-        "Changed: docs/ending-a-session.md at df18fd365c3fa3c76e517c7ebd8b948f05b848e2"
+        "Changed: docs/ending-a-session.md, packages/core/skills/end-session/SKILL.md at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
       ]
     },
     "skill:packages/core/skills/migrate-to-anchor/SKILL.md": {
@@ -126,21 +126,21 @@
       ]
     },
     "skill:packages/core/skills/session-tokens/SKILL.md": {
-      "fingerprint": "b9b55ee3571262ad1715a22d700ada65680080a1cac4adf8ca5e5086aab6f85b",
+      "fingerprint": "e29db265335f250ad695adb1c7a5a3707c1e1278d0babc0c412a5676a827348a",
       "snapshot": {
         "docs/errors.md": "a0093cb3d0cf10f5e2872d825c71df87b76cd3a88e66caabcc2fdc3f0dcc92b7",
-        "docs/session-identity.md": "cf61c6760a4cb18fb781f5868dc4cefa4109e4ee1b758289a947b0d425994e59",
+        "docs/session-identity.md": "c83f6dc3ba88ca9a6537f6f586a546751d95c0b21a2934532cef514fc3c9bf37",
         "docs/token-profiles.md": "e8b83e4fe8b175ab0ca64d28ea529d1420471548227023114501dcfc808d7c13",
         "packages/core/skills/session-tokens/SKILL.md": "f534bf40338dee20efb86e8e72362c2173ae583a440eedeb120d8563a63d3927",
         "packages/core/src/types/AnchorSession.ts": "363e3959fda465e3694529d6f04a0b64de5cdb9da01a93bd4a98bbeea4955ec9",
         "packages/core/src/types/GetTokenOptions.ts": "70eeb49452d33f9dd2eb67998bfa9cf19ee830deccda534905f8804e4a1aad0b",
         "packages/core/src/types/Token.ts": "fff6632355f890abaa30d884dbe728b8c0f5a2ccffbc14114b626956cac67d17"
       },
-      "head": "4f774297637fcf304acb7fb5e423cd3681dfa0bc",
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
       "outcome": "updated",
-      "reason": "Every dispatch on a session state, ending step or start screen names each variant and ends with assertNever or a satisfies Record lookup; sign-out handlers also end sessions waiting on an action",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
       "evidence": [
-        "Changed: packages/core/skills/session-tokens/SKILL.md at 4f774297637fcf304acb7fb5e423cd3681dfa0bc"
+        "Changed: docs/session-identity.md at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
       ]
     },
     "skill:packages/core/skills/test-sessions/SKILL.md": {
@@ -285,20 +285,20 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "fc1b5cca3b88a73a4cf8ba6e807d0963b89aa82b38defd8be9583617b80f8b49",
+      "fingerprint": "608e2050cc9c9ff51703a2091bf683cee49a19e320bfc9797f7b75a799688864",
       "snapshot": {
         "_artifacts/domain_map.yaml": "a4a16ec7d620b55a2ebcbe8141a5149954cf600aef6a1020ed887a8ab53a12fb",
         "_artifacts/skill_spec.md": "f3ce9618ab9028abf556d1f82dee70c77be8eea195ef9fb7112800f0e6d46257",
         "_artifacts/skill_tree.yaml": "019d61db38c2a802f501a731b930aa6e69079296f036d84695859205cf792ba6",
         "docs/adapters.md": "e5ecff1dabcde102c1637b7ec54b56c7e9e18a697fd62b5ee35fcfa2337aacc2",
-        "docs/adapters/auth0.md": "dffeba4930870630645627272abb6dbf85f603fb2b877e3049d018548c39752c",
-        "docs/adapters/clerk.md": "4c159296f723a1aaf9bcb4f13fc24eb736bef6e141004524ee9aef8730189a88",
+        "docs/adapters/auth0.md": "62c5d0f330b648c3e6286f8e38e76b53e79333aa06947637f12aee6ea2048e51",
+        "docs/adapters/clerk.md": "d43f7d18d10d72c5a3d19573db8147b1d17eaa32dc045c55d49e1d56d0159ae6",
         "docs/adapters/firebase.md": "6fe3327d58add9de4d1dd26ca583f6e7bb84461be5b5ffa45094e4561aa250f5",
         "docs/adapters/http.md": "a47bc4007d453df90638784f9c23ea229c1ec1f689f485f5b2e1b7bc636641e2",
-        "docs/adapters/supabase.md": "a6e57c436fc630c56833c4db88c9fe44727806e2d33122b131656cc948fa5902",
+        "docs/adapters/supabase.md": "60275dd20b23c3e0a722428346c70b9fbf4024d533dd2bb877688e5aefa854d8",
         "docs/browser-lifecycle.md": "28f0f552d268dfde5c59414d697f576f4fec17a49f611c4db0247301bcad19e4",
         "docs/devtools.md": "2400da5d8920356e23f2bf0fe1455503f8602d7e8a205fd2dc0e0ef5ca6c67d8",
-        "docs/ending-a-session.md": "afc8e5657f320c306f7eda1c2054f2564f8a5df4725c785189b298b5d6f1024e",
+        "docs/ending-a-session.md": "25740be860355f6b9a5eea0cd4e98bb1078f6166db8baaf2b859776bc1e7e59f",
         "docs/errors.md": "a0093cb3d0cf10f5e2872d825c71df87b76cd3a88e66caabcc2fdc3f0dcc92b7",
         "docs/getting-started.md": "83b7839882a33704546f358731ab45ee10c29b8008d5d181cf5d4a902801f6c3",
         "docs/index.md": "012f5a6e6ca63e9b045c7df3098eec61fb7945b9d457763fb19441694b0dc215",
@@ -306,7 +306,7 @@
         "docs/react-native.md": "9715a0edc28f4bb97b32b7570e81e35a5f06b98164f3aee5afacb9691135b4d4",
         "docs/react.md": "f97af5a8bbd8dd2620832b108a5d41b7b7b91105cc4fdea640ce800841578c0d",
         "docs/server-rendering.md": "77c62d3cb4afde5dc9c875e6cba97f3a8ce786e6e208abe9fb48cdcbdff574c5",
-        "docs/session-identity.md": "cf61c6760a4cb18fb781f5868dc4cefa4109e4ee1b758289a947b0d425994e59",
+        "docs/session-identity.md": "c83f6dc3ba88ca9a6537f6f586a546751d95c0b21a2934532cef514fc3c9bf37",
         "docs/session-state.md": "365f0d7b3b5a6a6a563cc031a8f148d82893cc10edd8dfcd46d116f7f8926ccf",
         "docs/solid.md": "704f1a4827807b0192ed233f21bd48fe716cf1ce87b7e4297790d6d10648b568",
         "docs/svelte.md": "5cb7785f9da59efe9db72f4f6ae9a80a0ee52a31edc394faf77de7d55c9757be",
@@ -314,22 +314,22 @@
         "docs/token-profiles.md": "e8b83e4fe8b175ab0ca64d28ea529d1420471548227023114501dcfc808d7c13",
         "docs/vue.md": "1c8ccc3113665cc23d925daec0adb297ecb8d8cb7328c6e6d409f5b06041b812",
         "docs/writing-an-adapter.md": "5a215d24d0eb05c780991cd4486918e4ae96a8c41f89ef2fd8537ed193b04d17",
-        "packages/adapters/auth0/skills/auth0-adapter/SKILL.md": "79934026c2840db9b23e050b3c8c3f9b2e952b29674898b3cda005c55c3ed01a",
-        "packages/adapters/auth0/src/auth0.ts": "767162f59867e44ce9ef1879d55d11b222fc8dcc304e0c3aa9f667776754b7c5",
+        "packages/adapters/auth0/skills/auth0-adapter/SKILL.md": "ffaabdb3280c69d7e7ee2cbbf0fa08f836325b6da36e4d93abe01231117e234f",
+        "packages/adapters/auth0/src/auth0.ts": "3f81c9224b429f7b6a9cdd7c5567bfba2e37d61cdbf28e2ddb6421516811fc85",
         "packages/adapters/clerk/skills/clerk-adapter/SKILL.md": "ef44c5cb300a606bf14161a9846f607ae0925f8ddd590c9167cd1f08589d853e",
-        "packages/adapters/clerk/src/clerk.ts": "fb58a5242b7cfe4a2697efbb7e23a0348de88a0bdeb6c8d4966e2d7be4d12e7d",
+        "packages/adapters/clerk/src/clerk.ts": "6c737691d353045daab5053c341b8787d0d3b67ded956369151dec9c91dcb430",
         "packages/adapters/firebase/skills/firebase-adapter/SKILL.md": "c20f241a19595a5796b19a9e0681f0edff7c217db27d2086eba0e80968131813",
-        "packages/adapters/firebase/src/firebase.ts": "5022b85327903842fab85ff027a4581a12984d4a44840b74d76e9c90c3c00c09",
+        "packages/adapters/firebase/src/firebase.ts": "f3e0271228de3eba3534ed1aead8de9f15518519df6172d96099627a06d7776e",
         "packages/adapters/firebase/src/types/FirebaseSessionUser.ts": "aa96dd81f793d2d6615f26083a15a1d0cffa643749fccf9f60dd6bf0f32b7a2c",
         "packages/adapters/http/skills/http-adapter/SKILL.md": "e91167eaffe51ca8180c098735fafee3b8e0f6d092b0159b5f12808c77739b9e",
         "packages/adapters/http/src/http.ts": "cdf47c7b8cfaadc15012656d05e6166d3380d898515b79f0a28e0f3b3078d76e",
         "packages/adapters/http/src/types/HttpSessionAnswer.ts": "bf06a2d087ca6ff61308c87067b5dbc923057eeb394b2518bd4526496d16f38a",
         "packages/adapters/http/src/types/HttpToken.ts": "5802460848f344fd26cac6f8ab6e6dcd30830f92ffa70899ae8c8d8d62318700",
         "packages/adapters/supabase/skills/supabase-adapter/SKILL.md": "2352ac5738042eae614eada360acb8d9b27d22edd05ad562b67af1a89f9292e2",
-        "packages/adapters/supabase/src/supabase.ts": "09b9271b8c2dd2fc28911ed7e8f2bd4b293c287c9b3e7515b85973af14122b44",
+        "packages/adapters/supabase/src/supabase.ts": "9642dfe67067185775acf8388f5fe10f240139f49970daf76db1d8e1050e8e6e",
         "packages/browser/src/crossTab.ts": "5022bfa5c683fa68a421dbf0f2cdbc57f562ce41f1d2a46719e0845ba7bd7405",
         "packages/core/skills/anchor-runtime/SKILL.md": "920642663fb24ada99a4cda6f0e5eccab9889e786f52168e8062dcaba96c1430",
-        "packages/core/skills/end-session/SKILL.md": "6d53d3a1ea9aeb4a7e43cb42e66952abde27b2971f7228e139ed68112dd34f23",
+        "packages/core/skills/end-session/SKILL.md": "ec9c8982d17f75a8dfd35c57a5ba6f6cae84181a7ae7e45cd7021d9be7c52088",
         "packages/core/skills/migrate-to-anchor/SKILL.md": "aa3074c57cb98cefe341c417b3b3f1fdcf254cc119b8ee280f151c352843474e",
         "packages/core/skills/session-tokens/SKILL.md": "f534bf40338dee20efb86e8e72362c2173ae583a440eedeb120d8563a63d3927",
         "packages/core/skills/test-sessions/SKILL.md": "cb4f5f1d90b015539c93f041fa3879a2f94dc3ad0b0675806d759af6f746e93e",
@@ -385,11 +385,11 @@
         "packages/vue/src/composables/useSession.ts": "95b4499a3732b15d1e3fc3d56b2392c67b9164466127d7a78a7958eb0b5575fa",
         "packages/vue/src/index.ts": "55c2261757f73e2fbb540ad9f602ef419275f2e5d17b78ce1713630d736d33cc"
       },
-      "head": "df18fd365c3fa3c76e517c7ebd8b948f05b848e2",
-      "outcome": "no-change",
-      "reason": "Bug fixes of races inside the core and its tests. The exports, types and documented answers that the skills describe are the same.",
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
       "evidence": [
-        "Changed: docs/ending-a-session.md at df18fd365c3fa3c76e517c7ebd8b948f05b848e2"
+        "Changed: docs/adapters/auth0.md, docs/adapters/clerk.md, docs/adapters/supabase.md, docs/ending-a-session.md, docs/session-identity.md, packages/adapters/auth0/skills/auth0-adapter/SKILL.md, packages/adapters/auth0/src/auth0.ts, packages/adapters/clerk/src/clerk.ts, packages/adapters/firebase/src/firebase.ts, packages/adapters/supabase/src/supabase.ts, packages/core/skills/end-session/SKILL.md at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
       ]
     },
     "source:docs/security.md": {
@@ -417,15 +417,15 @@
       ]
     },
     "source:packages/adapters/auth0/README.md": {
-      "fingerprint": "b1c9df74908fa08b661cd0c6e894defe7b1266dcd15153ff5510a9dad33616ea",
+      "fingerprint": "483da92aff9d414da16c237589fb06f692d67939f9ea1179d873b13b93184f78",
       "snapshot": {
-        "packages/adapters/auth0/README.md": "fe6370a69ded9cd11487f98268b449be3a2f16090fa4c75468cf6866b78bd04b"
+        "packages/adapters/auth0/README.md": "c4c16b4519b54dac02500c8e66afce6b24d44859d5be6b2a77f4018fc60d3b2d"
       },
-      "head": "f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea",
-      "outcome": "no-change",
-      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
       "evidence": [
-        "Changed: packages/adapters/auth0/README.md at f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea"
+        "Changed: packages/adapters/auth0/README.md at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
       ]
     },
     "source:packages/adapters/http/README.md": {
@@ -465,15 +465,15 @@
       ]
     },
     "source:CONTRIBUTING.md": {
-      "fingerprint": "e749c474517c967e45b5bfb0db7a096e73273df61fdc7df1f453284e5f6cafa7",
+      "fingerprint": "f79cee770ac5e91a06a874c5b9fd094567f0ed2b97909c61746a2d7544a60425",
       "snapshot": {
-        "CONTRIBUTING.md": "6ba17741f6dcc4e519004f4e29163398f8463d436798d8868c2bd80d950a8c8e"
+        "CONTRIBUTING.md": "9f142688d3bea6281c27c7526bf0de063fefcfffdcbe103bf80e43b77276545f"
       },
-      "head": "df18fd365c3fa3c76e517c7ebd8b948f05b848e2",
-      "outcome": "no-change",
-      "reason": "Bug fixes of races inside the core and its tests. The exports, types and documented answers that the skills describe are the same.",
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
       "evidence": [
-        "Changed: CONTRIBUTING.md at df18fd365c3fa3c76e517c7ebd8b948f05b848e2"
+        "Changed: CONTRIBUTING.md at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
       ]
     },
     "source:pnpm-workspace.yaml": {
@@ -549,27 +549,27 @@
       ]
     },
     "source:packages/adapters/amplify/README.md": {
-      "fingerprint": "95a362402a78446325ac4649dbb6d9a1107a1e0f9d4cb04e9a2153beb107ba6d",
+      "fingerprint": "04489de6574e4aa0f75b537a6b5c9c52e5033dd344dc5068352344735b0b4041",
       "snapshot": {
-        "packages/adapters/amplify/README.md": "2fa87cd4f9390f142465ca58cc46951417471b41fb6f03f0081cff2bf81070d5"
+        "packages/adapters/amplify/README.md": "ace4f8bf6b58ea99806ef1a0a0f7fadb2820e9172dfd88f62f7ffb7865e02398"
       },
-      "head": "f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea",
-      "outcome": "no-change",
-      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
       "evidence": [
-        "Changed: packages/adapters/amplify/README.md at f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea"
+        "Changed: packages/adapters/amplify/README.md at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
       ]
     },
     "source:packages/adapters/auth0-react-native/README.md": {
-      "fingerprint": "ed27a3349fb9f52d7ab77f8fd1413571b9e0050cc8cba6b997b94278add79625",
+      "fingerprint": "4ce55a727274c9bd0df4bf18c7078c36efa68248fb9fda68871a37a13203b74d",
       "snapshot": {
-        "packages/adapters/auth0-react-native/README.md": "a039aae9d59af8cc0d968546c089f446a5913c2bdf76c51532516e5bcbc6356d"
+        "packages/adapters/auth0-react-native/README.md": "cc78e651aff03d21f18e4e00f433800ebfc93d9832e20ad6e91a31baa0b68948"
       },
-      "head": "f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea",
-      "outcome": "no-change",
-      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
       "evidence": [
-        "Changed: packages/adapters/auth0-react-native/README.md at f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea"
+        "Changed: packages/adapters/auth0-react-native/README.md at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
       ]
     },
     "source:packages/adapters/authjs/README.md": {
@@ -597,15 +597,15 @@
       ]
     },
     "source:packages/adapters/better-auth/README.md": {
-      "fingerprint": "35160a66b46d31fda01c113a0e610c6a97b8f53220a03703940af1f87d3d0f0d",
+      "fingerprint": "7162dd82fa85f255c6875a71db2df73d1e56e4a023ec7d6e46441eba11aecdf7",
       "snapshot": {
-        "packages/adapters/better-auth/README.md": "8d5b664ddab088377a4cbe26bb57ad46288685dc0a7768bca1d1f38ae61d5d96"
+        "packages/adapters/better-auth/README.md": "c3b5eb5f7adcb518996c8d99dda9bf03d3c34183e0c270fbc9bd03ef75ad2e04"
       },
-      "head": "9f1802a07e6fb6461353e57ba7dfedc1d5883018",
-      "outcome": "no-change",
-      "reason": "Only versions of dependencies changed, and no skill names one of them.",
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
       "evidence": [
-        "Changed: packages/adapters/better-auth/README.md at 9f1802a07e6fb6461353e57ba7dfedc1d5883018"
+        "Changed: packages/adapters/better-auth/README.md at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
       ]
     },
     "source:packages/adapters/clerk-node/README.md": {
@@ -621,15 +621,15 @@
       ]
     },
     "source:packages/adapters/clerk/README.md": {
-      "fingerprint": "17ff4aeaddc041350f062a3f500db5ef3f3f4b74fd781d8bfa63b72ad63fa081",
+      "fingerprint": "9cbc0dff2477971f22a5df0f512a3f069d2c3451ff21f931a69847053e0badfa",
       "snapshot": {
-        "packages/adapters/clerk/README.md": "3a7d6fc27697c6dac8995b14e0819801f676422cf95a23dfc1bb25e5c92a25a3"
+        "packages/adapters/clerk/README.md": "2adb3fa3c7c869e6a92a74a5d53a0f507fce56d36e793045855cfa9e52763df7"
       },
-      "head": "f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea",
-      "outcome": "no-change",
-      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
       "evidence": [
-        "Changed: packages/adapters/clerk/README.md at f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea"
+        "Changed: packages/adapters/clerk/README.md at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
       ]
     },
     "source:packages/adapters/firebase-node/README.md": {
@@ -669,51 +669,51 @@
       ]
     },
     "source:packages/adapters/keycloak/README.md": {
-      "fingerprint": "116866b104084a0ef27ef3d51cbd5eac2aea6c5ef359504d6b8094b809e63711",
+      "fingerprint": "8cc03893be5dac25f02dacfbf9f0e56f999dd3f39db6caf47c7dc65794f203de",
       "snapshot": {
-        "packages/adapters/keycloak/README.md": "977675ec40a7950045b55a5fd524935f2d1a60bd9c7e0d6bf60c404c01fc70a8"
+        "packages/adapters/keycloak/README.md": "4be8a420dc2cd76d3ae975ca294d2e4dd80b2974fea91deb129ed307d473b6e6"
       },
-      "head": "f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea",
-      "outcome": "no-change",
-      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
       "evidence": [
-        "Changed: packages/adapters/keycloak/README.md at f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea"
+        "Changed: packages/adapters/keycloak/README.md at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
       ]
     },
     "source:packages/adapters/msal/README.md": {
-      "fingerprint": "38c52258a3dbaccc5059c87e2cfc583cef999f6e600f3d94c6812e4edbc17a65",
+      "fingerprint": "d2193b5c712b43d0c05679268f7c43eeffd1442c712ad3e426f267126ab944cb",
       "snapshot": {
-        "packages/adapters/msal/README.md": "06914ebd9b1f1b2897aa40c6a7e8b75d3b025472aeffe670e3ecbbbd97ef3059"
+        "packages/adapters/msal/README.md": "80683ea7ae81d3095ee7ce1fd17fb83953b0747645504ac801ddebc05e3f47de"
       },
-      "head": "f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea",
-      "outcome": "no-change",
-      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
       "evidence": [
-        "Changed: packages/adapters/msal/README.md at f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea"
+        "Changed: packages/adapters/msal/README.md at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
       ]
     },
     "source:packages/adapters/oidc/README.md": {
-      "fingerprint": "c30cbfbae5667b62143a12ebf6398dcc4b574dcb3044a38b75c8aec75b6ac2f9",
+      "fingerprint": "6308b4f801a5bf29769e5c9118c5287a59b76c65615f3cc014dc616995909ef3",
       "snapshot": {
-        "packages/adapters/oidc/README.md": "b9d96526027250917468cf0de6b815a2e5022403eda1c6c2ff5ce13da7419845"
+        "packages/adapters/oidc/README.md": "95af64d90fd30f0f1c1835c58798a16278be3b1666cf3270c8d40b8d9210b6a7"
       },
-      "head": "f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea",
-      "outcome": "no-change",
-      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
       "evidence": [
-        "Changed: packages/adapters/oidc/README.md at f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea"
+        "Changed: packages/adapters/oidc/README.md at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
       ]
     },
     "source:packages/adapters/okta/README.md": {
-      "fingerprint": "7bcc24dea00ef1469d780b5a7fee45557ea5269c5f1caae93ef0348e2a4246fe",
+      "fingerprint": "16b003c842c055dc588e0ddf7a0cf1f06450111e99ed5e8c8d08203ec7bfcb76",
       "snapshot": {
-        "packages/adapters/okta/README.md": "28597a147231db5ba55b19d057caa54672031ee1d045e54c38312dac4f96adf8"
+        "packages/adapters/okta/README.md": "73e1396f642b790e2de28be7a8b866ac333d046dedbd9642c5547b9f337258c1"
       },
-      "head": "f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea",
-      "outcome": "no-change",
-      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
       "evidence": [
-        "Changed: packages/adapters/okta/README.md at f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea"
+        "Changed: packages/adapters/okta/README.md at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
       ]
     },
     "source:packages/adapters/supabase-node/README.md": {
@@ -729,15 +729,15 @@
       ]
     },
     "source:packages/adapters/supabase/README.md": {
-      "fingerprint": "367e3d823895e4a1e8cb4372dfa420c2eb211a9886d0b6698c3329ac0b73a74c",
+      "fingerprint": "49a6251575d21b979ff206be829b96a5bedc42480f1c5d03c036bea6d43af772",
       "snapshot": {
-        "packages/adapters/supabase/README.md": "dd4e43f14c2cc7ec87fcf8e498e2df1a4e1117559e6e85d4e97162083f96bcde"
+        "packages/adapters/supabase/README.md": "5d2c95eeec0710e58f38ed28a07842fd3105e065add9bc8ace26cb22da6b9e2f"
       },
-      "head": "f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea",
-      "outcome": "no-change",
-      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
       "evidence": [
-        "Changed: packages/adapters/supabase/README.md at f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea"
+        "Changed: packages/adapters/supabase/README.md at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
       ]
     },
     "source:packages/adapters/workos-node/README.md": {
@@ -753,15 +753,15 @@
       ]
     },
     "source:packages/adapters/workos/README.md": {
-      "fingerprint": "76c8e736d703f438dd03bc21771141e6a1cae0af191b26d47a53547ff3ca58eb",
+      "fingerprint": "474d838ec0e3a3a9a58bbbb65524c8df8705eded3e2d1c8a948b961d5bf7ccbf",
       "snapshot": {
-        "packages/adapters/workos/README.md": "897182127179031c860b4c3ffc1edf2e38ea3cbc6ef5e2f03602e4e44d63c831"
+        "packages/adapters/workos/README.md": "7085181de3047d7bca7c0c1ce81fcd2c143c6738d849f394aa1f4aa1c5bfbceb"
       },
-      "head": "f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea",
-      "outcome": "no-change",
-      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
       "evidence": [
-        "Changed: packages/adapters/workos/README.md at f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea"
+        "Changed: packages/adapters/workos/README.md at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
       ]
     },
     "source:packages/browser/README.md": {
@@ -885,15 +885,15 @@
       ]
     },
     "source:docs/adapters/better-auth.md": {
-      "fingerprint": "2fbeda6d86a979e6023f12e26a9ce98926d2023761cb5de70f8e3587a63fde8a",
+      "fingerprint": "30ad72494ff07b083564c8c56946bfaf5d091005885bfbb52daacf371b52fd73",
       "snapshot": {
-        "docs/adapters/better-auth.md": "73342c76830e4b94a0aab2f974ad99cc22bdd4f4374fc305b6fa651b6f046e96"
+        "docs/adapters/better-auth.md": "2e59ed5e6defbdbb1fa223fa3341cc2d5b65fca5d6556460625f5dff1392dff3"
       },
-      "head": "9f1802a07e6fb6461353e57ba7dfedc1d5883018",
-      "outcome": "no-change",
-      "reason": "Only versions of dependencies changed, and no skill names one of them.",
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
       "evidence": [
-        "Changed: docs/adapters/better-auth.md at 9f1802a07e6fb6461353e57ba7dfedc1d5883018"
+        "Changed: docs/adapters/better-auth.md at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
       ]
     },
     "source:docs/verification.md": {
@@ -1569,15 +1569,15 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "48c192f67124a72a078871d2093c6eb0ab675fe92ce88270e3fd2034619bd91c",
+      "fingerprint": "e1d3056cfae99f5b64d805d8876561de325bd393a243dd642c18dad2260ae9c2",
       "snapshot": {
-        "scripts/mutants.mjs": "66ceadc8bcd52f4007f5987f59ab59b0b28d933c9e57e804d19591b746b1c539"
+        "scripts/mutants.mjs": "484b63449b529155505306220ed2cf5cdee3c77068c093942dae7ea5920e856a"
       },
-      "head": "df18fd365c3fa3c76e517c7ebd8b948f05b848e2",
-      "outcome": "no-change",
-      "reason": "Bug fixes of races inside the core and its tests. The exports, types and documented answers that the skills describe are the same.",
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
       "evidence": [
-        "Changed: scripts/mutants.mjs at df18fd365c3fa3c76e517c7ebd8b948f05b848e2"
+        "Changed: scripts/mutants.mjs at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
       ]
     },
     "source:scripts/mutate.config.mjs": {
@@ -1593,15 +1593,15 @@
       ]
     },
     "source:scripts/mutate.mjs": {
-      "fingerprint": "7d47d179bb75e8f64d89c53a1a6f22b661349d01d10a8411cf7fd5aa9acbbbe8",
+      "fingerprint": "dff707c0c3010df7aa34ca3bebb5317c9da4142a9c83bea3b1f801f26b8ca623",
       "snapshot": {
-        "scripts/mutate.mjs": "16be8b05232f0cebe683dc731b427a02cbb5d1048d1a915bcee8b34af031c65f"
+        "scripts/mutate.mjs": "4aef055062c6dba4ebd3593af0ce63a3493489e327e44d2ae9bffadfe3b05c61"
       },
-      "head": "df18fd365c3fa3c76e517c7ebd8b948f05b848e2",
-      "outcome": "no-change",
-      "reason": "Bug fixes of races inside the core and its tests. The exports, types and documented answers that the skills describe are the same.",
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
       "evidence": [
-        "Changed: scripts/mutate.mjs at df18fd365c3fa3c76e517c7ebd8b948f05b848e2"
+        "Changed: scripts/mutate.mjs at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
       ]
     },
     "source:scripts/packages.mjs": {
@@ -3213,15 +3213,15 @@
       ]
     },
     "source:packages/adapters/amplify/src/amplify.test.ts": {
-      "fingerprint": "b45f7ab8381f36b8f2ebe4cbb4995bbc18614719295d561606da94293c787392",
+      "fingerprint": "38234cf8ff4f685f5a95fbe1e7d4020cc240409c9da4057d5c2a2bd0621c20ba",
       "snapshot": {
-        "packages/adapters/amplify/src/amplify.test.ts": "10eecf5af7d34234b7cc4b0394dabb79cd30ed6df9591cfb56a324b4dcd8f6c3"
+        "packages/adapters/amplify/src/amplify.test.ts": "c89b15e953b1b3bdad9257a57f63128dd47eddd8a77861a1f959a6763a10ef1e"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
       "evidence": [
-        "Changed: packages/adapters/amplify/src/amplify.test.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/amplify/src/amplify.test.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
       ]
     },
     "source:packages/adapters/amplify/src/amplify.ts": {
@@ -3393,27 +3393,27 @@
       ]
     },
     "source:packages/adapters/amplify/src/utils/handleAuthEvent.test.ts": {
-      "fingerprint": "a4704dba317352344970ece0bdf78cd8ba57a005e16aebd553424ba384d7e550",
+      "fingerprint": "8dfb97947a46b15ec8be9bf7ba965cd98e68bb93865c7e79a555dc26c011dffe",
       "snapshot": {
-        "packages/adapters/amplify/src/utils/handleAuthEvent.test.ts": "0b42417bb0ec65455e41c4e4e63558672cd07be82ae641fde2e5abe2c7616113"
+        "packages/adapters/amplify/src/utils/handleAuthEvent.test.ts": "192ea7f8b9888377bec5c4f0a880542db41d0043572807fd7c8b6c98ad9ae492"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
       "evidence": [
-        "Changed: packages/adapters/amplify/src/utils/handleAuthEvent.test.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/amplify/src/utils/handleAuthEvent.test.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
       ]
     },
     "source:packages/adapters/amplify/src/utils/handleAuthEvent.ts": {
-      "fingerprint": "6d217e3d2af62ef744657baf3796d7d93709c4b9e3c82833eb5c4d2b1c5cd03d",
+      "fingerprint": "da07c65b09c3f45e892e3eb8f1260a101a8cda16d03d7366516685eaac8f81cf",
       "snapshot": {
-        "packages/adapters/amplify/src/utils/handleAuthEvent.ts": "819c00856bcb5c48424947ca5c9885fe2c0154afd65976d5109501593fff5aad"
+        "packages/adapters/amplify/src/utils/handleAuthEvent.ts": "8c448759578b33324ab5d02c6387e91ad4443acbb406f2790795a399a53e84ae"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
       "evidence": [
-        "Changed: packages/adapters/amplify/src/utils/handleAuthEvent.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/amplify/src/utils/handleAuthEvent.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
       ]
     },
     "source:packages/adapters/amplify/src/utils/isSessionUser.test.ts": {
@@ -3477,27 +3477,27 @@
       ]
     },
     "source:packages/adapters/auth0-react-native/src/auth0.sdk.test.ts": {
-      "fingerprint": "3d4ca19e947d5e5df1de58599e932f6880b5875eb6ad1929e5bab83ed7f97385",
+      "fingerprint": "331280d14b15bb9a7f523830bbb2d1e89378698fe994e5665e6b49006000bd72",
       "snapshot": {
-        "packages/adapters/auth0-react-native/src/auth0.sdk.test.ts": "82891263506e6887650f41a804b7953e5aa8335fbc98ca9f4de75fd3246646d9"
+        "packages/adapters/auth0-react-native/src/auth0.sdk.test.ts": "1fae4cd82717f5b7332448f5392950013f81f0bde3779b9cef44fdcd877c9d84"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
       "evidence": [
-        "Changed: packages/adapters/auth0-react-native/src/auth0.sdk.test.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/auth0-react-native/src/auth0.sdk.test.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
       ]
     },
     "source:packages/adapters/auth0-react-native/src/auth0.test.ts": {
-      "fingerprint": "5cd520163dfa009bbadcb7e00d2d917ab8f573a739b570fd94cf87505d0ae186",
+      "fingerprint": "27306179e5baeb08d2a206d7e3a88ab4d7b06a37b0a9a75dd72689d6f324c6b3",
       "snapshot": {
-        "packages/adapters/auth0-react-native/src/auth0.test.ts": "1d5759e3a91583d3e99ca5be629ea5da877938bc458b512c0b46910ff17bdfb8"
+        "packages/adapters/auth0-react-native/src/auth0.test.ts": "dfd6f30233655da6514fc41e6a29eba04d4d403b004df7410dbd1a681073a409"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
       "evidence": [
-        "Changed: packages/adapters/auth0-react-native/src/auth0.test.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/auth0-react-native/src/auth0.test.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
       ]
     },
     "source:packages/adapters/auth0-react-native/src/auth0.ts": {
@@ -3621,27 +3621,27 @@
       ]
     },
     "source:packages/adapters/auth0-react-native/src/utils/getSessionAccessToken.ts": {
-      "fingerprint": "4c5d236781a98958dbdc5bfc7fe5a9473ced076df190df9d03eb2dbe6ae74a7a",
+      "fingerprint": "6878f3984e9921a1858313f489077f51e79a42f7d37171350f56c1787d8a3a6d",
       "snapshot": {
-        "packages/adapters/auth0-react-native/src/utils/getSessionAccessToken.ts": "8b130814de2eccdef930674ba988481b8dcefca6bfec94be9f190fbb9e9a3d55"
+        "packages/adapters/auth0-react-native/src/utils/getSessionAccessToken.ts": "1497ad239beeb4838efdd94dc58adc1632e5bd1dbc7fa1bb9d8c10f11965ddd4"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
       "evidence": [
-        "Changed: packages/adapters/auth0-react-native/src/utils/getSessionAccessToken.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/auth0-react-native/src/utils/getSessionAccessToken.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
       ]
     },
     "source:packages/adapters/auth0-react-native/src/utils/getSessionAnswer.test.ts": {
-      "fingerprint": "0177c941335017687c5c99425f79c402eeeeb79c6d823425fba33a1babad1915",
+      "fingerprint": "626e76fb84a16af9bb92c665130782c3b57179ec97d45e983d1ab402f6b29b67",
       "snapshot": {
-        "packages/adapters/auth0-react-native/src/utils/getSessionAnswer.test.ts": "4d52f6a7615f688ed5cc91ade79291f60e01dd1cfd33e95eb514aa17e91b1696"
+        "packages/adapters/auth0-react-native/src/utils/getSessionAnswer.test.ts": "9a68be4bd64d567401584e60116b820b6200e76e34697e8c0280f3a602b74d55"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
       "evidence": [
-        "Changed: packages/adapters/auth0-react-native/src/utils/getSessionAnswer.test.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/auth0-react-native/src/utils/getSessionAnswer.test.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
       ]
     },
     "source:packages/adapters/auth0-react-native/src/utils/getSessionAnswer.ts": {
@@ -3717,27 +3717,27 @@
       ]
     },
     "source:packages/adapters/auth0-react-native/src/utils/signOutSession.test.ts": {
-      "fingerprint": "8a8b5e953dfb2dcc590a239bfe8409569cff694321e5be92ed8df5392b0c298a",
+      "fingerprint": "60b5ee61650ac01ebf6f87a389a93ff697e6d6aff949866ad332172ed32731b5",
       "snapshot": {
-        "packages/adapters/auth0-react-native/src/utils/signOutSession.test.ts": "491932b3a38e8452a1e21135f88511e49000afec8d0f4a3f017e6c2e09a8cf3c"
+        "packages/adapters/auth0-react-native/src/utils/signOutSession.test.ts": "e9cecf9441cb5f11805bfc0ab77ef347dfe2eb95dfa8d2078b92d8f2c4a56c5d"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
       "evidence": [
-        "Changed: packages/adapters/auth0-react-native/src/utils/signOutSession.test.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/auth0-react-native/src/utils/signOutSession.test.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
       ]
     },
     "source:packages/adapters/auth0-react-native/src/utils/signOutSession.ts": {
-      "fingerprint": "d13f77386db095197a997bbe492e02e2a0418fbf78e5e9cf6eea7d87a39e5535",
+      "fingerprint": "421c07b4c8b57ea292c6d01bdc3fea805e42a6446b32876a673b5e894dd2dced",
       "snapshot": {
-        "packages/adapters/auth0-react-native/src/utils/signOutSession.ts": "142b9c8a2f18282636bd55a2d3630fc993fff50ad5439623336fb1f4a72d4af1"
+        "packages/adapters/auth0-react-native/src/utils/signOutSession.ts": "84f038a35dec26e42dc7e0d7212288b028e7b0e3ceae1fe7d7a17dd14d9be84f"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
       "evidence": [
-        "Changed: packages/adapters/auth0-react-native/src/utils/signOutSession.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/auth0-react-native/src/utils/signOutSession.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
       ]
     },
     "source:packages/adapters/auth0/src/accessToken.test.ts": {
@@ -3861,15 +3861,15 @@
       ]
     },
     "source:packages/adapters/auth0/src/utils/getSessionAnswer.test.ts": {
-      "fingerprint": "aa23ee56262052c1cf6b63aeb00f2b6c4e2915372bb575203c6383d77f49d655",
+      "fingerprint": "c60eae5c7982d8822e9d6876c2e3edfe127924258e6cc534cfbae71984f5f631",
       "snapshot": {
-        "packages/adapters/auth0/src/utils/getSessionAnswer.test.ts": "b8cda2e5d70f795e2539837b382f91cc29b9cfb191cfd787443a634e9c50d00f"
+        "packages/adapters/auth0/src/utils/getSessionAnswer.test.ts": "3c30c2f2e4f66b42409b22c7dd520176028f32dba10eb231675b2714dad007a7"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
       "evidence": [
-        "Changed: packages/adapters/auth0/src/utils/getSessionAnswer.test.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/auth0/src/utils/getSessionAnswer.test.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
       ]
     },
     "source:packages/adapters/auth0/src/utils/getSessionAnswer.ts": {
@@ -4329,15 +4329,15 @@
       ]
     },
     "source:packages/adapters/better-auth/src/betterAuth.ts": {
-      "fingerprint": "2d415078c2429cb220841d4717c0888b4b344daa7923b2b2de795cac02ee5d93",
+      "fingerprint": "db4015106a2464d87fd1452318907cb763948c37dad789ecea4e320d22a06c64",
       "snapshot": {
-        "packages/adapters/better-auth/src/betterAuth.ts": "029b53cfdb04a8bf3a09247c1d40aa794a1cf07d5b490dc722c132bea775cd62"
+        "packages/adapters/better-auth/src/betterAuth.ts": "be4ad5035c49f2686c86afefb7c4aaca9e0d220549f91ae3d98df0b8bbc5e7cf"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
       "evidence": [
-        "Changed: packages/adapters/better-auth/src/betterAuth.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/better-auth/src/betterAuth.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
       ]
     },
     "source:packages/adapters/better-auth/src/conformance.test.ts": {
@@ -4497,15 +4497,15 @@
       ]
     },
     "source:packages/adapters/better-auth/src/utils/getSettledSessionState.ts": {
-      "fingerprint": "59adce4bda4249a7924b880262bf7f536bffb057819fc273487a4bc84c5d99cc",
+      "fingerprint": "dbc343022ddc25f83f48fa667b6c93c5c9e0e2477d495fcd2b27dce71134ae12",
       "snapshot": {
-        "packages/adapters/better-auth/src/utils/getSettledSessionState.ts": "38a72d204ac1b0829063b0da7bd2b9c9e1bba873e2aba8040b1da001c708c51c"
+        "packages/adapters/better-auth/src/utils/getSettledSessionState.ts": "c544233ccc4f7f459b7ec20f1dbc51259eb5e30de7df94738427ce2f8b153820"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
       "evidence": [
-        "Changed: packages/adapters/better-auth/src/utils/getSettledSessionState.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/better-auth/src/utils/getSettledSessionState.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
       ]
     },
     "source:packages/adapters/better-auth/src/utils/getSignOutOutcome.test.ts": {
@@ -4581,27 +4581,27 @@
       ]
     },
     "source:packages/adapters/better-auth/src/utils/signOutSession.test.ts": {
-      "fingerprint": "826f0862a09ea0628917fdb6b836d5d19849561c2d6594102d87b7aa7209d439",
+      "fingerprint": "13dc7682a69a24f0a7455bd41c8a40d0d7d2f1f55f8f84142fb5586f05d75b98",
       "snapshot": {
-        "packages/adapters/better-auth/src/utils/signOutSession.test.ts": "e358b2d2e00519ee2e3bc866e1072ee360ee971d010d0b49f07cfe6a0106ebb9"
+        "packages/adapters/better-auth/src/utils/signOutSession.test.ts": "65d350e62b8e143e1d833e58e3f161eab718fc259b1606985226950d6a8d77f0"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
       "evidence": [
-        "Changed: packages/adapters/better-auth/src/utils/signOutSession.test.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/better-auth/src/utils/signOutSession.test.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
       ]
     },
     "source:packages/adapters/better-auth/src/utils/signOutSession.ts": {
-      "fingerprint": "a9832bd3c7ebee1f94f28df885d06aece646984a5c8ba11a4617bfc7b9bd12a4",
+      "fingerprint": "e4fae27cd27136548e180fc77e6a663c1982ed6e9305bf7863715625499a69b1",
       "snapshot": {
-        "packages/adapters/better-auth/src/utils/signOutSession.ts": "0fa8bee36ae2081b88b2488571a1f3297d435bb295bca1245722dfe8c31e472b"
+        "packages/adapters/better-auth/src/utils/signOutSession.ts": "28d4f98492a3a024c2b6c3fae40cd16c7b28310debafc15033a046daa231d13c"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
       "evidence": [
-        "Changed: packages/adapters/better-auth/src/utils/signOutSession.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/better-auth/src/utils/signOutSession.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
       ]
     },
     "source:packages/adapters/better-auth/src/utils/subscribeToSessionAnswers.test.ts": {
@@ -4977,27 +4977,27 @@
       ]
     },
     "source:packages/adapters/clerk/src/utils/signOutSession.test.ts": {
-      "fingerprint": "b89b5b2aaa3f6e763b3be1d0347acd98956fdb2738b31cba4c2884857dd09e36",
+      "fingerprint": "5192dd58becfe5130b02ddac04e198e007de3f667be9154ae1ed329f7cd922d9",
       "snapshot": {
-        "packages/adapters/clerk/src/utils/signOutSession.test.ts": "2fe846075f1f801b3d08fbdff33ba086323f01c599a7c84fe847bc46866d035e"
+        "packages/adapters/clerk/src/utils/signOutSession.test.ts": "6da92e12709e3d4fd836cac33e56e210952e1f318a6df4857d51bdc5e53c8c8b"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
       "evidence": [
-        "Changed: packages/adapters/clerk/src/utils/signOutSession.test.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/clerk/src/utils/signOutSession.test.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
       ]
     },
     "source:packages/adapters/clerk/src/utils/signOutSession.ts": {
-      "fingerprint": "ee5c23d07298e8c464f575671bfc85a6b845e9d622186efe08e23eca926b04df",
+      "fingerprint": "ff7427bbcad9f0f6ba9336acad59f0ce7ce550bc1de5aee236a3112b95380486",
       "snapshot": {
-        "packages/adapters/clerk/src/utils/signOutSession.ts": "674f80ad4ec82bbffed55822e87556681c67a3cf10788911de173136c91bb8bd"
+        "packages/adapters/clerk/src/utils/signOutSession.ts": "fd0293da215af7cc65e5e2bf502f97427f66f64a1f85c645ea327170b5a1fe7e"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
       "evidence": [
-        "Changed: packages/adapters/clerk/src/utils/signOutSession.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/clerk/src/utils/signOutSession.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
       ]
     },
     "source:packages/adapters/firebase-node/src/conformance.test.ts": {
@@ -5433,15 +5433,15 @@
       ]
     },
     "source:packages/adapters/firebase-react-native/src/utils/signOutSession.ts": {
-      "fingerprint": "1b172fda3b0cabd80ba73ff788ac3cd7299aa53a2b1a1570719a0b75de2453d1",
+      "fingerprint": "754ce2019b45b2284ab7bea951aa14b4c265e4c6b0543164816f790dc7edc1d8",
       "snapshot": {
-        "packages/adapters/firebase-react-native/src/utils/signOutSession.ts": "b8ac33c1759b86574aea760a6bb5138bd5ccad02a580e21f2cd224d9aadf17d2"
+        "packages/adapters/firebase-react-native/src/utils/signOutSession.ts": "80edfeb17cb52bffc2219b48c8eeb35832e3cf5e27af174e479d6a7ebb01cb82"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
       "evidence": [
-        "Changed: packages/adapters/firebase-react-native/src/utils/signOutSession.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/firebase-react-native/src/utils/signOutSession.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
       ]
     },
     "source:packages/adapters/firebase/src/conformance.test.ts": {
@@ -5853,15 +5853,15 @@
       ]
     },
     "source:packages/adapters/keycloak/src/keycloak.ts": {
-      "fingerprint": "25b2e4b41d7b096bfba867f47de11eebaef5e19ea8f752ae1884a0a873b1b8ea",
+      "fingerprint": "dcb56bbeb3773de259a295d4e2d7aea443b165e5e65f2ba7748e9861cd7b6140",
       "snapshot": {
-        "packages/adapters/keycloak/src/keycloak.ts": "b456c19a8fb4d42ef44992964c39d93074bdfbe19258050525eb750d17d6566a"
+        "packages/adapters/keycloak/src/keycloak.ts": "d40b2d3fe5e3a81d9eeeb5ee6e10af30b989fe59ca0c463fae5b6d48880a1821"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
       "evidence": [
-        "Changed: packages/adapters/keycloak/src/keycloak.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/keycloak/src/keycloak.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
       ]
     },
     "source:packages/adapters/keycloak/src/utils/chainKeycloakCallback.test.ts": {
@@ -6093,15 +6093,15 @@
       ]
     },
     "source:packages/adapters/msal/src/msal.ts": {
-      "fingerprint": "b06b0f34cecab4ebae1507744cb0bc86f428f574268f30cf0d419281712265f1",
+      "fingerprint": "19c4d0eb85f7ab233abf7c921193564d7780958702ee767b034da458992656bd",
       "snapshot": {
-        "packages/adapters/msal/src/msal.ts": "46e424d3743a6b61268773c5fb1dea3e8ec95e9aa34298ad1f15625d7f4cc56c"
+        "packages/adapters/msal/src/msal.ts": "8060ca893d583bc354c7ce65f18bd43ac9311eecd80cf0e62ebe15111441a832"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
       "evidence": [
-        "Changed: packages/adapters/msal/src/msal.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/msal/src/msal.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
       ]
     },
     "source:packages/adapters/msal/src/utils/getAcquireTokenError.test.ts": {
@@ -6153,15 +6153,15 @@
       ]
     },
     "source:packages/adapters/msal/src/utils/getSessionAccessToken.ts": {
-      "fingerprint": "334de866f5b4dfbde3da917160085589352124127b2d0655d81ca736d9cebf7b",
+      "fingerprint": "17ecc21da2f57dddca033e3c76198b770758af89b05228cb63e057b41a972dc4",
       "snapshot": {
-        "packages/adapters/msal/src/utils/getSessionAccessToken.ts": "1bcad6919babe036e1b508f553b2bedc3f93b70234c384412d030c7e0cea41ff"
+        "packages/adapters/msal/src/utils/getSessionAccessToken.ts": "80b1419f59b0702614f95e30e587ebb9fbda059343fe08f1132d8253968b0280"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
       "evidence": [
-        "Changed: packages/adapters/msal/src/utils/getSessionAccessToken.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/msal/src/utils/getSessionAccessToken.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
       ]
     },
     "source:packages/adapters/msal/src/utils/getSessionAnswer.test.ts": {
@@ -6309,15 +6309,15 @@
       ]
     },
     "source:packages/adapters/oidc/src/oidc.ts": {
-      "fingerprint": "34cf8f7f8caa248c18b13771138b0e54416bb3fe5b7b2f0124f7346013a8fd1c",
+      "fingerprint": "1cb104256b9219cf1319f5ca6e94ce3c37c7492574f73c3f094934259f7ee2ad",
       "snapshot": {
-        "packages/adapters/oidc/src/oidc.ts": "69d73fb5bdbae2a766c2199e0b678ff7996df1954e69238712dee6234ac3730a"
+        "packages/adapters/oidc/src/oidc.ts": "bcdebc69ce94101412784c94b9618f1dbf3c05fe163091c86e026b0fdd6c83d8"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
       "evidence": [
-        "Changed: packages/adapters/oidc/src/oidc.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/oidc/src/oidc.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
       ]
     },
     "source:packages/adapters/oidc/src/utils/getEndSessionUrl.test.ts": {
@@ -6345,27 +6345,27 @@
       ]
     },
     "source:packages/adapters/oidc/src/utils/getSessionAccessToken.test.ts": {
-      "fingerprint": "0aaf70e9245848cc3a3d4cb3a48c510f5528ec1b12551bd2f30c976327834b33",
+      "fingerprint": "dc551e88b762d27f9ed89a9e604ab0d84283b8ec86a24fee234c2dce6dffb50e",
       "snapshot": {
-        "packages/adapters/oidc/src/utils/getSessionAccessToken.test.ts": "cf7159aae35ff2da1cd2a450734404663f41b3c0266eeca6fcf33dee9f990a3f"
+        "packages/adapters/oidc/src/utils/getSessionAccessToken.test.ts": "97843030e612ddc2b24b36a4464019b3dad07118471de368fd07cbdb357c99dc"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
       "evidence": [
-        "Changed: packages/adapters/oidc/src/utils/getSessionAccessToken.test.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/oidc/src/utils/getSessionAccessToken.test.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
       ]
     },
     "source:packages/adapters/oidc/src/utils/getSessionAccessToken.ts": {
-      "fingerprint": "7f242f3456428f9fa1d369a1905158bfdb4c42786709e24db4e4569fef84c9fe",
+      "fingerprint": "8ab70998a324c9aade85d3fda4edb69467531dc0baa6d4e24b7538581948aa0a",
       "snapshot": {
-        "packages/adapters/oidc/src/utils/getSessionAccessToken.ts": "11d6806654d956e24b6b55691ccde0bb5e819c2e39840a7716b416832089f6e7"
+        "packages/adapters/oidc/src/utils/getSessionAccessToken.ts": "3ed4c6e747b42b2216822de0a09ad010516de50eda98bd39277efe0ef87e6bbc"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
       "evidence": [
-        "Changed: packages/adapters/oidc/src/utils/getSessionAccessToken.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/oidc/src/utils/getSessionAccessToken.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
       ]
     },
     "source:packages/adapters/oidc/src/utils/getSessionAnswer.test.ts": {
@@ -6465,27 +6465,27 @@
       ]
     },
     "source:packages/adapters/oidc/src/utils/signOutSession.test.ts": {
-      "fingerprint": "a700c5d11ad8c995531e3178a29cb1593d32a5e6fc0170c3a1602150cfbf0b74",
+      "fingerprint": "1b3c23527a8aa95d8af0bfac7fd034714549200f90ea3441d79e391677e3d2a0",
       "snapshot": {
-        "packages/adapters/oidc/src/utils/signOutSession.test.ts": "2545424c4b934498de1f7592416cba1e83c4052a3a7f500b9e2e703a68a8feeb"
+        "packages/adapters/oidc/src/utils/signOutSession.test.ts": "ea444f9d25a6fd9676b3f8414eb8b8e39014ec632707f0aba3526f73e7b59437"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
       "evidence": [
-        "Changed: packages/adapters/oidc/src/utils/signOutSession.test.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/oidc/src/utils/signOutSession.test.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
       ]
     },
     "source:packages/adapters/oidc/src/utils/signOutSession.ts": {
-      "fingerprint": "4772fc3253e89f2797b28456a8810b06d095bbdf3afd1a24309b1830e026c711",
+      "fingerprint": "62323c87e807504a67dae68f7fe6217b4a2b4e4ec8d0b1e366d23b427695b9b9",
       "snapshot": {
-        "packages/adapters/oidc/src/utils/signOutSession.ts": "9f961b1a39191ce802bb24da0ee23f0fdb46a9dfb76286f4273c07c64bdf744e"
+        "packages/adapters/oidc/src/utils/signOutSession.ts": "b2901c12b00a5f40efca313231ea151bba00c0cee33a5e2b4018b3df9dc595c3"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
       "evidence": [
-        "Changed: packages/adapters/oidc/src/utils/signOutSession.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/oidc/src/utils/signOutSession.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
       ]
     },
     "source:packages/adapters/okta/src/conformance.test.ts": {
@@ -6525,27 +6525,27 @@
       ]
     },
     "source:packages/adapters/okta/src/okta.test.ts": {
-      "fingerprint": "9dbcf408a5bad9db013e40c8317e44af8c2e5a19c64d27122e11a5cc9ec32219",
+      "fingerprint": "a35d631d927f91094d4a09b7b6631088d9fcb59981c07d8104ef89a8d8f89a24",
       "snapshot": {
-        "packages/adapters/okta/src/okta.test.ts": "42523448e10b10653a7ab0d268f13dae3ac16325b191235a123f780925c67e05"
+        "packages/adapters/okta/src/okta.test.ts": "7e82f88ac483a1427642f3f1b5da333b466d7678eecd4ace7508a89d37b29ae3"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
       "evidence": [
-        "Changed: packages/adapters/okta/src/okta.test.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/okta/src/okta.test.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
       ]
     },
     "source:packages/adapters/okta/src/okta.ts": {
-      "fingerprint": "10d6d8688e0820f2bb0ef6f06dccd266baf5efce0503a0d7397f7c2e32309ffd",
+      "fingerprint": "f842a4f5d117705900d45f0c8d8fdcb674e3fa88b5a4899ac2bc3b68d82dd6e3",
       "snapshot": {
-        "packages/adapters/okta/src/okta.ts": "2fc7b346934524b7ad5540084cbbca1f06a18445f6d307b9a80b1ed0171ff81b"
+        "packages/adapters/okta/src/okta.ts": "7aab8c6a9e78837e1efa2df49f38d736cd0d82b2167d9bb6074cefa9f9b43b83"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
       "evidence": [
-        "Changed: packages/adapters/okta/src/okta.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/okta/src/okta.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
       ]
     },
     "source:packages/adapters/okta/src/utils/getOktaSessionUser.test.ts": {
@@ -6597,15 +6597,15 @@
       ]
     },
     "source:packages/adapters/okta/src/utils/getSessionAccessToken.ts": {
-      "fingerprint": "c589f9945657034388ad3245d6ed575eb424af6857f9b83e7ee255e4ba255daa",
+      "fingerprint": "9e087604ed4867e4e0316c3881cdea7d2a67d389d7c9f790c1e65eaaa63e9ab3",
       "snapshot": {
-        "packages/adapters/okta/src/utils/getSessionAccessToken.ts": "e157e4e4cee5b14222afcd69b5234203ecf6e04d1dc51f13629cd52833b02a22"
+        "packages/adapters/okta/src/utils/getSessionAccessToken.ts": "7334f602f9a097737f7a611aab5b5884e22a0fd3abfc6bf742841862c86042fe"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
       "evidence": [
-        "Changed: packages/adapters/okta/src/utils/getSessionAccessToken.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/okta/src/utils/getSessionAccessToken.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
       ]
     },
     "source:packages/adapters/okta/src/utils/getSessionAnswer.test.ts": {
@@ -6693,15 +6693,15 @@
       ]
     },
     "source:packages/adapters/okta/src/utils/signOutSession.ts": {
-      "fingerprint": "7d8ada0d880a459b31adb5d1ff0a9de8b8e367cbd8bf0fbb58ddc0d42ae66f0f",
+      "fingerprint": "3d368f6d7a79849ff405a3cba9919393450a3f3ea63828f8379acdd9719744b5",
       "snapshot": {
-        "packages/adapters/okta/src/utils/signOutSession.ts": "161fb0a8ca08360128046dc15e7f0e89dee58d7d834ac8fa03f2e01a050b1677"
+        "packages/adapters/okta/src/utils/signOutSession.ts": "932e7f96a4a35f7e8697c28447f13be09ec86aab5f294c6c16473e6e05687ccf"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
       "evidence": [
-        "Changed: packages/adapters/okta/src/utils/signOutSession.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/okta/src/utils/signOutSession.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
       ]
     },
     "source:packages/adapters/supabase-node/src/conformance.test.ts": {
@@ -6801,15 +6801,15 @@
       ]
     },
     "source:packages/adapters/supabase-node/src/utils/getServerSessionAnswer.ts": {
-      "fingerprint": "c29c5a02e094d13eb57f8d57e094f7ef0aa06d3759d39f63fad6efe5d1fee415",
+      "fingerprint": "90914b90b36354cebae6a1c9897205d570972af04f8982c7f167ad1b19e3e135",
       "snapshot": {
-        "packages/adapters/supabase-node/src/utils/getServerSessionAnswer.ts": "607ca0ccdb8d805904e413a0698622e8cc29e7143c5b94fa98fc2386a71aba33"
+        "packages/adapters/supabase-node/src/utils/getServerSessionAnswer.ts": "595230326ef8787a0916f79480af721d266902cbcd95c6d734cae374c675fbdc"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
       "evidence": [
-        "Changed: packages/adapters/supabase-node/src/utils/getServerSessionAnswer.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/supabase-node/src/utils/getServerSessionAnswer.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
       ]
     },
     "source:packages/adapters/supabase-node/src/utils/getSessionAnswer.test.ts": {
@@ -6897,15 +6897,15 @@
       ]
     },
     "source:packages/adapters/supabase/src/supabase.test.ts": {
-      "fingerprint": "1ec8cdc143ac6188a5ebb6bdae9c07e356d569eb9c4fb434f71befd7b1341262",
+      "fingerprint": "1a1b0aea3594c87176f782b6c0f57be397971780383b91d5bf26373c60ada68b",
       "snapshot": {
-        "packages/adapters/supabase/src/supabase.test.ts": "bf66d731b0dc6b233d1ef09888ac9e3473e93d4a227384b255c6451ddb440827"
+        "packages/adapters/supabase/src/supabase.test.ts": "032f3349101096684da8417b2733ca90af2a543589aa18ff4eaafb8e3c2f9fff"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
       "evidence": [
-        "Changed: packages/adapters/supabase/src/supabase.test.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/supabase/src/supabase.test.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
       ]
     },
     "source:packages/adapters/supabase/src/utils/getCurrentSession.test.ts": {
@@ -7233,27 +7233,27 @@
       ]
     },
     "source:packages/adapters/workos/src/utils/getSessionAccessToken.test.ts": {
-      "fingerprint": "6bde63900d67bf9fc48543e5675fda322223da7285429b051d352742bda88556",
+      "fingerprint": "3bae1f215442aa3a8e340d39ae903f263545405ab82ed1587765ca5dc48bd21f",
       "snapshot": {
-        "packages/adapters/workos/src/utils/getSessionAccessToken.test.ts": "4e64090ae8cb161e9ffd42c94e16c417be193ef66377c171c4001ddaa8bf9730"
+        "packages/adapters/workos/src/utils/getSessionAccessToken.test.ts": "42e829131d8df210a8dd342224a6c86d64a40a18386e46f9e583c32751bd5c52"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
       "evidence": [
-        "Changed: packages/adapters/workos/src/utils/getSessionAccessToken.test.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/workos/src/utils/getSessionAccessToken.test.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
       ]
     },
     "source:packages/adapters/workos/src/utils/getSessionAccessToken.ts": {
-      "fingerprint": "17d743e7fa5b260c65ec4cc997b13f45d1ef7a52c3dbc7064a5b890343e03bfb",
+      "fingerprint": "20e36a61fe2aea00070d94bceda2a6039e01ddc73bb63ae08992ca538ee395c8",
       "snapshot": {
-        "packages/adapters/workos/src/utils/getSessionAccessToken.ts": "7d3698986aa92bc365a2673f50e9895d8a6a0983f2c000638f707277fc193267"
+        "packages/adapters/workos/src/utils/getSessionAccessToken.ts": "5ca749caff3fa75a0e3c033ffed671e76503f7a26a989f49e68c8e3753412e69"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
       "evidence": [
-        "Changed: packages/adapters/workos/src/utils/getSessionAccessToken.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/workos/src/utils/getSessionAccessToken.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
       ]
     },
     "source:packages/adapters/workos/src/utils/getSessionAnswer.test.ts": {
@@ -7341,27 +7341,27 @@
       ]
     },
     "source:packages/adapters/workos/src/utils/signOutSession.test.ts": {
-      "fingerprint": "5c7b081f181a85da68ca758d37af261b881afd0859830adae6a6f01d088f2660",
+      "fingerprint": "2b252603bf048197697d3710c590e9291cb274707785e941680ce8f73be9e8f3",
       "snapshot": {
-        "packages/adapters/workos/src/utils/signOutSession.test.ts": "faa55dbad219d48519e503a6da761ae048c402b536e6045d8d697567b927d871"
+        "packages/adapters/workos/src/utils/signOutSession.test.ts": "86661269ffd06e20868bc9cf5936e35cddc2c636ca5a4d16a5aca0bdde4528e9"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
       "evidence": [
-        "Changed: packages/adapters/workos/src/utils/signOutSession.test.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/workos/src/utils/signOutSession.test.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
       ]
     },
     "source:packages/adapters/workos/src/utils/signOutSession.ts": {
-      "fingerprint": "0e5274ffa3dd70e4b9e2b53c20a731afc9f13bf8de6aa7c11a575a3b3e9420f8",
+      "fingerprint": "d52e613ca8148f687dd60c3d720d77531f57ed4535ee9e53d08ffa36426a3fd1",
       "snapshot": {
-        "packages/adapters/workos/src/utils/signOutSession.ts": "b3f38caf3dd2b925113f39028f4245d5822e1f65a3368f162588a17ed7b98254"
+        "packages/adapters/workos/src/utils/signOutSession.ts": "d8f46bc29567247f527f8529d4be46a8394f97e69838cff3557b63f9ebe373d1"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
       "evidence": [
-        "Changed: packages/adapters/workos/src/utils/signOutSession.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/workos/src/utils/signOutSession.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
       ]
     },
     "source:packages/adapters/workos/src/workos.sdk.test.ts": {
@@ -7389,15 +7389,15 @@
       ]
     },
     "source:packages/adapters/workos/src/workos.ts": {
-      "fingerprint": "677174af517115fa11eeaa8e6a431c803b7ece746e77486399eeaccaaa642cef",
+      "fingerprint": "31679bb1cda2dddb7e40f8bb95da7c327113148fd9730d6b68948aed8fa28b59",
       "snapshot": {
-        "packages/adapters/workos/src/workos.ts": "52ed952e58e6a2a69f47e04a1d65de0c40537f306b8b03ba4a9d28d24f69d291"
+        "packages/adapters/workos/src/workos.ts": "5e0b1691c35194e1c4d36fe6d562e9ec81136041fa7ffc11a12b4284c73b9102"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
       "evidence": [
-        "Changed: packages/adapters/workos/src/workos.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/workos/src/workos.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
       ]
     },
     "source:packages/adapters/workos/src/workosRefreshes.test.ts": {
@@ -9450,6 +9450,702 @@
       "reason": "Bug fixes of races inside the core and its tests. The exports, types and documented answers that the skills describe are the same.",
       "evidence": [
         "Changed: scripts/tear.mjs at df18fd365c3fa3c76e517c7ebd8b948f05b848e2"
+      ]
+    },
+    "source:docs/adapters/amplify.md": {
+      "fingerprint": "79ef405bc49c1a36c9820208a0e2bdc31f92673abaf4c3ac5537be1c4c356d38",
+      "snapshot": {
+        "docs/adapters/amplify.md": "4c675aa4b0c4d70306abf58aa4cd238a78e4b97f3084346ab58a2032efbf2131"
+      },
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "evidence": [
+        "Changed: docs/adapters/amplify.md at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+      ]
+    },
+    "source:docs/adapters/auth0-react-native.md": {
+      "fingerprint": "787c498f037409980832c43e4561af868b1293d115fea784b2bd09117a10f961",
+      "snapshot": {
+        "docs/adapters/auth0-react-native.md": "f19e7da95c0e828f935a344b9d33f354db5c84f9f51228d43e54770be8a9c54c"
+      },
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "evidence": [
+        "Changed: docs/adapters/auth0-react-native.md at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+      ]
+    },
+    "source:docs/adapters/keycloak.md": {
+      "fingerprint": "81e6aba8a99f91b1a27902bd1b11faf65516946549c8e8924d79330d4bf8947c",
+      "snapshot": {
+        "docs/adapters/keycloak.md": "9fe3c772eb55e49139fe55f1c41a3e4b3c6e13099601578aacd0e8091d6abb74"
+      },
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "evidence": [
+        "Changed: docs/adapters/keycloak.md at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+      ]
+    },
+    "source:docs/adapters/msal.md": {
+      "fingerprint": "6db122203b8fa16581147293023b3de3ed10b3cd057ac34764b857d4c513b330",
+      "snapshot": {
+        "docs/adapters/msal.md": "fccea69bb817649a06f840f860ee81f51f2b8ddec4c0f988513a5d07c628afe9"
+      },
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "evidence": [
+        "Changed: docs/adapters/msal.md at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+      ]
+    },
+    "source:docs/adapters/oidc.md": {
+      "fingerprint": "b3fa753dfbd7561c6d2fddc82cd5c50149bcde4f65ef1e1a82410c98f3f5f1b4",
+      "snapshot": {
+        "docs/adapters/oidc.md": "aeb7a46c11ddfcb3f9acec42e3dbc4522d476e8ea949743d594fc7203dbdb94d"
+      },
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "evidence": [
+        "Changed: docs/adapters/oidc.md at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+      ]
+    },
+    "source:docs/adapters/okta.md": {
+      "fingerprint": "38d8604057bf00dea777c3df20db26c2ded64e051ccef431175b7c7ad377c62f",
+      "snapshot": {
+        "docs/adapters/okta.md": "ff65c3ec7e4e7f932f1491dcd77129f4699629ee8932cc53074c10a793564310"
+      },
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "evidence": [
+        "Changed: docs/adapters/okta.md at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+      ]
+    },
+    "source:docs/adapters/workos.md": {
+      "fingerprint": "a4b9b9a978f3b746d3217737cff9e31258a899c7c855e75707c3d337e9fe032f",
+      "snapshot": {
+        "docs/adapters/workos.md": "2645665204ebde5385eb98209d0bf260b3ee4b7ea8acd1dd398a10038274ee38"
+      },
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "evidence": [
+        "Changed: docs/adapters/workos.md at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+      ]
+    },
+    "source:packages/adapters/amplify/src/fakeAmplifyAuth.fixture.ts": {
+      "fingerprint": "fef0e2b30fa5e99483ac59523df040f7f83b7336027b7aea89dea3b4cb303586",
+      "snapshot": {
+        "packages/adapters/amplify/src/fakeAmplifyAuth.fixture.ts": "8ee785b33fa4465336068db9991f9fb78fcbeadf56a675c001a6b645fccfd995"
+      },
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "evidence": [
+        "Changed: packages/adapters/amplify/src/fakeAmplifyAuth.fixture.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+      ]
+    },
+    "source:packages/adapters/amplify/src/regressions.test.ts": {
+      "fingerprint": "5e98001c0f4d132bd2eb8364d44f2878eea4deeeda6c6534cdf0409c8bda2c8e",
+      "snapshot": {
+        "packages/adapters/amplify/src/regressions.test.ts": "69b1946d43a98e04b4f2ca307f0871c46a3593fc8e696c373a8a27994bdf5678"
+      },
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "evidence": [
+        "Changed: packages/adapters/amplify/src/regressions.test.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+      ]
+    },
+    "source:packages/adapters/amplify/src/utils/constants/amplify.ts": {
+      "fingerprint": "afffb746b2ba8f332820d34976dda0caefdb9eabd046bcf246a953db9454b668",
+      "snapshot": {
+        "packages/adapters/amplify/src/utils/constants/amplify.ts": "d3e646b7448ac140e490d38a1cf431f07f0b436b5966d59879ca5854d4fff613"
+      },
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "evidence": [
+        "Changed: packages/adapters/amplify/src/utils/constants/amplify.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+      ]
+    },
+    "source:packages/adapters/amplify/src/utils/isSessionLost.test.ts": {
+      "fingerprint": "b91128c00d584045b504878c70620aa0faac13b646015e8932fb3ec65578a844",
+      "snapshot": {
+        "packages/adapters/amplify/src/utils/isSessionLost.test.ts": "0e46f0d89a36ed4057bd833564ee089eb22da8be85d3936dec8a4678d2b6ca06"
+      },
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "evidence": [
+        "Changed: packages/adapters/amplify/src/utils/isSessionLost.test.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+      ]
+    },
+    "source:packages/adapters/amplify/src/utils/isSessionLost.ts": {
+      "fingerprint": "95b235338f2703f43f44757a05648e4d957fe1107952fbcce40d02385fe9c990",
+      "snapshot": {
+        "packages/adapters/amplify/src/utils/isSessionLost.ts": "5150da3454cdea56d0fca6263697caab9f23844548ffda041d5d912fadc6a956"
+      },
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "evidence": [
+        "Changed: packages/adapters/amplify/src/utils/isSessionLost.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+      ]
+    },
+    "source:packages/adapters/auth0-react-native/src/regressions.test.ts": {
+      "fingerprint": "5122a886bfa85f829f17c4c43f0573a968caed9b5f78e14743b3a48e77c7c426",
+      "snapshot": {
+        "packages/adapters/auth0-react-native/src/regressions.test.ts": "51a1ad557bc67ef4d535185e06598739b746fdb50dbc23bbbf71777ff85716df"
+      },
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "evidence": [
+        "Changed: packages/adapters/auth0-react-native/src/regressions.test.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+      ]
+    },
+    "source:packages/adapters/auth0-react-native/src/utils/constants/answers.ts": {
+      "fingerprint": "139fec4ecacd670b42f0f83d64fa8c25dfff4338dc8a931c2489592bd36209c8",
+      "snapshot": {
+        "packages/adapters/auth0-react-native/src/utils/constants/answers.ts": "b47d7cb54d1d80f42af8718326716fd8f731c97481cea2d0c8405e8bf9e622ea"
+      },
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "evidence": [
+        "Changed: packages/adapters/auth0-react-native/src/utils/constants/answers.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+      ]
+    },
+    "source:packages/adapters/auth0-react-native/src/utils/getSessionContext.ts": {
+      "fingerprint": "3233f616dfd168314fa060b30332f2b30c59c7b7ffea68cfa4ab32e3570b5c31",
+      "snapshot": {
+        "packages/adapters/auth0-react-native/src/utils/getSessionContext.ts": "67942c73de6bb30cab04cfb617ee68aaa7656af72d544c7d13b5b326b819db0e"
+      },
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "evidence": [
+        "Changed: packages/adapters/auth0-react-native/src/utils/getSessionContext.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+      ]
+    },
+    "source:packages/adapters/auth0/src/regressions.test.ts": {
+      "fingerprint": "ad5f66a2020efb13c1ab1b2cf120fd0dfd6d73c75e3a5d8e835a252b872c297b",
+      "snapshot": {
+        "packages/adapters/auth0/src/regressions.test.ts": "b33d24a2ffdc5e61cfe5963ae5c85b264b13d2d05e9a72565b54faa9be7b2e4f"
+      },
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "evidence": [
+        "Changed: packages/adapters/auth0/src/regressions.test.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+      ]
+    },
+    "source:packages/adapters/auth0/src/utils/SessionMints.ts": {
+      "fingerprint": "037c4b4defb814b12c6982e14ced45f4c2eefdaa5efabe680f6b29e21cd2adc1",
+      "snapshot": {
+        "packages/adapters/auth0/src/utils/SessionMints.ts": "46bfc432fb5c56c0a6e700de9a86481709b982acf16dc045ea396395dd98a63b"
+      },
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "evidence": [
+        "Changed: packages/adapters/auth0/src/utils/SessionMints.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+      ]
+    },
+    "source:packages/adapters/auth0/src/utils/getSessionContext.ts": {
+      "fingerprint": "36be6b661e7df3dcaf69e1124f84abfa459c1d7bdb1f54449f2c77c28bf8dbf0",
+      "snapshot": {
+        "packages/adapters/auth0/src/utils/getSessionContext.ts": "12d27ac7e981228b9e4c178c716eeacd4eee95e129676d4ccad499d18673d6d1"
+      },
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "evidence": [
+        "Changed: packages/adapters/auth0/src/utils/getSessionContext.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+      ]
+    },
+    "source:packages/adapters/authjs/src/regressions.test.ts": {
+      "fingerprint": "bc27fd2e5b8659cb456226d45c99a65ad422924bc4c3dd0a624998fd5c2369ee",
+      "snapshot": {
+        "packages/adapters/authjs/src/regressions.test.ts": "bf35ceb62089a7b923ec05994977eb68fb5a6f6ce80b12b57153e04cb14ade89"
+      },
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "evidence": [
+        "Changed: packages/adapters/authjs/src/regressions.test.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+      ]
+    },
+    "source:packages/adapters/authjs/src/utils/getCurrentSession.ts": {
+      "fingerprint": "129746a1ae6d01798f41ba62406d7c2d6e9a590ff39fb94ca6a4764ec6349636",
+      "snapshot": {
+        "packages/adapters/authjs/src/utils/getCurrentSession.ts": "815726423129b7b49e6f0ee2e98e91c44a716856c669b8e9547de94592d0b82b"
+      },
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "evidence": [
+        "Changed: packages/adapters/authjs/src/utils/getCurrentSession.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+      ]
+    },
+    "source:packages/adapters/better-auth/src/regressions.test.ts": {
+      "fingerprint": "1284dccc16cb39f6b5d7e06e5a3c752c5b32e68acd0129a0eeaf3aaab5e2683d",
+      "snapshot": {
+        "packages/adapters/better-auth/src/regressions.test.ts": "7ffc1d0a0e28ff722fb720153c0870b8917f8060a98cc5eff1d024a0d3f89d95"
+      },
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "evidence": [
+        "Changed: packages/adapters/better-auth/src/regressions.test.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+      ]
+    },
+    "source:packages/adapters/better-auth/src/utils/EndedSession.test.ts": {
+      "fingerprint": "c842dccab563d35284e757e33cb39b491171fb56e5ba81a042bac614fec353e5",
+      "snapshot": {
+        "packages/adapters/better-auth/src/utils/EndedSession.test.ts": "0ec11f9fbd279d63ab9bf39deec13ab41a86878b5e4295a9c72b5460d45585ae"
+      },
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "evidence": [
+        "Changed: packages/adapters/better-auth/src/utils/EndedSession.test.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+      ]
+    },
+    "source:packages/adapters/better-auth/src/utils/EndedSession.ts": {
+      "fingerprint": "f943ecd2e19678c643c390bf2f4e720876858a9bea410a8872f01a692f7b19f5",
+      "snapshot": {
+        "packages/adapters/better-auth/src/utils/EndedSession.ts": "357cd5f3c05a1df72eda4663e91efab3129b93e32e2b03f7e2cb21e4b1403ac2"
+      },
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "evidence": [
+        "Changed: packages/adapters/better-auth/src/utils/EndedSession.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+      ]
+    },
+    "source:packages/adapters/better-auth/src/utils/pushSessionAnswer.test.ts": {
+      "fingerprint": "788b1ce4f61770c2ad55bd3395cd36ebffdc6b5740ff722c985c95ad314b862e",
+      "snapshot": {
+        "packages/adapters/better-auth/src/utils/pushSessionAnswer.test.ts": "3b276a6d6332d9a08b9ce90c57f2dd515e8f2867266b1ddd77ac582c30511526"
+      },
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "evidence": [
+        "Changed: packages/adapters/better-auth/src/utils/pushSessionAnswer.test.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+      ]
+    },
+    "source:packages/adapters/better-auth/src/utils/pushSessionAnswer.ts": {
+      "fingerprint": "162906b71d05f18b6d4ca470253a72dcb1b9679fecc684f9d8d24568134116b3",
+      "snapshot": {
+        "packages/adapters/better-auth/src/utils/pushSessionAnswer.ts": "e45971f813eb5b8e2d6446f08a3e1d7150990f9e033948a4e88ba7872064ec55"
+      },
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "evidence": [
+        "Changed: packages/adapters/better-auth/src/utils/pushSessionAnswer.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+      ]
+    },
+    "source:packages/adapters/clerk/src/regressions.test.ts": {
+      "fingerprint": "2b932dd8c36c53a485666c37d3469dbd06d9dc2ad9c10e63397f6912afeea273",
+      "snapshot": {
+        "packages/adapters/clerk/src/regressions.test.ts": "961af7177fcb43d020db24d6ef7287b7e3bd46ab2bef4c2ce5fb693417811095"
+      },
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "evidence": [
+        "Changed: packages/adapters/clerk/src/regressions.test.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+      ]
+    },
+    "source:packages/adapters/firebase-react-native/src/regressions.test.ts": {
+      "fingerprint": "d377743b050742baf60e3b37a2737e9ba393159e1efc72348f216e76ca72b5d2",
+      "snapshot": {
+        "packages/adapters/firebase-react-native/src/regressions.test.ts": "6a6cfb0c421ce6d86cbe3bba5a7eca25e554f42658307094d652645bad3a9656"
+      },
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "evidence": [
+        "Changed: packages/adapters/firebase-react-native/src/regressions.test.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+      ]
+    },
+    "source:packages/adapters/firebase/src/regressions.test.ts": {
+      "fingerprint": "30383fad3762b2d301b3ab4e693e07dc61e671eb7f5131575132c970ecbb3c6c",
+      "snapshot": {
+        "packages/adapters/firebase/src/regressions.test.ts": "4afdab810915cce5cd73db6f398608e92130431fe09fa986a5a8d27ded1d4b06"
+      },
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "evidence": [
+        "Changed: packages/adapters/firebase/src/regressions.test.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+      ]
+    },
+    "source:packages/adapters/firebase/src/utils/pushSessionAnswer.test.ts": {
+      "fingerprint": "552b59b77c0b53bdd6eb77367d6959341414b45fd1e64a42e7b6b7dc322c7874",
+      "snapshot": {
+        "packages/adapters/firebase/src/utils/pushSessionAnswer.test.ts": "be4e1249a7587e5af6c178f74f91e9c3dcdb89679c3418520710ed1827ae86a7"
+      },
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "evidence": [
+        "Changed: packages/adapters/firebase/src/utils/pushSessionAnswer.test.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+      ]
+    },
+    "source:packages/adapters/firebase/src/utils/pushSessionAnswer.ts": {
+      "fingerprint": "8ace3504e330dac297859a9f3166720622fec07071d885a097139ad92e821298",
+      "snapshot": {
+        "packages/adapters/firebase/src/utils/pushSessionAnswer.ts": "4455632602df9cad3ba72292f7447d4072f446d3f4b4e973b5d5c6f222e313bd"
+      },
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "evidence": [
+        "Changed: packages/adapters/firebase/src/utils/pushSessionAnswer.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+      ]
+    },
+    "source:packages/adapters/keycloak/src/regressions.test.ts": {
+      "fingerprint": "01d8a1fc58b6b3c2864932f39209b17001932a43a31375640e47d679d98e20a1",
+      "snapshot": {
+        "packages/adapters/keycloak/src/regressions.test.ts": "81f0b25950ccb005347ea7bcf5824de22d233eb793bb2386e0a494a8ca7fa195"
+      },
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "evidence": [
+        "Changed: packages/adapters/keycloak/src/regressions.test.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+      ]
+    },
+    "source:packages/adapters/msal/src/regressions.test.ts": {
+      "fingerprint": "34c4f3ff0c4bdad1a6f1ca0ce36717c34f1a09502a2877f727764f94a3ed9f92",
+      "snapshot": {
+        "packages/adapters/msal/src/regressions.test.ts": "a5dd3efc726ecf9d354fa3ca3b4497185ed82985439bce9fb81a7928fd441713"
+      },
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "evidence": [
+        "Changed: packages/adapters/msal/src/regressions.test.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+      ]
+    },
+    "source:packages/adapters/msal/src/utils/getGuestAuthority.test.ts": {
+      "fingerprint": "becd822f58d94339c25a13067abeabdd46acb231441efbcfb199fe46129f8ef3",
+      "snapshot": {
+        "packages/adapters/msal/src/utils/getGuestAuthority.test.ts": "00e86fc21b3b8a608e3c4e1bbf56fbde182380dfda26182f9fc5f5c782edf060"
+      },
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "evidence": [
+        "Changed: packages/adapters/msal/src/utils/getGuestAuthority.test.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+      ]
+    },
+    "source:packages/adapters/msal/src/utils/getGuestAuthority.ts": {
+      "fingerprint": "6239ef57732dbbcf4d4d04ed1c911354d5163dadeacbd850dbfa0d4236adb4c6",
+      "snapshot": {
+        "packages/adapters/msal/src/utils/getGuestAuthority.ts": "bd9ac46127388d5981dbdb41cee88df52d97f40ccc1561f3f568dc34b88f056d"
+      },
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "evidence": [
+        "Changed: packages/adapters/msal/src/utils/getGuestAuthority.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+      ]
+    },
+    "source:packages/adapters/msal/src/utils/isFromCache.ts": {
+      "fingerprint": "843e706c2862e7ada86ea16c3196a5d67875123a22e37ccf4276d36618956924",
+      "snapshot": {
+        "packages/adapters/msal/src/utils/isFromCache.ts": "a033d205dc1ecb22a47d41da0674e05be960c8a9f19e0270c59d5311a40d1cf0"
+      },
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "evidence": [
+        "Changed: packages/adapters/msal/src/utils/isFromCache.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+      ]
+    },
+    "source:packages/adapters/msal/src/utils/isOtherTenant.test.ts": {
+      "fingerprint": "bf58375752683a48fc743e26b03146629320e749e6e61756a1f926250b0e5a40",
+      "snapshot": {
+        "packages/adapters/msal/src/utils/isOtherTenant.test.ts": "30b44f10ac5e97894fde5e0e3f7d6e01e5a7a198599631b1fe53b5dcc2e56965"
+      },
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "evidence": [
+        "Changed: packages/adapters/msal/src/utils/isOtherTenant.test.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+      ]
+    },
+    "source:packages/adapters/msal/src/utils/isOtherTenant.ts": {
+      "fingerprint": "65d48b4bda84fe1c4b4caea902dfca97a4b9b431fbd2b296fac1a40ad068d311",
+      "snapshot": {
+        "packages/adapters/msal/src/utils/isOtherTenant.ts": "ccde185e24cc82eec9b83ea4646e563f1df17067c366423b825d590bde918073"
+      },
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "evidence": [
+        "Changed: packages/adapters/msal/src/utils/isOtherTenant.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+      ]
+    },
+    "source:packages/adapters/oidc/src/regressions.test.ts": {
+      "fingerprint": "deda8e565f039a992de1d02408f7f34c213fb5320df58c0319288eca8209d87d",
+      "snapshot": {
+        "packages/adapters/oidc/src/regressions.test.ts": "5dae1abc7f807ae9d710c5119e6aa752499da7fbe27f3c5ad25f287b6cce61a9"
+      },
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "evidence": [
+        "Changed: packages/adapters/oidc/src/regressions.test.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+      ]
+    },
+    "source:packages/adapters/oidc/src/utils/UserRenewals.ts": {
+      "fingerprint": "cf82c994c2bf0b6dcb4018835af0d594788ea7344e3b34a2bdd02499d34d2e88",
+      "snapshot": {
+        "packages/adapters/oidc/src/utils/UserRenewals.ts": "5557e28b698e1387557a50dcb54cb1f00fe1d75ec89115c2882f64aaa270c54d"
+      },
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "evidence": [
+        "Changed: packages/adapters/oidc/src/utils/UserRenewals.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+      ]
+    },
+    "source:packages/adapters/okta/src/regressions.test.ts": {
+      "fingerprint": "6eec92fd91cfbb73f0602b9bf0080c95212b884e8cd554f76af4451615717e73",
+      "snapshot": {
+        "packages/adapters/okta/src/regressions.test.ts": "1e16edae41db8925f99d1ec737be22ed266714354c5d4386094e91cc3c27fe24"
+      },
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "evidence": [
+        "Changed: packages/adapters/okta/src/regressions.test.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+      ]
+    },
+    "source:packages/adapters/okta/src/utils/getCurrentAuthState.ts": {
+      "fingerprint": "517a02424db30387952091ccba3ac34fdd30505726f3a7cfc349a9af25fced98",
+      "snapshot": {
+        "packages/adapters/okta/src/utils/getCurrentAuthState.ts": "d25555fa4b5230c322cef31b38c058d27f0a3b4ab023205edf462d427890291e"
+      },
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "evidence": [
+        "Changed: packages/adapters/okta/src/utils/getCurrentAuthState.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+      ]
+    },
+    "source:packages/adapters/okta/src/utils/getObservedAnswer.ts": {
+      "fingerprint": "9b8a11dfdeb2b79d4cb0a54db2776e3085da078269e43a72976cf859a82be746",
+      "snapshot": {
+        "packages/adapters/okta/src/utils/getObservedAnswer.ts": "f8f7199885002059c2ce8babd1fe64ee19d737b31e11d9b77ca7b11f16ff5249"
+      },
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "evidence": [
+        "Changed: packages/adapters/okta/src/utils/getObservedAnswer.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+      ]
+    },
+    "source:packages/adapters/okta/src/utils/holdsUsableTokens.test.ts": {
+      "fingerprint": "3fbcc65ab5a4f7f3b95dcb7e2412b47056cd6f24b74352423f47ff74d676ab73",
+      "snapshot": {
+        "packages/adapters/okta/src/utils/holdsUsableTokens.test.ts": "1fbe86f46414b8a1426d320e0fb1d6cd1536d6d7297cdd369de1ca467f3b3a83"
+      },
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "evidence": [
+        "Changed: packages/adapters/okta/src/utils/holdsUsableTokens.test.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+      ]
+    },
+    "source:packages/adapters/okta/src/utils/holdsUsableTokens.ts": {
+      "fingerprint": "8ed800ccd850158549b18474180f455dd56f9a5259d77fb36214ab524eef32fc",
+      "snapshot": {
+        "packages/adapters/okta/src/utils/holdsUsableTokens.ts": "928af3bc51b98b718d1f1c8e0dbb9cc456b4f94e6861d7938d1745824cbf3703"
+      },
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "evidence": [
+        "Changed: packages/adapters/okta/src/utils/holdsUsableTokens.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+      ]
+    },
+    "source:packages/adapters/okta/src/utils/isRenewalAllowed.ts": {
+      "fingerprint": "abd48318966bb53a0b32efd4578750ddacf2a6140b756a6fbc5220e358f5a28e",
+      "snapshot": {
+        "packages/adapters/okta/src/utils/isRenewalAllowed.ts": "89a46a466e8cb8f24abd3f8fef004ad1954d6e3070c72e955bb7ac130d340d8a"
+      },
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "evidence": [
+        "Changed: packages/adapters/okta/src/utils/isRenewalAllowed.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+      ]
+    },
+    "source:packages/adapters/okta/src/utils/isStranded.ts": {
+      "fingerprint": "61c4845f939789df02fb32991aeae3e68878a83fc6627642e39ee91b91d03cce",
+      "snapshot": {
+        "packages/adapters/okta/src/utils/isStranded.ts": "d5ec4506b486267a7d2a35963610f30e39bb4f0c0eec1e584d4d5d426389c7b6"
+      },
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "evidence": [
+        "Changed: packages/adapters/okta/src/utils/isStranded.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+      ]
+    },
+    "source:packages/adapters/okta/src/utils/isUsableToken.test.ts": {
+      "fingerprint": "c762a79df8fea738fb9475322388b6c07f71b3299b394c6f1ae2869639e282e2",
+      "snapshot": {
+        "packages/adapters/okta/src/utils/isUsableToken.test.ts": "e1fcda40a40e2e3a5e6944fc9cc2e97a2bd2f8af639906cc2c356aeb761ac51d"
+      },
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "evidence": [
+        "Changed: packages/adapters/okta/src/utils/isUsableToken.test.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+      ]
+    },
+    "source:packages/adapters/okta/src/utils/isUsableToken.ts": {
+      "fingerprint": "c28f552605465e60616d4f254aee812d09abadf7d44f918c15248587a454faa4",
+      "snapshot": {
+        "packages/adapters/okta/src/utils/isUsableToken.ts": "24fdddaf4796b99e7d78246b2aadc3d0399b83675fba50545c4ca8026fb4f504"
+      },
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "evidence": [
+        "Changed: packages/adapters/okta/src/utils/isUsableToken.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+      ]
+    },
+    "source:packages/adapters/okta/src/utils/renewAccessToken.ts": {
+      "fingerprint": "7c2ce8b78f1777108854538d05657651cca61eee161b8032f8c970670270fd74",
+      "snapshot": {
+        "packages/adapters/okta/src/utils/renewAccessToken.ts": "86ce539799f0a514b33a769ee79b5ae5d547d2662b14e3e33c9e04916b4b5959"
+      },
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "evidence": [
+        "Changed: packages/adapters/okta/src/utils/renewAccessToken.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+      ]
+    },
+    "source:packages/adapters/supabase-node/src/regressions.test.ts": {
+      "fingerprint": "93aa3a8807650492e7481b9bdee4c7a9ebdc46b5131d0989a9f83ef6656f19e7",
+      "snapshot": {
+        "packages/adapters/supabase-node/src/regressions.test.ts": "d862988442767b24d5df317d5e407f26e7eca47b4891a29645bd167d71b94490"
+      },
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "evidence": [
+        "Changed: packages/adapters/supabase-node/src/regressions.test.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+      ]
+    },
+    "source:packages/adapters/supabase-node/src/utils/getServerUser.test.ts": {
+      "fingerprint": "79468fdbd2f62ba6bd19ff0cf1140c8b9a50e54ca273e63fbd6e12239180599c",
+      "snapshot": {
+        "packages/adapters/supabase-node/src/utils/getServerUser.test.ts": "3a14c9755aec965a71b6ebf1b7f12da187c5c76582495d3de9cc9e908953e857"
+      },
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "evidence": [
+        "Changed: packages/adapters/supabase-node/src/utils/getServerUser.test.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+      ]
+    },
+    "source:packages/adapters/supabase-node/src/utils/getServerUser.ts": {
+      "fingerprint": "ae9f7afefcf97c0dc4981c62bdd8cab38b1ab46a7b88f8f7699e05a886939ec3",
+      "snapshot": {
+        "packages/adapters/supabase-node/src/utils/getServerUser.ts": "33a59b178da3350d82b8a1bc04f48ce30ca6cb748331ec24791a828433fc22cd"
+      },
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "evidence": [
+        "Changed: packages/adapters/supabase-node/src/utils/getServerUser.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+      ]
+    },
+    "source:packages/adapters/supabase/src/fakeSupabase.fixture.ts": {
+      "fingerprint": "b024935f22a503af5daed509cd64d25131b39c168282325d97c930caed4d1ef1",
+      "snapshot": {
+        "packages/adapters/supabase/src/fakeSupabase.fixture.ts": "d7bdfe9b491dedbe19566715c2aaef5b9988b82dfd0df141c6495e7b60fa482a"
+      },
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "evidence": [
+        "Changed: packages/adapters/supabase/src/fakeSupabase.fixture.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+      ]
+    },
+    "source:packages/adapters/supabase/src/regressions.test.ts": {
+      "fingerprint": "4f82154dd5879e1ac6f8514ec6b976519f178fba302fa6c744d42795a5b01409",
+      "snapshot": {
+        "packages/adapters/supabase/src/regressions.test.ts": "f0ba329cc195f0ff2f311c93a50f4fdb85b0a895b47428267bde344cc4e8a4fc"
+      },
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "evidence": [
+        "Changed: packages/adapters/supabase/src/regressions.test.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+      ]
+    },
+    "source:packages/adapters/supabase/src/utils/pushSessionAnswer.test.ts": {
+      "fingerprint": "d22a09f41fe02ad73f3027c1c428965e5d2bef58bf5fa08778a142e3ae5060f7",
+      "snapshot": {
+        "packages/adapters/supabase/src/utils/pushSessionAnswer.test.ts": "f3e2a821307e5a3153312d728a4f1e0d70a91a53c6c5dc12eadc9a8d75ff2f70"
+      },
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "evidence": [
+        "Changed: packages/adapters/supabase/src/utils/pushSessionAnswer.test.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+      ]
+    },
+    "source:packages/adapters/supabase/src/utils/pushSessionAnswer.ts": {
+      "fingerprint": "374f7f7023e9146a62f63f47699ac5fd2f0baf290a984922d581bf0482d1f627",
+      "snapshot": {
+        "packages/adapters/supabase/src/utils/pushSessionAnswer.ts": "08ffacd167a6ab015637e5d755bf34f1cd94db60c26c0283522c596436f44f97"
+      },
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "evidence": [
+        "Changed: packages/adapters/supabase/src/utils/pushSessionAnswer.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+      ]
+    },
+    "source:packages/adapters/workos/src/regressions.test.ts": {
+      "fingerprint": "b6ef64cb1149e8be40a11167034b96358517f090d33a3f0a4ea753a522094bd9",
+      "snapshot": {
+        "packages/adapters/workos/src/regressions.test.ts": "26a8226c30a1fff2d277865996fb60026ede6f818ceebb4def56360741d85cac"
+      },
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "evidence": [
+        "Changed: packages/adapters/workos/src/regressions.test.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+      ]
+    },
+    "source:packages/adapters/workos/src/utils/TokenRequests.ts": {
+      "fingerprint": "236fc90ca1f8da23e48695bba4202d28f24c3d70cb22a942ffe459ef9c6345a7",
+      "snapshot": {
+        "packages/adapters/workos/src/utils/TokenRequests.ts": "bd9028fa058d47e0417e54e369fb6fa342aa1be52f36be3b45b88c648c404053"
+      },
+      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "outcome": "updated",
+      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "evidence": [
+        "Changed: packages/adapters/workos/src/utils/TokenRequests.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
       ]
     }
   }
