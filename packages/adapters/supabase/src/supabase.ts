@@ -10,6 +10,7 @@ import {
 import { getCurrentSession } from "src/utils/getCurrentSession";
 import { getSessionAccessToken } from "src/utils/getSessionAccessToken";
 import { getSessionAnswer } from "src/utils/getSessionAnswer";
+import { pushSessionAnswer } from "src/utils/pushSessionAnswer";
 import { signOutSession } from "src/utils/signOutSession";
 
 const keepSupabaseUser = <TUser>(user: TUser) => user;
@@ -76,7 +77,7 @@ export function supabase({
           return;
         }
 
-        observer.session(getSessionAnswer(session, user));
+        pushSessionAnswer(observer, () => getSessionAnswer(session, user));
       });
 
       return {
