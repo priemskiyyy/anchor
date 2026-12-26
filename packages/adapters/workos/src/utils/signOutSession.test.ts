@@ -1,6 +1,16 @@
 import { createFakeAuthKitClient } from "src/fakeAuthKitClient.fixture";
 import { signOutSession } from "src/utils/signOutSession";
+import { TokenRequests } from "src/utils/TokenRequests";
 import { expect, test } from "vitest";
+
+const createParts = ({
+  sdk,
+  refreshes,
+}: Pick<ReturnType<typeof createFakeAuthKitClient>, "sdk" | "refreshes">) => ({
+  refreshes,
+  requests: new TokenRequests({ sdk, refreshes, onStaleSettled: () => {} }),
+  observer: { session: () => {} },
+});
 
 const request = (subject: string, context: string) => ({
   session: {
@@ -18,7 +28,7 @@ test("the session's own AuthKit session is signed out without navigating, and Wo
   await expect(
     signOutSession(
       fake.sdk,
-      fake.refreshes,
+      createParts(fake),
       request("user_ada", '["org_acme",null]'),
     ),
   ).resolves.toEqual({
@@ -38,7 +48,7 @@ test("another user or organization is never signed out: the ending does not appl
   await expect(
     signOutSession(
       fake.sdk,
-      fake.refreshes,
+      createParts(fake),
       request("user_ada", '["org_globex",null]'),
     ),
   ).resolves.toEqual({
@@ -49,7 +59,7 @@ test("another user or organization is never signed out: the ending does not appl
   await expect(
     signOutSession(
       fake.sdk,
-      fake.refreshes,
+      createParts(fake),
       request("user_grace", '["org_acme",null]'),
     ),
   ).resolves.toMatchObject({ local: "not-applicable" });

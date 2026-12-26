@@ -111,6 +111,7 @@ Sign-in and sign-up redirects, `getSignInUrl()` and `getSignUpUrl()`, the redire
 
 - The factory is cold: creating the adapter touches nothing on the client or the relay.
 - `open` subscribes to the relay, and every refresh or refresh failure asks Anchor for a read; one that finds the same user and organization publishes nothing. `dispose()` unsubscribes.
+- A refresh that `getToken()` started and that ends after `session.end()` puts the session back into AuthKit, and the adapter signs it out again. `signOut()` clears AuthKit's session before it asks WorkOS, so Anchor is `signed-out` at once, also when that request hangs.
 - A read answers the user AuthKit holds in memory, with the organization and impersonator of the latest refresh. Without a user it asks `getAccessToken()`, because AuthKit also holds no user after a first refresh that failed on the network: only its `LoginRequiredError`, once WorkOS refused the refresh or there is nothing to refresh, is `signed-out`. Any other failure fails the read, so the first state is then `unavailable`, never `signed-out`.
 - For a visitor who never signed in, that asks WorkOS for a refresh once; AuthKit remembers the refusal and does not ask again.
 - The adapter never calls `dispose()`, which clears AuthKit's session, and never keeps a token: the relay keeps only the organization and the impersonator of the latest refresh.

@@ -10,6 +10,7 @@ import { getSessionAccessToken } from "src/utils/getSessionAccessToken";
 import { getSessionAnswer } from "src/utils/getSessionAnswer";
 import { getWorkosSessionUser } from "src/utils/getWorkosSessionUser";
 import { signOutSession } from "src/utils/signOutSession";
+import { TokenRequests } from "src/utils/TokenRequests";
 
 /**
  * WorkOS sessions for Anchor over the AuthKit client `createClient()`
@@ -70,7 +71,19 @@ export function workos({
     native: sdk,
     tokens,
     open: (observer) => {
-      const unsubscribe = refreshes.subscribe(() => observer.invalidate());
+      const requests = new TokenRequests({
+        sdk,
+        refreshes,
+        onStaleSettled: () => observer.invalidate(),
+      });
+
+      const unsubscribe = refreshes.subscribe(() => {
+        if (requests.isStale()) {
+          return;
+        }
+
+        observer.invalidate();
+      });
 
       return {
         read: async () =>
@@ -79,8 +92,10 @@ export function workos({
             refreshes.getLatestRefresh(),
             user,
           ),
-        getToken: (request) => getSessionAccessToken(sdk, refreshes, request),
-        end: (request) => signOutSession(sdk, refreshes, request),
+        getToken: (request) =>
+          getSessionAccessToken(sdk, { refreshes, requests }, request),
+        end: (request) =>
+          signOutSession(sdk, { refreshes, requests, observer }, request),
         dispose: unsubscribe,
       };
     },
