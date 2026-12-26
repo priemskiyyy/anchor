@@ -4,6 +4,9 @@ import type { MsalAccessToken } from "src/types/MsalAccessToken";
 import type { MsalLike } from "src/types/MsalLike";
 import { getAcquireTokenError } from "src/utils/getAcquireTokenError";
 import { isSessionAccount } from "src/utils/isSessionAccount";
+import { getGuestAuthority } from "src/utils/getGuestAuthority";
+import { isFromCache } from "src/utils/isFromCache";
+import { isOtherTenant } from "src/utils/isOtherTenant";
 
 const acquireAccessToken = async (
   sdk: MsalLike,
@@ -39,11 +42,31 @@ export const getSessionAccessToken = async (
     });
   }
 
-  const { accessToken, tokenType } = await acquireAccessToken(sdk, {
+  const authority = getGuestAuthority(account);
+
+  const request = {
     scopes: definition.scopes,
     account,
     forceRefresh,
-  });
+    ...(authority === null ? {} : { authority }),
+  };
+
+  const first = await acquireAccessToken(sdk, request);
+
+  // MSAL shares a running request without looking at `forceRefresh`, so a forced one can be answered from the cache.
+  const result =
+    forceRefresh && isFromCache(first)
+      ? await acquireAccessToken(sdk, request)
+      : first;
+
+  if (isOtherTenant(result, account)) {
+    throw new AnchorError({
+      code: "SESSION_CHANGED",
+      message: "MSAL answered a token of another tenant than the session's.",
+    });
+  }
+
+  const { accessToken, tokenType } = result;
 
   return { value: accessToken, kind: "access-token", scheme: tokenType };
 };

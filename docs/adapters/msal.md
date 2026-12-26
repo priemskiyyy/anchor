@@ -106,7 +106,7 @@ MSAL.js 5 reads `onRedirectNavigate` from the client's configuration only, never
 
 - The factory is cold: creating the adapter touches nothing on the client.
 - A read waits for `initialized` and answers `getActiveAccount()`: no active account is `signed-out`, even while MSAL caches accounts, because only your application chooses which one is signed in.
-- Without `initialized`, start Anchor after `initialize()` resolved. A read before it on a `localStorage` cache fails with MSAL's `uninitialized_public_client_application` error, so the first state is `unavailable`, never `signed-out`, until `msal:initializeEnd` reads again. An `initialized` that rejects makes the first state `unavailable`.
+- Without `initialized`, start Anchor after `initialize()` resolved. A read before it on a `localStorage` cache fails with MSAL's `uninitialized_public_client_application` error, so the first state is `unavailable`, never `signed-out`, until `msal:initializeEnd` reads again. An `initialized` that rejects makes the first state `unavailable`, and only the reads that waited for it fail with it: a login after a redirect that was cancelled is found.
 - `msal:initializeEnd`, `msal:activeAccountChanged`, `msal:loginSuccess` and `msal:acquireTokenSuccess` each ask Anchor to read. With a `localStorage` cache, MSAL broadcasts an active account change to your other tabs, so a sign-in or sign-out in one tab reaches the others.
 - Outside a browser, as in a server render, MSAL registers no event callback, so the adapter observes nothing there and `anchor.sync()` reads.
 - `dispose()` removes exactly the adapter's own event callback, never yours.
