@@ -17,6 +17,8 @@ export const useObservableValue = <TValue, TSelection>(
 
   // Solid claims server markup as it is while hydrating, so the value reads `initial` until mounted.
   onMount(() => {
+    // The effect runs after the `onMount` of the component itself, which may read the value already.
+    setSnapshot(() => observable().get());
     createEffect(() => {
       const current = observable();
 
