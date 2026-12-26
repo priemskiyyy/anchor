@@ -5,6 +5,7 @@ import type { Auth0Like } from "src/types/Auth0Like";
 import {
   LOCAL_END_RESULT,
   NOT_APPLICABLE_END_RESULT,
+  UNKNOWN_END_RESULT,
 } from "src/utils/constants/answers";
 import { getStoredUser } from "src/utils/getStoredUser";
 import { isSessionUser } from "src/utils/isSessionUser";
@@ -32,6 +33,11 @@ export const signOutSession = async (
   }
 
   await sdk.credentialsManager.clearCredentials();
+
+  // On iOS the credentials manager resolves also when the keychain refused to delete the login.
+  if (await sdk.credentialsManager.hasValidCredentials()) {
+    return UNKNOWN_END_RESULT;
+  }
 
   return LOCAL_END_RESULT;
 };

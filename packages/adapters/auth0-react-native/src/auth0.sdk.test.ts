@@ -332,7 +332,9 @@ test("ending clears the native module's API credentials and credentials, after w
     API,
     "read:projects",
   ]);
-  expect(native.calls.at(-1)).toEqual(["clearCredentials"]);
+  expect(native.calls.at(-2)).toEqual(["clearCredentials"]);
+  // Whether the login is really gone.
+  expect(native.calls.at(-1)?.[0]).toBe("hasValidCredentials");
   expect(anchor.session.get()).toEqual({ status: "signed-out" });
   await expect(client.credentialsManager.hasValidCredentials()).resolves.toBe(
     false,

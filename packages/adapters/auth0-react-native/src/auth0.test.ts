@@ -500,6 +500,7 @@ test("ending clears each declared audience's API credentials and the login, and 
     ["getCredentials", undefined, undefined, undefined, undefined],
     ["clearApiCredentials", API, "read:projects"],
     ["clearCredentials"],
+    ["hasValidCredentials", undefined],
   ]);
   expect(fake.stored()).toBe(null);
   expect(fake.apiCredentials()).toEqual([]);

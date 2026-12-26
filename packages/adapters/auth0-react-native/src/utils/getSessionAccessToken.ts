@@ -49,6 +49,9 @@ const requestApiAccessToken = (
     );
 
     if (!isSessionUser(await getStoredUser(sdk, parseIdToken), session)) {
+      // The login ended while its token was exchanged, and nothing else would take that token off the device.
+      await sdk.credentialsManager.clearApiCredentials(audience, scope);
+
       throw createSessionChangedError();
     }
 

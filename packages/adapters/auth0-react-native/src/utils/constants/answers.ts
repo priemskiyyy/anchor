@@ -14,3 +14,10 @@ export const LOCAL_END_RESULT = Object.freeze({
   remote: "unknown",
   navigation: null,
 });
+
+/** The credentials manager still holds the login it was asked to delete, so nothing was proven to end. */
+export const UNKNOWN_END_RESULT = Object.freeze({
+  local: "unknown",
+  remote: "unknown",
+  navigation: null,
+});
