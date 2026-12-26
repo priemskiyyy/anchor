@@ -735,8 +735,8 @@ export class SessionRuntime<TUser, TNative, TProfile extends string> {
   }
 
   #handleLateEnded() {
-    // Nobody is shown, so nobody can be shown wrongly.
-    if (this.#record === null) {
+    // Nobody is shown, and no read runs that may still have seen somebody, so nobody can be shown wrongly.
+    if (this.#record === null && this.#activeRead === null) {
       return;
     }
 

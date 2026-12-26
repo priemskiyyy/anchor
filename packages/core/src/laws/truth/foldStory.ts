@@ -322,7 +322,11 @@ export const foldStory = (steps: Step[]): Moment[] => {
 
   // The provider signed somebody out, and it may have been whoever is shown now.
   const readShown = () => {
-    if (!isCurrent(session)) {
+    // A read that runs may still have seen somebody whom this ending took along.
+    if (
+      !isCurrent(session) &&
+      !asked.some((one) => one.op === "read" && one.isWaited)
+    ) {
       return;
     }
 

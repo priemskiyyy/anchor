@@ -291,6 +291,20 @@ oracleProperty({
         build: append(read(), end, pause, read(), ended, read()),
       },
       {
+        name: "ada comes back, and her old sign-out takes her along",
+        enters: ["signed out"],
+        build: append(
+          read(),
+          end,
+          push("nobody"),
+          change("ada"),
+          sync,
+          ended,
+          read("then"),
+          read(),
+        ),
+      },
+      {
         name: "the server cannot be reached",
         enters: ["unavailable", "a session outlives a failed read"],
         build: append(read("fails"), sync, read(), sync, read("fails")),

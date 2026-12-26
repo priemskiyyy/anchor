@@ -275,6 +275,29 @@ test("an end of a replaced session that took the next one along is noticed", asy
   expect(mock.reads).toHaveLength(2);
 });
 
+test("an end of a replaced session that lands while nobody is shown repeats the read that may still have seen the next one", async () => {
+  const { mock, anchor } = await start({ read: true, end: true });
+  const ending = getSignedInSession(anchor).end();
+
+  mock.push({ status: "signed-out" });
+  mock.change(signedIn("ada"));
+
+  const synced = anchor.sync();
+
+  mock.change({ status: "signed-out" });
+  mock.ends[0]?.settle(COMPLETED);
+  await ending;
+
+  // It was asked while Ada was signed in again.
+  mock.reads[1]?.settle(signedIn("ada"));
+  await synced;
+  mock.reads[2]?.settle();
+  await tick();
+
+  expect(anchor.session.get()).toEqual({ status: "signed-out" });
+  expect(mock.reads).toHaveLength(3);
+});
+
 test("an end whose provider reported the sign-out first reads nothing, and neither does one that ended nothing", async () => {
   const { mock, anchor } = await start({ end: true });
   const ending = getSignedInSession(anchor).end();
