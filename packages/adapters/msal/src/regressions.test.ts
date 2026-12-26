@@ -217,3 +217,89 @@ test("a forced token asked for beside a plain one is refreshed, never the cached
 
   anchor.dispose();
 });
+
+// Azure AD B2C names no tenant in its ID tokens, and MSAL takes the policy instead. Only the authority the application configured exists.
+test.each(["tfp", "acr"])(
+  "a user of Azure AD B2C, whose tenant MSAL takes from the %s claim, gets a cached and a fresh token",
+  async (claim) => {
+    const authority =
+      "https://contoso.b2clogin.com/contoso.onmicrosoft.com/b2c_1_signin";
+
+    let grants = 0;
+
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
+      const url = String(input);
+
+      if (!url.toLowerCase().startsWith(authority)) {
+        return new Response(null, { status: 404 });
+      }
+
+      if (url.includes("/openid-configuration")) {
+        return Response.json({
+          issuer: `https://contoso.b2clogin.com/${HOME_TENANT}/v2.0/`,
+          authorization_endpoint: `${authority}/oauth2/v2.0/authorize`,
+          token_endpoint: `${authority}/oauth2/v2.0/token`,
+          end_session_endpoint: `${authority}/oauth2/v2.0/logout`,
+          jwks_uri: `${authority}/discovery/v2.0/keys`,
+        });
+      }
+
+      const issuedAt = Math.floor(Date.now() / 1000);
+
+      grants += 1;
+
+      return Response.json({
+        token_type: "Bearer",
+        scope: `${SCOPE} openid profile offline_access`,
+        expires_in: 3600,
+        access_token: `access.${grants}`,
+        refresh_token: `refresh.${grants}`,
+        id_token: createJwt({
+          aud: CLIENT_ID,
+          iss: `https://contoso.b2clogin.com/${HOME_TENANT}/v2.0/`,
+          iat: issuedAt,
+          nbf: issuedAt,
+          exp: issuedAt + 3600,
+          sub: ADA_OID,
+          oid: ADA_OID,
+          name: "Ada Lovelace",
+          [claim]: "B2C_1_signin",
+        }),
+        client_info: encodeSegment({
+          uid: `${ADA_OID}-b2c_1_signin`,
+          utid: HOME_TENANT,
+        }),
+      });
+    });
+
+    const client = new PublicClientApplication({
+      auth: {
+        clientId: CLIENT_ID,
+        authority,
+        knownAuthorities: ["contoso.b2clogin.com"],
+        redirectUri: "https://app.example.com/",
+      },
+      cache: { cacheLocation: "sessionStorage" },
+    });
+
+    await client.initialize();
+    client.setActiveAccount(await signIn(client));
+
+    expect(client.getActiveAccount()?.tenantId).toBe("B2C_1_signin");
+
+    const anchor = new Anchor({ adapter: msal({ sdk: client, tokens }) });
+
+    await anchor.start();
+
+    const session = getSignedInSession(anchor.session.get());
+
+    await expect(session.getToken("api")).resolves.toMatchObject({
+      value: "access.1",
+    });
+    await expect(
+      session.getToken("api", { forceRefresh: true }),
+    ).resolves.toMatchObject({ value: "access.2" });
+
+    anchor.dispose();
+  },
+);

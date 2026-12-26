@@ -78,15 +78,15 @@ Anchor is `initializing` until `initialized` settles, then answers the active ac
 
 ## How a session is mapped
 
-| Session               | From the active account (`getActiveAccount()`)                                                      |
-| --------------------- | --------------------------------------------------------------------------------------------------- |
-| `principal.authority` | `environment`, the cloud MSAL caches the account under, such as `login.windows.net`                 |
-| `principal.subject`   | `homeAccountId`, the account's id in its home tenant, which MSAL keys its cache by                  |
-| `principal.tenant`    | `tenantId`, the tenant this account profile is signed in to, or `null` outside Microsoft Entra ID   |
-| context               | `idTokenClaims.sid`: another sign-in of the same account is a new session                           |
-| `user`                | `{ homeAccountId, environment, tenantId, username, localAccountId, name }`, or your mapper's result |
-| `guest`               | `false`                                                                                             |
-| `impersonated`        | `false`                                                                                             |
+| Session               | From the active account (`getActiveAccount()`)                                                       |
+| --------------------- | ---------------------------------------------------------------------------------------------------- |
+| `principal.authority` | `environment`, the cloud MSAL caches the account under, such as `login.windows.net`                  |
+| `principal.subject`   | `homeAccountId`, the account's id in its home tenant, which MSAL keys its cache by                   |
+| `principal.tenant`    | `tenantId`, the tenant this account profile is signed in to, the policy with Azure AD B2C, or `null` |
+| context               | `idTokenClaims.sid`: another sign-in of the same account is a new session                            |
+| `user`                | `{ homeAccountId, environment, tenantId, username, localAccountId, name }`, or your mapper's result  |
+| `guest`               | `false`                                                                                              |
+| `impersonated`        | `false`                                                                                              |
 
 The principal is MSAL's own key for the account, so it never depends on the ID token claims, which MSAL can lack for a tenant profile. The same user in their home tenant and as a guest in another tenant is two sessions, one per tenant. When the ID token carries no `sid`, the context is `null`.
 
