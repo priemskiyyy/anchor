@@ -257,6 +257,9 @@ export const createFakeAmplifyAuth = ({
 
       held = { ...held, expired: true };
     },
+    clear: () => {
+      held = null;
+    },
     closeLogoutPage: () => {
       logoutPage.closed = true;
     },

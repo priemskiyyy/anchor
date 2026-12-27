@@ -86,6 +86,61 @@ test("another user, or none, is never signed out: the ending does not apply", as
   expect(fake.signOuts).toEqual([]);
 });
 
+test("a sign-out that throws after Amplify cleared this device is complete here, whether Amplify said signedOut or only holds nobody any more", async () => {
+  const fake = createFakeAmplifyAuth();
+
+  for (const say of [true, false]) {
+    fake.signIn("ada", { originJti: "origin_1" });
+
+    const sdk = {
+      ...fake.sdk,
+      auth: {
+        ...fake.sdk.auth,
+        signOut: async () => {
+          fake.clear();
+
+          if (say) {
+            fake.dispatch("signedOut");
+            // Somebody else is quick, and what Amplify said stays true.
+            fake.switchSilently("grace");
+          }
+
+          throw new Error("The logout page cannot be opened.");
+        },
+      },
+    };
+
+    await expect(signOutSession(sdk, request("ada"))).resolves.toEqual({
+      local: "completed",
+      remote: "unknown",
+      navigation: null,
+    });
+    expect(fake.listeners()).toBe(0);
+  }
+});
+
+test("a sign-out that throws is thrown on while Amplify cannot say whom it holds", async () => {
+  const fake = createFakeAmplifyAuth();
+  const failure = new Error("The keychain is locked.");
+
+  fake.signIn("ada");
+
+  const sdk = {
+    ...fake.sdk,
+    auth: {
+      ...fake.sdk.auth,
+      getCurrentUser: async () => {
+        throw new Error("The storage cannot be read.");
+      },
+      signOut: async () => {
+        throw failure;
+      },
+    },
+  };
+
+  await expect(signOutSession(sdk, request("ada"))).rejects.toBe(failure);
+});
+
 test("a sign-out that fails is thrown as Amplify threw it, and the listener for it is removed", async () => {
   const fake = createFakeAmplifyAuth();
 

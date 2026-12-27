@@ -442,6 +442,32 @@ export const mutants = [
     describes: "a sign-out that Amplify never confirmed called completed",
   },
   {
+    file: "packages/adapters/amplify/src/utils/signOutSession.ts",
+    find: "if (!heard.signedOut && !(await holdsNobody(sdk))) {",
+    replace: "if (!heard.signedOut) {",
+    describes:
+      "a sign-out of Amplify that cleared the tokens and threw before it said signedOut, rejecting",
+  },
+  {
+    file: "packages/adapters/amplify/src/utils/signOutSession.ts",
+    find: "if (!heard.signedOut && !(await holdsNobody(sdk))) {",
+    replace: "if (!(await holdsNobody(sdk))) {",
+    describes:
+      "a sign-out of Amplify that said signedOut and threw, rejecting once somebody else is there",
+  },
+  {
+    file: "packages/adapters/amplify/src/utils/signOutSession.ts",
+    find: "if (!heard.signedOut && !(await holdsNobody(sdk))) {",
+    replace: "if (false) {",
+    describes: "a sign-out of Amplify that failed answered as completed",
+  },
+  {
+    file: "packages/adapters/amplify/src/utils/holdsNobody.ts",
+    find: "    return false;",
+    replace: "    return true;",
+    describes: "an Amplify that cannot say whom it holds taken for signed out",
+  },
+  {
     file: "packages/adapters/msal/src/utils/isTenantId.ts",
     find: "TENANT_ID.test(tenantId)",
     replace: 'tenantId !== "" && !TENANT_ID.test("")',

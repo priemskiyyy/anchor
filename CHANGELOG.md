@@ -288,6 +288,11 @@ Initial preview. APIs may change before 1.0. Real provider and native device ver
 - Ending clears that account alone from MSAL's cache, without navigating, and answers the Microsoft Entra session as `unknown`: msal-browser 5 lets only its configuration capture the logout page, so call `logoutRedirect()` to end that too.
 - Requires `@priemskiyyy/anchor` 0.1.
 
+## @priemskiyyy/anchor-amplify Unreleased
+
+- Changed answer: `session.end()` no longer rejects when Amplify throws after it has cleared this device, for a logout page it may not open or for credentials it could not clear. It answers `{ local: "completed", remote: "unknown", navigation: null }`. A sign-out that throws with the tokens still there rejects with `END_FAILED`, as before.
+- The documentation says that an expired session cannot be ended offline, and what to call instead.
+
 ## @priemskiyyy/anchor-amplify 0.1.1 - 2026-12-14
 
 - No code changes. The version moves with the rest of the line.
