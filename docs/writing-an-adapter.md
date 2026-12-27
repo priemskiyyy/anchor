@@ -131,7 +131,7 @@ Each of these was a bug of a published adapter once. Read the SDK's own source b
 - **The SDK signs out by itself** inside of a call, such as a token request that the provider refuses. When the SDK reports nothing, call `observer.invalidate()`.
 - **The SDK gives up for good.** It drops what it could not renew, or keeps a rejected promise from its start. Try the read, the token and the sign-out again once the network is back.
 - **The SDK calls your listener inside of the application's own call.** What the `user` mapper throws there fails that call. Catch it, and ask for a read, unless that read calls the listener again.
-- **A field means something else for another kind of account.** MSAL puts a policy into `tenantId` for Azure AD B2C. Look up in the SDK's source how a field is filled before you build something from it, and not only its type.
+- **A field means something else for another kind of account.** MSAL puts a policy into `tenantId` for Azure AD B2C, which is no tenant. Look up in the SDK's source how a field is filled before you build something from it, and not only its type.
 - **Two callers spend one refresh token.** When the SDK does not share a running refresh, the adapter does.
 
 ## Test it

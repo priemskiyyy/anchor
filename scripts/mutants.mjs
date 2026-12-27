@@ -468,6 +468,18 @@ export const mutants = [
     describes: "an Amplify that cannot say whom it holds taken for signed out",
   },
   {
+    file: "packages/adapters/msal/src/utils/getTenant.ts",
+    find: 'tenantId === "" || POLICY.test(tenantId) ? null : tenantId;',
+    replace: 'tenantId === "" ? null : tenantId;',
+    describes: "the policy of Azure AD B2C answered as the principal's tenant",
+  },
+  {
+    file: "packages/adapters/msal/src/utils/getTenant.ts",
+    find: "/^b2c_1/i",
+    replace: "/^b2c/i",
+    describes: "a tenant whose id begins with b2c taken for a policy",
+  },
+  {
     file: "packages/adapters/msal/src/utils/isTenantId.ts",
     find: "TENANT_ID.test(tenantId)",
     replace: 'tenantId !== "" && !TENANT_ID.test("")',

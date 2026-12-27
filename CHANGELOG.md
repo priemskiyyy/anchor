@@ -277,6 +277,10 @@ Initial preview. APIs may change before 1.0. Real provider and native device ver
 - Ending signs out without a redirect and reads the session again, so a sign-out the server refused rejects with `END_FAILED`.
 - Requires `@priemskiyyy/anchor` 0.1.
 
+## @priemskiyyy/anchor-msal Unreleased
+
+- **Changed answer for Azure AD B2C:** `principal.tenant` is `null`. It was the name of the policy, such as `B2C_1_signin`, because MSAL puts that into `tenantId` when an ID token names no tenant. What an application stored under the principal with the policy as its tenant is found under `null` from now on, so read the old key once if you need it. The user's `tenantId` stays what MSAL says, and tenants of Microsoft Entra ID do not change.
+
 ## @priemskiyyy/anchor-msal 0.1.1 - 2026-12-14
 
 - No code changes. The version moves with the rest of the line.

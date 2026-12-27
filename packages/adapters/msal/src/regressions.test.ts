@@ -220,7 +220,7 @@ test("a forced token asked for beside a plain one is refreshed, never the cached
 
 // Azure AD B2C names no tenant in its ID tokens, and MSAL takes the policy instead. Only the authority the application configured exists.
 test.each(["tfp", "acr"])(
-  "a user of Azure AD B2C, whose tenant MSAL takes from the %s claim, gets a cached and a fresh token",
+  "a user of Azure AD B2C, whose policy MSAL takes for the tenant from the %s claim, has no tenant, and gets a cached and a fresh token",
   async (claim) => {
     const authority =
       "https://contoso.b2clogin.com/contoso.onmicrosoft.com/b2c_1_signin";
@@ -293,6 +293,11 @@ test.each(["tfp", "acr"])(
 
     const session = getSignedInSession(anchor.session.get());
 
+    expect(session.principal).toEqual({
+      authority: "contoso.b2clogin.com",
+      subject: `${ADA_OID}-b2c_1_signin.${HOME_TENANT}`,
+      tenant: null,
+    });
     await expect(session.getToken("api")).resolves.toMatchObject({
       value: "access.1",
     });
