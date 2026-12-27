@@ -1,7 +1,8 @@
 import { Anchor } from "@priemskiyyy/anchor";
 import { Amplify } from "aws-amplify";
 import * as auth from "aws-amplify/auth";
-import { Hub } from "aws-amplify/utils";
+import { cognitoUserPoolsTokenProvider } from "aws-amplify/auth/cognito";
+import { defaultStorage, Hub } from "aws-amplify/utils";
 import { accessToken } from "src/accessToken";
 import { amplify } from "src/amplify";
 import { createFakeAmplifyAuth } from "src/fakeAmplifyAuth.fixture";
@@ -27,6 +28,7 @@ const createJwt = (claims: object) =>
 
 afterEach(() => {
   vi.useRealTimers();
+  vi.unstubAllGlobals();
   vi.restoreAllMocks();
 });
 
@@ -35,6 +37,13 @@ const configure = () =>
     Auth: {
       Cognito: { userPoolId: USER_POOL_ID, userPoolClientId: CLIENT_ID },
     },
+  });
+
+const signInWithPassword = () =>
+  auth.signIn({
+    username: "ada",
+    password: "correct horse battery staple",
+    options: { authFlowType: "USER_PASSWORD_AUTH" },
   });
 
 // Cognito signs in with tokens that live five minutes, and answers a refresh as the test says.
@@ -140,11 +149,7 @@ test("the real Amplify offline with an expired stored session is asked to refres
   });
 
   await auth.signOut({ global: false });
-  await auth.signIn({
-    username: "ada",
-    password: "correct horse battery staple",
-    options: { authFlowType: "USER_PASSWORD_AUTH" },
-  });
+  await signInWithPassword();
 
   await vi.advanceTimersByTimeAsync(3_600_000);
   calls.length = 0;
@@ -181,9 +186,6 @@ test("the real Amplify with an expired session it cannot refresh, from the hoste
   });
 
   await auth.signOut({ global: false });
-
-  const { cognitoUserPoolsTokenProvider } =
-    await import("aws-amplify/auth/cognito");
 
   const issuedAt = Math.floor(Date.now() / 1000) - 7_200;
 
@@ -235,4 +237,136 @@ test("the real Amplify with an expired session it cannot refresh, from the hoste
     events.length,
     "an implicit grant has no refresh token, so every read fails without a request: a read per failure never yields to the event loop and freezes the page",
   ).toBeLessThanOrEqual(2);
+});
+
+const startSignedIn = async () => {
+  const anchor = new Anchor({
+    adapter: amplify({ sdk: { auth, hub: Hub } }),
+  });
+
+  await anchor.start();
+
+  const state = anchor.session.get();
+
+  if (state.status !== "signed-in") {
+    throw new Error(`Expected a session, got ${state.status}.`);
+  }
+
+  return { anchor, session: state.session };
+};
+
+test("the real Amplify cannot end an expired session offline, because it has to refresh the tokens to say whose they are, and its own signOut() can", async () => {
+  vi.useFakeTimers();
+  configure();
+  answerCognito(() => {
+    throw new TypeError("Failed to fetch");
+  });
+  await signInWithPassword();
+
+  const { anchor, session } = await startSignedIn();
+
+  await vi.advanceTimersByTimeAsync(3_600_000);
+
+  const rejection = expect(session.end()).rejects.toMatchObject({
+    code: "END_FAILED",
+    cause: { name: "NetworkError" },
+  });
+
+  await vi.advanceTimersByTimeAsync(9_000);
+  await rejection;
+
+  expect(anchor.session.get()).toMatchObject({
+    status: "signed-in",
+    session: { key: session.key },
+  });
+
+  await anchor.native.auth.signOut({ global: false });
+
+  expect(anchor.session.get()).toEqual({ status: "signed-out" });
+
+  anchor.dispose();
+});
+
+test("the real Amplify throws for a logout page it may not open after it signed this device out, so the ending is complete here", async () => {
+  Amplify.configure({
+    Auth: {
+      Cognito: {
+        userPoolId: USER_POOL_ID,
+        userPoolClientId: CLIENT_ID,
+        loginWith: {
+          oauth: {
+            domain: "anchor.auth.us-east-1.amazoncognito.com",
+            scopes: ["openid"],
+            redirectSignIn: ["https://elsewhere.example.com/"],
+            redirectSignOut: ["https://elsewhere.example.com/"],
+            responseType: "code",
+          },
+        },
+      },
+    },
+  });
+  answerCognito(() => new Response("{}", { status: 200 }));
+  await signInWithPassword();
+  await defaultStorage.setItem(
+    `CognitoIdentityServiceProvider.${CLIENT_ID}.oauthSignIn`,
+    "true,false",
+  );
+  vi.stubGlobal("window", {
+    location: {
+      origin: "https://app.example.com",
+      hostname: "app.example.com",
+      pathname: "/",
+    },
+  });
+
+  const { anchor, session } = await startSignedIn();
+
+  await expect(session.end()).resolves.toEqual({
+    local: "completed",
+    remote: "unknown",
+    navigation: null,
+  });
+  await expect(auth.getCurrentUser()).rejects.toMatchObject({
+    name: "UserUnAuthenticatedException",
+  });
+  expect(anchor.session.get()).toEqual({ status: "signed-out" });
+
+  anchor.dispose();
+});
+
+test("the real Amplify throws for credentials it could not clear without saying signedOut, and holds nobody any more, so the ending is complete here", async () => {
+  configure();
+  answerCognito(() => new Response("{}", { status: 200 }));
+  await signInWithPassword();
+  Amplify.configure(Amplify.getConfig(), {
+    Auth: {
+      tokenProvider: cognitoUserPoolsTokenProvider,
+      credentialsProvider: {
+        getCredentialsAndIdentityId: async () => undefined,
+        clearCredentialsAndIdentityId: async () => {
+          throw new Error("The keychain is locked.");
+        },
+      },
+    },
+  });
+
+  const events: string[] = [];
+
+  const stop = Hub.listen("auth", ({ payload }) => {
+    events.push(payload.event);
+  });
+
+  const { anchor, session } = await startSignedIn();
+
+  await expect(session.end()).resolves.toEqual({
+    local: "completed",
+    remote: "unknown",
+    navigation: null,
+  });
+  stop();
+
+  expect(events).not.toContain("signedOut");
+  expect(anchor.session.get()).toEqual({ status: "signed-out" });
+
+  anchor.dispose();
 });

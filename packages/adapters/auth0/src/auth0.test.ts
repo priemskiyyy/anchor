@@ -139,6 +139,36 @@ test("a mapper receives the ID token claims and its result is the session's user
   });
 });
 
+test("somebody else whom the mapper cannot map takes the session off the screen, because the answer names them all the same", async () => {
+  const fake = createFakeAuth0Client();
+
+  const anchor = new Anchor({
+    adapter: auth0({
+      sdk: fake.sdk,
+      user: (claims) => {
+        if (claims.sub === "auth0|grace") {
+          throw new Error("The mapper cannot map grace.");
+        }
+
+        return { id: claims.sub };
+      },
+    }),
+  });
+
+  fake.login("auth0|ada");
+  await anchor.start();
+  fake.login("auth0|grace");
+
+  await expect(anchor.sync()).rejects.toMatchObject({ code: "READ_FAILED" });
+  expect(anchor.session.get()).toMatchObject({
+    status: "unavailable",
+    error: {
+      code: "READ_FAILED",
+      cause: { message: "The mapper cannot map grace." },
+    },
+  });
+});
+
 test("each profile mints for its own audience and scope, from the cache unless forced", async () => {
   const { fake, anchor } = create();
 

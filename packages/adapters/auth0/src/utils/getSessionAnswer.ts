@@ -19,7 +19,9 @@ export const getSessionAnswer = <TUser>(
       subject: claims.sub ?? "",
       tenant: null,
     },
-    user: mapUser(claims),
+    get user() {
+      return mapUser(claims);
+    },
     context: getSessionContext(claims),
     guest: false,
     impersonated: claims.act !== undefined,

@@ -2,9 +2,11 @@ import type { AdapterSession } from "src/types/AdapterSession";
 import type { AnchorSession } from "src/types/AnchorSession";
 import type { DiagnosticOperation } from "src/types/DiagnosticOperation";
 import type { EndResult } from "src/types/EndResult";
+import type { AnswerOutcome } from "src/types/internal/AnswerOutcome";
 import type { Deferred } from "src/types/internal/Deferred";
 import type { DiagnosticRecord } from "src/types/internal/DiagnosticRecord";
 import type { IdentifiedAnswer } from "src/types/internal/IdentifiedAnswer";
+import type { Principal } from "src/types/Principal";
 import type { SessionAdapter } from "src/types/SessionAdapter";
 import type { SessionAnswer } from "src/types/SessionAnswer";
 import type { SessionObserver } from "src/types/SessionObserver";
@@ -16,12 +18,11 @@ import { AnchorError } from "src/utils/AnchorError";
 import { createDeferred } from "src/utils/common/createDeferred";
 import { isolate } from "src/utils/common/isolate";
 import { isStructurallyEqual } from "src/utils/common/isStructurallyEqual";
-import type { ValueStore } from "src/utils/common/ValueStore";
+import { ValueStore } from "src/utils/common/ValueStore";
 import { DIAGNOSTIC_TYPES } from "src/utils/constants/diagnostics";
 import { SIGNED_OUT_SESSION_STATE } from "src/utils/constants/states";
-import { getInvalidAnswerError } from "src/utils/internal/answers/getInvalidAnswerError";
+import { getAnswerOutcome } from "src/utils/internal/answers/getAnswerOutcome";
 import { getSecurityContextFingerprint } from "src/utils/internal/answers/getSecurityContextFingerprint";
-import { parseSessionAnswer } from "src/utils/internal/answers/parseSessionAnswer";
 import type { Diagnostics } from "src/utils/internal/diagnostics/Diagnostics";
 import { createDisposedError } from "src/utils/internal/runtime/createDisposedError";
 import { createSessionKey } from "src/utils/internal/runtime/createSessionKey";
@@ -39,9 +40,7 @@ type Read = {
   settled: boolean;
 };
 
-type ReadOutcome<TUser> =
-  | { status: "answered"; answer: SessionAnswer<TUser> }
-  | { status: "failed"; error: AnchorError };
+type AnswerFailure = Extract<AnswerOutcome<never>, { status: "failed" }>;
 
 type Phase<TUser, TProfile extends string> =
   | { phase: "OPENING" }
@@ -86,6 +85,7 @@ export class SessionRuntime<TUser, TNative, TProfile extends string> {
   #timeout: number;
   #hints: SyncHint[];
   #hintRemovals: (() => void)[] = [];
+  #lateEnds = new ValueStore(0);
   #store: ValueStore<SessionState<TUser, TProfile>>;
   #diagnostics: Diagnostics;
   #phase: Phase<TUser, TProfile> = { phase: "OPENING" };
@@ -94,6 +94,12 @@ export class SessionRuntime<TUser, TNative, TProfile extends string> {
   #pushedWhileOpening: {
     revision: number;
     answer: SessionAnswer<TUser>;
+  } | null = null;
+  // Whom the newest push named that could not be used.
+  #named: {
+    revision: number;
+    principal: Principal;
+    error: AnchorError;
   } | null = null;
   #activeRead: Read | null = null;
   #nextReadWaiters: Deferred<void>[] | null = null;
@@ -135,6 +141,7 @@ export class SessionRuntime<TUser, TNative, TProfile extends string> {
         get: () => this.#getHintSession(),
         subscribe: this.#store.subscribe,
       },
+      onLateEnd: this.#lateEnds.subscribe,
     };
 
     // Hints install before the adapter opens, so a hint that throws leaves no provider listener behind.
@@ -288,19 +295,21 @@ export class SessionRuntime<TUser, TNative, TProfile extends string> {
     this.#revision += 1;
 
     const revision = this.#revision;
-    const accepted = this.#parsePushedAnswer(answer);
+    const outcome = getAnswerOutcome(answer);
 
-    if (accepted === null) {
+    if (outcome.status === "failed") {
+      this.#handlePushFailure(outcome, revision);
+
       return;
     }
 
     if (this.#phase.phase === "OPENING") {
-      this.#pushedWhileOpening = { revision, answer: accepted };
+      this.#pushedWhileOpening = { revision, answer: outcome.answer };
 
       return;
     }
 
-    this.#commitAnswer(accepted, revision);
+    this.#commitAnswer(outcome.answer, revision);
   }
 
   #handleInvalidate(callback: "invalidate" | "sync hint") {
@@ -360,17 +369,32 @@ export class SessionRuntime<TUser, TNative, TProfile extends string> {
     }
   }
 
-  #parsePushedAnswer(answer: SessionAnswer<TUser>) {
-    try {
-      return parseSessionAnswer(answer);
-    } catch {
-      this.#recordEvent({
-        type: DIAGNOSTIC_TYPES.ANSWER_INVALID,
-        context: { operation: "push" },
-      });
-
-      return null;
+  #handlePushFailure({ error, principal }: AnswerFailure, revision: number) {
+    if (principal !== null) {
+      this.#named = { revision, principal, error };
     }
+
+    this.#recordEvent({
+      type: DIAGNOSTIC_TYPES.ANSWER_INVALID,
+      context: { operation: "push" },
+    });
+
+    if (!this.#isSomebodyElse(principal)) {
+      return;
+    }
+
+    this.#commitUnavailable(error, revision);
+  }
+
+  // The provider holds this person, so the one who is shown is gone, although nobody can say who came.
+  #isSomebodyElse(principal: Principal | null) {
+    const shown = getAcceptedSession(this.#store.get());
+
+    return (
+      principal !== null &&
+      shown !== null &&
+      !isStructurallyEqual(principal, shown.principal)
+    );
   }
 
   #scheduleRead(waiters: Deferred<void>[]) {
@@ -423,6 +447,7 @@ export class SessionRuntime<TUser, TNative, TProfile extends string> {
             code: "TIMEOUT",
             message: `The read took longer than ${this.#timeout} milliseconds.`,
           }),
+          principal: null,
         }),
       this.#timeout,
     );
@@ -443,6 +468,7 @@ export class SessionRuntime<TUser, TNative, TProfile extends string> {
             "READ_FAILED",
             "The adapter could not read the session.",
           ),
+          principal: null,
         }),
     );
   }
@@ -450,19 +476,13 @@ export class SessionRuntime<TUser, TNative, TProfile extends string> {
   #getReadOutcome(
     read: Read,
     answer: SessionAnswer<TUser>,
-  ): ReadOutcome<TUser> {
-    if (read.settled) {
-      return { status: "answered", answer };
-    }
-
-    try {
-      return { status: "answered", answer: parseSessionAnswer(answer) };
-    } catch (error) {
-      return { status: "failed", error: getInvalidAnswerError(error) };
-    }
+  ): AnswerOutcome<TUser> {
+    return read.settled
+      ? { status: "answered", answer }
+      : getAnswerOutcome(answer);
   }
 
-  #settleRead(read: Read, outcome: ReadOutcome<TUser>) {
+  #settleRead(read: Read, outcome: AnswerOutcome<TUser>) {
     if (read.settled) {
       return;
     }
@@ -483,7 +503,7 @@ export class SessionRuntime<TUser, TNative, TProfile extends string> {
       this.#handleReadAnswer(read, outcome.answer, current);
     } else {
       read.controller.abort();
-      this.#handleReadFailure(read, outcome.error, current);
+      this.#handleReadFailure(read, outcome, current);
     }
 
     const queued = this.#nextReadWaiters;
@@ -517,7 +537,11 @@ export class SessionRuntime<TUser, TNative, TProfile extends string> {
     }
   }
 
-  #handleReadFailure(read: Read, error: AnchorError, current: boolean) {
+  #handleReadFailure(
+    read: Read,
+    { error, principal }: AnswerFailure,
+    current: boolean,
+  ) {
     if (!current) {
       this.#recordEvent({ type: DIAGNOSTIC_TYPES.READ_SUPERSEDED });
 
@@ -536,14 +560,11 @@ export class SessionRuntime<TUser, TNative, TProfile extends string> {
       context: { code: error.code },
     });
 
-    // The abort or the diagnostic above may have disposed the Anchor, whose state then stays as it was.
-    if (!this.#isDisposed() && this.#store.get().status === "initializing") {
-      this.#committed = read.revision;
-      this.#publishState(Object.freeze({ status: "unavailable", error }), {
-        type: DIAGNOSTIC_TYPES.SESSION_UNAVAILABLE,
-        session: null,
-        context: { code: error.code },
-      });
+    if (
+      this.#store.get().status === "initializing" ||
+      this.#isSomebodyElse(principal)
+    ) {
+      this.#commitUnavailable(error, read.revision);
     }
 
     for (const waiter of read.waiters) {
@@ -551,11 +572,52 @@ export class SessionRuntime<TUser, TNative, TProfile extends string> {
     }
   }
 
+  #commitUnavailable(error: AnchorError, revision: number) {
+    // A listener of the failure's own diagnostic may have brought somebody newer.
+    if (revision < this.#committed) {
+      return;
+    }
+
+    const ended = this.#record;
+
+    this.#committed = revision;
+
+    if (this.#store.get().status === "unavailable") {
+      return;
+    }
+
+    this.#replaceRecord(null, null);
+
+    if (!this.#isLatestCommit(revision)) {
+      return;
+    }
+
+    this.#publishState(Object.freeze({ status: "unavailable", error }), {
+      type: DIAGNOSTIC_TYPES.SESSION_UNAVAILABLE,
+      session: ended === null ? null : ended.key,
+      context: { code: error.code },
+    });
+  }
+
   #commitAnswer(answer: SessionAnswer<TUser>, revision: number) {
     const phase = this.#phase;
 
     // A listener called out to earlier may already have committed a newer observation.
     if (phase.phase !== "OPEN" || revision < this.#committed) {
+      return;
+    }
+
+    const named = this.#named;
+
+    // Something older cannot bring anybody once the provider has named somebody else.
+    if (
+      answer.status !== "signed-out" &&
+      named !== null &&
+      revision < named.revision &&
+      !isStructurallyEqual(answer.principal, named.principal)
+    ) {
+      this.#commitUnavailable(named.error, named.revision);
+
       return;
     }
 
@@ -735,6 +797,12 @@ export class SessionRuntime<TUser, TNative, TProfile extends string> {
   }
 
   #handleLateEnded() {
+    if (this.#isDisposed()) {
+      return;
+    }
+
+    this.#lateEnds.set(this.#lateEnds.get() + 1);
+
     // Nobody is shown, and no read runs that may still have seen somebody, so nobody can be shown wrongly.
     if (this.#record === null && this.#activeRead === null) {
       return;

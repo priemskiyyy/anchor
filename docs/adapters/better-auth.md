@@ -154,7 +154,7 @@ if (state.status === "signed-in") {
 - A 401 is no session: Better Auth answers it after deleting a session cookie it could not refresh, and its own atom reads it the same way.
 - The atom's pending and refetching values repeat the data it held before the fetch, and a failed fetch keeps it, so none of them is published, unless a `confirmation` timeout answers a held session whose fetch is still in flight. Only a settled fetch ever answers no session.
 - The atom keeps the session that `session.end()` ended until a fetch after it has succeeded, and a slow fetch from before can bring it back. The adapter remembers that session's id and answers it as no session. A new login has another id.
-- A `user` mapper that throws changes nothing when Better Auth reports a session, and fails the next read.
+- A `user` mapper that throws keeps the last session of the same person, and makes the state `unavailable` when it is somebody else. Better Auth's own atom never sees that error.
 - A read that outlives Anchor's timeout stops waiting for the atom and leaves no listener behind.
 - `dispose()` unsubscribes from the session atom.
 

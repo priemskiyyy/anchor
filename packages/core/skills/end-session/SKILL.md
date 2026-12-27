@@ -56,7 +56,7 @@ export const handleSignOutPress = () => {
 ```
 
 - A session in `action-required` can be ended too.
-- `end()` rejects with `END_FAILED` when the provider refused, so the handler reports it instead of leaving an unhandled rejection.
+- `end()` rejects with `END_FAILED` when the sign-out failed and this device may still hold the session, so the handler reports it instead of leaving an unhandled rejection.
 - When `local` is `completed` and the session is still current, Anchor publishes `signed-out` itself. The adapter's answer is the evidence.
 - Every binding re-renders from that state, so route the user from `signed-out`, not from the click.
 
@@ -100,7 +100,7 @@ export const describeEnding = ({ local, remote, navigation }: EndResult) => {
 | `remote`     | `completed`, `not-applicable`, `unknown` | Whether the provider's server ended it too. It is `not-applicable` when the provider has no such step. |
 | `navigation` | `{ url }` or `null`                      | A page the application must open to finish. Anchor never opens it.                                     |
 
-- A partial success is an answer, not an error. `{ local: "completed", remote: "unknown" }` means the device is signed out, and the server's session may outlive it until it expires.
+- A partial success is an answer, not an error. `{ local: "completed", remote: "unknown" }` means the device is signed out, and the server's session may outlive it until it expires. Supabase, Clerk and Better Auth on React Native answer it when their server cannot be reached.
 - Auth0, OpenID Connect, Keycloak and Okta answer a `navigation` page. Their own session survives until the browser visits it.
 
 ### Handle a failed or stale ending

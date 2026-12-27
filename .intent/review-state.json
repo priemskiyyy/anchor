@@ -3,31 +3,31 @@
   "baseline": "a6551f5788a91224ab45090acd7d1b7e754e0ad6",
   "items": {
     "skill:packages/adapters/auth0/skills/auth0-adapter/SKILL.md": {
-      "fingerprint": "a8757c998b1e781c10f5ebb5d832bea951c021ed6129b8d11cc50c8342b70110",
+      "fingerprint": "e7f8d4fe0aa5a550bc65756da9035e22a92177e3a56fb77a822e7c1022144e42",
       "snapshot": {
         "docs/adapters/auth0.md": "2f08a849c90a09657b7eaecc63b7fa6bdb4ec96a482f1e1fc3d9fcab48fcc73c",
-        "packages/adapters/auth0/skills/auth0-adapter/SKILL.md": "ffaabdb3280c69d7e7ee2cbbf0fa08f836325b6da36e4d93abe01231117e234f",
+        "packages/adapters/auth0/skills/auth0-adapter/SKILL.md": "82810794df0ab7fdcf5f89cb5b7ce56f728592b53a098953104cdde98faee95f",
         "packages/adapters/auth0/src/auth0.ts": "58371267075af6bd3840fc81502d0894be53e8d7431667f317b97d9333b8d086"
       },
-      "head": "cfb998e6c21d0fd7a3045a14396aa0b4745f734a",
-      "outcome": "no-change",
-      "reason": "Logins that cross a late token response, and Azure AD B2C. The skills say neither.",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: docs/adapters/auth0.md, packages/adapters/auth0/src/auth0.ts at cfb998e6c21d0fd7a3045a14396aa0b4745f734a"
+        "Changed: packages/adapters/auth0/skills/auth0-adapter/SKILL.md at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "skill:packages/adapters/clerk/skills/clerk-adapter/SKILL.md": {
-      "fingerprint": "d98ecab2f8b8c0be67e98e2595ac04ec3e27e1464b4050f63fdea90e44978798",
+      "fingerprint": "60a6a7ed9c237a16f348ca4d84223362799bea93a99d33cc7ad77ebf7fbd2651",
       "snapshot": {
-        "docs/adapters/clerk.md": "d43f7d18d10d72c5a3d19573db8147b1d17eaa32dc045c55d49e1d56d0159ae6",
+        "docs/adapters/clerk.md": "4209a35c9b71245e95b9b89764cac28bd9546088d5fc2fc6a12abe8b4fb7f0e0",
         "packages/adapters/clerk/skills/clerk-adapter/SKILL.md": "ef44c5cb300a606bf14161a9846f607ae0925f8ddd590c9167cd1f08589d853e",
         "packages/adapters/clerk/src/clerk.ts": "6c737691d353045daab5053c341b8787d0d3b67ded956369151dec9c91dcb430"
       },
-      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
       "outcome": "updated",
-      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: docs/adapters/clerk.md, packages/adapters/clerk/src/clerk.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+        "Changed: docs/adapters/clerk.md at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "skill:packages/adapters/firebase/skills/firebase-adapter/SKILL.md": {
@@ -46,68 +46,68 @@
       ]
     },
     "skill:packages/adapters/http/skills/http-adapter/SKILL.md": {
-      "fingerprint": "e7bd555efab2e82785e36f51e2030665fe8c47c0e47d2f45ab20f8c9fcf40aec",
+      "fingerprint": "084842f76d8b0b60873b062c8d84bdaf5878e26bc4c2307e5b407d236e62d812",
       "snapshot": {
         "docs/adapters/http.md": "a47bc4007d453df90638784f9c23ea229c1ec1f689f485f5b2e1b7bc636641e2",
-        "packages/adapters/http/skills/http-adapter/SKILL.md": "e91167eaffe51ca8180c098735fafee3b8e0f6d092b0159b5f12808c77739b9e",
+        "packages/adapters/http/skills/http-adapter/SKILL.md": "dc180973d2ae09fc0b2a9aa398626534eefb423c7509e3d23ff9648980677d40",
         "packages/adapters/http/src/http.ts": "cdf47c7b8cfaadc15012656d05e6166d3380d898515b79f0a28e0f3b3078d76e",
         "packages/adapters/http/src/types/HttpSessionAnswer.ts": "bf06a2d087ca6ff61308c87067b5dbc923057eeb394b2518bd4526496d16f38a",
         "packages/adapters/http/src/types/HttpToken.ts": "5802460848f344fd26cac6f8ab6e6dcd30830f92ffa70899ae8c8d8d62318700"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/adapters/http/src/http.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/http/skills/http-adapter/SKILL.md at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "skill:packages/adapters/supabase/skills/supabase-adapter/SKILL.md": {
-      "fingerprint": "87d3876cb2be2680da1a044c2cdb5f3796ef6f94d3ce61b001642aa102b66409",
+      "fingerprint": "0951a0bf7a85525a7753ef2ce81ffc0d2a4876f6721c9da9d59be83fce9c85ef",
       "snapshot": {
-        "docs/adapters/supabase.md": "60275dd20b23c3e0a722428346c70b9fbf4024d533dd2bb877688e5aefa854d8",
-        "packages/adapters/supabase/skills/supabase-adapter/SKILL.md": "2352ac5738042eae614eada360acb8d9b27d22edd05ad562b67af1a89f9292e2",
-        "packages/adapters/supabase/src/supabase.ts": "9642dfe67067185775acf8388f5fe10f240139f49970daf76db1d8e1050e8e6e"
+        "docs/adapters/supabase.md": "d364c8ba0209883b597f1bd5bb097c32cbe46acfe8b3e3e5b01687f0e65962e9",
+        "packages/adapters/supabase/skills/supabase-adapter/SKILL.md": "ad6933205f10034789b18421672cd22459663a51117ac059fd892d11c4327b91",
+        "packages/adapters/supabase/src/supabase.ts": "db2444fbec6adf4c96d08a574cb829b69d790bd0a89da001500dbe69a7aa3f0c"
       },
-      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
       "outcome": "updated",
-      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: docs/adapters/supabase.md, packages/adapters/supabase/src/supabase.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+        "Changed: docs/adapters/supabase.md, packages/adapters/supabase/skills/supabase-adapter/SKILL.md, packages/adapters/supabase/src/supabase.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "skill:packages/core/skills/anchor-runtime/SKILL.md": {
-      "fingerprint": "04d1be33d8ec5dc180768e3131ef7713505704880f5d70107d1ca76ecd547988",
+      "fingerprint": "722e7c6933afdb96e6b02f1f9f8a8125ecb3d74f613b9bd7daa89404502d97e4",
       "snapshot": {
-        "docs/browser-lifecycle.md": "c7165117f87df7932d2655614aac773355ff465e5bc10eb2e36bffdcf1d97ab0",
-        "docs/errors.md": "a0093cb3d0cf10f5e2872d825c71df87b76cd3a88e66caabcc2fdc3f0dcc92b7",
-        "docs/getting-started.md": "83b7839882a33704546f358731ab45ee10c29b8008d5d181cf5d4a902801f6c3",
-        "docs/session-state.md": "365f0d7b3b5a6a6a563cc031a8f148d82893cc10edd8dfcd46d116f7f8926ccf",
-        "packages/browser/src/crossTab.ts": "5022bfa5c683fa68a421dbf0f2cdbc57f562ce41f1d2a46719e0845ba7bd7405",
-        "packages/core/skills/anchor-runtime/SKILL.md": "920642663fb24ada99a4cda6f0e5eccab9889e786f52168e8062dcaba96c1430",
-        "packages/core/src/types/SessionState.ts": "b9183da5ff0c7397511fbf70842cb22b65bfe809013c6beddb46764d9cee7f89",
+        "docs/browser-lifecycle.md": "c08b1501ae594e7736ad8e70776bf7e6f06a35f99d9058400d52fbba5383d00f",
+        "docs/errors.md": "3e5f481d4617c2e6258833cb3019457cdc802d8f38dea54454d70f074ecfc241",
+        "docs/getting-started.md": "38056d875caf92583f20fb61b51b068973ca15450ed8030911fbedc81b16fb54",
+        "docs/session-state.md": "e187ccf39cf955193dbbfff13c0d2512bd5a075d8c0607f98b2878d616e5f544",
+        "packages/browser/src/crossTab.ts": "03c5bbdf48c89a66e048f8239d75555fb9abce92842188da13e4cca682044911",
+        "packages/core/skills/anchor-runtime/SKILL.md": "9ccea1e98f208a5370d97d4a4a0926c48514c7995c014983dfba17a8406dd011",
+        "packages/core/src/types/SessionState.ts": "1c6b5e00de709b0a8a8a1ca19f8d19781fd773baa03b975f2d119ba041fb590a",
         "packages/core/src/types/SyncHint.ts": "3d3f352071e5f10636dd7d56145d5ee78109ed38f9266663f8192ee9d5482e9d",
         "packages/core/src/utils/Anchor.ts": "98205ef3813a34ae598cb1cf07475b42f4698f9bab83caf191309aec06e1dcb5"
       },
-      "head": "65587b999d2809cfcba503054b2701e59e4226bd",
-      "outcome": "no-change",
-      "reason": "A repeated read in the core, four limits of crossTab() on the page about hints and a warning on the OpenID Connect page. No sentence of a skill claims otherwise.",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: docs/browser-lifecycle.md at 65587b999d2809cfcba503054b2701e59e4226bd"
+        "Changed: docs/browser-lifecycle.md, docs/errors.md, docs/getting-started.md, docs/session-state.md, packages/browser/src/crossTab.ts, packages/core/skills/anchor-runtime/SKILL.md, packages/core/src/types/SessionState.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "skill:packages/core/skills/end-session/SKILL.md": {
-      "fingerprint": "787d9f4944d0db7fda893cbc35bad37f47c1b8752f5b4452b39b524416f05309",
+      "fingerprint": "df96057959c7a5d1e96b67fc9e5c8cae31f26b1dceae8f1b41efd45182d26f36",
       "snapshot": {
-        "docs/ending-a-session.md": "25740be860355f6b9a5eea0cd4e98bb1078f6166db8baaf2b859776bc1e7e59f",
-        "packages/core/skills/end-session/SKILL.md": "ec9c8982d17f75a8dfd35c57a5ba6f6cae84181a7ae7e45cd7021d9be7c52088",
+        "docs/ending-a-session.md": "3dee94986bdb8df97e956ba16583b1e0d8f86bb921964ad0705b6a35d0f1b817",
+        "packages/core/skills/end-session/SKILL.md": "7143d0993ff4839d5e7dc584b920fb2425dc309da48c6566c30ecb4caaa1476f",
         "packages/core/src/types/EndResult.ts": "b57753aa2529fbbc39507295bd3c3a9602a34f2c866b4de326dde9f8212eb0ad",
         "packages/core/src/types/EndStep.ts": "85ad5bb462e7e5bd03100e4f2f73c50bff948620c57d09ac2a28fcebcfb2f710"
       },
-      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
       "outcome": "updated",
-      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: docs/ending-a-session.md, packages/core/skills/end-session/SKILL.md at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+        "Changed: docs/ending-a-session.md, packages/core/skills/end-session/SKILL.md at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "skill:packages/core/skills/migrate-to-anchor/SKILL.md": {
@@ -126,21 +126,21 @@
       ]
     },
     "skill:packages/core/skills/session-tokens/SKILL.md": {
-      "fingerprint": "e29db265335f250ad695adb1c7a5a3707c1e1278d0babc0c412a5676a827348a",
+      "fingerprint": "67a008937fab620e72ea62eae9f868abe1bf789abe8e46d1f3012e7aeeaf8169",
       "snapshot": {
-        "docs/errors.md": "a0093cb3d0cf10f5e2872d825c71df87b76cd3a88e66caabcc2fdc3f0dcc92b7",
-        "docs/session-identity.md": "c83f6dc3ba88ca9a6537f6f586a546751d95c0b21a2934532cef514fc3c9bf37",
+        "docs/errors.md": "3e5f481d4617c2e6258833cb3019457cdc802d8f38dea54454d70f074ecfc241",
+        "docs/session-identity.md": "bacba8e233bdc129ca580a5fb2fbe77a5b710b56b9e9e2ba6508dc1484a88a0f",
         "docs/token-profiles.md": "e8b83e4fe8b175ab0ca64d28ea529d1420471548227023114501dcfc808d7c13",
         "packages/core/skills/session-tokens/SKILL.md": "f534bf40338dee20efb86e8e72362c2173ae583a440eedeb120d8563a63d3927",
         "packages/core/src/types/AnchorSession.ts": "363e3959fda465e3694529d6f04a0b64de5cdb9da01a93bd4a98bbeea4955ec9",
         "packages/core/src/types/GetTokenOptions.ts": "70eeb49452d33f9dd2eb67998bfa9cf19ee830deccda534905f8804e4a1aad0b",
         "packages/core/src/types/Token.ts": "fff6632355f890abaa30d884dbe728b8c0f5a2ccffbc14114b626956cac67d17"
       },
-      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
       "outcome": "updated",
-      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: docs/session-identity.md at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+        "Changed: docs/errors.md, docs/session-identity.md at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "skill:packages/core/skills/test-sessions/SKILL.md": {
@@ -160,22 +160,22 @@
       ]
     },
     "skill:packages/core/skills/write-adapter/SKILL.md": {
-      "fingerprint": "56e1eeb214c020cc4d52c5ac06dfbbdc8a482ed99a926fbf74ea58c14f1cd198",
+      "fingerprint": "422ea5012b2e74e92760e8abe9497817969669c1ea57ea59fef571923a56ee0d",
       "snapshot": {
-        "docs/writing-an-adapter.md": "9dd3758338961b20004dcb9835498917cf6ee8ae4824d75df0acb1bf022bf3fa",
-        "packages/core/skills/write-adapter/SKILL.md": "251d620779c3bf3871aa47a610834c62db9b350d112701aa13111a98c19e9bee",
+        "docs/writing-an-adapter.md": "53ea9c4e525585d909e66e34c18a1dda2fc5ea12970b1ff57293f679859cf937",
+        "packages/core/skills/write-adapter/SKILL.md": "9e8c2a645a43d69fab9c3f3df3a69f843a48643fab85d9aec82774ad2dd01dfe",
         "packages/core/skills/write-adapter/references/adapter-errors.md": "49b013020493d6ed243c36536f7492f2bdc74c0b3fcdd87cd5d3f3ffc10e6697",
         "packages/core/skills/write-adapter/references/conformance-suite.md": "fa3ed84a0cdcd24b7f6bbf271f452c6a6c0da6a9db9b46aa9fc12cee17341cc5",
         "packages/core/src/testing/testSessionAdapter.ts": "7ef3497e7968331991c2da13c9c6257b1040d616fc34d764cea424f02ecfe4b3",
         "packages/core/src/types/AdapterSession.ts": "47a21834c7046e46510a4e28cd4db308cf095b44f3fa2940bf730a0906472733",
         "packages/core/src/types/SessionAdapter.ts": "662492277b68e2fd1eea361dd8040ed8667e29c320fb2139521751849e1ec0e1",
-        "packages/core/src/types/SessionAnswer.ts": "36d542a4fef6d169e26918d54cf61fa06c0e1d80c1651eede050ee6985c1340d"
+        "packages/core/src/types/SessionAnswer.ts": "4d8bd8bf585fc8fcc6db3eff1d6f4b2ecf3e3091084fdd1d9aefa92feefcf852"
       },
-      "head": "7b75d7e59e41ed0137cc527a1933454a7edb5b2e",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
       "outcome": "updated",
-      "reason": "write-adapter warns of a call that resolves although it failed, of what a token refresh leaves behind and of a login that crosses it. The fixes of the Vue and Solid bindings and of the devtools change no sentence of a skill.",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: docs/writing-an-adapter.md, packages/core/skills/write-adapter/SKILL.md at 7b75d7e59e41ed0137cc527a1933454a7edb5b2e"
+        "Changed: docs/writing-an-adapter.md, packages/core/skills/write-adapter/SKILL.md, packages/core/src/types/SessionAnswer.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "skill:packages/devtools/skills/session-devtools/SKILL.md": {
@@ -285,55 +285,55 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "ed7ae37d8d604fcc19226da7fa5ac43cc72e270c5aac6ce76f0ddfdfe240ccf1",
+      "fingerprint": "f3542b42daddad58952dff7c4ad0f588b34e89b0108e7134f137734d24c2b2ab",
       "snapshot": {
         "_artifacts/domain_map.yaml": "a4a16ec7d620b55a2ebcbe8141a5149954cf600aef6a1020ed887a8ab53a12fb",
         "_artifacts/skill_spec.md": "f3ce9618ab9028abf556d1f82dee70c77be8eea195ef9fb7112800f0e6d46257",
         "_artifacts/skill_tree.yaml": "019d61db38c2a802f501a731b930aa6e69079296f036d84695859205cf792ba6",
         "docs/adapters.md": "e5ecff1dabcde102c1637b7ec54b56c7e9e18a697fd62b5ee35fcfa2337aacc2",
         "docs/adapters/auth0.md": "2f08a849c90a09657b7eaecc63b7fa6bdb4ec96a482f1e1fc3d9fcab48fcc73c",
-        "docs/adapters/clerk.md": "d43f7d18d10d72c5a3d19573db8147b1d17eaa32dc045c55d49e1d56d0159ae6",
+        "docs/adapters/clerk.md": "4209a35c9b71245e95b9b89764cac28bd9546088d5fc2fc6a12abe8b4fb7f0e0",
         "docs/adapters/firebase.md": "6fe3327d58add9de4d1dd26ca583f6e7bb84461be5b5ffa45094e4561aa250f5",
         "docs/adapters/http.md": "a47bc4007d453df90638784f9c23ea229c1ec1f689f485f5b2e1b7bc636641e2",
-        "docs/adapters/supabase.md": "60275dd20b23c3e0a722428346c70b9fbf4024d533dd2bb877688e5aefa854d8",
-        "docs/browser-lifecycle.md": "c7165117f87df7932d2655614aac773355ff465e5bc10eb2e36bffdcf1d97ab0",
+        "docs/adapters/supabase.md": "d364c8ba0209883b597f1bd5bb097c32cbe46acfe8b3e3e5b01687f0e65962e9",
+        "docs/browser-lifecycle.md": "c08b1501ae594e7736ad8e70776bf7e6f06a35f99d9058400d52fbba5383d00f",
         "docs/devtools.md": "2400da5d8920356e23f2bf0fe1455503f8602d7e8a205fd2dc0e0ef5ca6c67d8",
-        "docs/ending-a-session.md": "25740be860355f6b9a5eea0cd4e98bb1078f6166db8baaf2b859776bc1e7e59f",
-        "docs/errors.md": "a0093cb3d0cf10f5e2872d825c71df87b76cd3a88e66caabcc2fdc3f0dcc92b7",
-        "docs/getting-started.md": "83b7839882a33704546f358731ab45ee10c29b8008d5d181cf5d4a902801f6c3",
+        "docs/ending-a-session.md": "3dee94986bdb8df97e956ba16583b1e0d8f86bb921964ad0705b6a35d0f1b817",
+        "docs/errors.md": "3e5f481d4617c2e6258833cb3019457cdc802d8f38dea54454d70f074ecfc241",
+        "docs/getting-started.md": "38056d875caf92583f20fb61b51b068973ca15450ed8030911fbedc81b16fb54",
         "docs/index.md": "012f5a6e6ca63e9b045c7df3098eec61fb7945b9d457763fb19441694b0dc215",
         "docs/migrating-between-providers.md": "6b9810590f99a6182ddd29ecb6d8464122e353ecc23b2eb823966689db709dc7",
         "docs/react-native.md": "9715a0edc28f4bb97b32b7570e81e35a5f06b98164f3aee5afacb9691135b4d4",
         "docs/react.md": "f97af5a8bbd8dd2620832b108a5d41b7b7b91105cc4fdea640ce800841578c0d",
         "docs/server-rendering.md": "77c62d3cb4afde5dc9c875e6cba97f3a8ce786e6e208abe9fb48cdcbdff574c5",
-        "docs/session-identity.md": "c83f6dc3ba88ca9a6537f6f586a546751d95c0b21a2934532cef514fc3c9bf37",
-        "docs/session-state.md": "365f0d7b3b5a6a6a563cc031a8f148d82893cc10edd8dfcd46d116f7f8926ccf",
+        "docs/session-identity.md": "bacba8e233bdc129ca580a5fb2fbe77a5b710b56b9e9e2ba6508dc1484a88a0f",
+        "docs/session-state.md": "e187ccf39cf955193dbbfff13c0d2512bd5a075d8c0607f98b2878d616e5f544",
         "docs/solid.md": "704f1a4827807b0192ed233f21bd48fe716cf1ce87b7e4297790d6d10648b568",
         "docs/svelte.md": "5cb7785f9da59efe9db72f4f6ae9a80a0ee52a31edc394faf77de7d55c9757be",
         "docs/testing.md": "3fe5ea59cd0712dec2cef6a642cdd1682e602252e7412e911a4c7be25267964b",
         "docs/token-profiles.md": "e8b83e4fe8b175ab0ca64d28ea529d1420471548227023114501dcfc808d7c13",
         "docs/vue.md": "1c8ccc3113665cc23d925daec0adb297ecb8d8cb7328c6e6d409f5b06041b812",
-        "docs/writing-an-adapter.md": "9dd3758338961b20004dcb9835498917cf6ee8ae4824d75df0acb1bf022bf3fa",
-        "packages/adapters/auth0/skills/auth0-adapter/SKILL.md": "ffaabdb3280c69d7e7ee2cbbf0fa08f836325b6da36e4d93abe01231117e234f",
+        "docs/writing-an-adapter.md": "53ea9c4e525585d909e66e34c18a1dda2fc5ea12970b1ff57293f679859cf937",
+        "packages/adapters/auth0/skills/auth0-adapter/SKILL.md": "82810794df0ab7fdcf5f89cb5b7ce56f728592b53a098953104cdde98faee95f",
         "packages/adapters/auth0/src/auth0.ts": "58371267075af6bd3840fc81502d0894be53e8d7431667f317b97d9333b8d086",
         "packages/adapters/clerk/skills/clerk-adapter/SKILL.md": "ef44c5cb300a606bf14161a9846f607ae0925f8ddd590c9167cd1f08589d853e",
         "packages/adapters/clerk/src/clerk.ts": "6c737691d353045daab5053c341b8787d0d3b67ded956369151dec9c91dcb430",
         "packages/adapters/firebase/skills/firebase-adapter/SKILL.md": "c20f241a19595a5796b19a9e0681f0edff7c217db27d2086eba0e80968131813",
         "packages/adapters/firebase/src/firebase.ts": "f3e0271228de3eba3534ed1aead8de9f15518519df6172d96099627a06d7776e",
         "packages/adapters/firebase/src/types/FirebaseSessionUser.ts": "aa96dd81f793d2d6615f26083a15a1d0cffa643749fccf9f60dd6bf0f32b7a2c",
-        "packages/adapters/http/skills/http-adapter/SKILL.md": "e91167eaffe51ca8180c098735fafee3b8e0f6d092b0159b5f12808c77739b9e",
+        "packages/adapters/http/skills/http-adapter/SKILL.md": "dc180973d2ae09fc0b2a9aa398626534eefb423c7509e3d23ff9648980677d40",
         "packages/adapters/http/src/http.ts": "cdf47c7b8cfaadc15012656d05e6166d3380d898515b79f0a28e0f3b3078d76e",
         "packages/adapters/http/src/types/HttpSessionAnswer.ts": "bf06a2d087ca6ff61308c87067b5dbc923057eeb394b2518bd4526496d16f38a",
         "packages/adapters/http/src/types/HttpToken.ts": "5802460848f344fd26cac6f8ab6e6dcd30830f92ffa70899ae8c8d8d62318700",
-        "packages/adapters/supabase/skills/supabase-adapter/SKILL.md": "2352ac5738042eae614eada360acb8d9b27d22edd05ad562b67af1a89f9292e2",
-        "packages/adapters/supabase/src/supabase.ts": "9642dfe67067185775acf8388f5fe10f240139f49970daf76db1d8e1050e8e6e",
-        "packages/browser/src/crossTab.ts": "5022bfa5c683fa68a421dbf0f2cdbc57f562ce41f1d2a46719e0845ba7bd7405",
-        "packages/core/skills/anchor-runtime/SKILL.md": "920642663fb24ada99a4cda6f0e5eccab9889e786f52168e8062dcaba96c1430",
-        "packages/core/skills/end-session/SKILL.md": "ec9c8982d17f75a8dfd35c57a5ba6f6cae84181a7ae7e45cd7021d9be7c52088",
+        "packages/adapters/supabase/skills/supabase-adapter/SKILL.md": "ad6933205f10034789b18421672cd22459663a51117ac059fd892d11c4327b91",
+        "packages/adapters/supabase/src/supabase.ts": "db2444fbec6adf4c96d08a574cb829b69d790bd0a89da001500dbe69a7aa3f0c",
+        "packages/browser/src/crossTab.ts": "03c5bbdf48c89a66e048f8239d75555fb9abce92842188da13e4cca682044911",
+        "packages/core/skills/anchor-runtime/SKILL.md": "9ccea1e98f208a5370d97d4a4a0926c48514c7995c014983dfba17a8406dd011",
+        "packages/core/skills/end-session/SKILL.md": "7143d0993ff4839d5e7dc584b920fb2425dc309da48c6566c30ecb4caaa1476f",
         "packages/core/skills/migrate-to-anchor/SKILL.md": "aa3074c57cb98cefe341c417b3b3f1fdcf254cc119b8ee280f151c352843474e",
         "packages/core/skills/session-tokens/SKILL.md": "f534bf40338dee20efb86e8e72362c2173ae583a440eedeb120d8563a63d3927",
         "packages/core/skills/test-sessions/SKILL.md": "cb4f5f1d90b015539c93f041fa3879a2f94dc3ad0b0675806d759af6f746e93e",
-        "packages/core/skills/write-adapter/SKILL.md": "251d620779c3bf3871aa47a610834c62db9b350d112701aa13111a98c19e9bee",
+        "packages/core/skills/write-adapter/SKILL.md": "9e8c2a645a43d69fab9c3f3df3a69f843a48643fab85d9aec82774ad2dd01dfe",
         "packages/core/skills/write-adapter/references/adapter-errors.md": "49b013020493d6ed243c36536f7492f2bdc74c0b3fcdd87cd5d3f3ffc10e6697",
         "packages/core/skills/write-adapter/references/conformance-suite.md": "fa3ed84a0cdcd24b7f6bbf271f452c6a6c0da6a9db9b46aa9fc12cee17341cc5",
         "packages/core/src/mock/createMockAdapter.ts": "c026231caa31835f12f21c8088389e41fcffde262dd11b957810f6708ed72f89",
@@ -346,8 +346,8 @@
         "packages/core/src/types/EndStep.ts": "85ad5bb462e7e5bd03100e4f2f73c50bff948620c57d09ac2a28fcebcfb2f710",
         "packages/core/src/types/GetTokenOptions.ts": "70eeb49452d33f9dd2eb67998bfa9cf19ee830deccda534905f8804e4a1aad0b",
         "packages/core/src/types/SessionAdapter.ts": "662492277b68e2fd1eea361dd8040ed8667e29c320fb2139521751849e1ec0e1",
-        "packages/core/src/types/SessionAnswer.ts": "36d542a4fef6d169e26918d54cf61fa06c0e1d80c1651eede050ee6985c1340d",
-        "packages/core/src/types/SessionState.ts": "b9183da5ff0c7397511fbf70842cb22b65bfe809013c6beddb46764d9cee7f89",
+        "packages/core/src/types/SessionAnswer.ts": "4d8bd8bf585fc8fcc6db3eff1d6f4b2ecf3e3091084fdd1d9aefa92feefcf852",
+        "packages/core/src/types/SessionState.ts": "1c6b5e00de709b0a8a8a1ca19f8d19781fd773baa03b975f2d119ba041fb590a",
         "packages/core/src/types/SyncHint.ts": "3d3f352071e5f10636dd7d56145d5ee78109ed38f9266663f8192ee9d5482e9d",
         "packages/core/src/types/Token.ts": "fff6632355f890abaa30d884dbe728b8c0f5a2ccffbc14114b626956cac67d17",
         "packages/core/src/utils/Anchor.ts": "98205ef3813a34ae598cb1cf07475b42f4698f9bab83caf191309aec06e1dcb5",
@@ -385,11 +385,11 @@
         "packages/vue/src/composables/useSession.ts": "95b4499a3732b15d1e3fc3d56b2392c67b9164466127d7a78a7958eb0b5575fa",
         "packages/vue/src/index.ts": "55c2261757f73e2fbb540ad9f602ef419275f2e5d17b78ce1713630d736d33cc"
       },
-      "head": "7b75d7e59e41ed0137cc527a1933454a7edb5b2e",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
       "outcome": "updated",
-      "reason": "write-adapter warns of a call that resolves although it failed, of what a token refresh leaves behind and of a login that crosses it. The fixes of the Vue and Solid bindings and of the devtools change no sentence of a skill.",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: docs/writing-an-adapter.md, packages/core/skills/write-adapter/SKILL.md, packages/solid/src/primitives/internal/useObservableValue.ts, packages/vue/src/composables/internal/useObservableValue.ts at 7b75d7e59e41ed0137cc527a1933454a7edb5b2e"
+        "Changed: docs/adapters/clerk.md, docs/adapters/supabase.md, docs/browser-lifecycle.md, docs/ending-a-session.md, docs/errors.md, docs/getting-started.md, docs/session-identity.md, docs/session-state.md, docs/writing-an-adapter.md, packages/adapters/auth0/skills/auth0-adapter/SKILL.md, packages/adapters/http/skills/http-adapter/SKILL.md, packages/adapters/supabase/skills/supabase-adapter/SKILL.md, packages/adapters/supabase/src/supabase.ts, packages/browser/src/crossTab.ts, packages/core/skills/anchor-runtime/SKILL.md, packages/core/skills/end-session/SKILL.md, packages/core/skills/write-adapter/SKILL.md, packages/core/src/types/SessionAnswer.ts, packages/core/src/types/SessionState.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:docs/security.md": {
@@ -525,15 +525,15 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "d05dc1366f6258e672bf8a6b362f2fc8e9460db2c7a120e810e12f954a7ac86b",
+      "fingerprint": "daf3c846fa8677bd6232a6be21e723edce6a7ff255be7e243d3f39e770164ccb",
       "snapshot": {
-        "CHANGELOG.md": "c39b8ba90d408681afbc50834a6384e4817eca98e7df07ac267037e644c21e86"
+        "CHANGELOG.md": "6b9baa66270abe454076fd770c833e39f255352afeb10a6bc452de3a6baf5142"
       },
-      "head": "f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea",
-      "outcome": "no-change",
-      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: CHANGELOG.md at f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea"
+        "Changed: CHANGELOG.md at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:scripts/verify-release.mjs": {
@@ -549,15 +549,15 @@
       ]
     },
     "source:packages/adapters/amplify/README.md": {
-      "fingerprint": "04489de6574e4aa0f75b537a6b5c9c52e5033dd344dc5068352344735b0b4041",
+      "fingerprint": "bba4ae77f2ebc36d2e5d857d2ace7eaaf76136b8fbe664a86b7928dff1f36d0d",
       "snapshot": {
-        "packages/adapters/amplify/README.md": "ace4f8bf6b58ea99806ef1a0a0f7fadb2820e9172dfd88f62f7ffb7865e02398"
+        "packages/adapters/amplify/README.md": "69f0b6a63d2d6ed8d549b5ed98a18ffdaebf349b5be8ab5f2646958d53f7d35c"
       },
-      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
       "outcome": "updated",
-      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/adapters/amplify/README.md at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+        "Changed: packages/adapters/amplify/README.md at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:packages/adapters/auth0-react-native/README.md": {
@@ -597,15 +597,15 @@
       ]
     },
     "source:packages/adapters/better-auth/README.md": {
-      "fingerprint": "7162dd82fa85f255c6875a71db2df73d1e56e4a023ec7d6e46441eba11aecdf7",
+      "fingerprint": "e1e1c0c1232d6a5ad3c6d9063a455b766c10fe13941d81921bfb10e541120112",
       "snapshot": {
-        "packages/adapters/better-auth/README.md": "c3b5eb5f7adcb518996c8d99dda9bf03d3c34183e0c270fbc9bd03ef75ad2e04"
+        "packages/adapters/better-auth/README.md": "b3ed96fc5e7d59398f329676b15772068718f985d003ae7e479fa0f2d0a69366"
       },
-      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
       "outcome": "updated",
-      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/adapters/better-auth/README.md at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+        "Changed: packages/adapters/better-auth/README.md at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:packages/adapters/clerk-node/README.md": {
@@ -621,15 +621,15 @@
       ]
     },
     "source:packages/adapters/clerk/README.md": {
-      "fingerprint": "9cbc0dff2477971f22a5df0f512a3f069d2c3451ff21f931a69847053e0badfa",
+      "fingerprint": "5ef162c05c524c100f843529cabb0a945fb3993cdec207c9d3e49bb7d6a3142b",
       "snapshot": {
-        "packages/adapters/clerk/README.md": "2adb3fa3c7c869e6a92a74a5d53a0f507fce56d36e793045855cfa9e52763df7"
+        "packages/adapters/clerk/README.md": "0e44cd03f50d81e3344e04f3d033997886b202f5dc8cf2be592aa1ebf1e0a544"
       },
-      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
       "outcome": "updated",
-      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/adapters/clerk/README.md at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+        "Changed: packages/adapters/clerk/README.md at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:packages/adapters/firebase-node/README.md": {
@@ -645,15 +645,15 @@
       ]
     },
     "source:packages/adapters/firebase-react-native/README.md": {
-      "fingerprint": "46c121410e9eef8e8d1c6fced859cee281e8ac2281095cbf29ab353240db48de",
+      "fingerprint": "c6b4e38f67e9e25b079e97f1d83f34c75c778fea8e3fbd3a5d849a192ec78b53",
       "snapshot": {
-        "packages/adapters/firebase-react-native/README.md": "eedcaadaad4882292ad5791821102e4c66bb7bc8578eabecd047f2f484417ab8"
+        "packages/adapters/firebase-react-native/README.md": "d44ece026ef67d270b7c21fafe4db538a846ab3594a9a183d748eb5f37f7641e"
       },
-      "head": "f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea",
-      "outcome": "no-change",
-      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/adapters/firebase-react-native/README.md at f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea"
+        "Changed: packages/adapters/firebase-react-native/README.md at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:packages/adapters/firebase/README.md": {
@@ -669,51 +669,51 @@
       ]
     },
     "source:packages/adapters/keycloak/README.md": {
-      "fingerprint": "8cc03893be5dac25f02dacfbf9f0e56f999dd3f39db6caf47c7dc65794f203de",
+      "fingerprint": "520e601c388f7df4c6ed28005013cd2263638eb5ee1b8464efa05ab6819b175e",
       "snapshot": {
-        "packages/adapters/keycloak/README.md": "4be8a420dc2cd76d3ae975ca294d2e4dd80b2974fea91deb129ed307d473b6e6"
+        "packages/adapters/keycloak/README.md": "c4da402e91ae3cdb5d4ccbe5b57acc3755eb6c569e7a3855405e7f41882b9cc6"
       },
-      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
       "outcome": "updated",
-      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/adapters/keycloak/README.md at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+        "Changed: packages/adapters/keycloak/README.md at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:packages/adapters/msal/README.md": {
-      "fingerprint": "4b9781e224054ecd8bb2bc6a1a2245657f31c5073358990ac181b361d656957a",
+      "fingerprint": "bae975faea819abefbbc60492e3bd7c77c3687c232f811b8a91c01faca9e326e",
       "snapshot": {
-        "packages/adapters/msal/README.md": "e0fba4e4337e2bb13f7d51a99d094f5799dc3ef0c10712a0e9e49caf2e47f5bd"
+        "packages/adapters/msal/README.md": "713a0ecdbdeed970091254c258c145dca6b3d4b06768e6bd3c1b77260f218d41"
       },
-      "head": "cfb998e6c21d0fd7a3045a14396aa0b4745f734a",
-      "outcome": "no-change",
-      "reason": "Logins that cross a late token response, and Azure AD B2C. The skills say neither.",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/adapters/msal/README.md at cfb998e6c21d0fd7a3045a14396aa0b4745f734a"
+        "Changed: packages/adapters/msal/README.md at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:packages/adapters/oidc/README.md": {
-      "fingerprint": "713f0257d90f6e1e81df6417dd16722e23eb04edf952e6bc17bb8d07ea8ad4d0",
+      "fingerprint": "38a8bc2e8ab21f7cceebb2b3231f95955d1f68297d03dd33d5d04063653fed2f",
       "snapshot": {
-        "packages/adapters/oidc/README.md": "be24ab9d818749651c26cad73529b52be8c973f91fb66ecc2434aa04fb9b2eef"
+        "packages/adapters/oidc/README.md": "3c53f5fa05d3ba32c31ac011cb281fe6eed47599f65a3b9a0d4040f504e6d123"
       },
-      "head": "cfb998e6c21d0fd7a3045a14396aa0b4745f734a",
-      "outcome": "no-change",
-      "reason": "Logins that cross a late token response, and Azure AD B2C. The skills say neither.",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/adapters/oidc/README.md at cfb998e6c21d0fd7a3045a14396aa0b4745f734a"
+        "Changed: packages/adapters/oidc/README.md at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:packages/adapters/okta/README.md": {
-      "fingerprint": "16b003c842c055dc588e0ddf7a0cf1f06450111e99ed5e8c8d08203ec7bfcb76",
+      "fingerprint": "e69052f2812814bba9a64764b1f0ecd543b33bcd62415d59ebdc1905b3a4a7cf",
       "snapshot": {
-        "packages/adapters/okta/README.md": "73e1396f642b790e2de28be7a8b866ac333d046dedbd9642c5547b9f337258c1"
+        "packages/adapters/okta/README.md": "88b53b1837dff8dc7a929dc1e15170c2c0abb4dcde8afcb8b512a7d5461b8c94"
       },
-      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
       "outcome": "updated",
-      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/adapters/okta/README.md at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+        "Changed: packages/adapters/okta/README.md at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:packages/adapters/supabase-node/README.md": {
@@ -729,15 +729,15 @@
       ]
     },
     "source:packages/adapters/supabase/README.md": {
-      "fingerprint": "49a6251575d21b979ff206be829b96a5bedc42480f1c5d03c036bea6d43af772",
+      "fingerprint": "09060cffb6822ebc5db857ead9a14ca5018eebf6fa33eb57184d98c153e2a990",
       "snapshot": {
-        "packages/adapters/supabase/README.md": "5d2c95eeec0710e58f38ed28a07842fd3105e065add9bc8ace26cb22da6b9e2f"
+        "packages/adapters/supabase/README.md": "9aea67ead0e0dfc0564fe92d39d1d207194ce8382692b486d93ff825b4d24718"
       },
-      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
       "outcome": "updated",
-      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/adapters/supabase/README.md at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+        "Changed: packages/adapters/supabase/README.md at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:packages/adapters/workos-node/README.md": {
@@ -765,27 +765,27 @@
       ]
     },
     "source:packages/browser/README.md": {
-      "fingerprint": "6b0a08add216641ec4e2b8640198b4f2a416190115e50ebd8d01e404a6f952ec",
+      "fingerprint": "73d471004ec8987a91ba8d689e22243b43f3f66fc23b1adda1e8467952f4b372",
       "snapshot": {
-        "packages/browser/README.md": "9679b368aa6b199a3b2bc6d98068e111dd1c44754ba0c7cbd33ac65bfe77187b"
+        "packages/browser/README.md": "c64316cb0e82ef02ea73489449813e16a3ad425212c59ba10cd47dee3c3e5462"
       },
-      "head": "f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea",
-      "outcome": "no-change",
-      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/browser/README.md at f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea"
+        "Changed: packages/browser/README.md at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:packages/core/README.md": {
-      "fingerprint": "087a911c041dac59f2a5e234aa68c38e3c86fc09bc7387138085c2a3ff907df4",
+      "fingerprint": "ead3a9335fe457f41aebd2565f2ba50c787082a2c2943cbc3555c21a9937255e",
       "snapshot": {
-        "packages/core/README.md": "de8f19a5b4ae3e43fd6f3cd8d482b5e9eb3d450a98ae3a07b9b967d70d415e08"
+        "packages/core/README.md": "f125f2e0dce4b480e95ead36b7839f86b2a5396c48bdde86a51e957d6fad3b2c"
       },
-      "head": "f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea",
-      "outcome": "no-change",
-      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/core/README.md at f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea"
+        "Changed: packages/core/README.md at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:packages/devtools/README.md": {
@@ -885,27 +885,27 @@
       ]
     },
     "source:docs/adapters/better-auth.md": {
-      "fingerprint": "30ad72494ff07b083564c8c56946bfaf5d091005885bfbb52daacf371b52fd73",
+      "fingerprint": "0788bf01dd35fc21f879253503c47a72352915d98091ff83c67ddbd9a2dd33e3",
       "snapshot": {
-        "docs/adapters/better-auth.md": "2e59ed5e6defbdbb1fa223fa3341cc2d5b65fca5d6556460625f5dff1392dff3"
+        "docs/adapters/better-auth.md": "e6834ad0373b61230194f38c3f4c6e2dbbd599a708a10c15be942dcad29d6eb9"
       },
-      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
       "outcome": "updated",
-      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: docs/adapters/better-auth.md at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+        "Changed: docs/adapters/better-auth.md at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:docs/verification.md": {
-      "fingerprint": "87dbe1966628f765ea51db1bd233eaf7a639497453183ef6834bc0447b729afd",
+      "fingerprint": "1ef199c7b311cc822acc3f701f3bb23ec9032788038473a741dce71fee537a17",
       "snapshot": {
-        "docs/verification.md": "a54ee68c639427a264765747185ceae9b2d19d4751a1e1fe056d1209f42143dc"
+        "docs/verification.md": "ad92cb5d99006f0b046fde8d65216039c3743b9fffdf7b4f962ddc6f7da5b4b0"
       },
-      "head": "7b75d7e59e41ed0137cc527a1933454a7edb5b2e",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
       "outcome": "updated",
-      "reason": "write-adapter warns of a call that resolves although it failed, of what a token refresh leaves behind and of a login that crosses it. The fixes of the Vue and Solid bindings and of the devtools change no sentence of a skill.",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: docs/verification.md at 7b75d7e59e41ed0137cc527a1933454a7edb5b2e"
+        "Changed: docs/verification.md at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:examples/react/README.md": {
@@ -1569,15 +1569,15 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "98ed8517f238cd5b8b182853e241429b0e477aca0639db53e56e2ec75eaca194",
+      "fingerprint": "b0dd18f4a734bf4304342c5f229d61cddd95e940f622ffab458bc317d8c21003",
       "snapshot": {
-        "scripts/mutants.mjs": "b36fdc72d512428b8a23f53769d0025b3e5c8d0e10c9ab02d04ff0035d3e4866"
+        "scripts/mutants.mjs": "92fb28b58c2702fc13ff32f1749d53a1fc8af5f2567d4cebbbb8fe90eea2620b"
       },
-      "head": "7b75d7e59e41ed0137cc527a1933454a7edb5b2e",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
       "outcome": "updated",
-      "reason": "write-adapter warns of a call that resolves although it failed, of what a token refresh leaves behind and of a login that crosses it. The fixes of the Vue and Solid bindings and of the devtools change no sentence of a skill.",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: scripts/mutants.mjs at 7b75d7e59e41ed0137cc527a1933454a7edb5b2e"
+        "Changed: scripts/mutants.mjs at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:scripts/mutate.config.mjs": {
@@ -3213,15 +3213,15 @@
       ]
     },
     "source:packages/adapters/amplify/src/amplify.test.ts": {
-      "fingerprint": "38234cf8ff4f685f5a95fbe1e7d4020cc240409c9da4057d5c2a2bd0621c20ba",
+      "fingerprint": "31b233cbd0dfdf5f82d1e7c1c14bf3b6e313fa2a45a5139aa0350bb348a2cf7c",
       "snapshot": {
-        "packages/adapters/amplify/src/amplify.test.ts": "c89b15e953b1b3bdad9257a57f63128dd47eddd8a77861a1f959a6763a10ef1e"
+        "packages/adapters/amplify/src/amplify.test.ts": "62ff326f94f7a6e3590b29e0613a422ae47234a91f9f2de32d872ca9a6715fbf"
       },
-      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
       "outcome": "updated",
-      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/adapters/amplify/src/amplify.test.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+        "Changed: packages/adapters/amplify/src/amplify.test.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:packages/adapters/amplify/src/amplify.ts": {
@@ -3321,15 +3321,15 @@
       ]
     },
     "source:packages/adapters/amplify/src/utils/getSessionAnswer.ts": {
-      "fingerprint": "f92ccc5771b8c219f352f32ec109d0ed8d101dd13ce12a5527dbccac1acf86b8",
+      "fingerprint": "8877648a55dd4a403b8f2bb44a61223e85e7673213c65c9441efe275480c2a67",
       "snapshot": {
-        "packages/adapters/amplify/src/utils/getSessionAnswer.ts": "55f50c790ba7f6ab8683d26097bc444297d26c96f01bff14cad1519c9312e2be"
+        "packages/adapters/amplify/src/utils/getSessionAnswer.ts": "e02eff125ac2c8b7f83c7039733dc75830c028f8eb44af09f6910026df53e60e"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/adapters/amplify/src/utils/getSessionAnswer.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/amplify/src/utils/getSessionAnswer.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:packages/adapters/amplify/src/utils/getSessionContext.test.ts": {
@@ -3441,27 +3441,27 @@
       ]
     },
     "source:packages/adapters/amplify/src/utils/signOutSession.test.ts": {
-      "fingerprint": "3da3817266c1901e8fb59e463eaf23f3b6936b6cb660f0bc5b4fedbc5d5e8257",
+      "fingerprint": "6780307b72d81d744a72a33a2796670f557daa1e4f77a4ae829aa23f1b56c827",
       "snapshot": {
-        "packages/adapters/amplify/src/utils/signOutSession.test.ts": "67cc54ab1752871be2794d79cbdf5a008e146fd4daf8e62e70f51b909a9a9e18"
+        "packages/adapters/amplify/src/utils/signOutSession.test.ts": "da38a05227605ea3375198ee013cfac2859f68997080df90d39699de0c7aea9b"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/adapters/amplify/src/utils/signOutSession.test.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/amplify/src/utils/signOutSession.test.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:packages/adapters/amplify/src/utils/signOutSession.ts": {
-      "fingerprint": "5164d444e7c4bb090b06effacdd8288e4368f2d75282e92c6c9a9e90e85d4234",
+      "fingerprint": "492b748724d7fb2e45c1e943d5b80fbd94c85be6c71dde060ac3709e13659f8c",
       "snapshot": {
-        "packages/adapters/amplify/src/utils/signOutSession.ts": "9c215491cee18a46e0caca5ba1f934aa0d91dd5f67d56bfe8f8c0448022c1a81"
+        "packages/adapters/amplify/src/utils/signOutSession.ts": "5e600743c523c197e841b73a035d2d0731dc402e4057c4011a4412c6bef379da"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/adapters/amplify/src/utils/signOutSession.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/amplify/src/utils/signOutSession.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:packages/adapters/auth0-react-native/src/accessToken.test.ts": {
@@ -3489,15 +3489,15 @@
       ]
     },
     "source:packages/adapters/auth0-react-native/src/auth0.test.ts": {
-      "fingerprint": "27306179e5baeb08d2a206d7e3a88ab4d7b06a37b0a9a75dd72689d6f324c6b3",
+      "fingerprint": "e8c9f1c893534a5741a2f2d0891bc13f0522bd557f1a82f94b3ec6bcd72270fd",
       "snapshot": {
-        "packages/adapters/auth0-react-native/src/auth0.test.ts": "dfd6f30233655da6514fc41e6a29eba04d4d403b004df7410dbd1a681073a409"
+        "packages/adapters/auth0-react-native/src/auth0.test.ts": "c34f99f46f19cacbf9d5620b663e400d3f6f9100305e6356e87158edb7826e93"
       },
-      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
       "outcome": "updated",
-      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/adapters/auth0-react-native/src/auth0.test.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+        "Changed: packages/adapters/auth0-react-native/src/auth0.test.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:packages/adapters/auth0-react-native/src/auth0.ts": {
@@ -3645,15 +3645,15 @@
       ]
     },
     "source:packages/adapters/auth0-react-native/src/utils/getSessionAnswer.ts": {
-      "fingerprint": "52154ee553c193ebefc5d366e315635b3e70da855ed0b4a59f094683b542653e",
+      "fingerprint": "08e289110d4a7b7f2e4a168841283b49410afe26bce3348ebbcf562f42ceeffb",
       "snapshot": {
-        "packages/adapters/auth0-react-native/src/utils/getSessionAnswer.ts": "7d20f1afae6516bf6c7acbd30c65bb4d838502202dbcdc184d4d23d6b58b98f7"
+        "packages/adapters/auth0-react-native/src/utils/getSessionAnswer.ts": "e0c999a332b38b56e2f24796e66aa3528841d13a123e0fc240a32ed7b5c776ce"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/adapters/auth0-react-native/src/utils/getSessionAnswer.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/auth0-react-native/src/utils/getSessionAnswer.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:packages/adapters/auth0-react-native/src/utils/getSessionContext.test.ts": {
@@ -3765,15 +3765,15 @@
       ]
     },
     "source:packages/adapters/auth0/src/auth0.test.ts": {
-      "fingerprint": "8767bb694b7f2c7051607f8d29f8ceab3995594fe19a1f40c1de151f049775b3",
+      "fingerprint": "6dbd648d56de702917dabe9d5452d5ed3861c334dc58a29cf84b7977ebfa1e1a",
       "snapshot": {
-        "packages/adapters/auth0/src/auth0.test.ts": "c56f8c7567ae6267d781739f903fd2e665ef26333fd46184ad789e69098549ab"
+        "packages/adapters/auth0/src/auth0.test.ts": "6db7acebacb63815a1050abae1c7ae6218defcd2ab20e4c2ead7c72cca8249d4"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/adapters/auth0/src/auth0.test.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/auth0/src/auth0.test.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:packages/adapters/auth0/src/conformance.test.ts": {
@@ -3873,15 +3873,15 @@
       ]
     },
     "source:packages/adapters/auth0/src/utils/getSessionAnswer.ts": {
-      "fingerprint": "d6f32c83c32b01aab8af872cefec9b6055686abf45562f38ef18b027e4a0d888",
+      "fingerprint": "94085564a05feb4e90bd7e8f3f0876c3153ff8b046eff34293b27805f807b960",
       "snapshot": {
-        "packages/adapters/auth0/src/utils/getSessionAnswer.ts": "94783bc5a98a5844075aa0f6ac00c95e2cff28a7c8d3167cfe09368d3453c290"
+        "packages/adapters/auth0/src/utils/getSessionAnswer.ts": "e9b97876f6cd764f1aaa37fe9c44d8369e0a19133da37bfdd8dd423d3ae63034"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/adapters/auth0/src/utils/getSessionAnswer.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/auth0/src/utils/getSessionAnswer.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:packages/adapters/auth0/src/utils/getSessionContext.test.ts": {
@@ -3957,15 +3957,15 @@
       ]
     },
     "source:packages/adapters/authjs/src/authjs.test.ts": {
-      "fingerprint": "cb00a53fa2551db993b312452930c0e96a7f91611f9924e07b0eba92b3d9f70d",
+      "fingerprint": "5f078618303d3c86ceaf9f06ce8d3710b0d94d1b751ac92bf9fa28503c439b1a",
       "snapshot": {
-        "packages/adapters/authjs/src/authjs.test.ts": "bbb269cf55f54f12722519ad1c7cc8c3cb4e14e9711d5d03e0ceda1088303093"
+        "packages/adapters/authjs/src/authjs.test.ts": "2096f51f3e89c32b55213db63d2c0b78e8c68c0a6ba2abc223a6e5f1ef328459"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/adapters/authjs/src/authjs.test.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/authjs/src/authjs.test.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:packages/adapters/authjs/src/authjs.ts": {
@@ -4053,15 +4053,15 @@
       ]
     },
     "source:packages/adapters/authjs/src/utils/getSessionAnswer.ts": {
-      "fingerprint": "73c39d0b870cdbc68b23b9b1768f0ab301d7c4a31517ebd610c90082aea33a30",
+      "fingerprint": "c58b82a4b1aa9a6320f49a0ab6c00f40bfc855769091f7e7af8979aeb188b909",
       "snapshot": {
-        "packages/adapters/authjs/src/utils/getSessionAnswer.ts": "d6d0fab1ccc3d1afe12a5fd124e507093a042333467b21c966348b3bd5bd4f62"
+        "packages/adapters/authjs/src/utils/getSessionAnswer.ts": "04779e59c576cab0f03ebe2d411aaf83a79f1c11861e7c85641444a4e43a786c"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/adapters/authjs/src/utils/getSessionAnswer.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/authjs/src/utils/getSessionAnswer.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:packages/adapters/authjs/src/utils/isSessionUser.test.ts": {
@@ -4317,15 +4317,15 @@
       ]
     },
     "source:packages/adapters/better-auth/src/betterAuth.test.ts": {
-      "fingerprint": "216a82dcbfa1e99f71f1c800583a19f5a1d46dbda8ed95ab475186fd2d89d3f4",
+      "fingerprint": "416b34aa8c1020e7e202b4ba875a9e6dec350967d2a32c0a79d724c65da2a3cc",
       "snapshot": {
-        "packages/adapters/better-auth/src/betterAuth.test.ts": "c8a50ae64b34646cc40af4e1aaa8fd2265daef85e7a739a76ac2845890dfb263"
+        "packages/adapters/better-auth/src/betterAuth.test.ts": "12dcc4858c2059f9e7e8599839255d3307bf2bce577de12e0476ecc0fb35c3f3"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/adapters/better-auth/src/betterAuth.test.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/better-auth/src/betterAuth.test.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:packages/adapters/better-auth/src/betterAuth.ts": {
@@ -4425,15 +4425,15 @@
       ]
     },
     "source:packages/adapters/better-auth/src/utils/getSessionAnswer.ts": {
-      "fingerprint": "3e5c82ec708d38072c758bf5034134954f3c567d884924501064742814c47137",
+      "fingerprint": "d4fe0bb3e62398cff427dec74f8d44cb48c47e36316a0acc9ba55ce10904e041",
       "snapshot": {
-        "packages/adapters/better-auth/src/utils/getSessionAnswer.ts": "b05eae005ecae063904aed03a68f097feec8ad4b2bc4687682b70463dcf8aef0"
+        "packages/adapters/better-auth/src/utils/getSessionAnswer.ts": "d96e66dffeac46d07afa41059e2724f7f905f7a6e95d21dd5735192c7b488e3e"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/adapters/better-auth/src/utils/getSessionAnswer.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/better-auth/src/utils/getSessionAnswer.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:packages/adapters/better-auth/src/utils/getSessionAtom.test.ts": {
@@ -4773,15 +4773,15 @@
       ]
     },
     "source:packages/adapters/clerk/src/clerk.test.ts": {
-      "fingerprint": "e9fac7b27a67aa93eec8c2e3d8b6bbbdcd715378b2566ada1cb32a51dd610638",
+      "fingerprint": "97b1cf98d359c854d43533a42cdc31037bb49dd78c38a2503f0f1267d711f404",
       "snapshot": {
-        "packages/adapters/clerk/src/clerk.test.ts": "d8cc5387d17709c38f5c77a1c9713c23c28d5bd9b335f7f98870aae6779fa818"
+        "packages/adapters/clerk/src/clerk.test.ts": "2ed8ad4f2c239e71cc858763584357debad859f7734e4b80309b67f2682a548b"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/adapters/clerk/src/clerk.test.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/clerk/src/clerk.test.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:packages/adapters/clerk/src/conformance.test.ts": {
@@ -4893,15 +4893,15 @@
       ]
     },
     "source:packages/adapters/clerk/src/utils/getSessionAnswer.ts": {
-      "fingerprint": "2e4cb10e0be98a847dae31cc99bcda61fef0939abbb67b514cb5cbee61f7da2f",
+      "fingerprint": "401e57b49a75f4c6231540d5ac0def811116045fa3cef81a65b95d19444d32a9",
       "snapshot": {
-        "packages/adapters/clerk/src/utils/getSessionAnswer.ts": "41e6da28a7f711e7204dd6b3105896b5561589a070aa5fe19eff055fe9011831"
+        "packages/adapters/clerk/src/utils/getSessionAnswer.ts": "f42cb9390ac5726f3eb659392b6f6817ea8fa878a68c5cd75217363f19b81941"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/adapters/clerk/src/utils/getSessionAnswer.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/clerk/src/utils/getSessionAnswer.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:packages/adapters/clerk/src/utils/getSessionContext.test.ts": {
@@ -5205,15 +5205,15 @@
       ]
     },
     "source:packages/adapters/firebase-react-native/src/firebase.test.ts": {
-      "fingerprint": "0cfc1d3564ea2692015f6966faf896d76c9e3e09eb0a16da5ec0765c1e4d802e",
+      "fingerprint": "f5574a3feddc1de92f1fc99cd35c211c5970c3fbfd6bd81e0a069a0a23edd2eb",
       "snapshot": {
-        "packages/adapters/firebase-react-native/src/firebase.test.ts": "b05d394112134ef8507a36fd359bd70a41154860a9d746a081f3035b7c22d9d2"
+        "packages/adapters/firebase-react-native/src/firebase.test.ts": "907fbf548d1ea918e2e8bb1b74e90403dd10ebb7de0f71da8b9390f8b794b9b6"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/adapters/firebase-react-native/src/firebase.test.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/firebase-react-native/src/firebase.test.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:packages/adapters/firebase-react-native/src/firebase.ts": {
@@ -5325,15 +5325,15 @@
       ]
     },
     "source:packages/adapters/firebase-react-native/src/utils/getSessionAnswer.ts": {
-      "fingerprint": "f91c13489984603c89fa256c78d08d7eeb1d57743c99d353d09a489b7daffd93",
+      "fingerprint": "1ff12e5711352d27f5cc4e62751e12d8aa91448f1b376e2059ffb4d5ac767a44",
       "snapshot": {
-        "packages/adapters/firebase-react-native/src/utils/getSessionAnswer.ts": "944a573124dbe50ec3d7d6aceb407dac51ebb3f81e807db01885ab2269b60d95"
+        "packages/adapters/firebase-react-native/src/utils/getSessionAnswer.ts": "a4b5a510601ff0fdb7d6239907274e97f59b60f0c977ed3370f71f59bc7d6ab0"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/adapters/firebase-react-native/src/utils/getSessionAnswer.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/firebase-react-native/src/utils/getSessionAnswer.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:packages/adapters/firebase-react-native/src/utils/getSessionIdToken.test.ts": {
@@ -5469,15 +5469,15 @@
       ]
     },
     "source:packages/adapters/firebase/src/firebase.test.ts": {
-      "fingerprint": "8d1c34bea9f3b00f797f4c9ecdf1074cac643873cb1773280376648ebbd9b0b5",
+      "fingerprint": "ff6706efcf9180f36310c21484e5dd9a5229a551f28a51d809cd50a2b12fdde7",
       "snapshot": {
-        "packages/adapters/firebase/src/firebase.test.ts": "534a175113a9e4274ba656c6d9ef6a1a4e808913e521db648bbd843c5645cc06"
+        "packages/adapters/firebase/src/firebase.test.ts": "d38ba7f13956fc40564e9d948117809452c8fa0b0939b754ac8288201deeda46"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/adapters/firebase/src/firebase.test.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/firebase/src/firebase.test.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:packages/adapters/firebase/src/index.test.ts": {
@@ -5541,15 +5541,15 @@
       ]
     },
     "source:packages/adapters/firebase/src/utils/getSessionAnswer.ts": {
-      "fingerprint": "e72383aec5e68dd90b431f539dbf95a3dc2a72f02e23fb4c0b59382a4fc252af",
+      "fingerprint": "8b6104525b514ecb2533af3ac0c94455ff7ada5a0648bd24a6677c8425652af4",
       "snapshot": {
-        "packages/adapters/firebase/src/utils/getSessionAnswer.ts": "944a573124dbe50ec3d7d6aceb407dac51ebb3f81e807db01885ab2269b60d95"
+        "packages/adapters/firebase/src/utils/getSessionAnswer.ts": "a4b5a510601ff0fdb7d6239907274e97f59b60f0c977ed3370f71f59bc7d6ab0"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/adapters/firebase/src/utils/getSessionAnswer.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/firebase/src/utils/getSessionAnswer.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:packages/adapters/firebase/src/utils/getSessionIdToken.test.ts": {
@@ -5841,15 +5841,15 @@
       ]
     },
     "source:packages/adapters/keycloak/src/keycloak.test.ts": {
-      "fingerprint": "72aa7c37adf52f49fc8e9c826b77554613bef1cc3ec5f625d1aa78633a7cfd09",
+      "fingerprint": "fc927a2e8f3252aa24d43d3d156d0ea1cd3ea6a42d7a724ca5ab47ed60e65aff",
       "snapshot": {
-        "packages/adapters/keycloak/src/keycloak.test.ts": "180bb8eab567fc6793fcdf3b042aa692ae1cd81f6e7d7f278d2c6e88fb95b9b9"
+        "packages/adapters/keycloak/src/keycloak.test.ts": "e07180e07790f3a5b9e4bfe76018cda1e1d7b3afec7cdfc3204b9aa2b99bbbb1"
       },
-      "head": "7b75d7e59e41ed0137cc527a1933454a7edb5b2e",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
       "outcome": "updated",
-      "reason": "write-adapter warns of a call that resolves although it failed, of what a token refresh leaves behind and of a login that crosses it. The fixes of the Vue and Solid bindings and of the devtools change no sentence of a skill.",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/adapters/keycloak/src/keycloak.test.ts at 7b75d7e59e41ed0137cc527a1933454a7edb5b2e"
+        "Changed: packages/adapters/keycloak/src/keycloak.test.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:packages/adapters/keycloak/src/keycloak.ts": {
@@ -5925,15 +5925,15 @@
       ]
     },
     "source:packages/adapters/keycloak/src/utils/getSessionAnswer.ts": {
-      "fingerprint": "72ab255400b047a923e6a53d2e5841b981f185f5622ab03ac3b5a2927cdfca9a",
+      "fingerprint": "9930454622180697a97affd6f47826458e96bc398c34ee6f101d8eff8b205d4d",
       "snapshot": {
-        "packages/adapters/keycloak/src/utils/getSessionAnswer.ts": "da02a5d2c7c162a507b93c099b1992687de4b2c4ccd6a9c6963d0d6da54c1a9f"
+        "packages/adapters/keycloak/src/utils/getSessionAnswer.ts": "e34d01a8d30c4ae548fa0c9578452223d9198e8091cdf6bf19059f1a293ec10c"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/adapters/keycloak/src/utils/getSessionAnswer.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/keycloak/src/utils/getSessionAnswer.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:packages/adapters/keycloak/src/utils/getSessionContext.test.ts": {
@@ -6081,15 +6081,15 @@
       ]
     },
     "source:packages/adapters/msal/src/msal.test.ts": {
-      "fingerprint": "4cb791a4b834c141b9f358f762ade1bcd60ed04255a01970508394e335975bba",
+      "fingerprint": "3858a74adcc2bd9e4d9c3c23777ea8ba0dcfcb946915eea37c99c4bc5844080e",
       "snapshot": {
-        "packages/adapters/msal/src/msal.test.ts": "f25d10ee0a4e497bff4019ab3005d3705196de6fdd84dbe808efc35a0a406eef"
+        "packages/adapters/msal/src/msal.test.ts": "aaee7f0d0012b4736e2c435dc45381f1a6ecb6e6fd56efc9ee50cc4e5655ad79"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/adapters/msal/src/msal.test.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/msal/src/msal.test.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:packages/adapters/msal/src/msal.ts": {
@@ -6177,15 +6177,15 @@
       ]
     },
     "source:packages/adapters/msal/src/utils/getSessionAnswer.ts": {
-      "fingerprint": "f3b6e3c8d6c3c54d18237af126b1f7a17e17bd5de92fcae546832bd0a85b5074",
+      "fingerprint": "d3ccd0a66b3214d9ef59a14c9f618bda56990a99985fc5ac38532ad4102e951f",
       "snapshot": {
-        "packages/adapters/msal/src/utils/getSessionAnswer.ts": "a302bb0f0d1ba3a0999d80f1f02f8faab63dde41691f8fcbb10eb5361dbaf72c"
+        "packages/adapters/msal/src/utils/getSessionAnswer.ts": "245abd5d03d857d35723151c80499db1c783cc19609c41b1528081930c38c189"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/adapters/msal/src/utils/getSessionAnswer.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/msal/src/utils/getSessionAnswer.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:packages/adapters/msal/src/utils/getSessionIdentity.test.ts": {
@@ -6201,15 +6201,15 @@
       ]
     },
     "source:packages/adapters/msal/src/utils/getSessionIdentity.ts": {
-      "fingerprint": "98488d4813e11145ef36c7328e29f58211cfa7a156bafd1f7c9fe7a6a7021303",
+      "fingerprint": "3dbbb7828862d82359b3fb838b13c85142a0397d29a3f923b5024ae0878deda9",
       "snapshot": {
-        "packages/adapters/msal/src/utils/getSessionIdentity.ts": "1101200f6f0309dcc7a6595964b9606ab0c9b21103c185b70600aff55e23f004"
+        "packages/adapters/msal/src/utils/getSessionIdentity.ts": "c926a00bdba3012c8c17ab5c4ce49c7614763735e6fad3e1ca218dd94d14ef8c"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/adapters/msal/src/utils/getSessionIdentity.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/msal/src/utils/getSessionIdentity.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:packages/adapters/msal/src/utils/isSessionAccount.test.ts": {
@@ -6297,15 +6297,15 @@
       ]
     },
     "source:packages/adapters/oidc/src/oidc.test.ts": {
-      "fingerprint": "ae817decd33957d35ac6fdd1626507bffca1f1c5ef085713443c127d2304eab4",
+      "fingerprint": "27bd46ddfd87f9b3214558e63f68a9c74e419e9ac06669129fdc18885099f06e",
       "snapshot": {
-        "packages/adapters/oidc/src/oidc.test.ts": "69dfbd2ee40bd72b4c04a242a662ab2efccb344b8977c6d6f101e7bff00d1edb"
+        "packages/adapters/oidc/src/oidc.test.ts": "c6cb5ec4b7f91ae7bdeb0e99fcc3a1ac93ca5d529a85d1700da41266dc8566bc"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/adapters/oidc/src/oidc.test.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/oidc/src/oidc.test.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:packages/adapters/oidc/src/oidc.ts": {
@@ -6381,15 +6381,15 @@
       ]
     },
     "source:packages/adapters/oidc/src/utils/getSessionAnswer.ts": {
-      "fingerprint": "185c148c40b64a79c2ff80c13ada316eb42e0f27a15a4c665cd1a13635fb5e61",
+      "fingerprint": "8636d3eb9c1481138b3286c3f9a70121eb0e2e221706d5ed9964991fca7701d5",
       "snapshot": {
-        "packages/adapters/oidc/src/utils/getSessionAnswer.ts": "eb2d89de88d868327cd06e4e36c0e9ee47f4ba862bfa7684f3996d4eb2d6dd7a"
+        "packages/adapters/oidc/src/utils/getSessionAnswer.ts": "99305f9b6511786604b00896012d6dad22b8927cc8c437aba47ae575fd44ebd8"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/adapters/oidc/src/utils/getSessionAnswer.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/oidc/src/utils/getSessionAnswer.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:packages/adapters/oidc/src/utils/getSessionContext.test.ts": {
@@ -6525,15 +6525,15 @@
       ]
     },
     "source:packages/adapters/okta/src/okta.test.ts": {
-      "fingerprint": "a35d631d927f91094d4a09b7b6631088d9fcb59981c07d8104ef89a8d8f89a24",
+      "fingerprint": "9cbee2a8d1c4a944125313431dbd22a90db1bb3134a2eb6c8494acacb72e8d3f",
       "snapshot": {
-        "packages/adapters/okta/src/okta.test.ts": "7e82f88ac483a1427642f3f1b5da333b466d7678eecd4ace7508a89d37b29ae3"
+        "packages/adapters/okta/src/okta.test.ts": "cfeedf71f23cfb5e76258fa45f19f097c613e715fb0d51002bc4ef7d749843ad"
       },
-      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
       "outcome": "updated",
-      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/adapters/okta/src/okta.test.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+        "Changed: packages/adapters/okta/src/okta.test.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:packages/adapters/okta/src/okta.ts": {
@@ -6621,15 +6621,15 @@
       ]
     },
     "source:packages/adapters/okta/src/utils/getSessionAnswer.ts": {
-      "fingerprint": "a0193bed76152466bf0ce1cb124315f3ca6bb805bca584d0e9a54272b8805647",
+      "fingerprint": "4f9650f14694be29b7ed578a4361ad621b2cddd34fe8a65ce7ca73da3ae9590a",
       "snapshot": {
-        "packages/adapters/okta/src/utils/getSessionAnswer.ts": "307caf73f68ebb38b89b0e547d23700ba3ee65238bd8ba3389c60e7c62a3eb94"
+        "packages/adapters/okta/src/utils/getSessionAnswer.ts": "d0e16c534364a87d8e9c2b123b806cac7eed1e13fc5444173f0182e513883506"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/adapters/okta/src/utils/getSessionAnswer.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/okta/src/utils/getSessionAnswer.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:packages/adapters/okta/src/utils/getSessionContext.test.ts": {
@@ -6897,15 +6897,15 @@
       ]
     },
     "source:packages/adapters/supabase/src/supabase.test.ts": {
-      "fingerprint": "1a1b0aea3594c87176f782b6c0f57be397971780383b91d5bf26373c60ada68b",
+      "fingerprint": "47d6800e2eefc3b30a55f1a086fd84a308600725bb366828f1a0e549957969d8",
       "snapshot": {
-        "packages/adapters/supabase/src/supabase.test.ts": "032f3349101096684da8417b2733ca90af2a543589aa18ff4eaafb8e3c2f9fff"
+        "packages/adapters/supabase/src/supabase.test.ts": "b451e674877bac32dc513725bd54238ab8b400440af2ccea6aab7bc202d75a3f"
       },
-      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
       "outcome": "updated",
-      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/adapters/supabase/src/supabase.test.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+        "Changed: packages/adapters/supabase/src/supabase.test.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:packages/adapters/supabase/src/utils/getCurrentSession.test.ts": {
@@ -6957,15 +6957,15 @@
       ]
     },
     "source:packages/adapters/supabase/src/utils/getSessionAnswer.ts": {
-      "fingerprint": "3f0c17053994653958e07eb6d79d5c38446be530d3b1d3f47cef7cd2f7728909",
+      "fingerprint": "b8978dee7c0c9a5b06e947937bec8d08eef733c190d57e7e3f25919d29b48939",
       "snapshot": {
-        "packages/adapters/supabase/src/utils/getSessionAnswer.ts": "a7609cfaad92d0fa469754794b52a985c98f3b05bc05bbf3a6cd60f1084b92ba"
+        "packages/adapters/supabase/src/utils/getSessionAnswer.ts": "8ea49c8a402b4eebcff20817f8322a2ed68c81ce6f69ac8b034bedb05affbab6"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/adapters/supabase/src/utils/getSessionAnswer.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/supabase/src/utils/getSessionAnswer.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:packages/adapters/supabase/src/utils/isSessionUser.test.ts": {
@@ -6993,27 +6993,27 @@
       ]
     },
     "source:packages/adapters/supabase/src/utils/signOutSession.test.ts": {
-      "fingerprint": "799831b69b90facf88c54dc93e38c58f27cd51cf1e9edc8de50d731cfe3228c9",
+      "fingerprint": "a9bfa47cb53bdfd98a79ba86de38c56d23a2a429825465e2386df6082938481b",
       "snapshot": {
-        "packages/adapters/supabase/src/utils/signOutSession.test.ts": "4123f35bed3952f87fffbce771ca31afdf5f7db87547e4bd114ae71e10d4e7bc"
+        "packages/adapters/supabase/src/utils/signOutSession.test.ts": "c585806abc5b8641fae85f8725008ed10fac03ad44a84691fb0bf49867383ab5"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/adapters/supabase/src/utils/signOutSession.test.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/supabase/src/utils/signOutSession.test.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:packages/adapters/supabase/src/utils/signOutSession.ts": {
-      "fingerprint": "600484d5f85e600d2c262772c022686e6c296dfc35337eb10c9a0ce0d08ede4a",
+      "fingerprint": "eebc425e136627d3eadbd4d7ba1b3f411522ee1458c359360473ece637235619",
       "snapshot": {
-        "packages/adapters/supabase/src/utils/signOutSession.ts": "9d11ba7c8be1acc3aa9bcd8b277532b1e023299f2d34f11410debc4c02bed20e"
+        "packages/adapters/supabase/src/utils/signOutSession.ts": "ae88c3e17f63c347e3bae1ca3d5d398934d759d5acfb097094d86517a9fc7943"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/adapters/supabase/src/utils/signOutSession.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/supabase/src/utils/signOutSession.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:packages/adapters/workos-node/src/conformance.test.ts": {
@@ -7269,15 +7269,15 @@
       ]
     },
     "source:packages/adapters/workos/src/utils/getSessionAnswer.ts": {
-      "fingerprint": "bbcd04bb55f318791fb439cb12b151b27f71ec802000519d8837d6f7ec4b4d65",
+      "fingerprint": "48681aed3b098d9b8b5b1babeb006fe8187ac47197ded8c584d08404b4532d56",
       "snapshot": {
-        "packages/adapters/workos/src/utils/getSessionAnswer.ts": "fa8fa2d448887e0d02cc21b7c02ab3390f29195afea7abce6d683c9b7f5f2d47"
+        "packages/adapters/workos/src/utils/getSessionAnswer.ts": "961ab214f7c0b11c4cfd41d816480f0d2a3f8e795bef67a17941c8899aa0bbb4"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/adapters/workos/src/utils/getSessionAnswer.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/workos/src/utils/getSessionAnswer.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:packages/adapters/workos/src/utils/getSessionContext.test.ts": {
@@ -7377,15 +7377,15 @@
       ]
     },
     "source:packages/adapters/workos/src/workos.test.ts": {
-      "fingerprint": "4744d6b1d95d5a465d96237f12c93567c68bfbfd02d91b43b012a8978ce4463e",
+      "fingerprint": "51280e4f81ac9dbc5b0ffd99eec0109286206ced4708a819b036e9a2f114f9e8",
       "snapshot": {
-        "packages/adapters/workos/src/workos.test.ts": "8e22e3cbcd156a077d0541be122093453a71395dec2fd8648fdb23513e4702a8"
+        "packages/adapters/workos/src/workos.test.ts": "46075ae6f6b534f86c4e814729f27392db880f229fbb2bbda3eb4b3e7735a4a6"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/adapters/workos/src/workos.test.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/workos/src/workos.test.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:packages/adapters/workos/src/workos.ts": {
@@ -7413,15 +7413,15 @@
       ]
     },
     "source:packages/browser/src/crossTab.test.ts": {
-      "fingerprint": "d40a6de1f750d0d283eb9c8115ce08a263a23d30c523bbbf31be298da260870c",
+      "fingerprint": "842abfacf1832c0c874f94235dfe8f5ccb6c10cb1e7d476841bc4142f5f2576a",
       "snapshot": {
-        "packages/browser/src/crossTab.test.ts": "3ec4bbd6d74acd6c72d562e469873e131520edfb3394d59e27f4ef372b7211f8"
+        "packages/browser/src/crossTab.test.ts": "7a37220452b5adfabefcba53c12eeeb7d1b47b06bf15380ea54d3475da828558"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/browser/src/crossTab.test.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/browser/src/crossTab.test.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:packages/browser/src/hints.server.test.ts": {
@@ -7641,15 +7641,15 @@
       ]
     },
     "source:packages/core/src/utils/hints.test.ts": {
-      "fingerprint": "2ea228872985cb51caede27edd2f154dea6df5fbba3b14c35b996426ab105902",
+      "fingerprint": "1fd9a58c3b4841a70d9fd8ea34d813c61b5ace7e76b0ff2ba446fffe2e19f58a",
       "snapshot": {
-        "packages/core/src/utils/hints.test.ts": "2b4ad742d756fe53d7a8f9056b6b00350bfe23e9fa7609b832de95946d962eb4"
+        "packages/core/src/utils/hints.test.ts": "da3c93aed9578438043520e3c108166464e288d779e7ebc5334ae008e8c47aa0"
       },
-      "head": "df18fd365c3fa3c76e517c7ebd8b948f05b848e2",
-      "outcome": "no-change",
-      "reason": "Bug fixes of races inside the core and its tests. The exports, types and documented answers that the skills describe are the same.",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/core/src/utils/hints.test.ts at df18fd365c3fa3c76e517c7ebd8b948f05b848e2"
+        "Changed: packages/core/src/utils/hints.test.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:packages/core/src/utils/identity.test.ts": {
@@ -7737,15 +7737,15 @@
       ]
     },
     "source:packages/core/src/utils/internal/answers/parseSessionAnswer.ts": {
-      "fingerprint": "fff0525b1407df7811da410b286bbfefdc55b7b8d21b3f73e8325bd7c596d954",
+      "fingerprint": "85cfb3d80a7d40fb3deb8cd5d52775091d150ac4c8a7e754e6d134c323179031",
       "snapshot": {
-        "packages/core/src/utils/internal/answers/parseSessionAnswer.ts": "4f672bd57767fac0dfbc8a92914cc1bec23143fc99cfcfb62088dc2c71158255"
+        "packages/core/src/utils/internal/answers/parseSessionAnswer.ts": "384782afcc1bd3cff10d309e89ab4113b6c581074bc832c0798c163b93dab341"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/answers/parseSessionAnswer.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/core/src/utils/internal/answers/parseSessionAnswer.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:packages/core/src/utils/internal/answers/parseToken.test.ts": {
@@ -7773,15 +7773,15 @@
       ]
     },
     "source:packages/core/src/utils/internal/runtime/SessionRuntime.ts": {
-      "fingerprint": "6b183fbf6a0c72384ea43822a6e4c48e57830d73986605d428924a2f529104e5",
+      "fingerprint": "4dab7098c10aa37cd6761742626b606bbacfb6600bcc4cf9cda35838f7a38245",
       "snapshot": {
-        "packages/core/src/utils/internal/runtime/SessionRuntime.ts": "616d341d389a15410f711708b1581cdc506aa40ff9656c8065107362c37069e5"
+        "packages/core/src/utils/internal/runtime/SessionRuntime.ts": "343dcbf8ca197ca1e17d9b43e4ad201628454642741e4567343b4a846eefee45"
       },
-      "head": "65587b999d2809cfcba503054b2701e59e4226bd",
-      "outcome": "no-change",
-      "reason": "A repeated read in the core, four limits of crossTab() on the page about hints and a warning on the OpenID Connect page. No sentence of a skill claims otherwise.",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/runtime/SessionRuntime.ts at 65587b999d2809cfcba503054b2701e59e4226bd"
+        "Changed: packages/core/src/utils/internal/runtime/SessionRuntime.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:packages/core/src/utils/internal/runtime/createDisposedError.test.ts": {
@@ -9249,135 +9249,135 @@
       ]
     },
     "source:docs/race-conditions.md": {
-      "fingerprint": "a4531f6b385d57b10a3d145b519c705bd3ea41a55ecc58279a50c1db5392537b",
+      "fingerprint": "f8781291eeabde2a84db4b4a8f13d0775413d4ff0a36d367c113d43521b9c4e7",
       "snapshot": {
-        "docs/race-conditions.md": "fb2ee0a9f4b60cd9b4c7686fc8e53dad3281e7518ad42df654d71d6f3b990fef"
+        "docs/race-conditions.md": "e97b200cb4084206aa50887515f280297de3057dd93082bea1ca656a52beb263"
       },
-      "head": "df18fd365c3fa3c76e517c7ebd8b948f05b848e2",
-      "outcome": "no-change",
-      "reason": "Bug fixes of races inside the core and its tests. The exports, types and documented answers that the skills describe are the same.",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: docs/race-conditions.md at df18fd365c3fa3c76e517c7ebd8b948f05b848e2"
+        "Changed: docs/race-conditions.md at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:packages/browser/src/laws/tabs.tear.ts": {
-      "fingerprint": "082d3e2657e10ed2db33c641d5c62390633a4d4d5f13ce988d3bf1f435e35286",
+      "fingerprint": "9bab77959b6b9da38cfb09628c6bfcdbfd39fa4df60af293ca1e0b685267b3e7",
       "snapshot": {
-        "packages/browser/src/laws/tabs.tear.ts": "306977387b178f0bd147de9b4b5142c1b3bb90a7e8a8f9b864bee935cda1ee15"
+        "packages/browser/src/laws/tabs.tear.ts": "d84d1299e3d6d2abfe8468990688644c3f07885c7c7528d43c0cd161b91df55b"
       },
-      "head": "65587b999d2809cfcba503054b2701e59e4226bd",
-      "outcome": "no-change",
-      "reason": "A repeated read in the core, four limits of crossTab() on the page about hints and a warning on the OpenID Connect page. No sentence of a skill claims otherwise.",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/browser/src/laws/tabs.tear.ts at 65587b999d2809cfcba503054b2701e59e4226bd"
+        "Changed: packages/browser/src/laws/tabs.tear.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:packages/core/src/laws/listOrders.fixture.ts": {
-      "fingerprint": "a1809eb3214b98640ca635dd66629f6b674a220d465c70d35512ae9540cd0d04",
+      "fingerprint": "fa23f3a9b992f05f005f27f1ac6949fba384730cc2b5d3225a8222fd8e04bc89",
       "snapshot": {
-        "packages/core/src/laws/listOrders.fixture.ts": "b04df1928d077c7a3c0029c5ba06f33d1872966995c1151d398b51b997bb503c"
+        "packages/core/src/laws/listOrders.fixture.ts": "0dfb960a21c138e42a6d087e9b1cb478c48a0d5aa312d3d39cce3b624525635e"
       },
-      "head": "df18fd365c3fa3c76e517c7ebd8b948f05b848e2",
-      "outcome": "no-change",
-      "reason": "Bug fixes of races inside the core and its tests. The exports, types and documented answers that the skills describe are the same.",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/core/src/laws/listOrders.fixture.ts at df18fd365c3fa3c76e517c7ebd8b948f05b848e2"
+        "Changed: packages/core/src/laws/listOrders.fixture.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:packages/core/src/laws/orders.ending.test.ts": {
-      "fingerprint": "13e07eeec6fbb728eda6f769506c61d322f76f71d7c38c1b54974804803b8600",
+      "fingerprint": "58eff1b4be30c68591373a9ec8c13ed85904221c509732c8368bfc19f7b2e917",
       "snapshot": {
-        "packages/core/src/laws/orders.ending.test.ts": "e26a17a8888a84d704ab88e436a5368cb612b4c846c03db674d2d541f9463bef"
+        "packages/core/src/laws/orders.ending.test.ts": "7b15bc931802bfa0524e0cd0febb3f047441cd652b26b8b1013bdfc252798a63"
       },
-      "head": "df18fd365c3fa3c76e517c7ebd8b948f05b848e2",
-      "outcome": "no-change",
-      "reason": "Bug fixes of races inside the core and its tests. The exports, types and documented answers that the skills describe are the same.",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/core/src/laws/orders.ending.test.ts at df18fd365c3fa3c76e517c7ebd8b948f05b848e2"
+        "Changed: packages/core/src/laws/orders.ending.test.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:packages/core/src/laws/orders.restoring.test.ts": {
-      "fingerprint": "1cbaaca5f06d4b6317ddb02b5196b6a59d39b87824d3b2eb91134da8ad1be167",
+      "fingerprint": "16e1c4ef5be858b40e8c9491a68ebf35b469561ac1b60c60ea00168c6f2e2032",
       "snapshot": {
-        "packages/core/src/laws/orders.restoring.test.ts": "919092aee93e68d99706a48ffa728d27dd70c9ba219fabcc2b7be652c6d244b9"
+        "packages/core/src/laws/orders.restoring.test.ts": "afa7075a180104ac2a07bc9dd499501c89b53b7b82ac61cff241dfb038c59565"
       },
-      "head": "df18fd365c3fa3c76e517c7ebd8b948f05b848e2",
-      "outcome": "no-change",
-      "reason": "Bug fixes of races inside the core and its tests. The exports, types and documented answers that the skills describe are the same.",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/core/src/laws/orders.restoring.test.ts at df18fd365c3fa3c76e517c7ebd8b948f05b848e2"
+        "Changed: packages/core/src/laws/orders.restoring.test.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:packages/core/src/laws/orders.signed-in.test.ts": {
-      "fingerprint": "bca241bd058bde86c6b5ba9a686907e1d557eaf58ac06ae103c6e53e1f952475",
+      "fingerprint": "2c60728343b81ec3fbd4ea5fff70750c65f1fc4e79bcea9bee2472591b063658",
       "snapshot": {
-        "packages/core/src/laws/orders.signed-in.test.ts": "4e8faf3f3b8055d2ecaa808bd8b16c884ab1d14ee3b9311f96b24983ad6c28e1"
+        "packages/core/src/laws/orders.signed-in.test.ts": "7bd8e34a2698caa4715b9105df009909087e2da18ca0a4b7b9f135b09ac65a45"
       },
-      "head": "df18fd365c3fa3c76e517c7ebd8b948f05b848e2",
-      "outcome": "no-change",
-      "reason": "Bug fixes of races inside the core and its tests. The exports, types and documented answers that the skills describe are the same.",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/core/src/laws/orders.signed-in.test.ts at df18fd365c3fa3c76e517c7ebd8b948f05b848e2"
+        "Changed: packages/core/src/laws/orders.signed-in.test.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:packages/core/src/laws/orders.unreachable.test.ts": {
-      "fingerprint": "1960427b842fdeb90d895ced080c5df3e3fa7b14798c92b0156babfc46528a1f",
+      "fingerprint": "52021586240afa7854d5b744936724f62780a5095f8a7488c97479075d185f79",
       "snapshot": {
-        "packages/core/src/laws/orders.unreachable.test.ts": "652917c5f90b07b88f260610bbfe29df914907b5db10fe9f6c0fd0cfee04c5d4"
+        "packages/core/src/laws/orders.unreachable.test.ts": "86f2ead8e0623f7514598d6909ab93b9df27f75a6a42e9a36cc5b9a823f10e65"
       },
-      "head": "df18fd365c3fa3c76e517c7ebd8b948f05b848e2",
-      "outcome": "no-change",
-      "reason": "Bug fixes of races inside the core and its tests. The exports, types and documented answers that the skills describe are the same.",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/core/src/laws/orders.unreachable.test.ts at df18fd365c3fa3c76e517c7ebd8b948f05b848e2"
+        "Changed: packages/core/src/laws/orders.unreachable.test.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:packages/core/src/laws/playStory.ts": {
-      "fingerprint": "46f833cbc09bbe3ee323430c7f49c3ed23cf767f45718710272a7780382b1f83",
+      "fingerprint": "f589e321c4f02de121e48164a4707f4d5bdf8526a3c62bc35e25eff4e962b129",
       "snapshot": {
-        "packages/core/src/laws/playStory.ts": "7d6f144b688dd91bed773fda18d06e92159ff15879fce6061e45f819e8fd9945"
+        "packages/core/src/laws/playStory.ts": "7eb98e2cc76b58fbcf991f0e613b675bcfb5562ea64f326902820e4f63f52c3f"
       },
-      "head": "df18fd365c3fa3c76e517c7ebd8b948f05b848e2",
-      "outcome": "no-change",
-      "reason": "Bug fixes of races inside the core and its tests. The exports, types and documented answers that the skills describe are the same.",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/core/src/laws/playStory.ts at df18fd365c3fa3c76e517c7ebd8b948f05b848e2"
+        "Changed: packages/core/src/laws/playStory.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:packages/core/src/laws/reentry.fixture.ts": {
-      "fingerprint": "53d1edfacd1fb5313426184f7f0deed800ea28dada18724601993a71130fc89c",
+      "fingerprint": "d94f34b2fc32b998a3e8e733a764a0eab62bcbf92218f959d280db778a26825a",
       "snapshot": {
-        "packages/core/src/laws/reentry.fixture.ts": "8557d36447c2d469c8e1885f7ec01cc59c52971b3f13114229618d016281a8c7"
+        "packages/core/src/laws/reentry.fixture.ts": "37c8457896dd837a2cfbc38bf1c905ce318e9325afe41a1a7b4d3dd8e668561f"
       },
-      "head": "df18fd365c3fa3c76e517c7ebd8b948f05b848e2",
-      "outcome": "no-change",
-      "reason": "Bug fixes of races inside the core and its tests. The exports, types and documented answers that the skills describe are the same.",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/core/src/laws/reentry.fixture.ts at df18fd365c3fa3c76e517c7ebd8b948f05b848e2"
+        "Changed: packages/core/src/laws/reentry.fixture.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:packages/core/src/laws/reentry.test.ts": {
-      "fingerprint": "d4d36064bc2e8aa213c63a61ada454de7c6439bb4692b62b6a999b1cc639b70b",
+      "fingerprint": "7c7f059826397f6bd20cf1a742d862184c816f8524ea2e0f6c785ec24cc46e18",
       "snapshot": {
-        "packages/core/src/laws/reentry.test.ts": "84069249d538ec206693e2d6ca03120a106b22dd4d1a3fdfd4a9b1d23bc79e0f"
+        "packages/core/src/laws/reentry.test.ts": "049c95d4098a14c20e3f2b2ef76e9f4dbbf82c7d3c577ab341e7fe11ccb5e516"
       },
-      "head": "df18fd365c3fa3c76e517c7ebd8b948f05b848e2",
-      "outcome": "no-change",
-      "reason": "Bug fixes of races inside the core and its tests. The exports, types and documented answers that the skills describe are the same.",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/core/src/laws/reentry.test.ts at df18fd365c3fa3c76e517c7ebd8b948f05b848e2"
+        "Changed: packages/core/src/laws/reentry.test.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:packages/core/src/laws/session.oracle.property.test.ts": {
-      "fingerprint": "0e76a1aa88c4abd6ab18d1d39d75034a6f1374e95e190939a89cfb74bfaca034",
+      "fingerprint": "e78ba0e8f3b05969b75d0113d34c825d63ffcd2107f482a5df2ad4c90d9991ee",
       "snapshot": {
-        "packages/core/src/laws/session.oracle.property.test.ts": "fe64d00d1502a04eb1f33003db19af038fdfc8573ec14f01dfb49c6a1d627d1a"
+        "packages/core/src/laws/session.oracle.property.test.ts": "37fdae381a0abefe0a30f875dd747a12afe2dfb07c4156fb329e378915dfd8df"
       },
-      "head": "65587b999d2809cfcba503054b2701e59e4226bd",
-      "outcome": "no-change",
-      "reason": "A repeated read in the core, four limits of crossTab() on the page about hints and a warning on the OpenID Connect page. No sentence of a skill claims otherwise.",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/core/src/laws/session.oracle.property.test.ts at 65587b999d2809cfcba503054b2701e59e4226bd"
+        "Changed: packages/core/src/laws/session.oracle.property.test.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:packages/core/src/laws/testOrders.fixture.ts": {
@@ -9393,15 +9393,15 @@
       ]
     },
     "source:packages/core/src/laws/truth/foldStory.ts": {
-      "fingerprint": "9bb54885b1e94d8e7f1d9d9bb9e08cc68cf7e2bbe9c6f23eea029746b5694ff3",
+      "fingerprint": "51afbb7087b4b45110d8b1a4862d2986e010075ea571bd0c2dc485e39b7601e9",
       "snapshot": {
-        "packages/core/src/laws/truth/foldStory.ts": "aa4ed5d596e1bf8b404a0a395a80d5eca526ba990e0ef9950fdc2b0ed96cc3d5"
+        "packages/core/src/laws/truth/foldStory.ts": "3594023584984f328855d684c8e7aad20e5b503f546c04a2469f8c10d3b08e22"
       },
-      "head": "65587b999d2809cfcba503054b2701e59e4226bd",
-      "outcome": "no-change",
-      "reason": "A repeated read in the core, four limits of crossTab() on the page about hints and a warning on the OpenID Connect page. No sentence of a skill claims otherwise.",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/core/src/laws/truth/foldStory.ts at 65587b999d2809cfcba503054b2701e59e4226bd"
+        "Changed: packages/core/src/laws/truth/foldStory.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:packages/core/src/laws/types/Moment.ts": {
@@ -9417,27 +9417,27 @@
       ]
     },
     "source:packages/core/src/laws/types/Step.ts": {
-      "fingerprint": "28ce75909350301b38b072a3abc32946b41f848a272e6796f19957056bb81ae0",
+      "fingerprint": "ea497567887ce195e85ddd8988cf265c70d895c0b272a93b670e29de8393c3ec",
       "snapshot": {
-        "packages/core/src/laws/types/Step.ts": "00507d6d1761c132c8512331646b4693b8a06fea9cf53761dd051baf5c56ecbb"
+        "packages/core/src/laws/types/Step.ts": "a3f21a4285043606c4a47d74dcdcd3530eab64a11584fb3e8df2980b47e326ee"
       },
-      "head": "df18fd365c3fa3c76e517c7ebd8b948f05b848e2",
-      "outcome": "no-change",
-      "reason": "Bug fixes of races inside the core and its tests. The exports, types and documented answers that the skills describe are the same.",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/core/src/laws/types/Step.ts at df18fd365c3fa3c76e517c7ebd8b948f05b848e2"
+        "Changed: packages/core/src/laws/types/Step.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:scripts/attack.mjs": {
-      "fingerprint": "50653a01d29153ac1954c9f7acda365f79aeb9ac42995cf55d960d2fe2aa7cac",
+      "fingerprint": "9701476614e086d359c4805e655b700ff94b3c8ea887e732ae9b10cfe2ff880a",
       "snapshot": {
-        "scripts/attack.mjs": "bdf1de5647dcd1e6346113e8d0d0e28c1a3bf81a60ad8229126c01da84ae9c85"
+        "scripts/attack.mjs": "3f6f090c6c65152b5a028a787bc27a403eae6fc77ea54d856d4e9f9dc8716e69"
       },
-      "head": "df18fd365c3fa3c76e517c7ebd8b948f05b848e2",
-      "outcome": "no-change",
-      "reason": "Bug fixes of races inside the core and its tests. The exports, types and documented answers that the skills describe are the same.",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: scripts/attack.mjs at df18fd365c3fa3c76e517c7ebd8b948f05b848e2"
+        "Changed: scripts/attack.mjs at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:scripts/tear.mjs": {
@@ -9453,15 +9453,15 @@
       ]
     },
     "source:docs/adapters/amplify.md": {
-      "fingerprint": "79ef405bc49c1a36c9820208a0e2bdc31f92673abaf4c3ac5537be1c4c356d38",
+      "fingerprint": "4d3c81f229f65e539637d71bbe8e1650845b6aba20a723180eba43b9951926ac",
       "snapshot": {
-        "docs/adapters/amplify.md": "4c675aa4b0c4d70306abf58aa4cd238a78e4b97f3084346ab58a2032efbf2131"
+        "docs/adapters/amplify.md": "055288188047e8b188c424635983b91d363bb445efc07984a7a680482a143d06"
       },
-      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
       "outcome": "updated",
-      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: docs/adapters/amplify.md at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+        "Changed: docs/adapters/amplify.md at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:docs/adapters/auth0-react-native.md": {
@@ -9477,51 +9477,51 @@
       ]
     },
     "source:docs/adapters/keycloak.md": {
-      "fingerprint": "81e6aba8a99f91b1a27902bd1b11faf65516946549c8e8924d79330d4bf8947c",
+      "fingerprint": "25a34a2e991555a5d9a397a6280f21f46c229b87fbe0c16c517c9f76bb80696a",
       "snapshot": {
-        "docs/adapters/keycloak.md": "9fe3c772eb55e49139fe55f1c41a3e4b3c6e13099601578aacd0e8091d6abb74"
+        "docs/adapters/keycloak.md": "179827a41420ee8e60da7e8c858249e1fa5df7ceb484ead3ab19669d30b6c048"
       },
-      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
       "outcome": "updated",
-      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: docs/adapters/keycloak.md at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+        "Changed: docs/adapters/keycloak.md at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:docs/adapters/msal.md": {
-      "fingerprint": "c27c3dc341b4cba0b056557eca2f84b4ba53472f8839514e8935e0f9207ab2df",
+      "fingerprint": "0a8d9d0d03133b3052f67fca7f129e9b381befbc89f20f71ad8b49637522a4f5",
       "snapshot": {
-        "docs/adapters/msal.md": "8636073611653b4c80e94c0253641d1f78eb28a11c1c0cd22174b9876aacd852"
+        "docs/adapters/msal.md": "12b2b830325b2b0abae4f73cb235e4a1d398115b4870640c52d15b9b5be36dfc"
       },
-      "head": "cfb998e6c21d0fd7a3045a14396aa0b4745f734a",
-      "outcome": "no-change",
-      "reason": "Logins that cross a late token response, and Azure AD B2C. The skills say neither.",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: docs/adapters/msal.md at cfb998e6c21d0fd7a3045a14396aa0b4745f734a"
+        "Changed: docs/adapters/msal.md at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:docs/adapters/oidc.md": {
-      "fingerprint": "c9bdbef582e43c6ccf1a48471224e6de34481a5d1a66d30eaa7175a47ac9cb67",
+      "fingerprint": "f85bae45c56e25e2159d2dc91f46f52c00914938d7cab9b6c3db9b2fb84eb393",
       "snapshot": {
-        "docs/adapters/oidc.md": "5d06dd761902a1c4c365a363b1dc2467f55d2c6cd8550ac60a2869cbce2d4e8f"
+        "docs/adapters/oidc.md": "9c22498da2742cb5ca2208268379a54cb54f012379a3368b97ed71719b790dbd"
       },
-      "head": "cfb998e6c21d0fd7a3045a14396aa0b4745f734a",
-      "outcome": "no-change",
-      "reason": "Logins that cross a late token response, and Azure AD B2C. The skills say neither.",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: docs/adapters/oidc.md at cfb998e6c21d0fd7a3045a14396aa0b4745f734a"
+        "Changed: docs/adapters/oidc.md at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:docs/adapters/okta.md": {
-      "fingerprint": "38d8604057bf00dea777c3df20db26c2ded64e051ccef431175b7c7ad377c62f",
+      "fingerprint": "b9f74ca488d8d04bf94a55a338ef5a4866cfc6698be0164f0fbfba09e3cd88e0",
       "snapshot": {
-        "docs/adapters/okta.md": "ff65c3ec7e4e7f932f1491dcd77129f4699629ee8932cc53074c10a793564310"
+        "docs/adapters/okta.md": "0c77ad1b74766a343c446597a21afe2346eaf7ffde58d3d98271e71af3b68872"
       },
-      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
       "outcome": "updated",
-      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: docs/adapters/okta.md at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+        "Changed: docs/adapters/okta.md at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:docs/adapters/workos.md": {
@@ -9537,27 +9537,27 @@
       ]
     },
     "source:packages/adapters/amplify/src/fakeAmplifyAuth.fixture.ts": {
-      "fingerprint": "fef0e2b30fa5e99483ac59523df040f7f83b7336027b7aea89dea3b4cb303586",
+      "fingerprint": "8f4f7b964b7ab370a6369b99c93275565393896b401b3c1a6510237e7c18cfee",
       "snapshot": {
-        "packages/adapters/amplify/src/fakeAmplifyAuth.fixture.ts": "8ee785b33fa4465336068db9991f9fb78fcbeadf56a675c001a6b645fccfd995"
+        "packages/adapters/amplify/src/fakeAmplifyAuth.fixture.ts": "66c9077ecb8b3854e36736c0d74ab6f43d80f33318ebafb9d7b81d9677b2da63"
       },
-      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
       "outcome": "updated",
-      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/adapters/amplify/src/fakeAmplifyAuth.fixture.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+        "Changed: packages/adapters/amplify/src/fakeAmplifyAuth.fixture.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:packages/adapters/amplify/src/regressions.test.ts": {
-      "fingerprint": "5e98001c0f4d132bd2eb8364d44f2878eea4deeeda6c6534cdf0409c8bda2c8e",
+      "fingerprint": "699d941bfa26b906471512850f4ecca97fc9de26a12298a6960fb5a212b49b4a",
       "snapshot": {
-        "packages/adapters/amplify/src/regressions.test.ts": "69b1946d43a98e04b4f2ca307f0871c46a3593fc8e696c373a8a27994bdf5678"
+        "packages/adapters/amplify/src/regressions.test.ts": "a63882f980d1afa808bd8fcd2e474d70a5b8492869f9a33a803144a29b0db7d7"
       },
-      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
       "outcome": "updated",
-      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/adapters/amplify/src/regressions.test.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+        "Changed: packages/adapters/amplify/src/regressions.test.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:packages/adapters/amplify/src/utils/constants/amplify.ts": {
@@ -9693,15 +9693,15 @@
       ]
     },
     "source:packages/adapters/better-auth/src/regressions.test.ts": {
-      "fingerprint": "1284dccc16cb39f6b5d7e06e5a3c752c5b32e68acd0129a0eeaf3aaab5e2683d",
+      "fingerprint": "0587522787787cf5b5a8f154174457ae2fa66a81b46799ca682156fc4ecb9099",
       "snapshot": {
-        "packages/adapters/better-auth/src/regressions.test.ts": "7ffc1d0a0e28ff722fb720153c0870b8917f8060a98cc5eff1d024a0d3f89d95"
+        "packages/adapters/better-auth/src/regressions.test.ts": "6cd7d71d2581056c33078ba6f9ab921c2c69b2a7f09830b5ce082bdad4cf8c8b"
       },
-      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
       "outcome": "updated",
-      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/adapters/better-auth/src/regressions.test.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+        "Changed: packages/adapters/better-auth/src/regressions.test.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:packages/adapters/better-auth/src/utils/EndedSession.test.ts": {
@@ -9825,15 +9825,15 @@
       ]
     },
     "source:packages/adapters/msal/src/regressions.test.ts": {
-      "fingerprint": "aa998ba0c456a1f434091175279cec50e19f786bedf88459a17aeb6120d67784",
+      "fingerprint": "2031cfb82c4a85d6acb6152e987c25506c719ada13e2297d249abaa4d3390df8",
       "snapshot": {
-        "packages/adapters/msal/src/regressions.test.ts": "6a2f60f205720ec5676b6ec7d352aeb778eade948d9ce02b9d396d1db6e3ff40"
+        "packages/adapters/msal/src/regressions.test.ts": "c651eb46c022905235bca32c9c73ff0ca4ba901de15b9a45dbb52219d71d70d3"
       },
-      "head": "cfb998e6c21d0fd7a3045a14396aa0b4745f734a",
-      "outcome": "no-change",
-      "reason": "Logins that cross a late token response, and Azure AD B2C. The skills say neither.",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/adapters/msal/src/regressions.test.ts at cfb998e6c21d0fd7a3045a14396aa0b4745f734a"
+        "Changed: packages/adapters/msal/src/regressions.test.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:packages/adapters/msal/src/utils/getGuestAuthority.test.ts": {
@@ -10089,15 +10089,15 @@
       ]
     },
     "source:packages/adapters/supabase/src/regressions.test.ts": {
-      "fingerprint": "4f82154dd5879e1ac6f8514ec6b976519f178fba302fa6c744d42795a5b01409",
+      "fingerprint": "985a4682ddb06a693e7e28ee41e3d39dd4d0d35f110c7016aa333b440079ba04",
       "snapshot": {
-        "packages/adapters/supabase/src/regressions.test.ts": "f0ba329cc195f0ff2f311c93a50f4fdb85b0a895b47428267bde344cc4e8a4fc"
+        "packages/adapters/supabase/src/regressions.test.ts": "e875e3532fec358c6b0aa76e898dff33f262ecbf732333056e8210de080e5a83"
       },
-      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
       "outcome": "updated",
-      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
       "evidence": [
-        "Changed: packages/adapters/supabase/src/regressions.test.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+        "Changed: packages/adapters/supabase/src/regressions.test.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     },
     "source:packages/adapters/supabase/src/utils/pushSessionAnswer.test.ts": {
@@ -10422,6 +10422,318 @@
       "reason": "write-adapter warns of a call that resolves although it failed, of what a token refresh leaves behind and of a login that crosses it. The fixes of the Vue and Solid bindings and of the devtools change no sentence of a skill.",
       "evidence": [
         "Changed: packages/vue/src/regressions.test.ts at 7b75d7e59e41ed0137cc527a1933454a7edb5b2e"
+      ]
+    },
+    "source:docs/adapters/firebase-react-native.md": {
+      "fingerprint": "df491ce3f04c4686b6e7d8e8da7e5f8a38ba5837729433f3378a25b35ccf4ebd",
+      "snapshot": {
+        "docs/adapters/firebase-react-native.md": "ef5794f955720a8ab5f3a8bc2d12309691a2366b5f81602b7a08edfe36b278dd"
+      },
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
+      "evidence": [
+        "Changed: docs/adapters/firebase-react-native.md at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
+      ]
+    },
+    "source:docs/internals/architecture.md": {
+      "fingerprint": "19cf439f2ab17754deea15e5416c903c9f37a5fde377ff1a184b7e94a27e998b",
+      "snapshot": {
+        "docs/internals/architecture.md": "5bb0d67e0dcb2b203dea77ca72dd232fbf4facce38a3a137d292ff785ba055d7"
+      },
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
+      "evidence": [
+        "Changed: docs/internals/architecture.md at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
+      ]
+    },
+    "source:packages/adapters/amplify/src/utils/getCurrentSession.ts": {
+      "fingerprint": "161d9f387f9eed623756bf32eb77e3b29282a97b439c3140ac95d3912138df9f",
+      "snapshot": {
+        "packages/adapters/amplify/src/utils/getCurrentSession.ts": "f57eb393df901ede91c2c050502c689e21a906f24e2412d93bfbf01a7671940c"
+      },
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
+      "evidence": [
+        "Changed: packages/adapters/amplify/src/utils/getCurrentSession.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
+      ]
+    },
+    "source:packages/adapters/amplify/src/utils/getSignedInUser.test.ts": {
+      "fingerprint": "1e996f61ae6b5732e4236b047c6e9cda43fc7e534826d3f5e6e2ad471b4a37aa",
+      "snapshot": {
+        "packages/adapters/amplify/src/utils/getSignedInUser.test.ts": "51e79f2a2f7589e5b4f0496c2cd62b551bbfe7c2d2eb7708e0d21870fde3b192"
+      },
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
+      "evidence": [
+        "Changed: packages/adapters/amplify/src/utils/getSignedInUser.test.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
+      ]
+    },
+    "source:packages/adapters/amplify/src/utils/getSignedInUser.ts": {
+      "fingerprint": "a04a8449346a06194b1f3deaa237be330f2786f81906a1a058ea4975c8a7e36b",
+      "snapshot": {
+        "packages/adapters/amplify/src/utils/getSignedInUser.ts": "9bbcdf4c00916e3aaa2d6e4bc1b98ed45aad2c5396092e5d408101a870211ab5"
+      },
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
+      "evidence": [
+        "Changed: packages/adapters/amplify/src/utils/getSignedInUser.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
+      ]
+    },
+    "source:packages/adapters/amplify/src/utils/holdsNobody.test.ts": {
+      "fingerprint": "a0538f2300dd076cf4e3ad6e29f8b0629f28753eaf22d9155023532c18c54ea5",
+      "snapshot": {
+        "packages/adapters/amplify/src/utils/holdsNobody.test.ts": "e8756ff7a6bc7a7b463f4c837ac144e7bbb722f6e59156b5087f24855e3356fa"
+      },
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
+      "evidence": [
+        "Changed: packages/adapters/amplify/src/utils/holdsNobody.test.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
+      ]
+    },
+    "source:packages/adapters/amplify/src/utils/holdsNobody.ts": {
+      "fingerprint": "bd236248c5448b94a3e04f418e64c67c0120751b5095e2c2c9656c0a96374c32",
+      "snapshot": {
+        "packages/adapters/amplify/src/utils/holdsNobody.ts": "1a1a8d731fc9143c88922042c65b4999acff7c3c0087f6abc3367e2228cf37ca"
+      },
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
+      "evidence": [
+        "Changed: packages/adapters/amplify/src/utils/holdsNobody.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
+      ]
+    },
+    "source:packages/adapters/clerk/src/utils/getSessionStatus.ts": {
+      "fingerprint": "d1a95f438a1365bcaedb33bdd8800954c783f3833d13982869da8b1002cf3f31",
+      "snapshot": {
+        "packages/adapters/clerk/src/utils/getSessionStatus.ts": "066aa7b3a8d224c9d466c1d90b5df972960db1288b3d782fefac74adbe1e639e"
+      },
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
+      "evidence": [
+        "Changed: packages/adapters/clerk/src/utils/getSessionStatus.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
+      ]
+    },
+    "source:packages/adapters/clerk/src/utils/pushSessionAnswer.ts": {
+      "fingerprint": "ae77d7c2caa5dcb1a5b56aa315fab8b324f29c932f39c264f2a5ae611a702823",
+      "snapshot": {
+        "packages/adapters/clerk/src/utils/pushSessionAnswer.ts": "a0d955c37f3fa6ccacac073e4e74affbcb8fe572c1e8dc5d9993e66ce7596088"
+      },
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
+      "evidence": [
+        "Changed: packages/adapters/clerk/src/utils/pushSessionAnswer.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
+      ]
+    },
+    "source:packages/adapters/keycloak/src/utils/pushSessionAnswer.ts": {
+      "fingerprint": "0ead235708c56cfb8a277259e61cbca2bcceba5fce125bcf4510e0b5274e8153",
+      "snapshot": {
+        "packages/adapters/keycloak/src/utils/pushSessionAnswer.ts": "4392e037970c5edebe36a68a6d2a9d05960c192bd16a421c7ea5782bb66b0ca2"
+      },
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
+      "evidence": [
+        "Changed: packages/adapters/keycloak/src/utils/pushSessionAnswer.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
+      ]
+    },
+    "source:packages/adapters/msal/src/utils/getTenant.test.ts": {
+      "fingerprint": "321604eeea29f5a35d29c0acf8a2c33cb92acffa6909a7a0b8e49b53f2d77b98",
+      "snapshot": {
+        "packages/adapters/msal/src/utils/getTenant.test.ts": "45427e7f635104400f5aa4e42e022d358c191fd8aa2eb81005c05da46f27ccb3"
+      },
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
+      "evidence": [
+        "Changed: packages/adapters/msal/src/utils/getTenant.test.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
+      ]
+    },
+    "source:packages/adapters/msal/src/utils/getTenant.ts": {
+      "fingerprint": "12d8adf7d768ce9dabbb67f771fe11b2f8ea0655f3d8c8746f76510ab2b19930",
+      "snapshot": {
+        "packages/adapters/msal/src/utils/getTenant.ts": "fd4003504c89d6fffa574b1612c0d1f87aa8d5c581052cd20ef44f0d25e3f28d"
+      },
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
+      "evidence": [
+        "Changed: packages/adapters/msal/src/utils/getTenant.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
+      ]
+    },
+    "source:packages/adapters/oidc/src/utils/pushSessionAnswer.ts": {
+      "fingerprint": "3dfe105d0fbd7ddf370c0647c98ebae257b5253f7dc70f2ad0ac21543603c31d",
+      "snapshot": {
+        "packages/adapters/oidc/src/utils/pushSessionAnswer.ts": "4e674ba98060960a44ecfcef22d8b8c16bd9505c2c167b1bfa1b38003c1d2b59"
+      },
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
+      "evidence": [
+        "Changed: packages/adapters/oidc/src/utils/pushSessionAnswer.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
+      ]
+    },
+    "source:packages/adapters/supabase/src/utils/SessionReads.test.ts": {
+      "fingerprint": "696accec7f4c5b5879d2c673ea2f5f5be2177b459811ba3da75ebdb767263377",
+      "snapshot": {
+        "packages/adapters/supabase/src/utils/SessionReads.test.ts": "a9213fca7de98c5faa7bec0d4601eb0bf1d1373cc190fd24a87c1e6a1d598aba"
+      },
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
+      "evidence": [
+        "Changed: packages/adapters/supabase/src/utils/SessionReads.test.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
+      ]
+    },
+    "source:packages/adapters/supabase/src/utils/SessionReads.ts": {
+      "fingerprint": "a052cdd36bbf50c99bedf002b565f6f4011aa08a9a7f93496276896ec9c1b601",
+      "snapshot": {
+        "packages/adapters/supabase/src/utils/SessionReads.ts": "5bbde7e08a24758b90d7e089f6a7e0aabbec4f815398667825fdae82fba0ab13"
+      },
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
+      "evidence": [
+        "Changed: packages/adapters/supabase/src/utils/SessionReads.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
+      ]
+    },
+    "source:packages/adapters/supabase/src/utils/constants/answers.ts": {
+      "fingerprint": "f944455b999a66e570c9386da5fe35dafd0a378c10b8fea91545892fc5db59f0",
+      "snapshot": {
+        "packages/adapters/supabase/src/utils/constants/answers.ts": "7ba19618ab5e703244852187cdd1e3082ba0b6d44dcaa2dd96e7c9a0513771b3"
+      },
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
+      "evidence": [
+        "Changed: packages/adapters/supabase/src/utils/constants/answers.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
+      ]
+    },
+    "source:packages/adapters/supabase/src/utils/holdsSession.test.ts": {
+      "fingerprint": "4c493bab7402df3ed4a4345afb1772cd6248efba44fb147b2b4db24f31550548",
+      "snapshot": {
+        "packages/adapters/supabase/src/utils/holdsSession.test.ts": "146e31065919b8ef6751073bb4700df33ec08715a13bfa0ed2ec130076eec09e"
+      },
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
+      "evidence": [
+        "Changed: packages/adapters/supabase/src/utils/holdsSession.test.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
+      ]
+    },
+    "source:packages/adapters/supabase/src/utils/holdsSession.ts": {
+      "fingerprint": "418d9dfa71de9c302105563a231dbb2a305910d54344712b1e1df139bd3638db",
+      "snapshot": {
+        "packages/adapters/supabase/src/utils/holdsSession.ts": "7a01f2faf556c2b44774fef6ff18aa52c635b654cb6f9dec964ef14a3a3991a5"
+      },
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
+      "evidence": [
+        "Changed: packages/adapters/supabase/src/utils/holdsSession.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
+      ]
+    },
+    "source:packages/core/src/types/SyncHintTarget.ts": {
+      "fingerprint": "30afd34cb370ef8e2be76ee1720391a5a231315b5df11d0b7bcd508e22950605",
+      "snapshot": {
+        "packages/core/src/types/SyncHintTarget.ts": "004d41562524008200ed75eeda0092267d4740a46775e992d903f2a30334f6d5"
+      },
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
+      "evidence": [
+        "Changed: packages/core/src/types/SyncHintTarget.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
+      ]
+    },
+    "source:packages/core/src/types/internal/AnswerOutcome.ts": {
+      "fingerprint": "fc94a887b83ce06eab33d7f5914ca42467e3513754391a40c297d028d9c74427",
+      "snapshot": {
+        "packages/core/src/types/internal/AnswerOutcome.ts": "51d200e04649eb20f7d79136fbc5ac9233ed025122b34ad5a7b4186e6dc2d757"
+      },
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
+      "evidence": [
+        "Changed: packages/core/src/types/internal/AnswerOutcome.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
+      ]
+    },
+    "source:packages/core/src/utils/Anchor.contracts.ts": {
+      "fingerprint": "de26a09aedabd232496691105d654dbb3bdd98f3d6563f37eefb7a179aa6f19d",
+      "snapshot": {
+        "packages/core/src/utils/Anchor.contracts.ts": "d1cd10bcc89d11dd1b09aafb53ef8b37774304ada8f463a241db0bed3defdb2c"
+      },
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
+      "evidence": [
+        "Changed: packages/core/src/utils/Anchor.contracts.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
+      ]
+    },
+    "source:packages/core/src/utils/answers.fixture.ts": {
+      "fingerprint": "511c8e589bdafa1a937cde62cd01efb421d8366c1bb83d169cf8267e28c8893e",
+      "snapshot": {
+        "packages/core/src/utils/answers.fixture.ts": "b8d4f510cfb970eae48b1cefc0ad1a1f82cd222391f737b429ff60bc54f92bda"
+      },
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
+      "evidence": [
+        "Changed: packages/core/src/utils/answers.fixture.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
+      ]
+    },
+    "source:packages/core/src/utils/internal/answers/getAnswerOutcome.ts": {
+      "fingerprint": "c8ce1fee4c86e6bfa806e7951937e1249ec3558c892ca8cf27bd446a4cd5e061",
+      "snapshot": {
+        "packages/core/src/utils/internal/answers/getAnswerOutcome.ts": "e68d47377b60827e5383773c995b53db98fa423418d210ea85a12e172970303d"
+      },
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/answers/getAnswerOutcome.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
+      ]
+    },
+    "source:packages/core/src/utils/internal/answers/getNamedPrincipal.test.ts": {
+      "fingerprint": "9cabaffecc467817fc75f6bb848e2219cbc07bb09843181127f085784307143f",
+      "snapshot": {
+        "packages/core/src/utils/internal/answers/getNamedPrincipal.test.ts": "b17412aaaa007554789dcd0fa74adb2bea2ea08eea79eaa757f70ea3a5d81776"
+      },
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/answers/getNamedPrincipal.test.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
+      ]
+    },
+    "source:packages/core/src/utils/internal/answers/getNamedPrincipal.ts": {
+      "fingerprint": "68a9517eac9b179fbb2778e3e222566dacc5da24241c336c7e0b6cbb80e347ae",
+      "snapshot": {
+        "packages/core/src/utils/internal/answers/getNamedPrincipal.ts": "3e729e726d6b880c2e629f3ca5a156fd91988f7adfdc4be9860cbfc690caaba8"
+      },
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/answers/getNamedPrincipal.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
+      ]
+    },
+    "source:packages/core/src/utils/strangers.test.ts": {
+      "fingerprint": "a0914101cc40ed7e8eabc9b737524946fb15583692f688d80c72595e8fec8a9b",
+      "snapshot": {
+        "packages/core/src/utils/strangers.test.ts": "95b6aa39b74d8de8796c0a6f2641bee9decf8a356ed7b8b91ff60d9cef2e3ef6"
+      },
+      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "outcome": "updated",
+      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
+      "evidence": [
+        "Changed: packages/core/src/utils/strangers.test.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
     }
   }

@@ -1,6 +1,13 @@
-/** What the provider can hold. Everybody whose name begins with ada is one person in one context, except for `org`, which is ada in another organization. */
+/** What the provider can hold. Everybody whose name begins with ada is one person in one context, except for `org`, which is ada in another organization. Whoever is unreadable has a principal, and the mapper of the application throws for them. */
 export type Who =
-  "ada" | "ada renamed" | "ada blocked" | "org" | "bob" | "nobody";
+  | "ada"
+  | "ada renamed"
+  | "ada blocked"
+  | "ada unreadable"
+  | "org"
+  | "bob"
+  | "bob unreadable"
+  | "nobody";
 
 export type Step =
   /** The provider says who it holds now. */

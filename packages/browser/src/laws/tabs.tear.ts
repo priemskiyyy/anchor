@@ -11,27 +11,27 @@ import type {
 import { crossTab } from "src/crossTab";
 
 /*
- * Two tabs over one stored session. Each tab has an SDK that tells only its own page about a sign-in,
- * and the other one hears through `crossTab()`, whose messages take their time. Reads, tokens and
- * endings are answered whenever Tear says so, a read also with what was stored when it was asked.
+ * Three tabs over one stored session. Each tab has an SDK that tells only its own page about a sign-in,
+ * and the others hear through `crossTab()`, whose messages take their time. Reads, tokens and endings are
+ * answered whenever Tear says so, a read also with what was stored when it was asked. A tab opens in the
+ * middle of the story, also one that comes back from a login page, where nobody could tell anything yet.
  *
  * docs/browser-lifecycle.md and docs/race-conditions.md say what has to stay true: a token names who
- * asked for it, a sign-out ends only its own session, also when somebody else signed in from the other
- * tab, and once every message is heard and every read answered, both tabs show who is stored.
+ * asked for it, a sign-out ends only its own session, also when somebody else signed in from another tab,
+ * and once every message is heard and every read answered, all tabs show who is stored. They also come to
+ * rest: when nobody does anything any more, a message is answered by a read, and not by messages for ever.
  *
- * Three limits follow from the rule in the docs that a tab posts when its status or key changes. The first
- * resolution of a tab posts nothing, so both have resolved before the story begins. Whoever signs in
- * again in a tab that still shows them changes nothing there, so the other tab hears nothing, although
- * it may have stored somebody else a moment before. And a sign-out that lands late, when its tab shows
- * nobody already, changes nothing there either, although it signs out who came back in the other tab.
- * And a tab whose read fails does not know what it should tell. The other one is `untold` until a
- * message reaches it or it reads.
+ * Two limits follow from the rule in the docs that a tab tells what it notices. Whoever signs in again in
+ * a tab that still shows them changes nothing there, so the others hear nothing, although one of them may
+ * have stored somebody else a moment before. And a tab whose read fails does not know what it should tell.
+ * The others are `untold` until a tab notices something, or they read.
  */
 
 type Person = "ada" | "bob";
-type Tab = 0 | 1;
+type Tab = 0 | 1 | 2;
 
 type Act =
+  | { op: "open"; tab: Tab }
   | { op: "sign in"; tab: Tab; who: Person }
   | { op: "sign out"; tab: Tab }
   | { op: "sign out works"; tab: Tab }
@@ -39,7 +39,11 @@ type Act =
   | { op: "token works"; tab: Tab }
   | { op: "read"; tab: Tab; how: "now" | "then" | "fails" }
   | { op: "sync"; tab: Tab }
-  | { op: "message"; tab: Tab };
+  | { op: "message"; tab: Tab }
+  | { op: "rest"; tab: Tab };
+
+/** More than enough: everybody hears what is on its way, reads, tells what changed, and reads once more. */
+const MAX_ROUNDS = 6;
 
 const SIGNED_OUT: SessionAnswer<null> = { status: "signed-out" };
 
@@ -62,6 +66,8 @@ const getAnswer = (who: Person | null): SessionAnswer<null> => {
   };
 };
 
+const TABS: Tab[] = [0, 1, 2];
+
 type Read = {
   then: Person | null;
   resolve: (answer: SessionAnswer<null>) => void;
@@ -76,20 +82,20 @@ const takeFirst = <TValue>(values: TValue[]) => values.splice(0, 1)[0];
 const createApp = () => {
   const stored: { who: Person | null } = { who: "ada" };
   const problems = new Set<string>();
-  const mail: [(() => void)[], (() => void)[]] = [[], []];
+  const mail: Record<Tab, (() => void)[]> = { 0: [], 1: [], 2: [] };
   const real = globalThis.BroadcastChannel;
-  let opened = 0;
+  let opening: Tab = 0;
   let posted = 0;
+  let late = 0;
 
-  // A message reaches the other tab on a later task, in the order in which it was sent.
+  // A message reaches every other open tab on a later task, in the order in which it was sent.
   class Channel extends EventTarget {
     static other: Channel[] = [];
-    #tab = opened;
+    #tab = opening;
     #isOpen = true;
 
     constructor() {
       super();
-      opened += 1;
       Channel.other.push(this);
     }
 
@@ -101,7 +107,7 @@ const createApp = () => {
           continue;
         }
 
-        mail[channel.#tab === 0 ? 0 : 1].push(() => {
+        mail[channel.#tab].push(() => {
           if (!channel.#isOpen) {
             return;
           }
@@ -120,6 +126,7 @@ const createApp = () => {
 
   const createTab = () => {
     const observers = new Set<SessionObserver<null>>();
+    let isOpen = false;
     const reads: Read[] = [];
     const tokens: Work[] = [];
     const ends: Work[] = [];
@@ -219,6 +226,14 @@ const createApp = () => {
 
     return {
       anchor,
+      open: () => {
+        if (isOpen) {
+          return;
+        }
+
+        isOpen = true;
+        anchor.start().catch(() => {});
+      },
       signIn: (who: Person) => {
         stored.who = who;
         isBlind = false;
@@ -254,6 +269,10 @@ const createApp = () => {
           .catch(() => {});
       },
       sync: () => {
+        if (!isOpen) {
+          return;
+        }
+
         anchor.sync().catch(() => {});
       },
       answer: {
@@ -279,18 +298,30 @@ const createApp = () => {
         const shows =
           getSession()?.principal.subject ?? anchor.session.get().status;
 
-        isUntold = isUntold && shows !== (stored.who ?? "signed-out");
+        const isRight = shows === (stored.who ?? "signed-out");
+
+        // A read that runs may still bring what was stored before.
+        isUntold = isUntold && (!isRight || reads.length > 0);
 
         return {
           shows,
-          isBlind: isBlind || isUntold,
-          open: reads.length + ends.length,
+          isOpen,
+          // A tab that nobody opened yet shows nothing at all.
+          isBlind: !isOpen || isBlind || isUntold,
+          isEnding: ends.length > 0,
+          waiting: reads.length + ends.length,
         };
       },
     };
   };
 
-  const tabs = [createTab(), createTab()] satisfies unknown[];
+  const tabs = {
+    0: createTab(),
+    1: createTab(),
+    2: createTab(),
+  } satisfies Record<Tab, unknown>;
+
+  const all = Object.values(tabs);
 
   const settle = async () => {
     for (let turn = 0; turn < 30; turn += 1) {
@@ -298,40 +329,44 @@ const createApp = () => {
     }
   };
 
-  const start = async () => {
-    for (const tab of tabs) {
-      tab.anchor.start().catch(() => {});
-      tab.answer.read("now");
-    }
+  const missOthers = (tab: Tab) => {
+    for (const other of all) {
+      if (other === tabs[tab]) {
+        continue;
+      }
 
-    await settle();
+      other.miss();
+    }
   };
 
-  const isStarted = start();
-
-  const perform = (act: Act) => {
+  const perform = (act: Exclude<Act, { op: "rest" }>) => {
     const tab = tabs[act.tab];
 
-    if (tab === undefined) {
-      return;
-    }
+    if (act.op === "open") {
+      opening = act.tab;
+      tab.open();
+    } else if (act.op === "sign in") {
+      const { shows } = tab.observe();
 
-    if (act.op === "sign in") {
-      if (stored.who !== act.who && tab.observe().shows === act.who) {
-        tabs[act.tab === 0 ? 1 : 0]?.miss();
+      // Nobody hears of a login page before its tab opens again.
+      if (
+        stored.who !== act.who &&
+        (shows === act.who || shows === "initializing")
+      ) {
+        missOthers(act.tab);
       }
 
       tab.signIn(act.who);
     } else if (act.op === "sign out") {
       tab.signOut();
     } else if (act.op === "sign out works") {
-      const { shows } = tab.observe();
       const before = stored.who;
+      const { shows } = tab.observe();
 
       tab.answer.end();
 
       if (before !== stored.who && shows === "signed-out") {
-        tabs[act.tab === 0 ? 1 : 0]?.miss();
+        late += 1;
       }
     } else if (act.op === "token") {
       tab.requestToken();
@@ -344,7 +379,7 @@ const createApp = () => {
         act.how === "fails" &&
         tab.observe().shows !== (stored.who ?? "signed-out")
       ) {
-        tabs[act.tab === 0 ? 1 : 0]?.miss();
+        missOthers(act.tab);
       }
     } else if (act.op === "sync") {
       tab.sync();
@@ -360,14 +395,70 @@ const createApp = () => {
     }
   };
 
+  const isPerson = (shows: string) => shows === "ada" || shows === "bob";
+
+  const play = async (act: Exclude<Act, { op: "rest" }>) => {
+    const before = all.map((tab) => tab.observe().shows);
+
+    perform(act);
+    await settle();
+
+    for (const [index, tab] of all.entries()) {
+      const { shows } = tab.observe();
+
+      const isNoticed =
+        before[index] === "initializing"
+          ? isPerson(shows)
+          : shows !== before[index];
+
+      if (!isNoticed) {
+        continue;
+      }
+
+      // What a tab notices it has to tell, so from here on nobody has an excuse.
+      for (const other of all) {
+        if (other === tab) {
+          continue;
+        }
+
+        other.hear();
+      }
+    }
+  };
+
+  const isAtRest = () =>
+    TABS.every(
+      (tab) => mail[tab].length === 0 && tabs[tab].observe().waiting === 0,
+    );
+
+  // Nobody does anything any more, and everything that is on its way arrives.
+  const rest = async () => {
+    for (let round = 0; round < MAX_ROUNDS && !isAtRest(); round += 1) {
+      for (const tab of TABS) {
+        for (let left = mail[tab].length; left > 0; left -= 1) {
+          await play({ op: "message", tab });
+        }
+      }
+
+      for (const tab of TABS) {
+        for (let left = tabs[tab].observe().waiting; left > 0; left -= 1) {
+          await play({ op: "sign out works", tab });
+          await play({ op: "read", tab, how: "now" });
+        }
+      }
+    }
+
+    if (isAtRest()) {
+      return;
+    }
+
+    problems.add("the tabs never come to rest");
+  };
+
   return {
-    act: async (act: Act) => {
-      await isStarted;
-      perform(act);
-      await settle();
-    },
+    act: (act: Act) => (act.op === "rest" ? rest() : play(act)),
     close: () => {
-      for (const { anchor } of tabs) {
+      for (const { anchor } of all) {
         anchor.dispose();
       }
 
@@ -376,9 +467,10 @@ const createApp = () => {
     observe: () => ({
       problems: [...problems],
       stored: stored.who ?? "signed-out",
-      tabs: tabs.map((tab) => tab.observe()),
-      mail: mail[0].length + mail[1].length,
+      tabs: all.map((tab) => tab.observe()),
+      mail: Object.values(mail).flat().length,
       posted,
+      late,
     }),
   };
 };
@@ -396,35 +488,50 @@ const application = host<App, Act, null, ReturnType<App["observe"]>>({
   close: (app) => app.close(),
 });
 
-const TABS: Tab[] = [0, 1];
+// Somebody may sign in on a login page, and only then does its tab open again.
+const getSignIns = (tab: Tab): Choice<Act>[] => [
+  choice<Act>({ op: "sign in", tab, who: "ada" }, 5),
+  choice<Act>({ op: "sign in", tab, who: "bob" }, 3),
+];
 
-const CHOICES: Choice<Act>[] = TABS.flatMap((tab) => [
-  choice<Act>({ op: "sign in", tab, who: "ada" }, 4),
-  choice<Act>({ op: "sign in", tab, who: "bob" }, 5),
-  choice<Act>({ op: "sign out", tab }, 6),
-  choice<Act>({ op: "sign out works", tab }, 9),
-  choice<Act>({ op: "token", tab }, 5),
-  choice<Act>({ op: "token works", tab }, 5),
+const getClosedChoices = (tab: Tab): Choice<Act>[] => [
+  ...getSignIns(tab),
+  choice<Act>({ op: "open", tab }, 10),
+];
+
+const getOpenChoices = (tab: Tab): Choice<Act>[] => [
+  ...getSignIns(tab),
+  choice<Act>({ op: "sign out", tab }, 9),
+  choice<Act>({ op: "sign out works", tab }, 5),
+  choice<Act>({ op: "token", tab }, 2),
+  choice<Act>({ op: "token works", tab }, 2),
   choice<Act>({ op: "read", tab, how: "now" }, 14),
   choice<Act>({ op: "read", tab, how: "then" }, 8),
   choice<Act>({ op: "read", tab, how: "fails" }, 2),
   choice<Act>({ op: "sync", tab }, 2),
   choice<Act>({ op: "message", tab }, 16),
-]);
+  choice<Act>({ op: "rest", tab }, 1),
+];
 
 export default test<Act, undefined, { application: typeof application }>({
-  id: "two-tabs",
+  id: "three-tabs",
   description:
-    "Two tabs over one stored session, with slow messages, late reads and sign-outs that cross each other: both show who is stored once everything is heard.",
-  maxSteps: 40,
+    "Three tabs over one stored session, with slow messages, late reads and sign-outs that cross each other: all show who is stored once everything is heard, and then they are quiet.",
+  maxSteps: 80,
   hosts: { application },
   cover: {
-    "both show bob": 10,
-    "both are signed out": 10,
+    "all show bob": 10,
+    "all are signed out": 10,
     "the tabs disagree while a message is on its way": 20,
     "a sign-out waits while somebody else is stored": 2,
+    "everything is heard, and nobody has an excuse": 20,
   },
-  choices: () => CHOICES,
+  choices: ({ snapshots }) =>
+    TABS.flatMap((tab) =>
+      snapshots.application.tabs[tab]?.isOpen === true
+        ? getOpenChoices(tab)
+        : getClosedChoices(tab),
+    ),
   act: ({ hosts }, act) => {
     hosts.application.send(act);
   },
@@ -434,11 +541,11 @@ export default test<Act, undefined, { application: typeof application }>({
     const isSame = shown.every((one) => one === shown[0]);
 
     if (isSame && shown[0] === "bob") {
-      world.collect("both show bob");
+      world.collect("all show bob");
     }
 
     if (isSame && shown[0] === "signed-out") {
-      world.collect("both are signed out");
+      world.collect("all are signed out");
     }
 
     if (!isSame && seen.mail > 0) {
@@ -446,15 +553,23 @@ export default test<Act, undefined, { application: typeof application }>({
     }
 
     if (
-      seen.tabs.some(({ open, shows }) => open > 0 && shows !== seen.stored)
+      seen.tabs.some(({ isEnding, shows }) => isEnding && shows !== seen.stored)
     ) {
       world.collect("a sign-out waits while somebody else is stored");
+    }
+
+    if (seen.late > 0) {
+      world.collect("a sign-out lands where nobody is shown");
     }
 
     expect(seen.problems, "nobody gets what is somebody else's").toEqual([]);
 
     const isQuiet =
-      seen.mail === 0 && seen.tabs.every(({ open }) => open === 0);
+      seen.mail === 0 && seen.tabs.every(({ waiting }) => waiting === 0);
+
+    if (isQuiet && seen.tabs.every(({ isBlind }) => !isBlind)) {
+      world.collect("everything is heard, and nobody has an excuse");
+    }
 
     // One tab that cannot know says nothing about the other one.
     assert(

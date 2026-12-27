@@ -2,6 +2,7 @@ import { spawn } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { availableParallelism, tmpdir } from "node:os";
 import path from "node:path";
+import { performance } from "node:perf_hooks";
 import { clearTimeout, setTimeout } from "node:timers";
 import { mutants } from "./mutants.mjs";
 import { workspace } from "./packages.mjs";
@@ -9,8 +10,11 @@ import { workspace } from "./packages.mjs";
 // `pnpm test:mutation firebase` runs only the mistakes that say so, or that are in a file with that name.
 const [, , wanted = ""] = process.argv;
 
-// Long enough for all tests of a package on a slow machine.
-const PATIENCE = 60_000;
+// How long all tests of a package may take before any mistake is planted, also on a slow machine.
+const BASELINE_PATIENCE = 300_000;
+
+// A run is slow on a slow machine without hanging, so the first run of its package says what is too long.
+const getPatience = (took) => Math.max(60_000, took * 3);
 
 for (const { file, find, describes } of mutants) {
   const places =
@@ -66,7 +70,7 @@ const getProject = (file) => {
   return group === "adapters" ? adapter : `${group}*`;
 };
 
-const run = (project, number, extra = []) =>
+const run = (project, number, patience, extra = []) =>
   new Promise((resolve) => {
     const report = path.join(
       reports,
@@ -103,17 +107,23 @@ const run = (project, number, extra = []) =>
 
     running.add(child.pid);
 
+    const started = performance.now();
     let hangs = false;
 
     const timer = setTimeout(() => {
       hangs = true;
       process.kill(-child.pid, "SIGKILL");
-    }, PATIENCE);
+    }, patience);
 
     child.on("close", (code) => {
       clearTimeout(timer);
       running.delete(child.pid);
-      resolve({ code, hangs, failures: countFailures(report) });
+      resolve({
+        code,
+        hangs,
+        took: performance.now() - started,
+        failures: countFailures(report),
+      });
     });
   });
 
@@ -139,9 +149,16 @@ const count = planted.length;
 const projects = new Set(planted.map(([, { file }]) => getProject(file)));
 
 const red = [];
+const patiences = new Map();
 
 await runEach(projects, async (project) => {
-  const { code, failures } = await run(project, undefined);
+  const { code, took, failures } = await run(
+    project,
+    undefined,
+    BASELINE_PATIENCE,
+  );
+
+  patiences.set(project, getPatience(took));
 
   if (code !== 0 || failures !== 0) {
     red.push(project);
@@ -158,23 +175,47 @@ if (red.length > 0) {
 console.log(`Baseline green. Planting ${count} mistakes.\n`);
 
 const survivors = [];
+const unanswered = [];
 
-await runEach(planted, async ([number, { file, describes }]) => {
+// Laws and sweeps play every order, which takes most of the time.
+const WITHOUT_LAWS = [
+  "--exclude",
+  "**/laws/**",
+  "--exclude",
+  "**/interleavings.test.ts",
+];
+
+// `null` when no run ended with a report, which says nothing about the mistake.
+const plant = async ([number, { file }]) => {
   const project = getProject(file);
-  const first = await run(project, `${number}`);
+  const patience = patiences.get(project);
+
+  // Most mistakes are noticed without the laws.
+  const quick = await run(project, `${number}`, patience, WITHOUT_LAWS);
+
+  if (quick.failures > 0) {
+    return quick.failures;
+  }
+
+  const complete = quick.hangs
+    ? quick
+    : await run(project, `${number}`, patience);
+
+  if (!complete.hangs) {
+    return complete.failures;
+  }
 
   // Laws and sweeps are patient, so they wait for a mistake that hangs. The other tests say what is wrong with it, and none that only waits counts, so they may be cut short.
-  const { failures } = first.hangs
-    ? await run(project, `${number}`, [
-        "--exclude",
-        "**/laws/**",
-        "--exclude",
-        "**/interleavings.test.ts",
-        "--testTimeout",
-        "100",
-      ])
-    : first;
+  const { failures } = await run(project, `${number}`, patience, [
+    ...WITHOUT_LAWS,
+    "--testTimeout",
+    "100",
+  ]);
 
+  return failures;
+};
+
+const judge = ({ describes }, failures) => {
   // A run also fails when the mistake does not compile, and then no test has noticed it.
   if (failures > 0) {
     console.log(`caught   ${describes} (${failures} tests went red)`);
@@ -184,13 +225,52 @@ await runEach(planted, async ([number, { file, describes }]) => {
 
   survivors.push(describes);
   console.log(`SURVIVED ${describes}`);
+};
+
+await runEach(planted, async (entry) => {
+  const failures = await plant(entry);
+
+  if (failures === null) {
+    unanswered.push(entry);
+
+    return;
+  }
+
+  judge(entry[1], failures);
 });
 
-console.log(`\n${count - survivors.length} of ${count} mutants caught.`);
+const silent = [];
+
+// Alone on the machine, what still gives no answer does so because of the mistake.
+for (const entry of unanswered) {
+  const failures = await plant(entry);
+
+  if (failures === null) {
+    silent.push(entry[1].describes);
+    console.log(`NO ANSWER ${entry[1].describes}`);
+
+    continue;
+  }
+
+  judge(entry[1], failures);
+}
+
+console.log(
+  `\n${count - survivors.length - silent.length} of ${count} mutants caught.`,
+);
+
+if (silent.length > 0) {
+  console.error(
+    `\nNo run ended with a report, also alone. The mistake hangs or does not start, so another one has to say the same:\n  ${silent.join("\n  ")}`,
+  );
+}
 
 if (survivors.length > 0) {
   console.error(
     `\nSurvivors, each a missing test or dead code:\n  ${survivors.join("\n  ")}`,
   );
+}
+
+if (survivors.length > 0 || silent.length > 0) {
   process.exit(1);
 }

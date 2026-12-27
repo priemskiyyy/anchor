@@ -5,6 +5,7 @@ import { createInvalidAnswerError } from "src/utils/internal/answers/createInval
 import { getInvalidAnswerError } from "src/utils/internal/answers/getInvalidAnswerError";
 import { parsePrincipal } from "src/utils/internal/answers/parsePrincipal";
 import { parseSessionAction } from "src/utils/internal/answers/parseSessionAction";
+import { getOperationError } from "src/utils/internal/sessions/getOperationError";
 
 type SessionFields = {
   context?: unknown;
@@ -32,7 +33,22 @@ const parseSessionFields = ({
   return { context, guest, impersonated };
 };
 
-const parseUser = <TUser>(user: TUser) => {
+const readUser = <TUser>(answer: { user: TUser }) => {
+  // An adapter can map the user on demand, and what the mapper of the application throws comes from here.
+  try {
+    return answer.user;
+  } catch (error) {
+    throw getOperationError(
+      error,
+      "READ_FAILED",
+      "The adapter could not read the session.",
+    );
+  }
+};
+
+const parseUser = <TUser>(answer: { user: TUser }) => {
+  const user = readUser(answer);
+
   try {
     return copyFrozen(user);
   } catch (error) {
@@ -58,7 +74,7 @@ const copyAnswer = <TUser>(
     return Object.freeze({
       status: answer.status,
       principal: parsePrincipal(answer.principal),
-      user: parseUser(answer.user),
+      user: parseUser(answer),
       ...parseSessionFields(answer),
     });
   }
@@ -68,7 +84,7 @@ const copyAnswer = <TUser>(
       status: answer.status,
       action: parseSessionAction(answer.action),
       principal: parsePrincipal(answer.principal),
-      user: parseUser(answer.user),
+      user: parseUser(answer),
       ...parseSessionFields(answer),
     });
   }

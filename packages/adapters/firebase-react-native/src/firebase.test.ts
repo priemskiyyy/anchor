@@ -184,7 +184,7 @@ test("a mapper receives the Firebase user and its result is the session's user",
   });
 });
 
-test("a mapper that throws never keeps a change from the application's own listeners, and the session is read instead", async () => {
+test("a mapper that throws never keeps a change from the application's own listeners, and takes the session of somebody else off the screen", async () => {
   const fake = createFakeFirebaseAuth();
 
   const anchor = new Anchor({
@@ -200,9 +200,6 @@ test("a mapper that throws never keeps a change from the application's own liste
     }),
   });
 
-  const events: AnchorDiagnosticType[] = [];
-
-  anchor.diagnostics.events.subscribe(({ type }) => events.push(type));
   fake.signIn("ada");
   await anchor.start();
 
@@ -213,8 +210,10 @@ test("a mapper that throws never keeps a change from the application's own liste
 
   expect(() => fake.signIn("grace")).not.toThrow();
   expect(heard).toEqual(["ada", "grace"]);
-  await expect.poll(() => events.includes("read failed")).toBe(true);
-  expect(getSignedInSession(anchor.session.get()).user).toEqual({ id: "ada" });
+  expect(anchor.session.get()).toMatchObject({
+    status: "unavailable",
+    error: { code: "READ_FAILED" },
+  });
 });
 
 test("a profile mints the session user's ID token as a bearer id-token, forced when asked", async () => {

@@ -5,5 +5,5 @@ testOrders("ada is signing out", {
     { op: "read", how: "now" },
     { op: "end", of: "current" },
   ],
-  count: 31_275,
+  count: 40_026,
 });

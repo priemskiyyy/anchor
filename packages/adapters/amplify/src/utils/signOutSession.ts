@@ -7,6 +7,7 @@ import {
   UNKNOWN_END_RESULT,
 } from "src/utils/constants/answers";
 import { getSessionTokens } from "src/utils/getSessionTokens";
+import { holdsNobody } from "src/utils/holdsNobody";
 
 export const signOutSession = async (
   sdk: AmplifyLike,
@@ -29,6 +30,13 @@ export const signOutSession = async (
 
   try {
     await sdk.auth.signOut({ global: false });
+  } catch (error) {
+    // Amplify can throw for the credentials or the logout page after it has cleared the tokens.
+    if (!heard.signedOut && !(await holdsNobody(sdk))) {
+      throw error;
+    }
+
+    return SIGNED_OUT_END_RESULT;
   } finally {
     stopListening();
   }

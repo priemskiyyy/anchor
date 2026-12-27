@@ -88,6 +88,7 @@ export const sendMagicLink = async (email: string) => {
 
 - Every change reaches the Anchor through `onAuthStateChange`. The events are `SIGNED_IN`, `SIGNED_OUT`, `TOKEN_REFRESHED`, `USER_UPDATED`, `PASSWORD_RECOVERY` and `MFA_CHALLENGE_VERIFIED`.
 - The first state comes from `auth.getSession()`. An error there makes it `unavailable`, never `signed-out`.
+- A first read that takes longer than the Anchor's timeout is `unavailable` too, and the session appears as soon as supabase-js answers.
 - A token refresh with an unchanged user publishes nothing. `USER_UPDATED` keeps the session's key and updates its user.
 
 ### Mint the session's access token
@@ -135,7 +136,8 @@ export const signOutEverywhere = async () => {
 
 - `session.end()` calls `auth.signOut({ scope: "local" })` only while supabase-js still holds the session's user. That revokes this session on the server and clears it here.
 - It answers `{ local: "completed", remote: "completed", navigation: null }`.
-- An error rejects with `END_FAILED`, and the session stays until a read says otherwise.
+- When Supabase cannot be reached, supabase-js still clears the session here, and the answer has `remote: "unknown"`. Treat that as signed out on this device.
+- `END_FAILED` means supabase-js still holds the session, and it stays. That includes offline once the access token has expired, because supabase-js has to refresh it first.
 - A global sign-out stays an explicit native call.
 
 ## Common Mistakes

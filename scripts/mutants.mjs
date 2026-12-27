@@ -85,6 +85,45 @@ export const mutants = [
     describes: "a sign-out ending the user's sessions on every device",
   },
   {
+    file: "packages/adapters/supabase/src/utils/signOutSession.ts",
+    find: "if (await holdsSession(sdk, session)) {",
+    replace: "if (true) {",
+    describes:
+      "a sign-out whose server answer failed rejecting, although the device is signed out",
+  },
+  {
+    file: "packages/adapters/supabase/src/utils/signOutSession.ts",
+    find: "if (await holdsSession(sdk, session)) {",
+    replace: "if (false) {",
+    describes:
+      "a sign-out that left the session on the device answered as completed",
+  },
+  {
+    file: "packages/adapters/supabase/src/utils/SessionReads.ts",
+    find: "if (signal.aborted && change === this.#changes) {",
+    replace: "if (false) {",
+    describes: "a session answered after the timeout that nobody is shown",
+  },
+  {
+    file: "packages/adapters/supabase/src/utils/SessionReads.ts",
+    find: "if (signal.aborted && change === this.#changes) {",
+    replace: "if (signal.aborted) {",
+    describes: "a late read bringing back somebody who has signed out since",
+  },
+  {
+    file: "packages/adapters/supabase/src/supabase.ts",
+    find: "          reads.noteChange();\n          data.subscription",
+    replace: "          data.subscription",
+    describes: "a late read of supabase-js pushed after dispose",
+  },
+  {
+    file: "packages/adapters/supabase/src/utils/holdsSession.ts",
+    find: "    return true;",
+    replace: "    return false;",
+    describes:
+      "a session taken for signed out because supabase-js could not say whom it holds",
+  },
+  {
     file: "packages/adapters/better-auth/src/utils/isSessionUser.ts",
     find: "  data.user.id === principal.subject &&\n",
     replace: "",
@@ -241,20 +280,20 @@ export const mutants = [
   },
   {
     file: "packages/core/src/utils/internal/runtime/SessionRuntime.ts",
-    find: "if (!this.#isDisposed() && this.#store.get()",
-    replace: "if (this.#store.get()",
+    find: 'return this.#phase.phase === "OPEN" && this.#committed === revision;',
+    replace: "return this.#committed === revision;",
     describes: "a state that changes after the end",
   },
   {
     file: "packages/core/src/utils/internal/runtime/SessionRuntime.ts",
-    find: '      this.#publishState(Object.freeze({ status: "unavailable", error }), {',
-    replace: "      this.#publishState(SIGNED_OUT_SESSION_STATE, {",
+    find: '    this.#publishState(Object.freeze({ status: "unavailable", error }), {',
+    replace: "    this.#publishState(SIGNED_OUT_SESSION_STATE, {",
     describes: "somebody signed out because the provider cannot be reached",
   },
   {
     file: "packages/core/src/utils/internal/runtime/SessionRuntime.ts",
-    find: 'if (!this.#isDisposed() && this.#store.get().status === "initializing") {',
-    replace: "if (!this.#isDisposed()) {",
+    find: '      this.#store.get().status === "initializing" ||\n',
+    replace: "      true ||\n",
     describes: "a failed read taking a session away",
   },
   {
@@ -401,6 +440,44 @@ export const mutants = [
     find: "return heard.signedOut ? SIGNED_OUT_END_RESULT : UNKNOWN_END_RESULT;",
     replace: "return SIGNED_OUT_END_RESULT;",
     describes: "a sign-out that Amplify never confirmed called completed",
+  },
+  {
+    file: "packages/adapters/amplify/src/utils/signOutSession.ts",
+    find: "if (!heard.signedOut && !(await holdsNobody(sdk))) {",
+    replace: "if (!heard.signedOut) {",
+    describes:
+      "a sign-out of Amplify that cleared the tokens and threw before it said signedOut, rejecting",
+  },
+  {
+    file: "packages/adapters/amplify/src/utils/signOutSession.ts",
+    find: "if (!heard.signedOut && !(await holdsNobody(sdk))) {",
+    replace: "if (!(await holdsNobody(sdk))) {",
+    describes:
+      "a sign-out of Amplify that said signedOut and threw, rejecting once somebody else is there",
+  },
+  {
+    file: "packages/adapters/amplify/src/utils/signOutSession.ts",
+    find: "if (!heard.signedOut && !(await holdsNobody(sdk))) {",
+    replace: "if (false) {",
+    describes: "a sign-out of Amplify that failed answered as completed",
+  },
+  {
+    file: "packages/adapters/amplify/src/utils/holdsNobody.ts",
+    find: "    return false;",
+    replace: "    return true;",
+    describes: "an Amplify that cannot say whom it holds taken for signed out",
+  },
+  {
+    file: "packages/adapters/msal/src/utils/getTenant.ts",
+    find: 'tenantId === "" || POLICY.test(tenantId) ? null : tenantId;',
+    replace: 'tenantId === "" ? null : tenantId;',
+    describes: "the policy of Azure AD B2C answered as the principal's tenant",
+  },
+  {
+    file: "packages/adapters/msal/src/utils/getTenant.ts",
+    find: "/^b2c_1/i",
+    replace: "/^b2c/i",
+    describes: "a tenant whose id begins with b2c taken for a policy",
   },
   {
     file: "packages/adapters/msal/src/utils/isTenantId.ts",
@@ -795,5 +872,199 @@ export const mutants = [
     replace:
       "    Math.min(Math.max(value, MIN_SIZE), getAvailableSpace() - EDGE_MARGIN);",
     describes: "a panel size that the next visit forgets",
+  },
+  {
+    file: "packages/core/src/utils/internal/runtime/SessionRuntime.ts",
+    find: "      !isStructurallyEqual(principal, shown.principal)\n",
+    replace: "      false\n",
+    describes:
+      "somebody staying on the screen while the provider holds somebody else whom nobody can read",
+  },
+  {
+    file: "packages/core/src/utils/internal/runtime/SessionRuntime.ts",
+    find: "      !isStructurallyEqual(principal, shown.principal)\n",
+    replace: "      true\n",
+    describes:
+      "a session lost because of one answer about the same person that nobody can read",
+  },
+  {
+    file: "packages/core/src/utils/internal/runtime/SessionRuntime.ts",
+    find: "      revision < named.revision &&\n",
+    replace: "      false &&\n",
+    describes:
+      "an older read showing somebody after a push named somebody else",
+  },
+  {
+    file: "packages/core/src/utils/internal/runtime/SessionRuntime.ts",
+    find: "      !isStructurallyEqual(answer.principal, named.principal)\n",
+    replace: "      true\n",
+    describes:
+      "an older read of the same person dropped because of a push that nobody can read",
+  },
+  {
+    file: "packages/core/src/utils/internal/runtime/SessionRuntime.ts",
+    find: "    if (revision < this.#committed) {\n      return;\n    }\n",
+    replace: "",
+    describes: "somebody newer hidden by an older answer that nobody can read",
+  },
+  {
+    file: "packages/core/src/utils/internal/runtime/SessionRuntime.ts",
+    find: '    if (this.#store.get().status === "unavailable") {\n      return;\n    }\n',
+    replace: "",
+    describes: "an unavailable session published again and again",
+  },
+  {
+    file: "packages/core/src/utils/internal/answers/getNamedPrincipal.ts",
+    find: 'answer.status === "signed-in" || answer.status === "action-required"',
+    replace: "true",
+    describes: "somebody hidden by an answer that proves nothing",
+  },
+  {
+    file: "packages/core/src/utils/internal/answers/parseSessionAnswer.ts",
+    find: '      "READ_FAILED",\n',
+    replace: '      "INVALID_ANSWER",\n',
+    describes: "a mapper of the application that throws blamed on the adapter",
+  },
+  {
+    file: "packages/adapters/amplify/src/utils/getSessionAnswer.ts",
+    find: "    get user() {\n      return mapUser(session.user);\n    },\n",
+    replace: "    user: mapUser(session.user),\n",
+    describes:
+      "a mapper that throws keeping the person from before on the screen (amplify)",
+  },
+  {
+    file: "packages/adapters/auth0-react-native/src/utils/getSessionAnswer.ts",
+    find: "    get user() {\n      return mapUser(user);\n    },\n",
+    replace: "    user: mapUser(user),\n",
+    describes:
+      "a mapper that throws keeping the person from before on the screen (auth0-react-native)",
+  },
+  {
+    file: "packages/adapters/auth0/src/utils/getSessionAnswer.ts",
+    find: "    get user() {\n      return mapUser(claims);\n    },\n",
+    replace: "    user: mapUser(claims),\n",
+    describes:
+      "a mapper that throws keeping the person from before on the screen (auth0)",
+  },
+  {
+    file: "packages/adapters/authjs/src/utils/getSessionAnswer.ts",
+    find: "    get user() {\n      return mapUser(session);\n    },\n",
+    replace: "    user: mapUser(session),\n",
+    describes:
+      "a mapper that throws keeping the person from before on the screen (authjs)",
+  },
+  {
+    file: "packages/adapters/better-auth/src/utils/getSessionAnswer.ts",
+    find: "    get user() {\n      return mapUser(data.user);\n    },\n",
+    replace: "    user: mapUser(data.user),\n",
+    describes:
+      "a mapper that throws keeping the person from before on the screen (better-auth)",
+  },
+  {
+    file: "packages/adapters/clerk/src/utils/getSessionAnswer.ts",
+    find: "    get user() {\n      return mapUser(session.user);\n    },\n",
+    replace: "    user: mapUser(session.user),\n",
+    describes:
+      "a mapper that throws keeping the person from before on the screen (clerk)",
+  },
+  {
+    file: "packages/adapters/firebase-react-native/src/utils/getSessionAnswer.ts",
+    find: "    get user() {\n      return mapUser(user);\n    },\n",
+    replace: "    user: mapUser(user),\n",
+    describes:
+      "a mapper that throws keeping the person from before on the screen (firebase-react-native)",
+  },
+  {
+    file: "packages/adapters/firebase/src/utils/getSessionAnswer.ts",
+    find: "    get user() {\n      return mapUser(user);\n    },\n",
+    replace: "    user: mapUser(user),\n",
+    describes:
+      "a mapper that throws keeping the person from before on the screen (firebase)",
+  },
+  {
+    file: "packages/adapters/keycloak/src/utils/getSessionAnswer.ts",
+    find: "    get user() {\n      return mapUser(claims);\n    },\n",
+    replace: "    user: mapUser(claims),\n",
+    describes:
+      "a mapper that throws keeping the person from before on the screen (keycloak)",
+  },
+  {
+    file: "packages/adapters/msal/src/utils/getSessionAnswer.ts",
+    find: "    get user() {\n      return mapUser(account);\n    },\n",
+    replace: "    user: mapUser(account),\n",
+    describes:
+      "a mapper that throws keeping the person from before on the screen (msal)",
+  },
+  {
+    file: "packages/adapters/oidc/src/utils/getSessionAnswer.ts",
+    find: "    get user() {\n      return mapUser(profile);\n    },\n",
+    replace: "    user: mapUser(profile),\n",
+    describes:
+      "a mapper that throws keeping the person from before on the screen (oidc)",
+  },
+  {
+    file: "packages/adapters/okta/src/utils/getSessionAnswer.ts",
+    find: "    get user() {\n      return mapUser(claims);\n    },\n",
+    replace: "    user: mapUser(claims),\n",
+    describes:
+      "a mapper that throws keeping the person from before on the screen (okta)",
+  },
+  {
+    file: "packages/adapters/supabase/src/utils/getSessionAnswer.ts",
+    find: "    get user() {\n      return mapUser(session.user);\n    },\n",
+    replace: "    user: mapUser(session.user),\n",
+    describes:
+      "a mapper that throws keeping the person from before on the screen (supabase)",
+  },
+  {
+    file: "packages/adapters/workos/src/utils/getSessionAnswer.ts",
+    find: "    get user() {\n      return mapUser(user);\n    },\n",
+    replace: "    user: mapUser(user),\n",
+    describes:
+      "a mapper that throws keeping the person from before on the screen (workos)",
+  },
+  {
+    file: "packages/browser/src/crossTab.ts",
+    find: 'previous.status === "initializing" && current.key === null',
+    replace: 'previous.status === "initializing"',
+    describes: "a tab that comes back from a login page and tells nobody",
+  },
+  {
+    file: "packages/browser/src/crossTab.ts",
+    find: 'previous.status === "initializing" && current.key === null',
+    replace: "false",
+    describes:
+      "every tab that opens waking the others, also when nobody is there",
+  },
+  {
+    file: "packages/browser/src/crossTab.ts",
+    find: "onLateEnd?.(tellOthers)",
+    replace: "onLateEnd?.(() => {})",
+    describes: "a sign-out that lands late and that no other tab hears of",
+  },
+  {
+    file: "packages/browser/src/crossTab.ts",
+    find: "      stopLateEnds?.();\n",
+    replace: "",
+    describes:
+      "a tab that still listens for late ends after its hint was removed",
+  },
+  {
+    file: "packages/browser/src/crossTab.ts",
+    find: "      sync();\n",
+    replace: "      sync();\n      tellOthers();\n",
+    describes: "tabs that answer each other's messages for ever",
+  },
+  {
+    file: "packages/core/src/utils/internal/runtime/SessionRuntime.ts",
+    find: "    this.#lateEnds.set(this.#lateEnds.get() + 1);\n",
+    replace: "",
+    describes: "a sign-out that lands late and that no hint hears of",
+  },
+  {
+    file: "packages/core/src/utils/internal/runtime/SessionRuntime.ts",
+    find: "    if (this.#isDisposed()) {\n      return;\n    }\n\n    this.#lateEnds",
+    replace: "    this.#lateEnds",
+    describes: "a hint told of a sign-out that lands after dispose",
   },
 ];

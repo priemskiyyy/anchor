@@ -3,6 +3,7 @@ import type { ClerkSessionLike } from "src/types/ClerkSessionLike";
 import type { ClerkUserLike } from "src/types/ClerkUserLike";
 import { SIGNED_OUT_ANSWER } from "src/utils/constants/answers";
 import { getSessionContext } from "src/utils/getSessionContext";
+import { getSessionStatus } from "src/utils/getSessionStatus";
 
 export const getSessionAnswer = <TUser>(
   frontendApi: string,
@@ -13,25 +14,18 @@ export const getSessionAnswer = <TUser>(
     return SIGNED_OUT_ANSWER;
   }
 
-  const answer = {
+  return {
+    ...getSessionStatus(session),
     principal: {
       authority: `https://${frontendApi}`,
       subject: session.user.id,
       tenant: null,
     },
-    user: mapUser(session.user),
+    get user() {
+      return mapUser(session.user);
+    },
     context: getSessionContext(session),
     guest: false,
     impersonated: session.actor !== null,
   };
-
-  if (session.status === "pending") {
-    return {
-      status: "action-required",
-      action: { kind: session.currentTask.key },
-      ...answer,
-    };
-  }
-
-  return { status: "signed-in", ...answer };
 };

@@ -36,18 +36,22 @@ Hiding the page, going offline and a tab's own messages read nothing. Outside a 
 
 ## Across tabs
 
-`crossTab({ name })` posts one message after this tab's session changes status or key, such as a sign-out or a switch of account, and reads again when another tab posts one. The first resolution of a tab posts nothing, because the other tabs read the same provider, and a user update that keeps the key posts nothing either.
+`crossTab({ name })` reads again when another tab posts a message, and posts one itself when this tab
+
+- finds a session at its start, because somebody may just have come back from a login page,
+- sees its session change status or key, such as a sign-out or a switch of account,
+- signs out late: the sign-out lands after Anchor stopped waiting for it, and may have signed out somebody who came back in another tab.
+
+A tab that finds nobody at its start posts nothing, and neither does a user update that keeps the key. So each page that opens signed in makes every other open tab read once. A read that changes nothing posts nothing, so the tabs come to rest by themselves.
 
 The message is the string `invalidate` and nothing else: no token, no key, no user and no state. A tab therefore never takes another tab's word for who is signed in; it asks its own provider. Give each application on an origin its own `name`, so two of them never wake each other.
 
-Only a change of status or key is told, so four things are not, and the other tab goes on showing what it knew until it reads again:
+A tab tells only what it notices, so two things are not told, and the other tab goes on showing what it knew until it reads again:
 
-- **A first resolution.** A tab that comes back from a login page finds the new session at its start, and says nothing.
 - **The same person again.** When somebody signs in again in a tab that still shows them, nothing changes there, although another account was signed in elsewhere a moment before.
-- **A sign-out that lands late.** Two tabs sign Ada out, and she signs in again in one of them. When the older sign-out of the other tab reaches the provider only now, it signs her out again. That tab shows nobody already, so nothing changes there.
 - **What a tab could not read.** When its read fails, it does not know that something changed, and tells nobody.
 
-`visibility()` beside it repairs all four as soon as somebody looks at the other tab.
+`visibility()` beside it repairs both as soon as somebody looks at the other tab.
 
 Use it for providers that keep tabs apart, such as auth0-spa-js with its memory cache or a cookie session behind the `http` adapter. Firebase, Supabase and Better Auth already tell their own tabs. MSAL with a `localStorage` cache broadcasts an active account change to the other tabs, and next-auth broadcasts its session changes, which the Auth.js adapter hears.
 
@@ -67,6 +71,6 @@ export const focus =
   };
 ```
 
-The target is `{ sync, session }`. `sync()` asks for a read through the same path as an adapter's invalidation and never throws: a hint cannot act on a failed read, and diagnostics record it. `session` is an observable of the session's `status` and `key` only, never the user, a token or an operation, notified after every committed change. A hint that throws while it installs fails the start with `START_FAILED`, removing the hints installed before it; a removal that throws is contained: the other removals still run, and its error is rethrown in a microtask, where your error reporting sees it.
+The target is `{ sync, session, onLateEnd }`. `sync()` asks for a read through the same path as an adapter's invalidation and never throws: a hint cannot act on a failed read, and diagnostics record it. `session` is an observable of the session's `status` and `key` only, never the user, a token or an operation, notified after every committed change. `onLateEnd(listener)` calls the listener when a sign-out lands after Anchor stopped waiting for it, which may change nothing in `session`, and answers its removal. It is optional, because an older core does not have it, so call it as `onLateEnd?.(listener)`. A hint that throws while it installs fails the start with `START_FAILED`, removing the hints installed before it; a removal that throws is contained: the other removals still run, and its error is rethrown in a microtask, where your error reporting sees it.
 
 There is no background refresh scheduler. The provider SDK refreshes its own tokens, and on React Native the [foreground hint](react-native.md#read-again-in-the-foreground) reads when the app returns.

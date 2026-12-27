@@ -7,6 +7,8 @@ import type { EndResult } from "src/types/EndResult";
 import type { SessionAdapter } from "src/types/SessionAdapter";
 import type { SessionAnswer } from "src/types/SessionAnswer";
 import type { SessionState } from "src/types/SessionState";
+import type { SyncHint } from "src/types/SyncHint";
+import type { SyncHintTarget } from "src/types/SyncHintTarget";
 import type { Token } from "src/types/Token";
 import { Anchor } from "src/utils/Anchor";
 
@@ -91,3 +93,9 @@ expectTypeOf(typedMock.push)
   .toEqualTypeOf<SessionAnswer<Profile>>();
 
 export const native = auth;
+
+// A target built by hand, or by an older core, has no late ends.
+expectTypeOf<Omit<SyncHintTarget, "onLateEnd">>().toExtend<SyncHintTarget>();
+
+// @ts-expect-error So a hint has to ask whether there are any.
+export const unaskedHint: SyncHint = ({ onLateEnd }) => onLateEnd(() => {});

@@ -102,7 +102,7 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-test("ending while Supabase Auth cannot be reached rejects, and the session is signed out, because the real supabase-js clears it before it answers its error", async () => {
+test("ending while Supabase Auth cannot be reached completes here and is unknown on the server, because the real supabase-js clears the session before it answers its error", async () => {
   const { client, storage } = createStoredClient(createSession("ada", 3600), {
     logout: () => {
       throw new TypeError("Failed to fetch");
@@ -114,13 +114,116 @@ test("ending while Supabase Auth cannot be reached rejects, and the session is s
   await anchor.start();
 
   const session = getSignedInSession(anchor.session.get());
-  const ended = await Promise.allSettled([session.end()]);
 
+  await expect(session.end()).resolves.toEqual({
+    local: "completed",
+    remote: "unknown",
+    navigation: null,
+  });
   expect(anchor.session.get()).toEqual({ status: "signed-out" });
   expect(storage.has(STORAGE_KEY)).toBe(false);
-  expect(ended).toMatchObject([
-    { status: "rejected", reason: { code: "END_FAILED" } },
-  ]);
+
+  anchor.dispose();
+});
+
+test("ending while the storage keeps the session rejects, and the session stays, because the real supabase-js still holds it", async () => {
+  const { client, storage } = createStoredClient(createSession("ada", 3600), {
+    logout: () => new Response(null, { status: 204 }),
+  });
+
+  const anchor = new Anchor({ adapter: supabase({ sdk: client }) });
+
+  await anchor.start();
+  vi.spyOn(storage, "delete").mockImplementation(() => {
+    throw new Error("The keychain is locked.");
+  });
+
+  await expect(
+    getSignedInSession(anchor.session.get()).end(),
+  ).rejects.toMatchObject({
+    code: "END_FAILED",
+    cause: { message: "The keychain is locked." },
+  });
+  expect(getSignedInSession(anchor.session.get()).principal.subject).toBe(
+    "ada",
+  );
+
+  anchor.dispose();
+});
+
+test("a session whose access token has expired cannot be ended offline, because the real supabase-js has to refresh it to say whose it is", async () => {
+  vi.useFakeTimers();
+
+  const { client, requests } = createStoredClient(createSession("ada", 3600), {
+    token: () => {
+      throw new TypeError("Failed to fetch");
+    },
+  });
+
+  const anchor = new Anchor({
+    adapter: supabase({ sdk: client }),
+    timeout: 60_000,
+  });
+
+  await anchor.start();
+  await vi.advanceTimersByTimeAsync(3_600_000);
+
+  const session = getSignedInSession(anchor.session.get());
+
+  const rejection = expect(session.end()).rejects.toMatchObject({
+    code: "END_FAILED",
+    cause: { message: "Failed to fetch" },
+  });
+
+  await vi.advanceTimersByTimeAsync(59_000);
+  await rejection;
+
+  expect(anchor.session.get()).toMatchObject({
+    status: "signed-in",
+    session: { key: session.key },
+  });
+  expect(requests.some((request) => request.endsWith("/logout"))).toBe(false);
+
+  anchor.dispose();
+});
+
+test("a session that the real supabase-js answers after the timeout is shown when it comes, because no event brings it", async () => {
+  vi.useFakeTimers();
+
+  // Within supabase-js's 90 seconds of margin, so it tries to refresh for half a minute and falls back on the token that still works.
+  const { client } = createStoredClient(createSession("ada", 60), {
+    token: () => {
+      throw new TypeError("Failed to fetch");
+    },
+  });
+
+  const events: string[] = [];
+
+  client.auth.onAuthStateChange((event) => {
+    events.push(event);
+  });
+
+  const anchor = new Anchor({
+    adapter: supabase({ sdk: client }),
+    timeout: 10_000,
+  });
+
+  const started = anchor.start();
+
+  await vi.advanceTimersByTimeAsync(10_000);
+  await started;
+
+  expect(anchor.session.get()).toMatchObject({
+    status: "unavailable",
+    error: { code: "TIMEOUT" },
+  });
+
+  await vi.advanceTimersByTimeAsync(20_000);
+
+  expect(getSignedInSession(anchor.session.get()).principal.subject).toBe(
+    "ada",
+  );
+  expect(events).toEqual(["INITIAL_SESSION"]);
 
   anchor.dispose();
 });

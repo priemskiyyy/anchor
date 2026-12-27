@@ -24,7 +24,9 @@ export const getSessionAnswer = <TUser>(
   return {
     status: "signed-in",
     principal: { authority: WORKOS_AUTHORITY, subject: user.id, tenant: null },
-    user: mapUser(user),
+    get user() {
+      return mapUser(user);
+    },
     context: getSessionContext(refreshed),
     guest: false,
     impersonated: refreshed.impersonator !== null,

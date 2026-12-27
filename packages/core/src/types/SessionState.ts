@@ -5,7 +5,8 @@ import type { AnchorError } from "src/utils/AnchorError";
 /**
  * What the session is now: `initializing` until the first resolution, then
  * `signed-out`, `signed-in`, `action-required` while the provider blocks the
- * session on a step, or `unavailable` when the first resolution failed.
+ * session on a step, or `unavailable` when the first resolution failed or the
+ * provider holds somebody else who could not be read.
  *
  * @example
  * ```ts

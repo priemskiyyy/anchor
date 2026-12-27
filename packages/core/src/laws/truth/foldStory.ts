@@ -27,10 +27,20 @@ const CONTEXTS: Record<Who, string | null> = {
   ada: "ada",
   "ada renamed": "ada",
   "ada blocked": "ada",
+  "ada unreadable": "ada",
   org: "org",
   bob: "bob",
+  "bob unreadable": "bob",
   nobody: null,
 };
+
+const PEOPLE: Record<Who, string | null> = {
+  ...CONTEXTS,
+  org: "ada",
+};
+
+const isUnreadable = (who: Who) =>
+  who === "ada unreadable" || who === "bob unreadable";
 
 /**
  * The simple truth, from the docs: the list of what the provider said, in the
@@ -51,6 +61,8 @@ export const foldStory = (steps: Step[]): Moment[] => {
   let newest = 0;
   let state = "initializing";
   let holds: Who | null = null;
+  // Whom the newest push named that nobody could read.
+  let named: { who: Who | null; at: number } = { who: null, at: 0 };
   let session = 0;
   let ending: Asked | null = null;
   let queued: Call[] | null = null;
@@ -133,25 +145,64 @@ export const foldStory = (steps: Step[]): Moment[] => {
   };
 
   // docs/session-identity.md: a change of the context replaces the session, and its work rejects.
+  const leave = () => {
+    for (const one of asked) {
+      if (one.op !== "token") {
+        continue;
+      }
+
+      giveUp(one, "SESSION_CHANGED");
+    }
+
+    if (ending === null) {
+      return;
+    }
+
+    // Its caller still hears how it ended, and the provider that nobody needs it.
+    ending.isGivenUp = !ending.isAnswered;
+    ending = null;
+  };
+
+  // docs/session-state.md: whoever is shown stays, unless the provider holds somebody else.
+  const hide = (at: number) => {
+    newest = at;
+
+    if (state.startsWith("unavailable")) {
+      return;
+    }
+
+    leave();
+    holds = null;
+    say("unavailable READ_FAILED");
+  };
+
+  const isShown = () => holds !== null && holds !== "nobody";
+
+  const isSomebodyElse = (who: Who, than: Who | null) =>
+    than !== null && PEOPLE[than] !== PEOPLE[who];
+
+  const observeUnreadable = (who: Who, at: number) => {
+    if (!isShown() || !isSomebodyElse(who, holds)) {
+      return;
+    }
+
+    hide(at);
+  };
+
   const observe = (who: Who, at: number) => {
+    // Something older cannot bring anybody once the provider has named somebody else.
+    if (who !== "nobody" && at < named.at && isSomebodyElse(who, named.who)) {
+      hide(named.at);
+
+      return;
+    }
+
     newest = at;
 
     const context = CONTEXTS[who];
 
     if (holds === null || CONTEXTS[holds] !== context) {
-      for (const one of asked) {
-        if (one.op !== "token") {
-          continue;
-        }
-
-        giveUp(one, "SESSION_CHANGED");
-      }
-
-      // Its caller still hears how it ended, and the provider that nobody needs it.
-      if (ending !== null) {
-        ending.isGivenUp = !ending.isAnswered;
-        ending = null;
-      }
+      leave();
     }
 
     if (context !== null && (holds === null || CONTEXTS[holds] !== context)) {
@@ -163,7 +214,7 @@ export const foldStory = (steps: Step[]): Moment[] => {
     say(who === "nobody" ? "signed-out" : `${who}#${session}`);
   };
 
-  const failRead = (one: Asked, code: string) => {
+  const failRead = (one: Asked, code: string, who: Who = "nobody") => {
     one.isWaited = false;
     one.isGivenUp = one.isGivenUp || !one.isAnswered;
 
@@ -178,6 +229,8 @@ export const foldStory = (steps: Step[]): Moment[] => {
     if (state === "initializing") {
       newest = one.at;
       say(`unavailable ${code}`);
+    } else if (isUnreadable(who)) {
+      observeUnreadable(who, one.at);
     }
 
     finish(one.calls, code);
@@ -279,10 +332,18 @@ export const foldStory = (steps: Step[]): Moment[] => {
       return;
     }
 
+    const who = how === "now" ? provider : one.then;
+
+    if (isUnreadable(who)) {
+      failRead(one, "READ_FAILED", who);
+
+      return;
+    }
+
     one.isWaited = false;
 
     if (one.at > newest) {
-      observe(how === "now" ? provider : one.then, one.at);
+      observe(who, one.at);
     }
 
     finish(one.calls, "ok");
@@ -436,7 +497,13 @@ export const foldStory = (steps: Step[]): Moment[] => {
 
       if (step.op === "push" && !isDisposed) {
         order += 1;
-        observe(step.who, order);
+
+        if (isUnreadable(step.who)) {
+          named = { who: step.who, at: order };
+          observeUnreadable(step.who, order);
+        } else {
+          observe(step.who, order);
+        }
       }
     } else if (step.op === "invalidate") {
       if (!isDisposed) {

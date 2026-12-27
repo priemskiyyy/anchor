@@ -153,7 +153,7 @@ test("a mapper receives the ID token claims and its result is the session's user
   });
 });
 
-test("a mapper that throws never breaks the auth state manager's update, and the session is read instead", async () => {
+test("a mapper that throws never breaks the auth state manager's update, and takes the session of somebody else off the screen", async () => {
   const fake = createFakeOktaAuth();
 
   const anchor = new Anchor({
@@ -169,18 +169,16 @@ test("a mapper that throws never breaks the auth state manager's update, and the
     }),
   });
 
-  const events: AnchorDiagnosticType[] = [];
-
-  anchor.diagnostics.events.subscribe(({ type }) => events.push(type));
-
   await fake.signIn("ada");
   await anchor.start();
 
   await expect(fake.signIn("grace")).resolves.toMatchObject({
     isAuthenticated: true,
   });
-  await expect.poll(() => events.includes("read failed")).toBe(true);
-  expect(getSignedInSession(anchor.session.get()).user).toEqual({ id: "ada" });
+  expect(anchor.session.get()).toMatchObject({
+    status: "unavailable",
+    error: { code: "READ_FAILED" },
+  });
 });
 
 test("an auth state that carries a transform error is no evidence: the first state is unavailable, never signed out", async () => {

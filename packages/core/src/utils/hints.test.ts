@@ -306,3 +306,99 @@ test("a hint that disposes the Anchor while it installs is removed, and nothing 
   expect(late.targets).toEqual([]);
   expect(mock.sessions).toEqual([]);
 });
+
+test("a hint hears of a sign-out that lands late, although the state does not change, and never of one in time or after its removal", async () => {
+  const recording = createRecordingHint();
+
+  const mock = createMockAdapter<User>({
+    answer: signedIn("ada"),
+    hold: { end: true },
+  });
+
+  const anchor = new Anchor({
+    adapter: mock.adapter,
+    hints: [recording.hint],
+  });
+
+  const endSession = () => {
+    const state = anchor.session.get();
+
+    return state.status === "signed-in" ? state.session.end() : null;
+  };
+
+  await anchor.start();
+
+  const [target] = recording.targets;
+  const heard: string[] = [];
+
+  const stop = target?.onLateEnd?.(() =>
+    heard.push(anchor.session.get().status),
+  );
+
+  const inTime = endSession();
+
+  mock.ends[0]?.settle();
+  await inTime;
+
+  expect(heard).toEqual([]);
+
+  mock.push(signedIn("ada"));
+
+  const late = endSession();
+
+  mock.push(signedOut);
+  mock.ends[1]?.settle({
+    local: "completed",
+    remote: "completed",
+    navigation: null,
+  });
+  await late;
+
+  expect(heard).toEqual(["signed-out"]);
+
+  stop?.();
+  mock.push(signedIn("ada"));
+
+  const unheard = endSession();
+
+  mock.push(signedOut);
+  mock.ends[2]?.settle({
+    local: "completed",
+    remote: "completed",
+    navigation: null,
+  });
+  await unheard;
+
+  expect(heard).toEqual(["signed-out"]);
+});
+
+test("a sign-out that lands after dispose tells no hint", async () => {
+  const recording = createRecordingHint();
+
+  const mock = createMockAdapter<User>({
+    answer: signedIn("ada"),
+    hold: { end: true },
+  });
+
+  const anchor = new Anchor({
+    adapter: mock.adapter,
+    hints: [recording.hint],
+  });
+
+  await anchor.start();
+
+  const handleLateEnd = vi.fn();
+  const state = anchor.session.get();
+
+  recording.targets[0]?.onLateEnd?.(handleLateEnd);
+
+  const ending = state.status === "signed-in" ? state.session.end() : null;
+  const refused = expect(ending).rejects.toMatchObject({ code: "DISPOSED" });
+
+  anchor.dispose();
+  await refused;
+  mock.ends[0]?.settle();
+  await new Promise((resolve) => setTimeout(resolve, 0));
+
+  expect(handleLateEnd).not.toHaveBeenCalled();
+});

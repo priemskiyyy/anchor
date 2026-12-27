@@ -22,7 +22,9 @@ export const getSessionAnswer = <TUser>(
       subject: payload.sub ?? "",
       tenant: null,
     },
-    user: mapUser(session.user),
+    get user() {
+      return mapUser(session.user);
+    },
     context: getSessionContext(payload),
     guest: false,
     impersonated: false,

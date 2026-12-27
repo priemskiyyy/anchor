@@ -15,7 +15,9 @@ export const getSessionAnswer = <TUser>(
   return {
     status: "signed-in",
     principal: { authority, subject: user.sub, tenant: null },
-    user: mapUser(user),
+    get user() {
+      return mapUser(user);
+    },
     context: getSessionContext(user),
     guest: false,
     impersonated: user.act !== undefined,

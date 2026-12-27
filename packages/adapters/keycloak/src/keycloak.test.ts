@@ -340,7 +340,7 @@ test("a mapper receives the access token claims and its result is the session's 
   });
 });
 
-test("a mapper that throws never fails keycloak-js's own login, and the session is read instead", async () => {
+test("a mapper that throws never fails keycloak-js's own login, and takes the session of somebody else off the screen", async () => {
   const fake = createFakeKeycloak();
 
   const anchor = new Anchor({
@@ -357,16 +357,14 @@ test("a mapper that throws never fails keycloak-js's own login, and the session 
     }),
   });
 
-  const events: AnchorDiagnosticType[] = [];
-
-  anchor.diagnostics.events.subscribe(({ type }) => events.push(type));
-
   fake.login("ada");
   await anchor.start();
 
   expect(() => fake.login("grace")).not.toThrow();
-  await expect.poll(() => events.includes("read failed")).toBe(true);
-  expect(getSignedInSession(anchor.session.get()).user).toEqual({ id: "ada" });
+  expect(anchor.session.get()).toMatchObject({
+    status: "unavailable",
+    error: { code: "READ_FAILED" },
+  });
 });
 
 test("a profile mints the held access token, refreshing it when it expires within 30 seconds and whenever it is forced", async () => {

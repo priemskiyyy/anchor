@@ -1,20 +1,5 @@
 import type { AmplifyLike } from "src/types/AmplifyLike";
-import { USER_UNAUTHENTICATED_EXCEPTION } from "src/utils/constants/amplify";
-
-const getSignedInUser = async (sdk: AmplifyLike) => {
-  try {
-    return await sdk.auth.getCurrentUser();
-  } catch (error) {
-    if (
-      error instanceof Error &&
-      error.name === USER_UNAUTHENTICATED_EXCEPTION
-    ) {
-      return null;
-    }
-
-    throw error;
-  }
-};
+import { getSignedInUser } from "src/utils/getSignedInUser";
 
 export const getCurrentSession = async (sdk: AmplifyLike) => {
   const user = await getSignedInUser(sdk);

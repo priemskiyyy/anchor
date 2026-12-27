@@ -44,7 +44,7 @@ A token profile the adapter does not declare is also `INVALID_CONFIGURATION`, as
 | `NOT_STARTED`           | `sync()` before `start()`.                                                                                                                   |
 | `DISPOSED`              | Any operation after `dispose()`, and every operation pending when it happens.                                                                |
 | `START_FAILED`          | The adapter's `open` threw, or a hint threw while it installed. `start()` may be called again.                                               |
-| `READ_FAILED`           | A read threw. The error of an `unavailable` first state, and the rejection of `sync()`.                                                      |
+| `READ_FAILED`           | A read threw, or your `user` mapper did. The error of an `unavailable` state, and the rejection of `sync()`.                                 |
 | `TIMEOUT`               | An adapter call outlived the `timeout`.                                                                                                      |
 | `INVALID_ANSWER`        | An adapter answered outside the contract, such as a session without a string `subject`.                                                      |
 | `SESSION_CHANGED`       | The session an operation belongs to was replaced, ended or is ending. Also what an adapter throws when its SDK now holds another identity.   |
@@ -63,7 +63,7 @@ Diagnostics carry codes, never causes: a provider's error can quote configuratio
 
 ## Recovering
 
-- **`unavailable`** at the start is not a sign-out. Show that the provider cannot be reached and retry with `anchor.sync()`; the next successful read or push replaces the state.
+- **`unavailable`** is not a sign-out. Show that the session cannot be read and retry with `anchor.sync()`; the next successful read or push replaces the state.
 - **`SESSION_CHANGED`** means the work belonged to a session that is gone. Drop it: the current session's own work starts under its own key.
 - **`INTERACTION_REQUIRED`** is yours to act on: call the SDK's own login or consent flow through `anchor.native`, such as `loginWithRedirect` or `acquireTokenPopup`.
 - **`START_FAILED`** leaves the Anchor idle: fix what the cause names and call `start()` again.

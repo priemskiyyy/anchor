@@ -84,7 +84,7 @@ Sign-in methods and the native provider SDKs, phone auth and `verifyPhoneNumber`
 - The native SDK restores its user itself. The first read awaits `authStateReady()`, which settles once the native SDK reported its first auth state, so a user still being restored is `initializing`, never `signed-out`.
 - An app whose options have no `projectId` cannot start: `start()` rejects with `START_FAILED` and an `INVALID_CONFIGURATION` cause.
 - A user profile change made with `updateProfile` reaches the session on the next token change or `anchor.sync()`.
-- React Native's `EventEmitter` calls its listeners in one loop without a catch, so a `user` mapper that throws while React Native Firebase reports a change asks Anchor for a read instead of keeping the change from your own listeners; the failed read is a diagnostic.
+- React Native's `EventEmitter` calls its listeners in one loop without a catch, so the adapter lets nothing out of its own that would keep a change from yours. A `user` mapper that throws there keeps the last session of the same person, and makes the state `unavailable` when it is somebody else.
 - React Native Firebase calls a listener it just added once on a microtask, even one removed before that; after `dispose()`, Anchor ignores that call.
 - `dispose()` removes the `onIdTokenChanged` listener.
 

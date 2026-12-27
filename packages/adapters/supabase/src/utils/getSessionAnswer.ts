@@ -19,7 +19,9 @@ export const getSessionAnswer = <TUser>(
       subject: session.user.id,
       tenant: null,
     },
-    user: mapUser(session.user),
+    get user() {
+      return mapUser(session.user);
+    },
     context: null,
     guest: session.user.is_anonymous === true,
     impersonated: false,

@@ -1,16 +1,14 @@
 import type { SessionIdentity } from "@priemskiyyy/anchor";
 import type { MsalAccountLike } from "src/types/MsalAccountLike";
+import { getTenant } from "src/utils/getTenant";
 
-export const getSessionIdentity = ({
-  environment,
-  homeAccountId,
-  tenantId,
-  idTokenClaims,
-}: MsalAccountLike): SessionIdentity => ({
+export const getSessionIdentity = (
+  account: MsalAccountLike,
+): SessionIdentity => ({
   principal: {
-    authority: environment,
-    subject: homeAccountId,
-    tenant: tenantId === "" ? null : tenantId,
+    authority: account.environment,
+    subject: account.homeAccountId,
+    tenant: getTenant(account),
   },
-  context: idTokenClaims?.sid ?? null,
+  context: account.idTokenClaims?.sid ?? null,
 });

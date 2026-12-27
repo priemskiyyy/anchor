@@ -8,7 +8,12 @@ import type { SessionAnswer } from "src/types/SessionAnswer";
 import type { SessionState } from "src/types/SessionState";
 import { Anchor } from "src/utils/Anchor";
 import { AnchorError } from "src/utils/AnchorError";
-import { actionRequired, signedIn, signedOut } from "src/utils/answers.fixture";
+import {
+  actionRequired,
+  signedIn,
+  signedOut,
+  unreadable,
+} from "src/utils/answers.fixture";
 import type { User } from "src/utils/answers.fixture";
 
 export const ANSWERS: Record<Who, SessionAnswer<User>> = {
@@ -17,6 +22,8 @@ export const ANSWERS: Record<Who, SessionAnswer<User>> = {
   "ada blocked": actionRequired("ada", "setup-mfa"),
   org: signedIn("ada", { context: "org", user: { name: "org" } }),
   bob: signedIn("bob"),
+  "ada unreadable": unreadable("ada", new Error("The mapper failed.")),
+  "bob unreadable": unreadable("bob", new Error("The mapper failed.")),
   nobody: signedOut,
 };
 

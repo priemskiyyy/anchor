@@ -15,4 +15,20 @@ export type SyncHintTarget = {
   sync: () => void;
   /** The session's status and key, notified after every committed change; `get()` answers the same view until the state changes. */
   session: ObservableValue<SyncHintSession>;
+  /**
+   * Calls the listener when a sign-out lands after Anchor stopped waiting for
+   * it, and answers its removal. It may have signed out somebody who came
+   * meanwhile, in another tab too, while this session does not change at all.
+   * A core older than this member hands out none.
+   *
+   * @example
+   * ```ts
+   * const tellOtherTabs: SyncHint = ({ onLateEnd }) => {
+   *   const stop = onLateEnd?.(() => channel.postMessage("read again"));
+   *
+   *   return () => stop?.();
+   * };
+   * ```
+   */
+  onLateEnd?: (listener: () => void) => () => void;
 };

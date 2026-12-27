@@ -212,6 +212,36 @@ test("a mapper receives getCurrentUser's user and its result is the session's us
   });
 });
 
+test("somebody else whom the mapper cannot map takes the session off the screen, because the answer names them all the same", async () => {
+  const fake = createFakeAmplifyAuth();
+
+  const anchor = new Anchor({
+    adapter: amplify({
+      sdk: fake.sdk,
+      user: (user) => {
+        if (user.userId === "grace") {
+          throw new Error("The mapper cannot map grace.");
+        }
+
+        return { id: user.userId };
+      },
+    }),
+  });
+
+  fake.signIn("ada");
+  await anchor.start();
+  fake.signIn("grace");
+
+  await expect(anchor.sync()).rejects.toMatchObject({ code: "READ_FAILED" });
+  expect(anchor.session.get()).toMatchObject({
+    status: "unavailable",
+    error: {
+      code: "READ_FAILED",
+      cause: { message: "The mapper cannot map grace." },
+    },
+  });
+});
+
 test("a user whose session carries no ID token cannot be named, so the first state is unavailable, never signed out", async () => {
   const { fake, anchor } = create();
 

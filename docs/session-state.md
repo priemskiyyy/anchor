@@ -46,13 +46,13 @@ const stop = anchor.session.subscribe(() => {
 
 ## The five states
 
-| `status`          | Carries                       | What it means                                                                                                         |
-| ----------------- | ----------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| `initializing`    | nothing                       | The first resolution has not finished.                                                                                |
-| `signed-out`      | nothing                       | The provider positively says there is no session, or this application's `end()` completed locally.                    |
-| `signed-in`       | `session`                     | The session, with its key, principal and user.                                                                        |
-| `action-required` | `session`, `action: { kind }` | The provider blocks the session until the user finishes a step, such as Clerk's `choose-organization` or `setup-mfa`. |
-| `unavailable`     | `error`, an `AnchorError`     | The first resolution failed. It is not a sign-out.                                                                    |
+| `status`          | Carries                       | What it means                                                                                                                              |
+| ----------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `initializing`    | nothing                       | The first resolution has not finished.                                                                                                     |
+| `signed-out`      | nothing                       | The provider positively says there is no session, or this application's `end()` completed locally.                                         |
+| `signed-in`       | `session`                     | The session, with its key, principal and user.                                                                                             |
+| `action-required` | `session`, `action: { kind }` | The provider blocks the session until the user finishes a step, such as Clerk's `choose-organization` or `setup-mfa`.                      |
+| `unavailable`     | `error`, an `AnchorError`     | Nobody can say who is there: the first resolution failed, or the provider holds somebody else who could not be read. It is not a sign-out. |
 
 **`initializing` is the first resolution only.** A later read never returns the state to it, so background work never flickers a signed-in application through `initializing`. An adapter's first read waits for its SDK to restore a stored session (`authStateReady()`, `getSession()`, Clerk's `loaded`), so a slow restore is `initializing`, never `signed-out`.
 
@@ -60,7 +60,9 @@ const stop = anchor.session.subscribe(() => {
 
 **`action-required` is a session the provider holds but blocks.** `action.kind` is the provider's own name for the step. The session cannot mint tokens (`getToken` rejects with `ACTION_REQUIRED`) and can be ended. A change between `action-required` and `signed-in` alone keeps the session's key; finishing a step that also changes the security context, such as choosing an organization, gives a new one.
 
-**`unavailable` means the first resolution failed**: the read threw (`READ_FAILED`), took longer than the timeout (`TIMEOUT`) or answered outside the contract (`INVALID_ANSWER`). The next successful read or push replaces it, so a retry is `anchor.sync()`. After the first resolution, a failed read leaves the state as it was and rejects the `sync()` that asked for it, unless a newer push superseded the read.
+**`unavailable` means that nobody can say who is there.** That is so when the first resolution failed: the read threw (`READ_FAILED`), took longer than the timeout (`TIMEOUT`) or answered outside the contract (`INVALID_ANSWER`). The next successful read or push replaces it, so a retry is `anchor.sync()`.
+
+After the first resolution, a failed read leaves the state as it was and rejects the `sync()` that asked for it, unless a newer push superseded the read. One failure is different: an answer that names another person than the one who is shown, and that cannot be used, because your `user` mapper threw or the answer is outside the contract. The provider holds somebody else then, so the session that was shown is over and the state is `unavailable`. A failure about the same person, and one that names nobody, keep the last session.
 
 ## Observing it
 

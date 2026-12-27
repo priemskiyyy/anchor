@@ -24,7 +24,7 @@ const ATTACKS = [
   },
   {
     name: "tabs",
-    says: "two tabs whose messages, reads and sign-outs cross each other",
+    says: "three tabs whose messages, reads and sign-outs cross each other",
     script: "test:tear",
     // Other stories each time. A run that fails prints its seed.
     env: { ANCHOR_RUNS: "5000", ANCHOR_SEED: String(Date.now()) },

@@ -287,6 +287,36 @@ test("a mapper receives MSAL's account and its result is the session's user", as
   });
 });
 
+test("somebody else whom the mapper cannot map takes the session off the screen, because the answer names them all the same", async () => {
+  const fake = createFakePublicClientApplication();
+
+  const anchor = new Anchor({
+    adapter: msal({
+      sdk: fake.sdk,
+      user: (account) => {
+        if (account.homeAccountId === "grace") {
+          throw new Error("The mapper cannot map grace.");
+        }
+
+        return { id: account.homeAccountId };
+      },
+    }),
+  });
+
+  fake.signIn("ada");
+  await anchor.start();
+  fake.signIn("grace");
+
+  await expect(anchor.sync()).rejects.toMatchObject({ code: "READ_FAILED" });
+  expect(anchor.session.get()).toMatchObject({
+    status: "unavailable",
+    error: {
+      code: "READ_FAILED",
+      cause: { message: "The mapper cannot map grace." },
+    },
+  });
+});
+
 test("each profile mints for its own scopes through acquireTokenSilent bound to the session's account, from MSAL's cache unless forced", async () => {
   const { fake, anchor } = create();
   const ada = fake.signIn("ada");

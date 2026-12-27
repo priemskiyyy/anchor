@@ -14,7 +14,9 @@ export const getSessionAnswer = <TUser>(
   return {
     status: "signed-in",
     ...getSessionIdentity(account),
-    user: mapUser(account),
+    get user() {
+      return mapUser(account);
+    },
     guest: false,
     impersonated: false,
   };

@@ -7,10 +7,10 @@ import {
   INITIAL_SESSION_EVENT,
   SUPABASE_ADAPTER_NAME,
 } from "src/utils/constants/supabase";
-import { getCurrentSession } from "src/utils/getCurrentSession";
 import { getSessionAccessToken } from "src/utils/getSessionAccessToken";
 import { getSessionAnswer } from "src/utils/getSessionAnswer";
 import { pushSessionAnswer } from "src/utils/pushSessionAnswer";
+import { SessionReads } from "src/utils/SessionReads";
 import { signOutSession } from "src/utils/signOutSession";
 
 const keepSupabaseUser = <TUser>(user: TUser) => user;
@@ -71,20 +71,26 @@ export function supabase({
     native: sdk,
     tokens,
     open: (observer) => {
+      const reads = new SessionReads({ sdk, observer, mapUser: user });
+
       // A synchronous callback: supabase-js documents deadlocks for asynchronous ones.
       const { data } = sdk.auth.onAuthStateChange((event, session) => {
         if (event === INITIAL_SESSION_EVENT) {
           return;
         }
 
+        reads.noteChange();
         pushSessionAnswer(observer, () => getSessionAnswer(session, user));
       });
 
       return {
-        read: async () => getSessionAnswer(await getCurrentSession(sdk), user),
+        read: reads.read,
         getToken: (request) => getSessionAccessToken(sdk, request),
         end: (request) => signOutSession(sdk, request),
-        dispose: () => data.subscription.unsubscribe(),
+        dispose: () => {
+          reads.noteChange();
+          data.subscription.unsubscribe();
+        },
       };
     },
   };
