@@ -177,23 +177,40 @@ console.log(`Baseline green. Planting ${count} mistakes.\n`);
 const survivors = [];
 const unanswered = [];
 
+// Laws and sweeps play every order, which takes most of the time.
+const WITHOUT_LAWS = [
+  "--exclude",
+  "**/laws/**",
+  "--exclude",
+  "**/interleavings.test.ts",
+];
+
 // `null` when no run ended with a report, which says nothing about the mistake.
 const plant = async ([number, { file }]) => {
   const project = getProject(file);
   const patience = patiences.get(project);
-  const first = await run(project, `${number}`, patience);
+
+  // Most mistakes are noticed without the laws.
+  const quick = await run(project, `${number}`, patience, WITHOUT_LAWS);
+
+  if (quick.failures > 0) {
+    return quick.failures;
+  }
+
+  const complete = quick.hangs
+    ? quick
+    : await run(project, `${number}`, patience);
+
+  if (!complete.hangs) {
+    return complete.failures;
+  }
 
   // Laws and sweeps are patient, so they wait for a mistake that hangs. The other tests say what is wrong with it, and none that only waits counts, so they may be cut short.
-  const { failures } = first.hangs
-    ? await run(project, `${number}`, patience, [
-        "--exclude",
-        "**/laws/**",
-        "--exclude",
-        "**/interleavings.test.ts",
-        "--testTimeout",
-        "100",
-      ])
-    : first;
+  const { failures } = await run(project, `${number}`, patience, [
+    ...WITHOUT_LAWS,
+    "--testTimeout",
+    "100",
+  ]);
 
   return failures;
 };
