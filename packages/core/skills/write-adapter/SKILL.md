@@ -172,8 +172,7 @@ Use this when mapping the SDK's user and session to a `SessionAnswer`.
 
 - When the provider cannot tell, after a network failure or a storage error, throw from `read`. The first state becomes `unavailable` with `READ_FAILED`, and later failures keep the current session.
 - The `context` covers the organization, the provider session id and the impersonator. Any change of principal, `context`, `guest` or `impersonated` replaces the session with a new key.
-- Call a `user` mapper in a getter of the answer: `get user() { return mapUser(user); }`. When it throws, the core still knows whose session it is: it keeps the last session of the same person, and makes the state `unavailable` for anybody else.
-- The core copies and freezes arrays and plain objects in `user`. Anything else is kept as the same reference.
+- Call a `user` mapper in a getter of the answer: `get user() { return mapUser(user); }`. When it throws, the core still knows whose session it is: it keeps the last session of the same person, and makes the state `unavailable` for anybody else. The core copies and freezes arrays and plain objects in `user`. Anything else is kept as the same reference.
 - The core checks every answer and refuses one outside the contract with `INVALID_ANSWER`. That covers a missing string subject, a context that is neither a string nor null, and missing guest or impersonated flags.
 
 ### Bind tokens and endings to the session they name
@@ -477,8 +476,7 @@ Many SDKs log a failure and resolve: a refresh that could not reach the server, 
 
 ### HIGH: Trusting what a token refresh leaves behind
 
-- A read that makes the SDK refresh can cause an event, and `invalidate()` on that event reads again, without an end while the server is down. Ask only for events that say something new, and count the requests of one read in a test with a server that is down.
-- A read that outlives the timeout is lost when the SDK reports no event for it. When the read's `signal` has aborted, push its answer, unless the SDK reported a change, a newer read started or `dispose` ran since.
+- A read that makes the SDK refresh can cause an event, and `invalidate()` on that event reads again, without an end while the server is down. Ask only for events that say something new, and count the requests of one read in a test with a server that is down. A read that outlives the timeout is lost when the SDK reports no event for it. When the read's `signal` has aborted, push its answer, unless the SDK reported a change, a newer read started or `dispose` ran since.
 - A refresh that still runs when `end` completes can put the ended session back into the SDK. Remember which session ended while your own call ran, do not push it, and clear it again when it arrives. Never clear anybody who signed in since, which can be the same person: the late answer may have replaced their login in the SDK, so keep what the SDK reported and store it again.
 
 ### MEDIUM: A volatile `context`

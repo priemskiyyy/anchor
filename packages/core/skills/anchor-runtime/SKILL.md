@@ -232,7 +232,7 @@ export const focus =
   };
 ```
 
-- A hint receives `{ sync, session }`. Its `session` is an observable of `{ status, key }` only.
+- A hint receives `{ sync, session, onLateEnd }`. Its `session` is an observable of `{ status, key }` only. `onLateEnd?.(listener)` hears a sign-out that lands after Anchor stopped waiting for it, and answers its removal.
 - Its `sync()` never throws: a failed read lands in `anchor.diagnostics`.
 - A hint that throws while it installs fails `start()` with `START_FAILED`.
 - There is no background refresh scheduler: the SDK refreshes its own tokens.
