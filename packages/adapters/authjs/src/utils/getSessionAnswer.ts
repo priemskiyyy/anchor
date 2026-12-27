@@ -19,7 +19,9 @@ export const getSessionAnswer = <TUser>(
       subject: session.user?.id ?? "",
       tenant: null,
     },
-    user: mapUser(session),
+    get user() {
+      return mapUser(session);
+    },
     context: null,
     guest: false,
     impersonated: false,

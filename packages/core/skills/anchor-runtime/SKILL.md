@@ -128,7 +128,7 @@ const describeSession = () => {
 | `signed-out`      | nothing                       | The provider positively said there is no session, or this app's `end()` completed locally.      |
 | `signed-in`       | `session`                     | The session: `key`, `principal`, `user`, `guest`, `impersonated`, `getToken`, `end`.            |
 | `action-required` | `session`, `action: { kind }` | The provider blocks the session on a step; it cannot mint tokens and can be ended.              |
-| `unavailable`     | `error`, an `AnchorError`     | The first resolution failed (`READ_FAILED`, `TIMEOUT`, `INVALID_ANSWER`). It is not a sign-out. |
+| `unavailable`     | `error`, an `AnchorError`     | Nobody can say who is there (`READ_FAILED`, `TIMEOUT`, `INVALID_ANSWER`). It is not a sign-out. |
 
 - Only `signed-out` justifies a sign-in screen.
 - Show a loading state for `initializing` and a retry for `unavailable`.
@@ -182,7 +182,7 @@ export const handleRetryPress = () => {
 - `anchor.native` is the SDK you passed to the adapter, typed as your own and available before `start()`. Sign-in, account linking, MFA and every other provider flow go through it.
 - Most adapters observe their SDK and hear such calls themselves, as Firebase's `onIdTokenChanged` does here. Auth0, react-native-auth0, HTTP, and Auth.js within the same tab emit nothing, so they need `await anchor.sync()` after every native call that changes the session. Each adapter's page says which kind it is.
 - `sync()` reads the provider again and resolves once a read that started after the call settles. Bursts collapse: at most one read runs and one waits.
-- A failed read after the first resolution leaves the state as it was. While the state is `unavailable`, the next successful read replaces it, so a retry button is `sync()`.
+- A failed read after the first resolution leaves the state as it was. Only when the answer names another person than the one shown and cannot be used, because the `user` mapper threw, does the state become `unavailable`. While the state is `unavailable`, the next successful read replaces it, so a retry button is `sync()`.
 
 ### Read again when the page wakes up
 

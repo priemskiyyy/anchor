@@ -57,7 +57,7 @@ const stop = anchor.session.subscribe(() => {
 | `signed-out`      | The provider positively says there is no session.                                                                |
 | `signed-in`       | `state.session` is the session.                                                                                  |
 | `action-required` | The provider blocks the session on a step, `state.action.kind`. The session cannot mint tokens and can be ended. |
-| `unavailable`     | The first resolution failed; `state.error` says why. It is not a sign-out.                                       |
+| `unavailable`     | Nobody can say who is there; `state.error` says why. It is not a sign-out.                                       |
 
 See [session state](session-state.md) for each state and the lifecycle around them.
 

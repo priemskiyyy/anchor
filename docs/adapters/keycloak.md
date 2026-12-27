@@ -133,7 +133,7 @@ The page returns to the `redirectUri` you gave `init()`, or to the current page.
 - With `initialized`, stored tokens that Keycloak refuses while `init()` runs sign nobody out before it has finished, because it may still find the login. Without it the adapter cannot tell, and says `signed-out` until the login is found. An `init()` with stored tokens that fails offline keeps them, so a later read finds the session.
 - A refresh that is still running when the session ends brings its tokens back into keycloak-js. The adapter clears them again.
 - The adapter chains `onReady`, `onAuthSuccess`, `onAuthRefreshSuccess` and `onAuthLogout`: its handler runs first, then yours, with the same arguments and the instance as `this`. `dispose()` restores exactly what each held when Anchor opened, and leaves alone one you replaced since.
-- keycloak-js calls these callbacks inside `init()` and its token flows, so a `user` mapper that throws there asks Anchor for a read instead of failing them; the failed read is a diagnostic.
+- keycloak-js calls these callbacks inside `init()` and its token flows, so the adapter lets nothing out of them. A `user` mapper that throws there keeps the last session of the same person, and makes the state `unavailable` when it is somebody else.
 - An access token without `iss` or `sub` is outside the contract; the first state is then `unavailable`.
 
 ## What Anchor does not normalize

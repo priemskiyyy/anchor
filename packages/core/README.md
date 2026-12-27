@@ -46,7 +46,7 @@ if (state.status === "signed-in") {
 | `signed-out`      | The provider positively says there is no session.                                                                                               |
 | `signed-in`       | `state.session` is the session.                                                                                                                 |
 | `action-required` | The provider blocks the session on a step, `state.action.kind`, such as `choose-organization`. The session cannot mint tokens and can be ended. |
-| `unavailable`     | The first resolution failed; `state.error` says why. It is not a logout, and the next successful read or push replaces it.                      |
+| `unavailable`     | Nobody can say who is there; `state.error` says why. It is not a logout, and the next successful read or push replaces it.                      |
 
 A session carries its `key`, its `principal` (`authority`, `subject`, `tenant`), the `user` as frozen plain data, and its `guest` and `impersonated` flags. The key changes exactly when the security context does: another user, tenant, organization, guest upgrade or impersonation.
 

@@ -6,6 +6,7 @@ const STEPS: Step[] = [
   { op: "push", who: "ada blocked" },
   { op: "push", who: "org" },
   { op: "push", who: "bob" },
+  { op: "push", who: "bob unreadable" },
   { op: "push", who: "nobody" },
   { op: "change", who: "ada" },
   { op: "change", who: "bob" },
@@ -37,6 +38,11 @@ const doesSomething = (steps: Step[], next: Step) => {
   // That it waits behind a running read cannot be seen yet.
   if (next.op === "invalidate") {
     return last?.op !== "invalidate";
+  }
+
+  // That something older brings nobody any more cannot be seen yet.
+  if (next.op === "push" && next.who === "bob unreadable") {
+    return last?.op !== "push" || last.who !== next.who;
   }
 
   // Who was there then is who is there now.

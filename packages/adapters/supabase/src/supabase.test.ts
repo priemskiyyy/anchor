@@ -135,6 +135,36 @@ test("a mapper receives the Supabase user and its result is the session's user",
   });
 });
 
+test("somebody else whom the mapper cannot map takes the session off the screen, because the answer names them all the same", async () => {
+  const fake = createFakeSupabase();
+
+  const anchor = new Anchor({
+    adapter: supabase({
+      sdk: fake.sdk,
+      user: (user) => {
+        if (user.id === "grace") {
+          throw new Error("The mapper cannot map grace.");
+        }
+
+        return { id: user.id };
+      },
+    }),
+  });
+
+  fake.signIn("ada");
+  await anchor.start();
+  fake.signIn("grace");
+
+  await expect(anchor.sync()).rejects.toMatchObject({ code: "READ_FAILED" });
+  expect(anchor.session.get()).toMatchObject({
+    status: "unavailable",
+    error: {
+      code: "READ_FAILED",
+      cause: { message: "The mapper cannot map grace." },
+    },
+  });
+});
+
 test("a profile mints the session's access token with its token type as the scheme, and a forced one refreshes the session first", async () => {
   const { fake, anchor } = create();
 

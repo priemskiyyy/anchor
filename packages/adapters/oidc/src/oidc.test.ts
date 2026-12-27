@@ -187,7 +187,7 @@ test("a mapper receives the profile claims and its result is the session's user"
   });
 });
 
-test("a mapper that throws never fails the UserManager's own sign-in, and the session is read instead", async () => {
+test("a mapper that throws never fails the UserManager's own sign-in, and takes the session of somebody else off the screen", async () => {
   const fake = createFakeUserManager();
 
   const anchor = new Anchor({
@@ -203,16 +203,14 @@ test("a mapper that throws never fails the UserManager's own sign-in, and the se
     }),
   });
 
-  const events: AnchorDiagnosticType[] = [];
-
-  anchor.diagnostics.events.subscribe(({ type }) => events.push(type));
-
   await fake.signIn("ada");
   await anchor.start();
 
   await expect(fake.signIn("grace")).resolves.toBe(undefined);
-  await expect.poll(() => events.includes("read failed")).toBe(true);
-  expect(getSignedInSession(anchor.session.get()).user).toEqual({ id: "ada" });
+  expect(anchor.session.get()).toMatchObject({
+    status: "unavailable",
+    error: { code: "READ_FAILED" },
+  });
 });
 
 test("a profile answers the stored access token with its token type as the scheme, and renews only when it has expired or is forced", async () => {

@@ -280,20 +280,20 @@ export const mutants = [
   },
   {
     file: "packages/core/src/utils/internal/runtime/SessionRuntime.ts",
-    find: "if (!this.#isDisposed() && this.#store.get()",
-    replace: "if (this.#store.get()",
+    find: 'return this.#phase.phase === "OPEN" && this.#committed === revision;',
+    replace: "return this.#committed === revision;",
     describes: "a state that changes after the end",
   },
   {
     file: "packages/core/src/utils/internal/runtime/SessionRuntime.ts",
-    find: '      this.#publishState(Object.freeze({ status: "unavailable", error }), {',
-    replace: "      this.#publishState(SIGNED_OUT_SESSION_STATE, {",
+    find: '    this.#publishState(Object.freeze({ status: "unavailable", error }), {',
+    replace: "    this.#publishState(SIGNED_OUT_SESSION_STATE, {",
     describes: "somebody signed out because the provider cannot be reached",
   },
   {
     file: "packages/core/src/utils/internal/runtime/SessionRuntime.ts",
-    find: 'if (!this.#isDisposed() && this.#store.get().status === "initializing") {',
-    replace: "if (!this.#isDisposed()) {",
+    find: '      this.#store.get().status === "initializing" ||\n',
+    replace: "      true ||\n",
     describes: "a failed read taking a session away",
   },
   {
@@ -872,5 +872,155 @@ export const mutants = [
     replace:
       "    Math.min(Math.max(value, MIN_SIZE), getAvailableSpace() - EDGE_MARGIN);",
     describes: "a panel size that the next visit forgets",
+  },
+  {
+    file: "packages/core/src/utils/internal/runtime/SessionRuntime.ts",
+    find: "      !isStructurallyEqual(principal, shown.principal)\n",
+    replace: "      false\n",
+    describes:
+      "somebody staying on the screen while the provider holds somebody else whom nobody can read",
+  },
+  {
+    file: "packages/core/src/utils/internal/runtime/SessionRuntime.ts",
+    find: "      !isStructurallyEqual(principal, shown.principal)\n",
+    replace: "      true\n",
+    describes:
+      "a session lost because of one answer about the same person that nobody can read",
+  },
+  {
+    file: "packages/core/src/utils/internal/runtime/SessionRuntime.ts",
+    find: "      revision < named.revision &&\n",
+    replace: "      false &&\n",
+    describes:
+      "an older read showing somebody after a push named somebody else",
+  },
+  {
+    file: "packages/core/src/utils/internal/runtime/SessionRuntime.ts",
+    find: "      !isStructurallyEqual(answer.principal, named.principal)\n",
+    replace: "      true\n",
+    describes:
+      "an older read of the same person dropped because of a push that nobody can read",
+  },
+  {
+    file: "packages/core/src/utils/internal/runtime/SessionRuntime.ts",
+    find: "    if (revision < this.#committed) {\n      return;\n    }\n",
+    replace: "",
+    describes: "somebody newer hidden by an older answer that nobody can read",
+  },
+  {
+    file: "packages/core/src/utils/internal/runtime/SessionRuntime.ts",
+    find: '    if (this.#store.get().status === "unavailable") {\n      return;\n    }\n',
+    replace: "",
+    describes: "an unavailable session published again and again",
+  },
+  {
+    file: "packages/core/src/utils/internal/answers/getNamedPrincipal.ts",
+    find: 'answer.status === "signed-in" || answer.status === "action-required"',
+    replace: "true",
+    describes: "somebody hidden by an answer that proves nothing",
+  },
+  {
+    file: "packages/core/src/utils/internal/answers/parseSessionAnswer.ts",
+    find: '      "READ_FAILED",\n',
+    replace: '      "INVALID_ANSWER",\n',
+    describes: "a mapper of the application that throws blamed on the adapter",
+  },
+  {
+    file: "packages/adapters/amplify/src/utils/getSessionAnswer.ts",
+    find: "    get user() {\n      return mapUser(session.user);\n    },\n",
+    replace: "    user: mapUser(session.user),\n",
+    describes:
+      "a mapper that throws keeping the person from before on the screen (amplify)",
+  },
+  {
+    file: "packages/adapters/auth0-react-native/src/utils/getSessionAnswer.ts",
+    find: "    get user() {\n      return mapUser(user);\n    },\n",
+    replace: "    user: mapUser(user),\n",
+    describes:
+      "a mapper that throws keeping the person from before on the screen (auth0-react-native)",
+  },
+  {
+    file: "packages/adapters/auth0/src/utils/getSessionAnswer.ts",
+    find: "    get user() {\n      return mapUser(claims);\n    },\n",
+    replace: "    user: mapUser(claims),\n",
+    describes:
+      "a mapper that throws keeping the person from before on the screen (auth0)",
+  },
+  {
+    file: "packages/adapters/authjs/src/utils/getSessionAnswer.ts",
+    find: "    get user() {\n      return mapUser(session);\n    },\n",
+    replace: "    user: mapUser(session),\n",
+    describes:
+      "a mapper that throws keeping the person from before on the screen (authjs)",
+  },
+  {
+    file: "packages/adapters/better-auth/src/utils/getSessionAnswer.ts",
+    find: "    get user() {\n      return mapUser(data.user);\n    },\n",
+    replace: "    user: mapUser(data.user),\n",
+    describes:
+      "a mapper that throws keeping the person from before on the screen (better-auth)",
+  },
+  {
+    file: "packages/adapters/clerk/src/utils/getSessionAnswer.ts",
+    find: "    get user() {\n      return mapUser(session.user);\n    },\n",
+    replace: "    user: mapUser(session.user),\n",
+    describes:
+      "a mapper that throws keeping the person from before on the screen (clerk)",
+  },
+  {
+    file: "packages/adapters/firebase-react-native/src/utils/getSessionAnswer.ts",
+    find: "    get user() {\n      return mapUser(user);\n    },\n",
+    replace: "    user: mapUser(user),\n",
+    describes:
+      "a mapper that throws keeping the person from before on the screen (firebase-react-native)",
+  },
+  {
+    file: "packages/adapters/firebase/src/utils/getSessionAnswer.ts",
+    find: "    get user() {\n      return mapUser(user);\n    },\n",
+    replace: "    user: mapUser(user),\n",
+    describes:
+      "a mapper that throws keeping the person from before on the screen (firebase)",
+  },
+  {
+    file: "packages/adapters/keycloak/src/utils/getSessionAnswer.ts",
+    find: "    get user() {\n      return mapUser(claims);\n    },\n",
+    replace: "    user: mapUser(claims),\n",
+    describes:
+      "a mapper that throws keeping the person from before on the screen (keycloak)",
+  },
+  {
+    file: "packages/adapters/msal/src/utils/getSessionAnswer.ts",
+    find: "    get user() {\n      return mapUser(account);\n    },\n",
+    replace: "    user: mapUser(account),\n",
+    describes:
+      "a mapper that throws keeping the person from before on the screen (msal)",
+  },
+  {
+    file: "packages/adapters/oidc/src/utils/getSessionAnswer.ts",
+    find: "    get user() {\n      return mapUser(profile);\n    },\n",
+    replace: "    user: mapUser(profile),\n",
+    describes:
+      "a mapper that throws keeping the person from before on the screen (oidc)",
+  },
+  {
+    file: "packages/adapters/okta/src/utils/getSessionAnswer.ts",
+    find: "    get user() {\n      return mapUser(claims);\n    },\n",
+    replace: "    user: mapUser(claims),\n",
+    describes:
+      "a mapper that throws keeping the person from before on the screen (okta)",
+  },
+  {
+    file: "packages/adapters/supabase/src/utils/getSessionAnswer.ts",
+    find: "    get user() {\n      return mapUser(session.user);\n    },\n",
+    replace: "    user: mapUser(session.user),\n",
+    describes:
+      "a mapper that throws keeping the person from before on the screen (supabase)",
+  },
+  {
+    file: "packages/adapters/workos/src/utils/getSessionAnswer.ts",
+    find: "    get user() {\n      return mapUser(user);\n    },\n",
+    replace: "    user: mapUser(user),\n",
+    describes:
+      "a mapper that throws keeping the person from before on the screen (workos)",
   },
 ];

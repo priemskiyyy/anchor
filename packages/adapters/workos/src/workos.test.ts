@@ -199,6 +199,37 @@ test("a mapper receives the AuthKit user and its result is the session's user", 
   });
 });
 
+test("somebody else whom the mapper cannot map takes the session off the screen, because the answer names them all the same", async () => {
+  const fake = createFakeAuthKitClient();
+
+  const anchor = new Anchor({
+    adapter: workos({
+      sdk: fake.sdk,
+      refreshes: fake.refreshes,
+      user: (user) => {
+        if (user.id === "user_grace") {
+          throw new Error("The mapper cannot map grace.");
+        }
+
+        return { id: user.id };
+      },
+    }),
+  });
+
+  fake.signIn("user_ada");
+  await anchor.start();
+  fake.signIn("user_grace");
+
+  await expect(anchor.sync()).rejects.toMatchObject({ code: "READ_FAILED" });
+  expect(anchor.session.get()).toMatchObject({
+    status: "unavailable",
+    error: {
+      code: "READ_FAILED",
+      cause: { message: "The mapper cannot map grace." },
+    },
+  });
+});
+
 test("the profile answers the access token AuthKit holds, refreshes it when forced, and keeps the session", async () => {
   const { fake, anchor } = create();
 

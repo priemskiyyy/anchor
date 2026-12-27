@@ -49,13 +49,14 @@ const createBrowser = () => {
   });
 
   const cookies = new Map<string, string>();
-  const network = { online: true, delay: 0 };
+  const network = { online: true, delay: 0, sessions: 0 };
 
   const client = createAuthClient({
     baseURL: BASE_URL,
     fetchOptions: {
       customFetchImpl: async (input, init) => {
         if (getUrl(input).includes("/get-session")) {
+          network.sessions += 1;
           await wait(network.delay);
 
           if (!network.online) {
@@ -95,11 +96,14 @@ const createBrowser = () => {
   return { client, network };
 };
 
-const signUp = (client: ReturnType<typeof createBrowser>["client"]) =>
+const signUp = (
+  client: ReturnType<typeof createBrowser>["client"],
+  name = "ada",
+) =>
   client.signUp.email({
-    email: "ada@example.com",
+    email: `${name}@example.com`,
     password: "correct-horse-battery-staple",
-    name: "Ada",
+    name,
   });
 
 afterEach(() => {
@@ -320,4 +324,46 @@ test("a user mapper that throws does not become a session error of the applicati
     errors,
     "the mapper threw inside the atom's set(), which Better Auth catches as a failed session fetch",
   ).toEqual([]);
+});
+
+test("the next person, whom the mapper cannot map, takes the one before off the screen, and nothing is fetched for it again and again", async () => {
+  const { client, network } = createBrowser();
+
+  const anchor = new Anchor({
+    adapter: betterAuth({
+      sdk: client,
+      user: ({ email }) => {
+        if (email.startsWith("grace")) {
+          throw new TypeError("This application cannot map Grace.");
+        }
+
+        return { email };
+      },
+    }),
+  });
+
+  await anchor.start();
+  await signUp(client);
+  await expect.poll(() => getStatus(anchor.session.get())).toBe("signed-in");
+  await signUp(client, "grace");
+  await expect
+    .poll(async () => (await client.getSession()).data?.user.email)
+    .toBe("grace@example.com");
+  await wait(100);
+
+  expect(anchor.session.get()).toMatchObject({
+    status: "unavailable",
+    error: {
+      code: "READ_FAILED",
+      cause: { message: "This application cannot map Grace." },
+    },
+  });
+
+  const { sessions } = network;
+
+  await wait(200);
+
+  expect(network.sessions).toBe(sessions);
+
+  anchor.dispose();
 });

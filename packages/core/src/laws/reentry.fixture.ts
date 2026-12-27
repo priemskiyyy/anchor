@@ -18,6 +18,7 @@ export type Action =
   | "bob comes"
   | "all leave"
   | "bob comes quietly"
+  | "bob comes, whom nobody can read"
   | "invalidate"
   | "sync"
   | "read works"
@@ -35,6 +36,7 @@ export const ACTIONS: Action[] = [
   "bob comes",
   "all leave",
   "bob comes quietly",
+  "bob comes, whom nobody can read",
   "invalidate",
   "sync",
   "read works",
@@ -292,6 +294,7 @@ export const playInside = async (
     "ada comes": () => come("ada"),
     "bob comes": () => come("bob"),
     "all leave": () => come("nobody"),
+    "bob comes, whom nobody can read": () => come("bob unreadable"),
     "bob comes quietly": () => {
       isKnown = who === "bob" && isKnown;
       who = "bob";
@@ -501,7 +504,13 @@ export const playInside = async (
     const now = getSession()?.principal.subject ?? state.status;
     const right = who === "nobody" ? "signed-out" : who;
 
-    if (now !== right) {
+    // Whoever was there before bob is gone, and bob himself stays as he was.
+    const isRight =
+      who === "bob unreadable"
+        ? getSession() === null || now === "bob"
+        : now === right;
+
+    if (!isRight) {
       problems.add(`the provider holds ${right}, and Anchor shows ${now}`);
     }
   }

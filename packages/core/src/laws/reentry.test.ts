@@ -15,7 +15,7 @@ import { expect, test } from "vitest";
  * for it, a key belongs to one person, nobody hears an older state after a newer one, each call ends,
  * what the provider holds is what is shown once Anchor could know it, and what was opened is closed.
  *
- * ANCHOR_INSIDE says how long the orders are. Each step more takes fifteen times longer.
+ * ANCHOR_INSIDE says how long the orders are. Each step more takes sixteen times longer.
  */
 const LENGTH = Number(process.env.ANCHOR_INSIDE ?? "1");
 

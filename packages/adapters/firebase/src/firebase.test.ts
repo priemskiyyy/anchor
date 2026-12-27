@@ -156,6 +156,36 @@ test("a mapper receives the Firebase user and its result is the session's user",
   });
 });
 
+test("somebody else whom the mapper cannot map takes the session off the screen, because the answer names them all the same", async () => {
+  const fake = createFakeFirebaseAuth();
+
+  const anchor = new Anchor({
+    adapter: firebase({
+      sdk: fake.sdk,
+      user: (user) => {
+        if (user.uid === "grace") {
+          throw new Error("The mapper cannot map grace.");
+        }
+
+        return { id: user.uid };
+      },
+    }),
+  });
+
+  fake.signIn("ada");
+  await anchor.start();
+  fake.signIn("grace");
+
+  await expect(anchor.sync()).rejects.toMatchObject({ code: "READ_FAILED" });
+  expect(anchor.session.get()).toMatchObject({
+    status: "unavailable",
+    error: {
+      code: "READ_FAILED",
+      cause: { message: "The mapper cannot map grace." },
+    },
+  });
+});
+
 test("a profile mints the current user's ID token as a bearer id-token, forced when asked", async () => {
   const { fake, anchor } = create();
 

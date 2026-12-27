@@ -16,6 +16,7 @@ import { afterEach, beforeEach, vi } from "vitest";
  *   ..., end, ended                     // -> signed out at once, without asking the provider
  *   ..., read fails                     // -> ada still, and `sync` hears READ_FAILED
  *   read fails                          // -> unavailable, and never signed out
+ *   ..., push bob, whom nobody can read // -> unavailable, and ada is not shown any more
  *
  * How the oracle knows: `foldStory` keeps the list of what the provider said, and the newest one is
  * the session. It is compared after each step, so a wrong moment is found and not only a wrong end.
@@ -25,7 +26,7 @@ import { afterEach, beforeEach, vi } from "vitest";
  */
 const LAWS = {
   state:
-    "The newest thing that the provider said is the session, and who cannot be reached is not signed out",
+    "The newest thing that the provider said is the session, who cannot be reached is not signed out, and nobody is shown while the provider holds somebody else",
   heard: "A listener hears each state once, and no older one after a newer one",
   calls:
     "Work for one session ends with it, and nobody gets a token or a sign-out of somebody else",
@@ -43,6 +44,8 @@ const whoArbitrary = fc.constantFrom<Who[]>(
   "org",
   "bob",
   "bob",
+  "ada unreadable",
+  "bob unreadable",
   "nobody",
 );
 
@@ -166,6 +169,11 @@ const STATES: { name: string; isReached: (moment: Moment) => boolean }[] = [
   {
     name: "unavailable",
     isReached: ({ state }) => state.startsWith("unavailable"),
+  },
+  {
+    name: "a stranger hides who was there",
+    isReached: ({ state, heard }) =>
+      state === "unavailable READ_FAILED" && heard.length > 1,
   },
   {
     name: "a session outlives a failed read",
@@ -310,6 +318,23 @@ oracleProperty({
         build: append(read("fails"), sync, read(), sync, read("fails")),
       },
       {
+        name: "nobody can read who comes after ada",
+        enters: ["a stranger hides who was there", "a second key"],
+        build: append(
+          read(),
+          token,
+          push("ada unreadable"),
+          push("bob unreadable"),
+          minted,
+          sync,
+          read(),
+          push("ada"),
+          change("bob unreadable"),
+          sync,
+          read(),
+        ),
+      },
+      {
         name: "ada has to do something first",
         enters: ["blocked", "a token", "another organization"],
         build: append(
@@ -394,6 +419,17 @@ oracleProperty({
           of: "state",
           from: "unavailable READ_FAILED",
           to: "signed-out",
+        }),
+    },
+    {
+      name: "ada stays on the screen while bob is there, whom nobody can read",
+      law: LAWS.state,
+      history: { constructed: "nobody can read who comes after ada" },
+      corrupt: (trace) =>
+        rewrite(trace, {
+          of: "state",
+          from: "unavailable READ_FAILED",
+          to: "ada#1",
         }),
     },
     {

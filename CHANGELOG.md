@@ -2,6 +2,11 @@
 
 Initial preview. APIs may change before 1.0. Real provider and native device verification is separate from the automated release checks; see [the verification matrix](docs/verification.md).
 
+## @priemskiyyy/anchor Unreleased
+
+- **The session is `unavailable` as soon as the provider holds somebody else who could not be read**, because your `user` mapper threw or the answer is outside the contract. Before, the last person stayed on the screen. A failure about the same person, and one that names nobody, still keep the last session.
+- A `user` that an adapter answers as a getter is read by the core, and a getter that throws is a `READ_FAILED` with what it threw as the `cause`.
+
 ## @priemskiyyy/anchor 0.1.1 - 2026-12-14
 
 - Ships the `anchor-runtime`, `session-tokens`, `end-session`, `write-adapter`, `test-sessions` and `migrate-to-anchor` agent skills. `npx @tanstack/intent@latest install` adds guidance to load them to an agent config file.
@@ -103,6 +108,10 @@ Initial preview. APIs may change before 1.0. Real provider and native device ver
 - `testServerSessionAdapter` under `./testing`, the conformance suite every server adapter passes.
 - Requires `@priemskiyyy/anchor` 0.1.
 
+## @priemskiyyy/anchor-firebase Unreleased
+
+- A `user` mapper that throws for the next person no longer leaves the one before on the screen: the session is `unavailable`. For the same person the last session stays. With a core from before this change, the last session stays in both cases.
+
 ## @priemskiyyy/anchor-firebase 0.1.1 - 2026-12-14
 
 - Ships the `firebase-adapter` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
@@ -111,6 +120,10 @@ Initial preview. APIs may change before 1.0. Real provider and native device ver
 
 - First release, for the Firebase JS SDK's modular Auth. `onIdTokenChanged` pushes, the first read waits for `authStateReady()`, `idToken()` mints the user's ID token, and ending signs out of this app only.
 - Requires `@priemskiyyy/anchor` 0.1.
+
+## @priemskiyyy/anchor-firebase-react-native Unreleased
+
+- A `user` mapper that throws for the next person no longer leaves the one before on the screen: the session is `unavailable`. For the same person the last session stays. With a core from before this change, the last session stays in both cases.
 
 ## @priemskiyyy/anchor-firebase-react-native 0.1.1 - 2026-12-14
 
@@ -126,6 +139,7 @@ Initial preview. APIs may change before 1.0. Real provider and native device ver
 
 - Changed answer: `session.end()` no longer rejects when Supabase cannot be reached or refuses the sign-out, because supabase-js has already cleared the session on the device. It answers `{ local: "completed", remote: "unknown", navigation: null }`. It still rejects with `END_FAILED` when supabase-js holds the session afterwards or cannot say.
 - A session that supabase-js answers after the timeout is shown when it comes, unless something newer happened. The state stayed `unavailable` until the next event or `sync()` before.
+- A `user` mapper that throws for the next person no longer leaves the one before on the screen: the session is `unavailable`. For the same person the last session stays. With a core from before this change, the last session stays in both cases.
 
 ## @priemskiyyy/anchor-supabase 0.1.1 - 2026-12-14
 
@@ -136,6 +150,10 @@ Initial preview. APIs may change before 1.0. Real provider and native device ver
 - First release, for supabase-js 2.27 and later, the first to require a client whose sign-out takes a scope. `onAuthStateChange` pushes, `accessToken()` mints the session's access token, refreshed only for the session's own user, and ending uses the `local` sign-out scope, never Supabase's `global` default.
 - Requires `@priemskiyyy/anchor` 0.1.
 
+## @priemskiyyy/anchor-auth0 Unreleased
+
+- A `user` mapper that throws for the next person no longer leaves the one before on the screen: the session is `unavailable`. For the same person the last session stays. With a core from before this change, the last session stays in both cases.
+
 ## @priemskiyyy/anchor-auth0 0.1.1 - 2026-12-14
 
 - Ships the `auth0-adapter` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
@@ -144,6 +162,10 @@ Initial preview. APIs may change before 1.0. Real provider and native device ver
 
 - First release, for auth0-spa-js 2.4 and later, the first to answer a token's type. The cached ID token is the session, `accessToken({ audience, scope })` mints through `getTokenSilently`, a login Auth0 requires is `INTERACTION_REQUIRED`, a token the silent iframe minted for a login made in another tab meanwhile rejects with `SESSION_CHANGED`, and ending clears the client and hands back Auth0's logout page as `navigation`.
 - Requires `@priemskiyyy/anchor` 0.1.
+
+## @priemskiyyy/anchor-auth0-react-native Unreleased
+
+- A `user` mapper that throws for the next person no longer leaves the one before on the screen: the session is `unavailable`. For the same person the last session stays. With a core from before this change, the last session stays in both cases.
 
 ## @priemskiyyy/anchor-auth0-react-native 0.1.1 - 2026-12-14
 
@@ -155,6 +177,10 @@ Initial preview. APIs may change before 1.0. Real provider and native device ver
 - `accessToken()` answers the login's access token, and `accessToken({ audience, scope })` one API's through `getApiCredentials`. That cache names no user, so a login's first mint for each audience clears it, and exchanges run one at a time: another login's cached API token is never answered.
 - Ending clears each declared audience's API credentials and the login on the device, and answers Auth0's own session as `unknown`.
 - Requires `@priemskiyyy/anchor` 0.1.
+
+## @priemskiyyy/anchor-better-auth Unreleased
+
+- A `user` mapper that throws for the next person no longer leaves the one before on the screen: the session is `unavailable`. For the same person the last session stays. With a core from before this change, the last session stays in both cases.
 
 ## @priemskiyyy/anchor-better-auth 0.1.1 - 2026-10-30
 
@@ -216,6 +242,10 @@ Initial preview. APIs may change before 1.0. Real provider and native device ver
 - An expired session is refreshed and its newly sealed cookie reaches the response, even when the read fails after the refresh; a refresh WorkOS refuses for good is `signed-out` and deletes the cookie, and one that may pass is `unavailable`.
 - Requires `@priemskiyyy/anchor` 0.1 and `@priemskiyyy/anchor-server` 0.1.
 
+## @priemskiyyy/anchor-oidc Unreleased
+
+- A `user` mapper that throws for the next person no longer leaves the one before on the screen: the session is `unavailable`. For the same person the last session stays. With a core from before this change, the last session stays in both cases.
+
 ## @priemskiyyy/anchor-oidc 0.1.1 - 2026-12-14
 
 - No code changes. The version moves with the rest of the line.
@@ -227,6 +257,10 @@ Initial preview. APIs may change before 1.0. Real provider and native device ver
 - Ending removes the user and hands back the provider's end-session page as `navigation`, built from its discovery document.
 - Requires `@priemskiyyy/anchor` 0.1.
 
+## @priemskiyyy/anchor-keycloak Unreleased
+
+- A `user` mapper that throws for the next person no longer leaves the one before on the screen: the session is `unavailable`. For the same person the last session stays. With a core from before this change, the last session stays in both cases.
+
 ## @priemskiyyy/anchor-keycloak 0.1.1 - 2026-12-14
 
 - No code changes. The version moves with the rest of the line.
@@ -236,6 +270,10 @@ Initial preview. APIs may change before 1.0. Real provider and native device ver
 - First release, for keycloak-js 26. The callbacks you assigned stay chained, with Anchor's first, and are restored on dispose. `initialized` takes the promise `init()` returned, so an Anchor started while `init()` runs is never signed out early; once `init()` was called, it is required.
 - `accessToken()` refreshes through `updateToken()`, forced with `-1`. Ending clears the tokens and hands back Keycloak's logout page, and never calls `logout()`, which navigates.
 - Requires `@priemskiyyy/anchor` 0.1.
+
+## @priemskiyyy/anchor-okta Unreleased
+
+- A `user` mapper that throws for the next person no longer leaves the one before on the screen: the session is `unavailable`. For the same person the last session stays. With a core from before this change, the last session stays in both cases.
 
 ## @priemskiyyy/anchor-okta 0.1.1 - 2026-12-14
 
@@ -247,6 +285,10 @@ Initial preview. APIs may change before 1.0. Real provider and native device ver
 - Ending revokes the refresh and access tokens, clears them only while they still belong to the session, and hands back Okta's sign-out page.
 - Requires `@priemskiyyy/anchor` 0.1.
 
+## @priemskiyyy/anchor-clerk Unreleased
+
+- A `user` mapper that throws for the next person no longer leaves the one before on the screen: the session is `unavailable`. For the same person the last session stays. With a core from before this change, the last session stays in both cases.
+
 ## @priemskiyyy/anchor-clerk 0.1.1 - 2026-12-14
 
 - Ships the `clerk-adapter` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
@@ -257,6 +299,10 @@ Initial preview. APIs may change before 1.0. Real provider and native device ver
 - `sessionToken({ template })` mints `session.getToken({ template, skipCache })` for the session's id and user only. Ending signs out exactly that session and answers what clerk-js proved, `remote: "unknown"` when it could not reach Clerk.
 - Requires `@priemskiyyy/anchor` 0.1.
 
+## @priemskiyyy/anchor-workos Unreleased
+
+- A `user` mapper that throws for the next person no longer leaves the one before on the screen: the session is `unavailable`. For the same person the last session stays. With a core from before this change, the last session stays in both cases.
+
 ## @priemskiyyy/anchor-workos 0.1.1 - 2026-12-14
 
 - No code changes. The version moves with the rest of the line.
@@ -266,6 +312,10 @@ Initial preview. APIs may change before 1.0. Real provider and native device ver
 - First release, for authkit-js 0.20.2 and later, the first to keep its session through a transient refresh failure. `workosRefreshes()` relays the callbacks AuthKit accepts only in `createClient()`, and each refresh asks Anchor for a read. The organization is in the context, so another organization is a new session.
 - `accessToken()` mints `getAccessToken()` for the session's user. Ending signs out without navigating and answers local completed, remote unknown.
 - Requires `@priemskiyyy/anchor` 0.1.
+
+## @priemskiyyy/anchor-authjs Unreleased
+
+- A `user` mapper that throws for the next person no longer leaves the one before on the screen: the session is `unavailable`. For the same person the last session stays. With a core from before this change, the last session stays in both cases.
 
 ## @priemskiyyy/anchor-authjs 0.1.1 - 2026-12-14
 
@@ -280,6 +330,7 @@ Initial preview. APIs may change before 1.0. Real provider and native device ver
 ## @priemskiyyy/anchor-msal Unreleased
 
 - **Changed answer for Azure AD B2C:** `principal.tenant` is `null`. It was the name of the policy, such as `B2C_1_signin`, because MSAL puts that into `tenantId` when an ID token names no tenant. What an application stored under the principal with the policy as its tenant is found under `null` from now on, so read the old key once if you need it. The user's `tenantId` stays what MSAL says, and tenants of Microsoft Entra ID do not change.
+- A `user` mapper that throws for the next person no longer leaves the one before on the screen: the session is `unavailable`. For the same person the last session stays. With a core from before this change, the last session stays in both cases.
 
 ## @priemskiyyy/anchor-msal 0.1.1 - 2026-12-14
 
@@ -296,6 +347,7 @@ Initial preview. APIs may change before 1.0. Real provider and native device ver
 
 - Changed answer: `session.end()` no longer rejects when Amplify throws after it has cleared this device, for a logout page it may not open or for credentials it could not clear. It answers `{ local: "completed", remote: "unknown", navigation: null }`. A sign-out that throws with the tokens still there rejects with `END_FAILED`, as before.
 - The documentation says that an expired session cannot be ended offline, and what to call instead.
+- A `user` mapper that throws for the next person no longer leaves the one before on the screen: the session is `unavailable`. For the same person the last session stays. With a core from before this change, the last session stays in both cases.
 
 ## @priemskiyyy/anchor-amplify 0.1.1 - 2026-12-14
 

@@ -205,6 +205,36 @@ test("a mapper receives the whole session and its result is the session's user",
   });
 });
 
+test("somebody else whom the mapper cannot map takes the session off the screen, because the answer names them all the same", async () => {
+  const fake = createFakeNextAuthReact();
+
+  const anchor = new Anchor({
+    adapter: authjs({
+      sdk: fake.sdk,
+      user: (session) => {
+        if (session.user?.id === "user_grace") {
+          throw new Error("The mapper cannot map grace.");
+        }
+
+        return { id: session.user?.id };
+      },
+    }),
+  });
+
+  fake.signIn("user_ada");
+  await anchor.start();
+  fake.signIn("user_grace");
+
+  await expect(anchor.sync()).rejects.toMatchObject({ code: "READ_FAILED" });
+  expect(anchor.session.get()).toMatchObject({
+    status: "unavailable",
+    error: {
+      code: "READ_FAILED",
+      cause: { message: "The mapper cannot map grace." },
+    },
+  });
+});
+
 test("ending signs the session out without a redirect, and the state is signed-out at once", async () => {
   const { fake, anchor } = create();
 

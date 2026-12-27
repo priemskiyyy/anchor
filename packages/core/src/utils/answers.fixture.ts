@@ -32,6 +32,22 @@ export const signedIn = (
   impersonated,
 });
 
+/** What an adapter answers when the mapper of the application throws for this person. */
+export const unreadable = (
+  subject: string,
+  failure: Error,
+  context: string | null = null,
+): Identified => ({
+  status: "signed-in",
+  principal: { authority: AUTHORITY, subject, tenant: null },
+  get user(): User {
+    throw failure;
+  },
+  context,
+  guest: false,
+  impersonated: false,
+});
+
 export const actionRequired = (
   subject: string,
   kind: string,

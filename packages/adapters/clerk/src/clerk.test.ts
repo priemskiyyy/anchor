@@ -256,7 +256,7 @@ test("a mapper receives the Clerk user and its result is the session's user", as
   });
 });
 
-test("a mapper that throws never fails Clerk's own sign-in, and the session is read instead", async () => {
+test("a mapper that throws never fails Clerk's own sign-in, and takes the session of somebody else off the screen", async () => {
   const fake = createFakeClerk();
 
   const anchor = new Anchor({
@@ -272,16 +272,13 @@ test("a mapper that throws never fails Clerk's own sign-in, and the session is r
     }),
   });
 
-  const events: AnchorDiagnosticType[] = [];
-
-  anchor.diagnostics.events.subscribe(({ type }) => events.push(type));
   fake.signIn("user_ada");
   await anchor.start();
 
   expect(() => fake.signIn("user_grace")).not.toThrow();
-  await expect.poll(() => events.includes("read failed")).toBe(true);
-  expect(getSignedInSession(anchor.session.get()).user).toEqual({
-    id: "user_ada",
+  expect(anchor.session.get()).toMatchObject({
+    status: "unavailable",
+    error: { code: "READ_FAILED" },
   });
 });
 

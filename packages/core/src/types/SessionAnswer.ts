@@ -22,6 +22,7 @@ export type SessionAnswer<TUser> =
   | {
       status: "signed-in";
       principal: Principal;
+      /** Plain data. A getter that throws still tells the core whose session it is. */
       user: TUser;
       /** A deterministic fingerprint of what else changes permissions: organization, provider session, impersonator. */
       context: string | null;
@@ -32,6 +33,7 @@ export type SessionAnswer<TUser> =
       status: "action-required";
       action: SessionAction;
       principal: Principal;
+      /** Plain data. A getter that throws still tells the core whose session it is. */
       user: TUser;
       /** A deterministic fingerprint of what else changes permissions: organization, provider session, impersonator. */
       context: string | null;
