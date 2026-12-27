@@ -3,7 +3,7 @@ import type { AnchorSession, SessionState } from "@priemskiyyy/anchor";
 import { accessToken } from "src/accessToken";
 import { createFakeSupabase } from "src/fakeSupabase.fixture";
 import { supabase } from "src/supabase";
-import { expect, test, vi } from "vitest";
+import { afterEach, expect, test, vi } from "vitest";
 
 const create = () => {
   const fake = createFakeSupabase();
@@ -14,6 +14,10 @@ const create = () => {
 
   return { fake, anchor };
 };
+
+afterEach(() => {
+  vi.useRealTimers();
+});
 
 const getSignedInSession = <TUser, TProfile extends string>(
   state: SessionState<TUser, TProfile>,
@@ -267,6 +271,107 @@ test("a first read Supabase answers with an error is unavailable, never signed o
     status: "unavailable",
     error: { code: "READ_FAILED" },
   });
+});
+
+const holdNextRead = (fake: ReturnType<typeof createFakeSupabase>) => {
+  const gate: { open: () => void } = { open: () => {} };
+  const session = fake.current();
+
+  vi.spyOn(fake.sdk.auth, "getSession").mockImplementationOnce(async () => {
+    await new Promise<void>((resolve) => {
+      gate.open = resolve;
+    });
+
+    return { data: { session }, error: null };
+  });
+
+  return {
+    release: async () => {
+      gate.open();
+      await vi.advanceTimersByTimeAsync(0);
+    },
+  };
+};
+
+test("a session answered after the timeout is shown when it comes, unless something newer happened", async () => {
+  vi.useFakeTimers();
+
+  const newer: Record<
+    string,
+    (story: ReturnType<typeof create>) => Promise<unknown> | void
+  > = {
+    nothing: () => {},
+    "another person": ({ fake }) => fake.signIn("grace"),
+    "a sign-out": ({ fake }) => fake.sdk.auth.signOut({ scope: "local" }),
+    "an ending": async ({ fake, anchor }) => {
+      fake.signIn("ada");
+      await getSignedInSession(anchor.session.get()).end();
+    },
+  };
+
+  const ends: Record<string, string> = {};
+
+  for (const [name, happen] of Object.entries(newer)) {
+    const story = create();
+    const { fake, anchor } = story;
+
+    fake.signIn("ada");
+
+    const read = holdNextRead(fake);
+    const started = anchor.start();
+
+    await vi.advanceTimersByTimeAsync(10_000);
+    await started;
+
+    expect(anchor.session.get().status, name).toBe("unavailable");
+
+    await happen(story);
+    await read.release();
+
+    const state = anchor.session.get();
+
+    ends[name] =
+      state.status === "signed-in" ? state.session.user.id : state.status;
+    anchor.dispose();
+  }
+
+  expect(ends).toEqual({
+    nothing: "ada",
+    "another person": "grace",
+    "a sign-out": "signed-out",
+    "an ending": "signed-out",
+  });
+});
+
+test("a read that is answered after dispose tells the observer nothing", async () => {
+  const fake = createFakeSupabase();
+  const observer = { session: vi.fn(), invalidate: vi.fn() };
+  const controller = new AbortController();
+
+  fake.signIn("ada");
+
+  let answer = () => {};
+
+  vi.spyOn(fake.sdk.auth, "getSession").mockImplementationOnce(async () => {
+    const session = fake.current();
+
+    await new Promise<void>((resolve) => {
+      answer = resolve;
+    });
+
+    return { data: { session }, error: null };
+  });
+
+  const session = supabase({ sdk: fake.sdk }).open(observer);
+  const read = session.read({ signal: controller.signal });
+
+  controller.abort();
+  session.dispose?.();
+  answer();
+  await read;
+
+  expect(observer.session).not.toHaveBeenCalled();
+  expect(observer.invalidate).not.toHaveBeenCalled();
 });
 
 test("dispose unsubscribes from onAuthStateChange", async () => {

@@ -78,6 +78,7 @@ Sign-in methods, one-time passwords, OAuth redirects, MFA enrollment and assuran
 - The factory is cold: creating the adapter touches nothing on the client.
 - The first state comes from `auth.getSession()`. `INITIAL_SESSION` is ignored, because supabase-js sends it with a `null` session when reading the stored session failed, which is no evidence of signing out.
 - An error from `getSession()` during the first read makes the state `unavailable`, never `signed-out`.
+- supabase-js tries to refresh a token that expires within 90 seconds before it answers `getSession()`, for about half a minute offline, and reports nothing when it falls back on the stored session. So a first read can outlive Anchor's timeout, and the state is `unavailable` until then. The adapter pushes such a late answer when it comes, unless supabase-js has reported a change, a newer read has started or the Anchor was disposed since.
 - The callback given to `onAuthStateChange` is synchronous, as supabase-js asks to avoid deadlocks.
 - A token refresh with an unchanged user publishes nothing; a `USER_UPDATED` keeps the session's key and updates its user.
 - On React Native, supabase-js's own `startAutoRefresh` and `stopAutoRefresh` around `AppState` changes stay in your application.

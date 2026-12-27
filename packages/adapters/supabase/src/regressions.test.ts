@@ -187,6 +187,47 @@ test("a session whose access token has expired cannot be ended offline, because 
   anchor.dispose();
 });
 
+test("a session that the real supabase-js answers after the timeout is shown when it comes, because no event brings it", async () => {
+  vi.useFakeTimers();
+
+  // Within supabase-js's 90 seconds of margin, so it tries to refresh for half a minute and falls back on the token that still works.
+  const { client } = createStoredClient(createSession("ada", 60), {
+    token: () => {
+      throw new TypeError("Failed to fetch");
+    },
+  });
+
+  const events: string[] = [];
+
+  client.auth.onAuthStateChange((event) => {
+    events.push(event);
+  });
+
+  const anchor = new Anchor({
+    adapter: supabase({ sdk: client }),
+    timeout: 10_000,
+  });
+
+  const started = anchor.start();
+
+  await vi.advanceTimersByTimeAsync(10_000);
+  await started;
+
+  expect(anchor.session.get()).toMatchObject({
+    status: "unavailable",
+    error: { code: "TIMEOUT" },
+  });
+
+  await vi.advanceTimersByTimeAsync(20_000);
+
+  expect(getSignedInSession(anchor.session.get()).principal.subject).toBe(
+    "ada",
+  );
+  expect(events).toEqual(["INITIAL_SESSION"]);
+
+  anchor.dispose();
+});
+
 test("a user mapper that throws never fails the application's own sign-in", async () => {
   vi.spyOn(console, "error").mockImplementation(() => {});
 

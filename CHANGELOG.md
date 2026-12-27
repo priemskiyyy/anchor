@@ -125,6 +125,7 @@ Initial preview. APIs may change before 1.0. Real provider and native device ver
 ## @priemskiyyy/anchor-supabase Unreleased
 
 - Changed answer: `session.end()` no longer rejects when Supabase cannot be reached or refuses the sign-out, because supabase-js has already cleared the session on the device. It answers `{ local: "completed", remote: "unknown", navigation: null }`. It still rejects with `END_FAILED` when supabase-js holds the session afterwards or cannot say.
+- A session that supabase-js answers after the timeout is shown when it comes, unless something newer happened. The state stayed `unavailable` until the next event or `sync()` before.
 
 ## @priemskiyyy/anchor-supabase 0.1.1 - 2026-12-14
 

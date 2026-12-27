@@ -477,6 +477,7 @@ Many SDKs log a failure and resolve: a refresh that could not reach the server, 
 ### HIGH: Trusting what a token refresh leaves behind
 
 - A read that makes the SDK refresh can cause an event, and `invalidate()` on that event reads again, without an end while the server is down. Ask only for events that say something new, and count the requests of one read in a test with a server that is down.
+- A read that outlives the timeout is lost when the SDK reports no event for it. When the read's `signal` has aborted, push its answer, unless the SDK reported a change, a newer read started or `dispose` ran since.
 - A refresh that still runs when `end` completes can put the ended session back into the SDK. Remember which session ended while your own call ran, do not push it, and clear it again when it arrives. Never clear anybody who signed in since, which can be the same person: the late answer may have replaced their login in the SDK, so keep what the SDK reported and store it again.
 
 ### MEDIUM: A volatile `context`

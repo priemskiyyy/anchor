@@ -88,6 +88,7 @@ export const sendMagicLink = async (email: string) => {
 
 - Every change reaches the Anchor through `onAuthStateChange`. The events are `SIGNED_IN`, `SIGNED_OUT`, `TOKEN_REFRESHED`, `USER_UPDATED`, `PASSWORD_RECOVERY` and `MFA_CHALLENGE_VERIFIED`.
 - The first state comes from `auth.getSession()`. An error there makes it `unavailable`, never `signed-out`.
+- A first read that takes longer than the Anchor's timeout is `unavailable` too, and the session appears as soon as supabase-js answers.
 - A token refresh with an unchanged user publishes nothing. `USER_UPDATED` keeps the session's key and updates its user.
 
 ### Mint the session's access token

@@ -126,6 +126,7 @@ Each of these was a bug of a published adapter once. Read the SDK's own source b
 
 - **A call resolves although it failed.** A sign-out the server refused, a keychain that kept the login, a refresh that only logged its error. After the call, look at what the SDK holds, and answer that.
 - **A read causes an event.** When reading an expired session refreshes it, and each refresh reports an event, asking for a read at that event never ends while the server is down. Ask only for events that say something new. Count the requests of one read.
+- **A read outlives the timeout and no event follows it.** Anchor has stopped waiting, so what the read brings is lost and the first state stays `unavailable`. When the `signal` has aborted, push the answer, unless the SDK has reported a change, a newer read has started or `dispose` ran since.
 - **A refresh ends after the sign-out** and stores the ended session again. The adapter that started the refresh undoes it, and never touches anybody who signed in since. That can be the same person, and the late answer may have replaced their login already, so remember the login when the SDK reports it.
 - **The SDK signs out by itself** inside of a call, such as a token request that the provider refuses. When the SDK reports nothing, call `observer.invalidate()`.
 - **The SDK gives up for good.** It drops what it could not renew, or keeps a rejected promise from its start. Try the read, the token and the sign-out again once the network is back.

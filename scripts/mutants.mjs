@@ -99,6 +99,24 @@ export const mutants = [
       "a sign-out that left the session on the device answered as completed",
   },
   {
+    file: "packages/adapters/supabase/src/utils/SessionReads.ts",
+    find: "if (signal.aborted && change === this.#changes) {",
+    replace: "if (false) {",
+    describes: "a session answered after the timeout that nobody is shown",
+  },
+  {
+    file: "packages/adapters/supabase/src/utils/SessionReads.ts",
+    find: "if (signal.aborted && change === this.#changes) {",
+    replace: "if (signal.aborted) {",
+    describes: "a late read bringing back somebody who has signed out since",
+  },
+  {
+    file: "packages/adapters/supabase/src/supabase.ts",
+    find: "          reads.noteChange();\n          data.subscription",
+    replace: "          data.subscription",
+    describes: "a late read of supabase-js pushed after dispose",
+  },
+  {
     file: "packages/adapters/supabase/src/utils/holdsSession.ts",
     find: "    return true;",
     replace: "    return false;",
