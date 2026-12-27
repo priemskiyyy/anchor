@@ -84,7 +84,7 @@ anchor.start().catch(reportError);
 
 - Handling the redirect callback before `start()` lets the first read see the login.
 - auth0-spa-js keeps each tab's login in that tab's cache and tells no other tab.
-- `crossTab()` posts after this tab's session changes status or key, and the other tabs then read their own client again.
+- `crossTab()` posts when this tab opens signed in and when its session changes status or key, and the other tabs then read their own client again.
 
 ### How a session is mapped
 

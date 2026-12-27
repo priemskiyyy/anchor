@@ -18,7 +18,7 @@ import { AnchorError } from "src/utils/AnchorError";
 import { createDeferred } from "src/utils/common/createDeferred";
 import { isolate } from "src/utils/common/isolate";
 import { isStructurallyEqual } from "src/utils/common/isStructurallyEqual";
-import type { ValueStore } from "src/utils/common/ValueStore";
+import { ValueStore } from "src/utils/common/ValueStore";
 import { DIAGNOSTIC_TYPES } from "src/utils/constants/diagnostics";
 import { SIGNED_OUT_SESSION_STATE } from "src/utils/constants/states";
 import { getAnswerOutcome } from "src/utils/internal/answers/getAnswerOutcome";
@@ -85,6 +85,7 @@ export class SessionRuntime<TUser, TNative, TProfile extends string> {
   #timeout: number;
   #hints: SyncHint[];
   #hintRemovals: (() => void)[] = [];
+  #lateEnds = new ValueStore(0);
   #store: ValueStore<SessionState<TUser, TProfile>>;
   #diagnostics: Diagnostics;
   #phase: Phase<TUser, TProfile> = { phase: "OPENING" };
@@ -140,6 +141,7 @@ export class SessionRuntime<TUser, TNative, TProfile extends string> {
         get: () => this.#getHintSession(),
         subscribe: this.#store.subscribe,
       },
+      onLateEnd: this.#lateEnds.subscribe,
     };
 
     // Hints install before the adapter opens, so a hint that throws leaves no provider listener behind.
@@ -795,6 +797,12 @@ export class SessionRuntime<TUser, TNative, TProfile extends string> {
   }
 
   #handleLateEnded() {
+    if (this.#isDisposed()) {
+      return;
+    }
+
+    this.#lateEnds.set(this.#lateEnds.get() + 1);
+
     // Nobody is shown, and no read runs that may still have seen somebody, so nobody can be shown wrongly.
     if (this.#record === null && this.#activeRead === null) {
       return;

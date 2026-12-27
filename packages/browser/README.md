@@ -36,7 +36,13 @@ Every read goes through Anchor's own read path, so a burst of hints costs one re
 
 ## Across tabs
 
-`crossTab({ name })` posts one message after this tab's session changes status or key, such as a sign-out or a switch of account, and reads again when another tab posts one. The first resolution of a tab posts nothing, because the other tabs read the same provider, and a user update that keeps the key posts nothing either.
+`crossTab({ name })` reads again when another tab posts a message, and posts one itself when this tab
+
+- finds a session at its start, because somebody may just have come back from a login page,
+- sees its session change status or key, such as a sign-out or a switch of account,
+- signs out late: the sign-out lands after Anchor stopped waiting for it, and may have signed out somebody who came back in another tab.
+
+A tab that finds nobody at its start posts nothing, and neither does a user update that keeps the key. So each page that opens signed in makes every other open tab read once. A read that changes nothing posts nothing, so the tabs come to rest by themselves.
 
 The message is the string `invalidate` and nothing else: no token, no key, no user and no state. A tab therefore never takes another tab's word for who is signed in; it asks its own provider. Give each application on an origin its own `name`, so two of them never wake each other.
 

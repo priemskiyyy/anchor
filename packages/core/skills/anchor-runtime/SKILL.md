@@ -205,11 +205,11 @@ export const anchor = new Anchor({
 });
 ```
 
-| Hint                 | Reads again when                                                          | Installs nothing when           |
-| -------------------- | ------------------------------------------------------------------------- | ------------------------------- |
-| `visibility()`       | The document becomes visible                                              | There is no document and window |
-| `online()`           | The browser comes back online                                             | There is no document and window |
-| `crossTab({ name })` | Another tab of the same name posts that its session changed status or key | There is no `BroadcastChannel`  |
+| Hint                 | Reads again when                                                                                     | Installs nothing when           |
+| -------------------- | ---------------------------------------------------------------------------------------------------- | ------------------------------- |
+| `visibility()`       | The document becomes visible                                                                         | There is no document and window |
+| `online()`           | The browser comes back online                                                                        | There is no document and window |
+| `crossTab({ name })` | Another tab of the same name opens signed in, changes its session's status or key, or signs out late | There is no `BroadcastChannel`  |
 
 - A hint is only a reason to read: the read that follows asks the provider. The cross-tab message is the string `invalidate`, carrying no token, key or user.
 - Node has a `BroadcastChannel`, and the other two hints install nothing there, so the same Anchor runs in tests and on a server.

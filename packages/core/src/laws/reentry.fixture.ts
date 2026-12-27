@@ -59,6 +59,7 @@ export type Moment =
   | "the install of a hint"
   | "the removal of a hint"
   | "a hint's listener of the session"
+  | "a hint's listener of a late end"
   | "open"
   | "read"
   | "getToken"
@@ -77,6 +78,7 @@ export const MOMENTS: Moment[] = [
   "the install of a hint",
   "the removal of a hint",
   "a hint's listener of the session",
+  "a hint's listener of a late end",
   "open",
   "read",
   "getToken",
@@ -232,7 +234,7 @@ export const playInside = async (
     },
   };
 
-  const hint = ({ session }: SyncHintTarget) => {
+  const hint = ({ session, onLateEnd }: SyncHintTarget) => {
     const id = `hint ${listeners.size}`;
 
     listeners.add(id);
@@ -241,10 +243,15 @@ export const playInside = async (
       spring("a hint's listener of the session"),
     );
 
+    const stopLateEnds = onLateEnd?.(() =>
+      spring("a hint's listener of a late end"),
+    );
+
     spring("the install of a hint");
 
     return () => {
       stop();
+      stopLateEnds?.();
       listeners.delete(id);
       spring("the removal of a hint");
     };

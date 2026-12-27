@@ -1023,4 +1023,48 @@ export const mutants = [
     describes:
       "a mapper that throws keeping the person from before on the screen (workos)",
   },
+  {
+    file: "packages/browser/src/crossTab.ts",
+    find: 'previous.status === "initializing" && current.key === null',
+    replace: 'previous.status === "initializing"',
+    describes: "a tab that comes back from a login page and tells nobody",
+  },
+  {
+    file: "packages/browser/src/crossTab.ts",
+    find: 'previous.status === "initializing" && current.key === null',
+    replace: "false",
+    describes:
+      "every tab that opens waking the others, also when nobody is there",
+  },
+  {
+    file: "packages/browser/src/crossTab.ts",
+    find: "onLateEnd?.(tellOthers)",
+    replace: "onLateEnd?.(() => {})",
+    describes: "a sign-out that lands late and that no other tab hears of",
+  },
+  {
+    file: "packages/browser/src/crossTab.ts",
+    find: "      stopLateEnds?.();\n",
+    replace: "",
+    describes:
+      "a tab that still listens for late ends after its hint was removed",
+  },
+  {
+    file: "packages/browser/src/crossTab.ts",
+    find: "      sync();\n",
+    replace: "      sync();\n      tellOthers();\n",
+    describes: "tabs that answer each other's messages for ever",
+  },
+  {
+    file: "packages/core/src/utils/internal/runtime/SessionRuntime.ts",
+    find: "    this.#lateEnds.set(this.#lateEnds.get() + 1);\n",
+    replace: "",
+    describes: "a sign-out that lands late and that no hint hears of",
+  },
+  {
+    file: "packages/core/src/utils/internal/runtime/SessionRuntime.ts",
+    find: "    if (this.#isDisposed()) {\n      return;\n    }\n\n    this.#lateEnds",
+    replace: "    this.#lateEnds",
+    describes: "a hint told of a sign-out that lands after dispose",
+  },
 ];

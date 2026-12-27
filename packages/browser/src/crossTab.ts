@@ -6,8 +6,9 @@ import {
 } from "src/utils/constants/crossTab";
 
 /**
- * Tells the application's other tabs to read the session again after this
- * tab's session changes status or key, through a `BroadcastChannel`. The
+ * Tells the application's other tabs to read the session again, through a
+ * `BroadcastChannel`: when this tab finds a session at its start, when its
+ * session changes status or key, and when a sign-out of it lands late. The
  * message is only a reason to read: it carries no token, key or state, so a
  * tab never takes another tab's word for who is signed in. Where there is no
  * `BroadcastChannel`, it installs nothing.
@@ -19,7 +20,7 @@ import {
  */
 export const crossTab =
   ({ name }: CrossTabOptions): SyncHint =>
-  ({ sync, session }) => {
+  ({ sync, session, onLateEnd }) => {
     if (typeof BroadcastChannel === "undefined") {
       return () => {};
     }
@@ -35,30 +36,35 @@ export const crossTab =
       sync();
     };
 
+    const tellOthers = () => channel.postMessage(INVALIDATION_MESSAGE);
+
     const handleSessionChange = () => {
       const current = session.get();
       const previous = last;
 
       last = current;
 
-      // The first resolution of a tab is no news to the others, which read the same provider.
-      if (
-        previous.status === "initializing" ||
-        (previous.status === current.status && previous.key === current.key)
-      ) {
+      // Somebody may just have come back from a login page. That nobody is there is no news to the others.
+      if (previous.status === "initializing" && current.key === null) {
         return;
       }
 
-      channel.postMessage(INVALIDATION_MESSAGE);
+      if (previous.status === current.status && previous.key === current.key) {
+        return;
+      }
+
+      tellOthers();
     };
 
     channel.addEventListener("message", handleMessage);
 
     const unsubscribe = session.subscribe(handleSessionChange);
+    const stopLateEnds = onLateEnd?.(tellOthers);
 
     // A closed channel receives nothing, so its listener goes with it.
     return () => {
       unsubscribe();
+      stopLateEnds?.();
       channel.close();
     };
   };

@@ -6,6 +6,7 @@ Initial preview. APIs may change before 1.0. Real provider and native device ver
 
 - **The session is `unavailable` as soon as the provider holds somebody else who could not be read**, because your `user` mapper threw or the answer is outside the contract. Before, the last person stayed on the screen. A failure about the same person, and one that names nobody, still keep the last session.
 - A `user` that an adapter answers as a getter is read by the core, and a getter that throws is a `READ_FAILED` with what it threw as the `cause`.
+- `SyncHintTarget` has an optional `onLateEnd(listener)`: a hint hears of a sign-out that lands after Anchor stopped waiting for it, which may change nothing in `session`.
 
 ## @priemskiyyy/anchor 0.1.1 - 2026-12-14
 
@@ -79,6 +80,11 @@ Initial preview. APIs may change before 1.0. Real provider and native device ver
 - It reads `anchor.diagnostics` and nothing else, subscribes only while mounted, and creates no provider demand.
 - Wrappers under `./react`, `./vue`, `./solid` and `./svelte` that read the Anchor from their provider and render an empty host on the server.
 - Requires `@priemskiyyy/anchor` 0.1, and Svelte 5.29 where the Svelte wrapper is used.
+
+## @priemskiyyy/anchor-browser Unreleased
+
+- `crossTab()` tells the other tabs when this one finds a session at its start, such as after a login page, so a tab that shows nobody follows a first login. Each page that opens signed in makes every other open tab read once.
+- `crossTab()` tells the other tabs of a sign-out that lands late, which may have signed out somebody who came back in one of them. It needs an `@priemskiyyy/anchor` whose hints hear it; with an older one everything else works as before.
 
 ## @priemskiyyy/anchor-browser 0.1.1 - 2026-12-14
 

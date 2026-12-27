@@ -21,7 +21,7 @@ import { afterEach, beforeEach, vi } from "vitest";
  * How the oracle knows: `foldStory` keeps the list of what the provider said, and the newest one is
  * the session. It is compared after each step, so a wrong moment is found and not only a wrong end.
  *
- * Not here: calls from inside of callbacks (orders.test.ts), and two tabs (tabs.tear.ts of the browser
+ * Not here: calls from inside of callbacks (orders.test.ts), and three tabs (tabs.tear.ts of the browser
  * package).
  */
 const LAWS = {

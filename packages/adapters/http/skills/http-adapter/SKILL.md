@@ -146,7 +146,7 @@ export const anchor = new Anchor({
 
 - Each function may return a value or a promise.
 - Pass `signal` on: it aborts at the Anchor's timeout and on disposal.
-- A cookie session is shared by the browser's tabs, which do not tell each other. `crossTab()` makes the other tabs read again when this tab's session changes.
+- A cookie session is shared by the browser's tabs, which do not tell each other. `crossTab()` makes the other tabs read again when this tab opens signed in or its session changes, so each page load costs your endpoint one read from every other open tab.
 
 ## Core Patterns
 
