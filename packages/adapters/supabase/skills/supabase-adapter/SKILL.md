@@ -135,7 +135,8 @@ export const signOutEverywhere = async () => {
 
 - `session.end()` calls `auth.signOut({ scope: "local" })` only while supabase-js still holds the session's user. That revokes this session on the server and clears it here.
 - It answers `{ local: "completed", remote: "completed", navigation: null }`.
-- An error rejects with `END_FAILED`, and the session stays until a read says otherwise.
+- When Supabase cannot be reached, supabase-js still clears the session here, and the answer has `remote: "unknown"`. Treat that as signed out on this device.
+- `END_FAILED` means supabase-js still holds the session, and it stays. That includes offline once the access token has expired, because supabase-js has to refresh it first.
 - A global sign-out stays an explicit native call.
 
 ## Common Mistakes

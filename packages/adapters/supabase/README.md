@@ -37,14 +37,14 @@ await anchor.native.auth.signInWithOtp({ email });
 
 ## Capabilities
 
-| Capability           | Supabase                                                                                                                                        |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Observation          | Push, through `onAuthStateChange`: `SIGNED_IN`, `SIGNED_OUT`, `TOKEN_REFRESHED`, `USER_UPDATED`, `PASSWORD_RECOVERY`, `MFA_CHALLENGE_VERIFIED`. |
-| Token profiles       | `accessToken()`: the session's access token.                                                                                                    |
-| Forced refresh       | Yes: `auth.refreshSession()`.                                                                                                                   |
-| End                  | Local and remote: `auth.signOut({ scope: "local" })` revokes this session on the server and clears it here.                                     |
-| Navigation after end | Never.                                                                                                                                          |
-| Runtimes             | Browsers, React Native and Expo, Node.                                                                                                          |
+| Capability           | Supabase                                                                                                                                         |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Observation          | Push, through `onAuthStateChange`: `SIGNED_IN`, `SIGNED_OUT`, `TOKEN_REFRESHED`, `USER_UPDATED`, `PASSWORD_RECOVERY`, `MFA_CHALLENGE_VERIFIED`.  |
+| Token profiles       | `accessToken()`: the session's access token.                                                                                                     |
+| Forced refresh       | Yes: `auth.refreshSession()`.                                                                                                                    |
+| End                  | Local and remote: `auth.signOut({ scope: "local" })` revokes this session on the server and clears it here. Offline: local only, remote unknown. |
+| Navigation after end | Never.                                                                                                                                           |
+| Runtimes             | Browsers, React Native and Expo, Node.                                                                                                           |
 
 ## How a session is mapped
 
@@ -65,7 +65,9 @@ Supabase exposes neither the project URL nor the session id outside the access t
 
 ## Ending the session
 
-`session.end()` calls `auth.signOut({ scope: "local" })` only while supabase-js still holds the session's user, and answers `{ local: "completed", remote: "completed", navigation: null }`. When it holds someone else, it signs nobody out and answers `not-applicable`. A sign-out Supabase answers with an error rejects with `END_FAILED`, although supabase-js drops the session before it answers one, so the state is `signed-out` and only the server may still know the session. supabase-js signs out whichever user it holds when Supabase has answered, so a sign-in that lands in between is signed out too. To sign the user out on every device, call `anchor.native.auth.signOut({ scope: "global" })` yourself.
+`session.end()` calls `auth.signOut({ scope: "local" })` only while supabase-js still holds the session's user, and answers `{ local: "completed", remote: "completed", navigation: null }`. When it holds someone else, it signs nobody out and answers `not-applicable`. When Supabase cannot be reached or refuses, supabase-js still clears the session here, so the answer is `{ local: "completed", remote: "unknown", navigation: null }`: this device is signed out, and only the server may still know the session. A sign-out that fails while supabase-js holds the session, such as over a storage that cannot remove it, rejects with `END_FAILED`, and the session stays. supabase-js signs out whichever user it holds when Supabase has answered, so a sign-in that lands in between is signed out too. supabase-js refreshes an expired access token before it says whose session it holds, so once that token has expired, `session.end()` rejects offline and the session stays until the device is online again.
+
+To sign the user out on every device, call `anchor.native.auth.signOut({ scope: "global" })` yourself.
 
 ## What Anchor does not normalize
 

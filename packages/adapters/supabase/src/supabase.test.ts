@@ -230,26 +230,24 @@ test("ending a session Supabase no longer holds signs nobody out", async () => {
   expect(fake.signOuts).toEqual([]);
 });
 
-test("a sign-out Supabase answers with an error rejects END_FAILED, although supabase-js has dropped the session and it is signed out", async () => {
+test("a sign-out Supabase answers with an error completes here and is unknown on the server, because supabase-js has dropped the session", async () => {
   const { fake, anchor } = create();
 
   fake.signIn("ada");
   await anchor.start();
-
-  const failure = {
+  fake.failures.signOut = {
     name: "AuthRetryableFetchError",
     message: "fetch failed",
     status: 0,
   };
 
-  fake.failures.signOut = failure;
-
-  await expect(
-    getSignedInSession(anchor.session.get()).end(),
-  ).rejects.toMatchObject({
-    code: "END_FAILED",
-    cause: failure,
-  });
+  await expect(getSignedInSession(anchor.session.get()).end()).resolves.toEqual(
+    {
+      local: "completed",
+      remote: "unknown",
+      navigation: null,
+    },
+  );
   expect(anchor.session.get()).toEqual({ status: "signed-out" });
 });
 

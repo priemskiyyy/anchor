@@ -122,6 +122,10 @@ Initial preview. APIs may change before 1.0. Real provider and native device ver
 - Ending signs this app out on this device only, and signs nobody out when the native SDK holds another user.
 - Requires `@priemskiyyy/anchor` 0.1.
 
+## @priemskiyyy/anchor-supabase Unreleased
+
+- Changed answer: `session.end()` no longer rejects when Supabase cannot be reached or refuses the sign-out, because supabase-js has already cleared the session on the device. It answers `{ local: "completed", remote: "unknown", navigation: null }`. It still rejects with `END_FAILED` when supabase-js holds the session afterwards or cannot say.
+
 ## @priemskiyyy/anchor-supabase 0.1.1 - 2026-12-14
 
 - Ships the `supabase-adapter` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.

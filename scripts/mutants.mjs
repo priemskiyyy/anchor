@@ -85,6 +85,27 @@ export const mutants = [
     describes: "a sign-out ending the user's sessions on every device",
   },
   {
+    file: "packages/adapters/supabase/src/utils/signOutSession.ts",
+    find: "if (await holdsSession(sdk, session)) {",
+    replace: "if (true) {",
+    describes:
+      "a sign-out whose server answer failed rejecting, although the device is signed out",
+  },
+  {
+    file: "packages/adapters/supabase/src/utils/signOutSession.ts",
+    find: "if (await holdsSession(sdk, session)) {",
+    replace: "if (false) {",
+    describes:
+      "a sign-out that left the session on the device answered as completed",
+  },
+  {
+    file: "packages/adapters/supabase/src/utils/holdsSession.ts",
+    find: "    return true;",
+    replace: "    return false;",
+    describes:
+      "a session taken for signed out because supabase-js could not say whom it holds",
+  },
+  {
     file: "packages/adapters/better-auth/src/utils/isSessionUser.ts",
     find: "  data.user.id === principal.subject &&\n",
     replace: "",

@@ -1,6 +1,6 @@
 import { createFakeSupabase } from "src/fakeSupabase.fixture";
 import { signOutSession } from "src/utils/signOutSession";
-import { expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
 
 const request = (subject: string) => ({
   session: {
@@ -37,12 +37,59 @@ test("another session is never signed out: the ending does not apply", async () 
   expect(fake.signOuts).toEqual([]);
 });
 
-test("a sign-out supabase-js answers with an error is thrown as it is", async () => {
+const FAILURE = { name: "AuthRetryableFetchError", message: "fetch failed" };
+
+const UNKNOWN_REMOTE = {
+  local: "completed",
+  remote: "unknown",
+  navigation: null,
+};
+
+test("a sign-out supabase-js answers with an error has ended here once it holds nobody", async () => {
   const fake = createFakeSupabase();
-  const failure = { name: "AuthRetryableFetchError", message: "fetch failed" };
 
   fake.signIn("ada");
-  fake.failures.signOut = failure;
+  fake.failures.signOut = FAILURE;
 
-  await expect(signOutSession(fake.sdk, request("ada"))).rejects.toBe(failure);
+  await expect(signOutSession(fake.sdk, request("ada"))).resolves.toEqual(
+    UNKNOWN_REMOTE,
+  );
+  expect(fake.current()).toBe(null);
+});
+
+test("a sign-out that throws after supabase-js dropped the session has ended here, even when somebody else has signed in since", async () => {
+  const fake = createFakeSupabase();
+
+  fake.signIn("ada");
+  vi.spyOn(fake.sdk.auth, "signOut").mockImplementation(async () => {
+    fake.switchSilently("grace");
+
+    throw FAILURE;
+  });
+
+  await expect(signOutSession(fake.sdk, request("ada"))).resolves.toEqual(
+    UNKNOWN_REMOTE,
+  );
+});
+
+test("a sign-out that fails while supabase-js holds the session is thrown as it is", async () => {
+  const fake = createFakeSupabase();
+
+  fake.signIn("ada");
+  vi.spyOn(fake.sdk.auth, "signOut").mockResolvedValue({ error: FAILURE });
+
+  await expect(signOutSession(fake.sdk, request("ada"))).rejects.toBe(FAILURE);
+});
+
+test("a sign-out that fails is thrown as it is when supabase-js cannot say whom it holds", async () => {
+  const fake = createFakeSupabase();
+
+  fake.signIn("ada");
+  vi.spyOn(fake.sdk.auth, "signOut").mockImplementation(async () => {
+    fake.failures.read = new Error("The storage cannot be read.");
+
+    return { error: FAILURE };
+  });
+
+  await expect(signOutSession(fake.sdk, request("ada"))).rejects.toBe(FAILURE);
 });
