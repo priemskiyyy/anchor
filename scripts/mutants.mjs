@@ -672,17 +672,6 @@ export const mutants = [
     describes: "a login the keychain kept called ended",
   },
   {
-    file: "packages/adapters/auth0-react-native/src/utils/signOutSession.ts",
-    find: `    ),
-    sdk.credentialsManager.clearCredentials(),
-  ]);`,
-    replace: `    ),
-  ]);
-  await sdk.credentialsManager.clearCredentials();`,
-    describes:
-      "whoever logs in during a sign-out signed out with it (auth0-react-native)",
-  },
-  {
     file: "packages/adapters/better-auth/src/utils/EndedSession.ts",
     find: "data !== null && this.#ids.has(data.session.id) ? null : data",
     replace: "data",

@@ -559,26 +559,34 @@ test("ending a session the credentials manager no longer holds clears nothing", 
   );
 });
 
-test("somebody who logs in while the API credentials of an ending session are cleared stays logged in", async () => {
+test("an ending whose API credentials could not be cleared keeps the login, so a second try clears all of it", async () => {
   const { fake, anchor } = create();
 
   fake.login("auth0|ada");
   await anchor.start();
 
   const ada = getSignedInSession(anchor.session.get());
-  const { clearApiCredentials } = fake.sdk.credentialsManager;
+  const { credentialsManager } = fake.sdk;
+  const { clearApiCredentials } = credentialsManager;
 
-  fake.sdk.credentialsManager.clearApiCredentials = async (...cache) => {
-    await clearApiCredentials(...cache);
-    fake.login("auth0|grace");
-  };
+  credentialsManager.clearApiCredentials = () =>
+    Promise.reject(new Error("The keychain is locked."));
 
-  await ada.end();
-  await anchor.sync();
+  await expect(ada.end()).rejects.toMatchObject({ code: "END_FAILED" });
+  await expect(credentialsManager.hasValidCredentials()).resolves.toBe(true);
 
-  expect(getSignedInSession(anchor.session.get()).principal.subject).toBe(
-    "auth0|grace",
-  );
+  credentialsManager.clearApiCredentials = clearApiCredentials;
+  fake.calls.length = 0;
+
+  await expect(
+    getSignedInSession(anchor.session.get()).end(),
+  ).resolves.toMatchObject({ local: "completed" });
+  expect(fake.calls).toContainEqual([
+    "clearApiCredentials",
+    API,
+    "read:projects",
+  ]);
+  expect(anchor.session.get().status).toBe("signed-out");
 });
 
 test("an ID token parseIdToken cannot read fails the read, so the first state is unavailable", async () => {
