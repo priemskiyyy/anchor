@@ -525,15 +525,15 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "daf3c846fa8677bd6232a6be21e723edce6a7ff255be7e243d3f39e770164ccb",
+      "fingerprint": "fd606e45223ce97760883754c12cc4e88161ee01ec5527914b7b569958416138",
       "snapshot": {
-        "CHANGELOG.md": "6b9baa66270abe454076fd770c833e39f255352afeb10a6bc452de3a6baf5142"
+        "CHANGELOG.md": "db13f15be1101422ca2860553cbd5363b549709dce62bfb3742d6fc93e0344ec"
       },
-      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
-      "outcome": "updated",
-      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
+      "head": "44de2362a457c1e42ce519f5b4bacd891933a12c",
+      "outcome": "no-change",
+      "reason": "Two internal repairs in the session runtime and a sentence about a limit of the auth0-react-native adapter. No name, option, type or default changed, and the skills say the same as before.",
       "evidence": [
-        "Changed: CHANGELOG.md at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
+        "Changed: CHANGELOG.md at 44de2362a457c1e42ce519f5b4bacd891933a12c"
       ]
     },
     "source:scripts/verify-release.mjs": {
@@ -561,15 +561,15 @@
       ]
     },
     "source:packages/adapters/auth0-react-native/README.md": {
-      "fingerprint": "4ce55a727274c9bd0df4bf18c7078c36efa68248fb9fda68871a37a13203b74d",
+      "fingerprint": "00935226556554008a9b7d4e1af7c96065c412bf6a705762b81e49a722eb81d7",
       "snapshot": {
-        "packages/adapters/auth0-react-native/README.md": "cc78e651aff03d21f18e4e00f433800ebfc93d9832e20ad6e91a31baa0b68948"
+        "packages/adapters/auth0-react-native/README.md": "2d60e870634119aad7509875b3d902a9c7f4cbd8943ad872f455ae0e48fb2169"
       },
-      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
-      "outcome": "updated",
-      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "head": "44de2362a457c1e42ce519f5b4bacd891933a12c",
+      "outcome": "no-change",
+      "reason": "Two internal repairs in the session runtime and a sentence about a limit of the auth0-react-native adapter. No name, option, type or default changed, and the skills say the same as before.",
       "evidence": [
-        "Changed: packages/adapters/auth0-react-native/README.md at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+        "Changed: packages/adapters/auth0-react-native/README.md at 44de2362a457c1e42ce519f5b4bacd891933a12c"
       ]
     },
     "source:packages/adapters/authjs/README.md": {
@@ -1569,15 +1569,15 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "b0dd18f4a734bf4304342c5f229d61cddd95e940f622ffab458bc317d8c21003",
+      "fingerprint": "e97971904e6bc34f8fac857668e2413e0dfc99fbe5450cc6c28d3f9d785483f5",
       "snapshot": {
-        "scripts/mutants.mjs": "92fb28b58c2702fc13ff32f1749d53a1fc8af5f2567d4cebbbb8fe90eea2620b"
+        "scripts/mutants.mjs": "32c806513540e2108e738e8023c96d4b11d0c49a3a7b0ecb9f0588aadee3dc73"
       },
-      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
-      "outcome": "updated",
-      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
+      "head": "44de2362a457c1e42ce519f5b4bacd891933a12c",
+      "outcome": "no-change",
+      "reason": "Two internal repairs in the session runtime and a sentence about a limit of the auth0-react-native adapter. No name, option, type or default changed, and the skills say the same as before.",
       "evidence": [
-        "Changed: scripts/mutants.mjs at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
+        "Changed: scripts/mutants.mjs at 44de2362a457c1e42ce519f5b4bacd891933a12c"
       ]
     },
     "source:scripts/mutate.config.mjs": {
@@ -3489,15 +3489,15 @@
       ]
     },
     "source:packages/adapters/auth0-react-native/src/auth0.test.ts": {
-      "fingerprint": "e8c9f1c893534a5741a2f2d0891bc13f0522bd557f1a82f94b3ec6bcd72270fd",
+      "fingerprint": "5a7a63d8293ffb3d2594b48809c5fb20c668dd7b09c12145b256a127bf7bbe73",
       "snapshot": {
-        "packages/adapters/auth0-react-native/src/auth0.test.ts": "c34f99f46f19cacbf9d5620b663e400d3f6f9100305e6356e87158edb7826e93"
+        "packages/adapters/auth0-react-native/src/auth0.test.ts": "bd1cfbd8fc486afb55f3eb3211a8749826bd506370276174c09ec930f1596d49"
       },
-      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
-      "outcome": "updated",
-      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
+      "head": "44de2362a457c1e42ce519f5b4bacd891933a12c",
+      "outcome": "no-change",
+      "reason": "Two internal repairs in the session runtime and a sentence about a limit of the auth0-react-native adapter. No name, option, type or default changed, and the skills say the same as before.",
       "evidence": [
-        "Changed: packages/adapters/auth0-react-native/src/auth0.test.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
+        "Changed: packages/adapters/auth0-react-native/src/auth0.test.ts at 44de2362a457c1e42ce519f5b4bacd891933a12c"
       ]
     },
     "source:packages/adapters/auth0-react-native/src/auth0.ts": {
@@ -7773,15 +7773,15 @@
       ]
     },
     "source:packages/core/src/utils/internal/runtime/SessionRuntime.ts": {
-      "fingerprint": "4dab7098c10aa37cd6761742626b606bbacfb6600bcc4cf9cda35838f7a38245",
+      "fingerprint": "61ea7398da9c9daeaaecbab394a6118ad1f939e46429e286622095f9ed55071b",
       "snapshot": {
-        "packages/core/src/utils/internal/runtime/SessionRuntime.ts": "343dcbf8ca197ca1e17d9b43e4ad201628454642741e4567343b4a846eefee45"
+        "packages/core/src/utils/internal/runtime/SessionRuntime.ts": "0dc3e02a28ecaa5abc044a8fc1ee23171ba5b3074bd6ef7994b623cd237e7866"
       },
-      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
-      "outcome": "updated",
-      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
+      "head": "44de2362a457c1e42ce519f5b4bacd891933a12c",
+      "outcome": "no-change",
+      "reason": "Two internal repairs in the session runtime and a sentence about a limit of the auth0-react-native adapter. No name, option, type or default changed, and the skills say the same as before.",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/runtime/SessionRuntime.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
+        "Changed: packages/core/src/utils/internal/runtime/SessionRuntime.ts at 44de2362a457c1e42ce519f5b4bacd891933a12c"
       ]
     },
     "source:packages/core/src/utils/internal/runtime/createDisposedError.test.ts": {
@@ -7917,15 +7917,15 @@
       ]
     },
     "source:packages/core/src/utils/reentrancy.test.ts": {
-      "fingerprint": "3a04aaadaf63229ba15eb7462fe6501624eca6090ff1882e3a361da1a94b17ca",
+      "fingerprint": "a0f9609f424ac2aca92e253b78ac4385a2f40531c02ace807f88c325c3bb9baf",
       "snapshot": {
-        "packages/core/src/utils/reentrancy.test.ts": "d346b5168ed2909b267445ac1e2db434b8a7da0e4a2004dea206940aa660b421"
+        "packages/core/src/utils/reentrancy.test.ts": "36486471850b095c2972dd3f66db360e2932467d5dc65c53447b15380dc096b3"
       },
-      "head": "df18fd365c3fa3c76e517c7ebd8b948f05b848e2",
+      "head": "44de2362a457c1e42ce519f5b4bacd891933a12c",
       "outcome": "no-change",
-      "reason": "Bug fixes of races inside the core and its tests. The exports, types and documented answers that the skills describe are the same.",
+      "reason": "Two internal repairs in the session runtime and a sentence about a limit of the auth0-react-native adapter. No name, option, type or default changed, and the skills say the same as before.",
       "evidence": [
-        "Changed: packages/core/src/utils/reentrancy.test.ts at df18fd365c3fa3c76e517c7ebd8b948f05b848e2"
+        "Changed: packages/core/src/utils/reentrancy.test.ts at 44de2362a457c1e42ce519f5b4bacd891933a12c"
       ]
     },
     "source:packages/core/src/utils/scenarios.test.ts": {
@@ -9345,27 +9345,27 @@
       ]
     },
     "source:packages/core/src/laws/reentry.fixture.ts": {
-      "fingerprint": "d94f34b2fc32b998a3e8e733a764a0eab62bcbf92218f959d280db778a26825a",
+      "fingerprint": "14054c57a8e8d426e847d781969375ccccc1f501fa4139eae0e792db86717fbe",
       "snapshot": {
-        "packages/core/src/laws/reentry.fixture.ts": "37c8457896dd837a2cfbc38bf1c905ce318e9325afe41a1a7b4d3dd8e668561f"
+        "packages/core/src/laws/reentry.fixture.ts": "582c8de4b9b383db6cca1d8710d2f259308320d9874489c5a66ef1dd751d8b41"
       },
-      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
-      "outcome": "updated",
-      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
+      "head": "44de2362a457c1e42ce519f5b4bacd891933a12c",
+      "outcome": "no-change",
+      "reason": "Two internal repairs in the session runtime and a sentence about a limit of the auth0-react-native adapter. No name, option, type or default changed, and the skills say the same as before.",
       "evidence": [
-        "Changed: packages/core/src/laws/reentry.fixture.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
+        "Changed: packages/core/src/laws/reentry.fixture.ts at 44de2362a457c1e42ce519f5b4bacd891933a12c"
       ]
     },
     "source:packages/core/src/laws/reentry.test.ts": {
-      "fingerprint": "7c7f059826397f6bd20cf1a742d862184c816f8524ea2e0f6c785ec24cc46e18",
+      "fingerprint": "bd24c59d8ddec67c5dae7cb8b717a7f0507afdbab547bb0caa1f640740f3ea08",
       "snapshot": {
-        "packages/core/src/laws/reentry.test.ts": "049c95d4098a14c20e3f2b2ef76e9f4dbbf82c7d3c577ab341e7fe11ccb5e516"
+        "packages/core/src/laws/reentry.test.ts": "b3fa32444726bab4464f08edc72af7d1c2676770641ea3c3e3d9dd0293ce2c70"
       },
-      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
-      "outcome": "updated",
-      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
+      "head": "44de2362a457c1e42ce519f5b4bacd891933a12c",
+      "outcome": "no-change",
+      "reason": "Two internal repairs in the session runtime and a sentence about a limit of the auth0-react-native adapter. No name, option, type or default changed, and the skills say the same as before.",
       "evidence": [
-        "Changed: packages/core/src/laws/reentry.test.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
+        "Changed: packages/core/src/laws/reentry.test.ts at 44de2362a457c1e42ce519f5b4bacd891933a12c"
       ]
     },
     "source:packages/core/src/laws/session.oracle.property.test.ts": {
@@ -9465,15 +9465,15 @@
       ]
     },
     "source:docs/adapters/auth0-react-native.md": {
-      "fingerprint": "787c498f037409980832c43e4561af868b1293d115fea784b2bd09117a10f961",
+      "fingerprint": "25063b3ed7f6c8db5778d449da0db9179d75f5ceaddbc5e8ca55ffba36432e6e",
       "snapshot": {
-        "docs/adapters/auth0-react-native.md": "f19e7da95c0e828f935a344b9d33f354db5c84f9f51228d43e54770be8a9c54c"
+        "docs/adapters/auth0-react-native.md": "4f9f03c78f188aa0133aaefc0a8142ca892977a3525146c74cb7ce4f9d9b0183"
       },
-      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
-      "outcome": "updated",
-      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "head": "44de2362a457c1e42ce519f5b4bacd891933a12c",
+      "outcome": "no-change",
+      "reason": "Two internal repairs in the session runtime and a sentence about a limit of the auth0-react-native adapter. No name, option, type or default changed, and the skills say the same as before.",
       "evidence": [
-        "Changed: docs/adapters/auth0-react-native.md at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+        "Changed: docs/adapters/auth0-react-native.md at 44de2362a457c1e42ce519f5b4bacd891933a12c"
       ]
     },
     "source:docs/adapters/keycloak.md": {
