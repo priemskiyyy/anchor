@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/anchor-amplify",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Amazon Cognito sessions for Anchor: Hub events observed, tokens from fetchAuthSession and a sign-out of this device only, over the Amplify Auth you inject.",
   "type": "module",
   "license": "MIT",
@@ -37,7 +37,7 @@
     "test:unit": "vitest run --root ../../.. --project amplify"
   },
   "peerDependencies": {
-    "@priemskiyyy/anchor": ">=0.1.0 <0.2",
+    "@priemskiyyy/anchor": ">=0.2.0 <0.3",
     "aws-amplify": ">=6.15.8 <7"
   },
   "peerDependenciesMeta": {

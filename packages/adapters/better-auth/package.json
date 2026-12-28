@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/anchor-better-auth",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Better Auth sessions for Anchor: the cookie session observed and read through the session atom behind useSession, and its token minted on request, in the browser and on React Native with the Expo plugin, over the Better Auth client you inject.",
   "type": "module",
   "license": "MIT",
@@ -37,7 +37,7 @@
     "test:unit": "vitest run --root ../../.. --project better-auth"
   },
   "peerDependencies": {
-    "@priemskiyyy/anchor": ">=0.1.0 <0.2",
+    "@priemskiyyy/anchor": ">=0.2.0 <0.3",
     "better-auth": ">=1.6.0 <2"
   },
   "peerDependenciesMeta": {
