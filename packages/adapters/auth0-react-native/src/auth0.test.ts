@@ -559,6 +559,36 @@ test("ending a session the credentials manager no longer holds clears nothing", 
   );
 });
 
+test("an ending whose API credentials could not be cleared keeps the login, so a second try clears all of it", async () => {
+  const { fake, anchor } = create();
+
+  fake.login("auth0|ada");
+  await anchor.start();
+
+  const ada = getSignedInSession(anchor.session.get());
+  const { credentialsManager } = fake.sdk;
+  const { clearApiCredentials } = credentialsManager;
+
+  credentialsManager.clearApiCredentials = () =>
+    Promise.reject(new Error("The keychain is locked."));
+
+  await expect(ada.end()).rejects.toMatchObject({ code: "END_FAILED" });
+  await expect(credentialsManager.hasValidCredentials()).resolves.toBe(true);
+
+  credentialsManager.clearApiCredentials = clearApiCredentials;
+  fake.calls.length = 0;
+
+  await expect(
+    getSignedInSession(anchor.session.get()).end(),
+  ).resolves.toMatchObject({ local: "completed" });
+  expect(fake.calls).toContainEqual([
+    "clearApiCredentials",
+    API,
+    "read:projects",
+  ]);
+  expect(anchor.session.get().status).toBe("signed-out");
+});
+
 test("an ID token parseIdToken cannot read fails the read, so the first state is unavailable", async () => {
   const fake = createFakeAuth0();
   const unreadable = new Error('ID token is missing the required "sub" claim.');

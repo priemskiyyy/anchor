@@ -6,6 +6,7 @@ import {
   signedIn,
   signedOut,
   tick,
+  unreadable,
 } from "src/utils/answers.fixture";
 import type { User } from "src/utils/answers.fixture";
 import { expect, test, vi } from "vitest";
@@ -163,6 +164,25 @@ test("a push an adapter makes when a replaced session's signal aborts wins over 
   expect(token).toEqual({ status: "rejected", code: "SESSION_CHANGED" });
 });
 
+test("a push about the replaced person whom nobody can read takes off the one who replaced them", async () => {
+  const { mock, anchor } = create({ getToken: true });
+
+  await anchor.start();
+  getSettlement(getSession(anchor).getToken("api"));
+
+  mock.tokens[0]?.request.signal.addEventListener("abort", () => {
+    mock.push(unreadable("ada", new Error("The mapper failed.")));
+  });
+
+  mock.push(signedIn("grace"));
+  await tick();
+
+  expect(anchor.session.get()).toMatchObject({
+    status: "unavailable",
+    error: { code: "READ_FAILED" },
+  });
+});
+
 test("a push an adapter makes when a sign-out closes the session wins over that sign-out", async () => {
   const { mock, anchor } = create({ getToken: true });
 
@@ -277,6 +297,21 @@ test("dispose rejects the running end of a session already replaced, and a stale
     remote: "completed",
     navigation: null,
   });
+  await tick();
+
+  expect(ending).toEqual({ status: "rejected", code: "DISPOSED" });
+});
+
+test("dispose rejects the running end of a session that is being replaced", async () => {
+  const { mock, anchor } = create({ end: true });
+
+  await anchor.start();
+
+  const ending = getSettlement(getSession(anchor).end());
+
+  await tick();
+  mock.ends[0]?.request.signal.addEventListener("abort", anchor.dispose);
+  mock.push(signedIn("grace"));
   await tick();
 
   expect(ending).toEqual({ status: "rejected", code: "DISPOSED" });

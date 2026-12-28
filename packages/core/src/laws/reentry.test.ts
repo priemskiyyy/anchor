@@ -22,6 +22,7 @@ const LENGTH = Number(process.env.ANCHOR_INSIDE ?? "1");
 const BEGINNINGS: Action[][] = [
   ["start"],
   ["start", "read works"],
+  ["start", "read works", "token"],
   ["start", "read works", "token", "end", "sync"],
   ["start", "read works", "end", "all leave"],
 ];

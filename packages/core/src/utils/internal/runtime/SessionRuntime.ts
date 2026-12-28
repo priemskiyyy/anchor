@@ -607,17 +607,7 @@ export class SessionRuntime<TUser, TNative, TProfile extends string> {
       return;
     }
 
-    const named = this.#named;
-
-    // Something older cannot bring anybody once the provider has named somebody else.
-    if (
-      answer.status !== "signed-out" &&
-      named !== null &&
-      revision < named.revision &&
-      !isStructurallyEqual(answer.principal, named.principal)
-    ) {
-      this.#commitUnavailable(named.error, named.revision);
-
+    if (this.#commitNamed(answer, revision)) {
       return;
     }
 
@@ -652,7 +642,10 @@ export class SessionRuntime<TUser, TNative, TProfile extends string> {
 
       this.#replaceRecord(accepted, identity);
 
-      if (!this.#isLatestCommit(revision)) {
+      if (
+        !this.#isLatestCommit(revision) ||
+        this.#commitNamed(answer, revision)
+      ) {
         return;
       }
 
@@ -677,6 +670,24 @@ export class SessionRuntime<TUser, TNative, TProfile extends string> {
       session: record.key,
       context: { status: answer.status },
     });
+  }
+
+  // Something older cannot bring anybody once the provider has named somebody else.
+  #commitNamed(answer: SessionAnswer<TUser>, revision: number) {
+    const named = this.#named;
+
+    if (
+      answer.status === "signed-out" ||
+      named === null ||
+      revision >= named.revision ||
+      isStructurallyEqual(answer.principal, named.principal)
+    ) {
+      return false;
+    }
+
+    this.#commitUnavailable(named.error, named.revision);
+
+    return true;
   }
 
   #createRecord(
@@ -719,6 +730,11 @@ export class SessionRuntime<TUser, TNative, TProfile extends string> {
       return;
     }
 
+    // Its caller still waits for the ending, which dispose must settle, also when whoever hears of the abort below calls it.
+    if (previous.isEnding()) {
+      this.#replacedEndings.add(previous);
+    }
+
     previous.close(
       new AnchorError({
         code: "SESSION_CHANGED",
@@ -733,13 +749,6 @@ export class SessionRuntime<TUser, TNative, TProfile extends string> {
 
       this.#replacedEndings.delete(replaced);
     }
-
-    if (!previous.isEnding()) {
-      return;
-    }
-
-    // Its caller still waits for the ending, which dispose must settle.
-    this.#replacedEndings.add(previous);
   }
 
   #getSessionState(

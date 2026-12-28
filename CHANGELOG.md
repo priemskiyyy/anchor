@@ -4,7 +4,8 @@ Initial preview. APIs may change before 1.0. Real provider and native device ver
 
 ## @priemskiyyy/anchor Unreleased
 
-- **The session is `unavailable` as soon as the provider holds somebody else who could not be read**, because your `user` mapper threw or the answer is outside the contract. Before, the last person stayed on the screen. A failure about the same person, and one that names nobody, still keep the last session.
+- **The session is `unavailable` as soon as the provider holds somebody else who could not be read**, because your `user` mapper threw or the answer is outside the contract. Before, the last person stayed on the screen. A failure about the same person, and one that names nobody, still keep the last session. This holds as well when the provider names them from inside an `abort` listener of the session that is being replaced.
+- `dispose()` called in an `abort` listener of a session that is replaced while its `end()` runs settles that `end()` with `DISPOSED`. It used to wait until the provider answered or the time ran out.
 - A `user` that an adapter answers as a getter is read by the core, and a getter that throws is a `READ_FAILED` with what it threw as the `cause`.
 - `SyncHintTarget` has an optional `onLateEnd(listener)`: a hint hears of a sign-out that lands after Anchor stopped waiting for it, which may change nothing in `session`.
 
