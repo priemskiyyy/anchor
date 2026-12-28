@@ -981,15 +981,15 @@
       ]
     },
     "source:.github/workflows/packages.test.yml": {
-      "fingerprint": "104ce9ed48293b2075820fa1d88c7ff2e1538141f2edee5d07d9d99d4f62dbf6",
+      "fingerprint": "e4e717760316f1bd34efb0ee08b3435d8e6f5af170db5640644b72680df1af15",
       "snapshot": {
-        ".github/workflows/packages.test.yml": "d00f8b2027a4a6001e136690aed8e6e24099a08d90bebfa03823c0330a94b790"
+        ".github/workflows/packages.test.yml": "59d241d3a0fe5ed9964c197facd11999737d259c69408f89c8b3d7f208b25593"
       },
-      "head": "df18fd365c3fa3c76e517c7ebd8b948f05b848e2",
+      "head": "5f2e76ee4b6b4aef7d27e150c08f483f9983f677",
       "outcome": "no-change",
-      "reason": "Bug fixes of races inside the core and its tests. The exports, types and documented answers that the skills describe are the same.",
+      "reason": "The time that a slow test and a planted mistake get. No skill describes either.",
       "evidence": [
-        "Changed: .github/workflows/packages.test.yml at df18fd365c3fa3c76e517c7ebd8b948f05b848e2"
+        "Changed: .github/workflows/packages.test.yml at 5f2e76ee4b6b4aef7d27e150c08f483f9983f677"
       ]
     },
     "source:.github/workflows/packages.verify.yml": {
@@ -1593,15 +1593,15 @@
       ]
     },
     "source:scripts/mutate.mjs": {
-      "fingerprint": "95dc57f67a7ed0febef3d9fd7472c087bd52f2dff79f63c6df0c0e1e6590a3e2",
+      "fingerprint": "5c7f84508eb594094f79947b5de5bf6a9199799fb78d313c8cf2c56a9df96ae5",
       "snapshot": {
-        "scripts/mutate.mjs": "011a346543286f5730cd4a80daf88035b5fbb7f4b47896ab79100f8d87941144"
+        "scripts/mutate.mjs": "b7af8c9c22e171d0d3bc58a87834737ef64e1ca8bfa3c0cf8b65c16965101a7b"
       },
-      "head": "65587b999d2809cfcba503054b2701e59e4226bd",
+      "head": "5f2e76ee4b6b4aef7d27e150c08f483f9983f677",
       "outcome": "no-change",
-      "reason": "A repeated read in the core, four limits of crossTab() on the page about hints and a warning on the OpenID Connect page. No sentence of a skill claims otherwise.",
+      "reason": "The time that a slow test and a planted mistake get. No skill describes either.",
       "evidence": [
-        "Changed: scripts/mutate.mjs at 65587b999d2809cfcba503054b2701e59e4226bd"
+        "Changed: scripts/mutate.mjs at 5f2e76ee4b6b4aef7d27e150c08f483f9983f677"
       ]
     },
     "source:scripts/packages.mjs": {
