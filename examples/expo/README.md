@@ -24,4 +24,4 @@ This example has no tours, timeline or devtools: the devtools render in a web pa
 
 ## Tests
 
-None: Expo is typechecked (`pnpm --filter example-expo lint:typescript`) and bundled for the web (`pnpm --filter example-expo build`, which runs `expo export --platform web`), and never run on a device or in `pnpm check`. `build:native` bundles iOS and Android too.
+None: Expo is typechecked (`pnpm --filter example-expo lint:typescript`) and bundled for the web (`pnpm --filter example-expo build`, which runs `expo export --platform web`). `pnpm check` does not run it on a device. On 2026-12-28 it ran by hand on an iPhone 12 Pro (iOS 18.3) and a Samsung Galaxy A14 (Android 15). `build:native` bundles iOS and Android too.

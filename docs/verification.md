@@ -58,7 +58,7 @@ Every server adapter passes `testServerSessionAdapter` from `@priemskiyyy/anchor
 ## What none of this proves
 
 - No adapter has run against its provider's real servers from this repository: no Firebase project or emulator, Supabase project, Auth0 tenant, Clerk instance, Microsoft Entra tenant, Cognito user pool, WorkOS environment, Okta org, Keycloak server or other OpenID Connect provider. The in-process endpoints stand in for them, modelled on the SDKs' own requests.
-- Nothing has run on an iOS or Android device, in a simulator, in Hermes or in Expo Go. Every React Native claim rests on a fake typechecked against the real SDK's declarations, and on the SDK's JavaScript run in Node with its native modules replaced.
+- No provider's SDK has run on an iOS or Android device, in a simulator or in Expo Go. The Expo example has, as Release builds on an iPhone 12 Pro (iOS 18.3) and a Samsung Galaxy A14 (Android 15) on 2026-12-28, with the simulated SDKs that all examples share: somebody signed in, the session kept its key when the application came back from the background, and another provider brought another key. Every claim about an SDK on React Native rests on a fake typechecked against the real SDK's declarations, and on the SDK's JavaScript run in Node with its native modules replaced.
 - Browser flows that need a real browser were not run: redirects, popups, hidden iframes, hosted pages and cross-tab storage events outside jsdom.
 - No binding has run inside its meta-framework: Next.js, Nuxt, SolidStart or SvelteKit.
 - The HTTP adapter has never sent a request over a real network.
