@@ -18,6 +18,7 @@ export type Action =
   | "bob comes"
   | "all leave"
   | "bob comes quietly"
+  | "ada comes, whom nobody can read"
   | "bob comes, whom nobody can read"
   | "invalidate"
   | "sync"
@@ -36,6 +37,7 @@ export const ACTIONS: Action[] = [
   "bob comes",
   "all leave",
   "bob comes quietly",
+  "ada comes, whom nobody can read",
   "bob comes, whom nobody can read",
   "invalidate",
   "sync",
@@ -94,6 +96,11 @@ type Session = AnchorSession<User, "api">;
 type Held = { session: SessionIdentity; answer: Deferred<string> };
 
 type Call = { op: string; isOver: boolean };
+
+const UNREADABLE: Partial<Record<Who, string>> = {
+  "ada unreadable": "ada",
+  "bob unreadable": "bob",
+};
 
 const getFirst = (): Who => "ada";
 
@@ -301,6 +308,7 @@ export const playInside = async (
     "ada comes": () => come("ada"),
     "bob comes": () => come("bob"),
     "all leave": () => come("nobody"),
+    "ada comes, whom nobody can read": () => come("ada unreadable"),
     "bob comes, whom nobody can read": () => come("bob unreadable"),
     "bob comes quietly": () => {
       isKnown = who === "bob" && isKnown;
@@ -483,9 +491,19 @@ export const playInside = async (
   anchor.diagnostics.events.subscribe(() => spring("a listener of the events"));
   anchor.diagnostics.subscribe(() => spring("a listener of the diagnostics"));
 
+  const listWaiting = () => calls.filter(({ isOver }) => !isOver);
+
   for (const step of steps) {
     act(step);
     await settle();
+
+    if (!isDisposed) {
+      continue;
+    }
+
+    for (const { op } of listWaiting()) {
+      problems.add(`${op} waits on after the end`);
+    }
   }
 
   // Everything that is still open is answered as an honest provider would.
@@ -510,12 +528,13 @@ export const playInside = async (
   if (isStarted && !isDisposed && isKnown) {
     const now = getSession()?.principal.subject ?? state.status;
     const right = who === "nobody" ? "signed-out" : who;
+    const unreadable = UNREADABLE[who];
 
-    // Whoever was there before bob is gone, and bob himself stays as he was.
+    // Whoever was there before somebody unreadable is gone, and that one stays as they were.
     const isRight =
-      who === "bob unreadable"
-        ? getSession() === null || now === "bob"
-        : now === right;
+      unreadable === undefined
+        ? now === right
+        : getSession() === null || now === unreadable;
 
     if (!isRight) {
       problems.add(`the provider holds ${right}, and Anchor shows ${now}`);
@@ -526,11 +545,7 @@ export const playInside = async (
     problems.add(`${started} reads for ${asks} questions`);
   }
 
-  for (const { op, isOver } of calls) {
-    if (isOver) {
-      continue;
-    }
-
+  for (const { op } of listWaiting()) {
     problems.add(`${op} never ends`);
   }
 

@@ -900,17 +900,52 @@ export const mutants = [
   },
   {
     file: "packages/core/src/utils/internal/runtime/SessionRuntime.ts",
-    find: "      revision < named.revision &&\n",
-    replace: "      false &&\n",
+    find: "      revision >= named.revision ||\n",
+    replace: "      true ||\n",
     describes:
       "an older read showing somebody after a push named somebody else",
   },
   {
     file: "packages/core/src/utils/internal/runtime/SessionRuntime.ts",
-    find: "      !isStructurallyEqual(answer.principal, named.principal)\n",
-    replace: "      true\n",
+    find: "      isStructurallyEqual(answer.principal, named.principal)\n",
+    replace: "      false\n",
     describes:
       "an older read of the same person dropped because of a push that nobody can read",
+  },
+  {
+    file: "packages/core/src/utils/internal/runtime/SessionRuntime.ts",
+    find: `        !this.#isLatestCommit(revision) ||
+        this.#commitNamed(answer, revision)
+`,
+    replace: "        !this.#isLatestCommit(revision)\n",
+    describes:
+      "somebody shown although the provider named another one while they came",
+  },
+  {
+    file: "packages/core/src/utils/internal/runtime/SessionRuntime.ts",
+    find: `    if (previous.isEnding()) {
+      this.#replacedEndings.add(previous);
+    }
+
+    previous.close(
+      new AnchorError({
+        code: "SESSION_CHANGED",
+        message: "The session was replaced or ended.",
+      }),
+    );
+`,
+    replace: `    previous.close(
+      new AnchorError({
+        code: "SESSION_CHANGED",
+        message: "The session was replaced or ended.",
+      }),
+    );
+
+    if (previous.isEnding()) {
+      this.#replacedEndings.add(previous);
+    }
+`,
+    describes: "a dispose while a session is replaced losing its ending",
   },
   {
     file: "packages/core/src/utils/internal/runtime/SessionRuntime.ts",
