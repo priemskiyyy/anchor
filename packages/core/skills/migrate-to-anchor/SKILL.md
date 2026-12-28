@@ -12,7 +12,7 @@ metadata:
   purpose: "Teach how to replace scattered provider SDK reads with one Anchor, pick the adapter for the SDK the application already uses, and check what really changes when the provider changes, so the result keeps one source of truth for who is signed in."
   type: lifecycle
   library: "@priemskiyyy/anchor"
-  library_version: "0.1.1"
+  library_version: "0.2.0"
 sources:
   - priemskiyyy/anchor:docs/migrating-between-providers.md
   - priemskiyyy/anchor:docs/adapters.md

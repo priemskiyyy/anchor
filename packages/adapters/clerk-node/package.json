@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/anchor-clerk-node",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Clerk sessions for Anchor's server reads: each request authenticated with its organization and actor, and the headers Clerk wants set, over the @clerk/backend client you inject.",
   "type": "module",
   "license": "MIT",
@@ -37,8 +37,8 @@
     "test:unit": "vitest run --root ../../.. --project clerk-node"
   },
   "peerDependencies": {
-    "@priemskiyyy/anchor": ">=0.1.0 <0.2",
-    "@priemskiyyy/anchor-server": ">=0.1.0 <0.2",
+    "@priemskiyyy/anchor": ">=0.2.0 <0.3",
+    "@priemskiyyy/anchor-server": ">=0.2.0 <0.3",
     "@clerk/backend": ">=3.0.0 <4"
   },
   "peerDependenciesMeta": {

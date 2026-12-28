@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/anchor-keycloak",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Keycloak sessions for Anchor: logins, refreshes and logouts through the callbacks you assigned, access tokens refreshed on demand and the logout page on ending, over the keycloak-js instance you inject.",
   "type": "module",
   "license": "MIT",
@@ -37,7 +37,7 @@
     "test:unit": "vitest run --root ../../.. --project keycloak"
   },
   "peerDependencies": {
-    "@priemskiyyy/anchor": ">=0.1.0 <0.2",
+    "@priemskiyyy/anchor": ">=0.2.0 <0.3",
     "keycloak-js": ">=26.0.0 <27"
   },
   "peerDependenciesMeta": {
