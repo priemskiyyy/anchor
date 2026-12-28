@@ -172,6 +172,7 @@ Initial preview. APIs may change before 1.0. Real provider and native device ver
 ## @priemskiyyy/anchor-auth0-react-native Unreleased
 
 - A `user` mapper that throws for the next person no longer leaves the one before on the screen: the session is `unavailable`. For the same person the last session stays. With a core from before this change, the last session stays in both cases.
+- Whoever logs in while `session.end()` clears the API credentials of the last person stays logged in. Before, their login was cleared with it.
 
 ## @priemskiyyy/anchor-auth0-react-native 0.1.1 - 2026-12-14
 

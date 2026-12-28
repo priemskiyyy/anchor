@@ -20,19 +20,20 @@ export const signOutSession = async (
     return NOT_APPLICABLE_END_RESULT;
   }
 
-  // The API credentials of getApiCredentials are cached apart from the login's, so each audience a profile minted for is cleared on its own.
-  for (const profile of Object.values(tokens)) {
-    if (profile?.audience === undefined) {
-      continue;
-    }
-
-    await sdk.credentialsManager.clearApiCredentials(
-      profile.audience,
-      profile.scope,
-    );
-  }
-
-  await sdk.credentialsManager.clearCredentials();
+  // The API credentials of getApiCredentials are cached apart from the login's, so each audience a profile minted for is cleared on its own. All of it is asked for at once: the credentials manager clears whichever login it holds, and one that is saved meanwhile has to come after that.
+  await Promise.all([
+    ...Object.values(tokens).flatMap((profile) =>
+      profile?.audience === undefined
+        ? []
+        : [
+            sdk.credentialsManager.clearApiCredentials(
+              profile.audience,
+              profile.scope,
+            ),
+          ],
+    ),
+    sdk.credentialsManager.clearCredentials(),
+  ]);
 
   // On iOS the credentials manager resolves also when the keychain refused to delete the login.
   if (await sdk.credentialsManager.hasValidCredentials()) {

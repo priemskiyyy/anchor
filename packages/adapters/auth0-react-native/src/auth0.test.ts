@@ -559,6 +559,28 @@ test("ending a session the credentials manager no longer holds clears nothing", 
   );
 });
 
+test("somebody who logs in while the API credentials of an ending session are cleared stays logged in", async () => {
+  const { fake, anchor } = create();
+
+  fake.login("auth0|ada");
+  await anchor.start();
+
+  const ada = getSignedInSession(anchor.session.get());
+  const { clearApiCredentials } = fake.sdk.credentialsManager;
+
+  fake.sdk.credentialsManager.clearApiCredentials = async (...cache) => {
+    await clearApiCredentials(...cache);
+    fake.login("auth0|grace");
+  };
+
+  await ada.end();
+  await anchor.sync();
+
+  expect(getSignedInSession(anchor.session.get()).principal.subject).toBe(
+    "auth0|grace",
+  );
+});
+
 test("an ID token parseIdToken cannot read fails the read, so the first state is unavailable", async () => {
   const fake = createFakeAuth0();
   const unreadable = new Error('ID token is missing the required "sub" claim.');
