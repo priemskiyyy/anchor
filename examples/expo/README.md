@@ -25,4 +25,4 @@ This example has no tours, timeline or devtools: the devtools render in a web pa
 
 ## Tests
 
-None: Expo is typechecked (`pnpm --filter example-expo lint:typescript`) and bundled for the web (`pnpm --filter example-expo build`, which runs `expo export --platform web`). `pnpm check` does not run it on a device. On 2026-12-28 it ran by hand on an iPhone 12 Pro (iOS 18.3) and a Samsung Galaxy A14 (Android 15), before its hint used a Pulse. `build:native` bundles iOS and Android too.
+None: Expo is typechecked (`pnpm --filter example-expo lint:typescript`) and bundled for the web (`pnpm --filter example-expo build`, which runs `expo export --platform web`). `pnpm check` does not run it on a device. On 2026-12-28 and 2026-12-29 it ran by hand on an iPhone 12 Pro (iOS 18.3) and a Samsung Galaxy A14 (Android 15), the second time with [the hint over a Pulse](../../docs/verification.md#the-foreground-hint-on-two-phones). `build:native` bundles iOS and Android too.
