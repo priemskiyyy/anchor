@@ -7,12 +7,12 @@ import { spyOnAnchor } from "src/spyOnAnchor.fixture";
 import {
   SHELL_TIMEOUT,
   chooseShellTheme,
-  stubResizeObserver,
+  prepareShell,
   waitForPluginPane,
 } from "src/tanstackShell.fixture";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
-beforeEach(stubResizeObserver);
+beforeEach(prepareShell);
 
 afterEach(() => {
   vi.unstubAllGlobals();

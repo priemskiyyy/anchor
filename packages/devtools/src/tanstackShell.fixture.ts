@@ -1,12 +1,15 @@
-import { fireEvent, waitFor } from "@testing-library/dom";
+import { fireEvent, getByRole, waitFor } from "@testing-library/dom";
 import { getPanelView } from "src/getPanelView.fixture";
 import { vi } from "vitest";
 
 // The shell loads its interface with a dynamic import, which a busy machine can take seconds to finish.
 export const SHELL_TIMEOUT = 10_000;
 
-// jsdom has no ResizeObserver, which the TanStack Devtools shell lays its panes out with.
-export const stubResizeObserver = () => {
+// Lets the TanStack Devtools shell mount in jsdom, which has no ResizeObserver to lay its panes out with.
+export const prepareShell = () => {
+  // The shell keeps its styles in the element that a browser finds as `window._goober`. Without it, it adds a `<style>`
+  // for each class, which jsdom parses and role queries look through. In a `<template>` they cost nothing.
+  vi.stubGlobal("_goober", document.createElement("template"));
   vi.stubGlobal(
     "ResizeObserver",
     class {
@@ -17,20 +20,8 @@ export const stubResizeObserver = () => {
   );
 };
 
-// Found by attribute and text, because role queries over the shell's markup take long enough to time out on a busy machine.
-export const getShellButton = (name: string) => {
-  const button = Array.from(document.querySelectorAll("button")).find(
-    (element) =>
-      element.getAttribute("aria-label") === name ||
-      element.textContent === name,
-  );
-
-  if (button === undefined) {
-    throw new Error(`Expected the shell's ${name} button`);
-  }
-
-  return button;
-};
+export const getShellButton = (name: string) =>
+  getByRole(document.body, "button", { name });
 
 export const waitForPluginPane = (pluginId: string) =>
   waitFor(
