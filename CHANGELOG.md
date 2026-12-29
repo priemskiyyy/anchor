@@ -25,7 +25,10 @@ Initial preview. APIs may change before 1.0. Real provider and native device ver
 
   ```ts
   const pulse = new Pulse({
-    adapter: reactNative({ appState: AppState, platform: Platform.OS }),
+    adapter:
+      Platform.OS === "web"
+        ? browser()
+        : reactNative({ appState: AppState, platform: Platform.OS }),
   });
 
   pulse.start();
@@ -35,6 +38,8 @@ Initial preview. APIs may change before 1.0. Real provider and native device ver
     hints: [({ sync }) => pulse.on("foreground", () => sync())],
   });
   ```
+
+  Keep `browser()`, from `@priemskiyyy/pulse/browser`, for the web build of an Expo app, where `appState()` worked. `reactNative()` stays `unknown` there without an error, and the session is not read again.
 
 - Only a return from the background reads again. `appState()` read each time the app became `active`, so also after a system dialog, the control center or an incoming call on iOS, which take the app to `inactive` and back.
 
