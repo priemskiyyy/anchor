@@ -11,12 +11,16 @@ Use this when a React Native app creates its Anchor.
 import { Anchor } from "@priemskiyyy/anchor";
 import { firebase, idToken } from "@priemskiyyy/anchor-firebase-react-native";
 import { Pulse } from "@priemskiyyy/pulse";
+import { browser } from "@priemskiyyy/pulse/browser";
 import { reactNative } from "@priemskiyyy/pulse/react-native";
 import { getAuth } from "@react-native-firebase/auth";
 import { AppState, Platform } from "react-native";
 
 const pulse = new Pulse({
-  adapter: reactNative({ appState: AppState, platform: Platform.OS }),
+  adapter:
+    Platform.OS === "web"
+      ? browser()
+      : reactNative({ appState: AppState, platform: Platform.OS }),
 });
 
 pulse.start();
@@ -29,7 +33,7 @@ export const anchor = new Anchor({
 
 - The hint reads again when the app returns from the background. `@priemskiyyy/pulse` reads `AppState`, and a system dialog on iOS is no return.
 - Start the Pulse once, at the entry of the application.
-- If the app has a web build, use `Platform.OS === "web" ? browser() : reactNative(...)`, with `browser` from `@priemskiyyy/pulse/browser`. `reactNative()` stays `unknown` there without an error, and the session is not read again.
+- A web build needs `browser()`. `reactNative()` alone stays `unknown` there without an error, and the session is not read again.
 
 ## Refresh the session with a pull to refresh
 
