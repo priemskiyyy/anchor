@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/anchor-http",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Your own backend's sessions for Anchor: the session your client reads, tokens bound to the session that asked, and its ending, over the functions you inject.",
   "type": "module",
   "license": "MIT",
@@ -38,7 +38,7 @@
     "test:unit": "vitest run --root ../../.. --project http"
   },
   "peerDependencies": {
-    "@priemskiyyy/anchor": ">=0.2.0 <0.3"
+    "@priemskiyyy/anchor": ">=0.3.0 <0.4"
   },
   "devDependencies": {
     "@priemskiyyy/anchor": "workspace:*"

@@ -2,7 +2,7 @@
 
 Initial preview. APIs may change before 1.0. Real provider and native device verification is separate from the automated release checks; see [the verification matrix](docs/verification.md).
 
-## @priemskiyyy/anchor-browser - Unreleased
+## @priemskiyyy/anchor-browser 0.3.0 - 2026-12-30
 
 - **Breaking:** `visibility()` is removed. [Pulse](https://github.com/priemskiyyy/pulse) tells when the page is shown again, and the hint is one line. Install `@priemskiyyy/pulse`, start one Pulse at the entry of the application and write the hint in place of `visibility()`:
 
@@ -21,7 +21,7 @@ Initial preview. APIs may change before 1.0. Real provider and native device ver
 
 ## @priemskiyyy/anchor-react-native - Removed
 
-- **Breaking:** the package is removed, and 0.2.0 is its last version. The hint is the same line over a Pulse that reads `AppState`. Remove `@priemskiyyy/anchor-react-native`, install `@priemskiyyy/pulse`, and write the hint in place of `appState({ sdk: AppState })`:
+- **Breaking:** the package is removed. 0.2.0 is its last version, and it does not accept `@priemskiyyy/anchor` 0.3. The hint is the same line over a Pulse that reads `AppState`. Remove `@priemskiyyy/anchor-react-native`, install `@priemskiyyy/pulse`, and write the hint in place of `appState({ sdk: AppState })`:
 
   ```ts
   const pulse = new Pulse({
@@ -37,6 +37,114 @@ Initial preview. APIs may change before 1.0. Real provider and native device ver
   ```
 
 - Only a return from the background reads again. `appState()` read each time the app became `active`, so also after a system dialog, the control center or an incoming call on iOS, which take the app to `inactive` and back.
+
+## @priemskiyyy/anchor 0.3.0 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/anchor-server 0.3.0 - 2026-12-30
+
+- Nothing changes in what it does. It needs `@priemskiyyy/anchor` 0.3.
+
+## @priemskiyyy/anchor-amplify 0.3.0 - 2026-12-30
+
+- Nothing changes in what it does. It needs `@priemskiyyy/anchor` 0.3.
+
+## @priemskiyyy/anchor-auth0 0.3.0 - 2026-12-30
+
+- Nothing changes in what it does. It needs `@priemskiyyy/anchor` 0.3.
+
+## @priemskiyyy/anchor-auth0-react-native 0.3.0 - 2026-12-30
+
+- Nothing changes in what it does. It needs `@priemskiyyy/anchor` 0.3.
+
+## @priemskiyyy/anchor-authjs 0.3.0 - 2026-12-30
+
+- Nothing changes in what it does. It needs `@priemskiyyy/anchor` 0.3.
+
+## @priemskiyyy/anchor-better-auth 0.3.0 - 2026-12-30
+
+- Nothing changes in what it does. It needs `@priemskiyyy/anchor` 0.3.
+
+## @priemskiyyy/anchor-better-auth-node 0.3.0 - 2026-12-30
+
+- Nothing changes in what it does. It needs `@priemskiyyy/anchor` 0.3.
+
+## @priemskiyyy/anchor-clerk 0.3.0 - 2026-12-30
+
+- Nothing changes in what it does. It needs `@priemskiyyy/anchor` 0.3.
+
+## @priemskiyyy/anchor-clerk-node 0.3.0 - 2026-12-30
+
+- Nothing changes in what it does. It needs `@priemskiyyy/anchor` 0.3.
+
+## @priemskiyyy/anchor-firebase 0.3.0 - 2026-12-30
+
+- Nothing changes in what it does. It needs `@priemskiyyy/anchor` 0.3.
+
+## @priemskiyyy/anchor-firebase-node 0.3.0 - 2026-12-30
+
+- Nothing changes in what it does. It needs `@priemskiyyy/anchor` 0.3.
+
+## @priemskiyyy/anchor-firebase-react-native 0.3.0 - 2026-12-30
+
+- Nothing changes in what it does. It needs `@priemskiyyy/anchor` 0.3.
+
+## @priemskiyyy/anchor-http 0.3.0 - 2026-12-30
+
+- Nothing changes in what it does. It needs `@priemskiyyy/anchor` 0.3.
+
+## @priemskiyyy/anchor-keycloak 0.3.0 - 2026-12-30
+
+- Nothing changes in what it does. It needs `@priemskiyyy/anchor` 0.3.
+
+## @priemskiyyy/anchor-msal 0.3.0 - 2026-12-30
+
+- Nothing changes in what it does. It needs `@priemskiyyy/anchor` 0.3.
+
+## @priemskiyyy/anchor-oidc 0.3.0 - 2026-12-30
+
+- Nothing changes in what it does. It needs `@priemskiyyy/anchor` 0.3.
+
+## @priemskiyyy/anchor-okta 0.3.0 - 2026-12-30
+
+- Nothing changes in what it does. It needs `@priemskiyyy/anchor` 0.3.
+
+## @priemskiyyy/anchor-supabase 0.3.0 - 2026-12-30
+
+- Nothing changes in what it does. It needs `@priemskiyyy/anchor` 0.3.
+
+## @priemskiyyy/anchor-supabase-node 0.3.0 - 2026-12-30
+
+- Nothing changes in what it does. It needs `@priemskiyyy/anchor` 0.3.
+
+## @priemskiyyy/anchor-workos 0.3.0 - 2026-12-30
+
+- Nothing changes in what it does. It needs `@priemskiyyy/anchor` 0.3.
+
+## @priemskiyyy/anchor-workos-node 0.3.0 - 2026-12-30
+
+- Nothing changes in what it does. It needs `@priemskiyyy/anchor` 0.3.
+
+## @priemskiyyy/anchor-react 0.3.0 - 2026-12-30
+
+- Nothing changes in what it does. It needs `@priemskiyyy/anchor` 0.3.
+
+## @priemskiyyy/anchor-solid 0.3.0 - 2026-12-30
+
+- Nothing changes in what it does. It needs `@priemskiyyy/anchor` 0.3.
+
+## @priemskiyyy/anchor-svelte 0.3.0 - 2026-12-30
+
+- Nothing changes in what it does. It needs `@priemskiyyy/anchor` 0.3.
+
+## @priemskiyyy/anchor-vue 0.3.0 - 2026-12-30
+
+- Nothing changes in what it does. It needs `@priemskiyyy/anchor` 0.3.
+
+## @priemskiyyy/anchor-devtools 0.3.0 - 2026-12-30
+
+- Nothing changes in what it does. It needs `@priemskiyyy/anchor` 0.3.
 
 ## @priemskiyyy/anchor 0.2.0 - 2026-12-29
 

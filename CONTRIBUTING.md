@@ -73,7 +73,7 @@ packages/adapters/<name>/
   src/utils/<helper>.ts            one arrow per file, named for what it returns or does, with its test beside it
 ```
 
-Its `package.json` has no `dependencies`: the core is a peer at `>=0.2.0 <0.3` plus a `workspace:*` dev dependency, and the provider SDK is an optional peer, pinned exactly only as a root dev dependency. It sets `sideEffects: false`, the description "<Provider> sessions for Anchor: <what the adapter observes and mints>, over the <sdk> you inject.", and the keywords provider, platform, then `typescript`, `anchor`, `adapter`. Its README has, in order: `# @priemskiyyy/anchor-<name>`, one paragraph, Installation, Create an Anchor, Options (table), Capabilities (table), How a session is mapped (table), Tokens, Ending the session, What Anchor does not normalize, Behavior, Tests (what ran and what did not), License.
+Its `package.json` has no `dependencies`: the core is a peer at `>=0.3.0 <0.4` plus a `workspace:*` dev dependency, and the provider SDK is an optional peer, pinned exactly only as a root dev dependency. It sets `sideEffects: false`, the description "<Provider> sessions for Anchor: <what the adapter observes and mints>, over the <sdk> you inject.", and the keywords provider, platform, then `typescript`, `anchor`, `adapter`. Its README has, in order: `# @priemskiyyy/anchor-<name>`, one paragraph, Installation, Create an Anchor, Options (table), Capabilities (table), How a session is mapped (table), Tokens, Ending the session, What Anchor does not normalize, Behavior, Tests (what ran and what did not), License.
 
 ## Testing
 

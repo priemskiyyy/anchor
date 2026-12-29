@@ -10,7 +10,7 @@ metadata:
   purpose: "Teach that session.end() ends exactly this session in this application and reports what it proved, so sign-out flows read the result, finish provider logout pages, and keep broader sign-outs as explicit provider calls instead of SDK defaults that sign out every device."
   type: core
   library: "@priemskiyyy/anchor"
-  library_version: "0.2.0"
+  library_version: "0.3.0"
 sources:
   - src/types/EndResult.ts
   - src/types/EndStep.ts
