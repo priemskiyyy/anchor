@@ -88,7 +88,7 @@ const SURFACES = {
   "@priemskiyyy/anchor": ["Anchor", "AnchorError"],
   "@priemskiyyy/anchor/mock": ["createMockAdapter"],
   "@priemskiyyy/anchor/testing": ["testSessionAdapter"],
-  "@priemskiyyy/anchor-browser": ["crossTab", "online", "visibility"],
+  "@priemskiyyy/anchor-browser": ["crossTab", "online"],
   "@priemskiyyy/anchor-devtools": [
     "AnchorDevtools",
     "AnchorDevtoolsPanel",
@@ -103,7 +103,6 @@ const SURFACES = {
   "@priemskiyyy/anchor-devtools/solid": ["AnchorDevtools"],
   "@priemskiyyy/anchor-devtools/svelte": ["createDevtoolsAttachment"],
   "@priemskiyyy/anchor-react": ["AnchorProvider", "useAnchor", "useSession"],
-  "@priemskiyyy/anchor-react-native": ["appState"],
   "@priemskiyyy/anchor-server": ["getRequestSession", "getSessionHydration"],
   "@priemskiyyy/anchor-server/testing": ["testServerSessionAdapter"],
   "@priemskiyyy/anchor-solid": ["AnchorProvider", "useAnchor", "useSession"],
@@ -860,7 +859,7 @@ import { betterAuth } from "@priemskiyyy/anchor-better-auth";
 import type { BetterAuthClientLike } from "@priemskiyyy/anchor-better-auth";
 import { betterAuth as betterAuthServer } from "@priemskiyyy/anchor-better-auth-node";
 import type { BetterAuthServerLike } from "@priemskiyyy/anchor-better-auth-node";
-import { crossTab, online, visibility } from "@priemskiyyy/anchor-browser";
+import { crossTab, online } from "@priemskiyyy/anchor-browser";
 import { clerk, sessionToken } from "@priemskiyyy/anchor-clerk";
 import type { ClerkLike } from "@priemskiyyy/anchor-clerk";
 import { clerk as clerkServer } from "@priemskiyyy/anchor-clerk-node";
@@ -882,8 +881,6 @@ import { accessToken as oktaAccessToken, okta } from "@priemskiyyy/anchor-okta";
 import type { OktaAuthLike } from "@priemskiyyy/anchor-okta";
 import { AnchorProvider, useAnchor, useSession } from "@priemskiyyy/anchor-react";
 import type { RegisteredAnchor, RegisteredSessionState, RegisteredTokenProfile, RegisteredUser } from "@priemskiyyy/anchor-react";
-import { appState } from "@priemskiyyy/anchor-react-native";
-import type { AppStateLike } from "@priemskiyyy/anchor-react-native";
 import { getRequestSession, getSessionHydration } from "@priemskiyyy/anchor-server";
 import type { ServerSessionAdapter } from "@priemskiyyy/anchor-server";
 import { testServerSessionAdapter } from "@priemskiyyy/anchor-server/testing";
@@ -916,13 +913,12 @@ declare const userManager: OidcUserManagerLike;
 declare const oktaAuth: OktaAuthLike;
 declare const supabaseClient: SupabaseClientLike;
 declare const workosClient: WorkosClientLike;
-declare const AppState: AppStateLike;
 
 // The registered path: one augmentation types the provider and every hook.
 export const anchor = new Anchor({
   adapter: firebase({ sdk: firebaseAuth, user: (user) => ({ id: user.uid }), tokens: { api: idToken() } }),
   timeout: 5_000,
-  hints: [visibility(), online(), crossTab({ name: "contracts" }), appState({ sdk: AppState })],
+  hints: [online(), crossTab({ name: "contracts" })],
 });
 
 declare module "@priemskiyyy/anchor-react" {

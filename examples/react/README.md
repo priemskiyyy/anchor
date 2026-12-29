@@ -48,20 +48,20 @@ A provider is one more entry in `../shared/providers/constants/catalog.ts`. Its 
 
 ## How it fits together
 
-| File                                             | Role                                                                                                                                      |
-| ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/main.tsx`                                   | Creates the lab once, outside React, with `visibility()`, `online()` and `crossTab()` from `@priemskiyyy/anchor-browser`, and renders it. |
-| `../shared/world/createLabWorld.ts`              | The one world: people, organizations, server sessions, what each SDK holds in this browser, the tokens minted, and Harbor's API.          |
-| `../shared/providers/`                           | One folder per provider: its simulated SDK, and its real adapter built over it.                                                           |
-| `../shared/harbor/createHarborApp.ts`            | Harbor itself: sign-in, organizations, renames, projects cached under their session key, and sign-out.                                    |
-| `../shared/lab/createSessionLab.ts`              | The lab: the current Anchor, the timeline, the misbehaviors, their notices and the tours. Picking a provider or a reload is a new Anchor. |
-| `../shared/lab/constants/tours/`                 | The tours as data: each step's words, what it does, and when it is skipped for a provider.                                                |
-| `src/Application.tsx`                            | Publishes the current Anchor with `AnchorProvider` and lays out the page; the hooks and the devtools follow the Anchor when it changes.   |
-| `src/components/Harbor/`                         | Harbor's screens, one per state of `useSession()`.                                                                                        |
-| `src/components/Inspector/`                      | What Anchor sees: the session card, the work in flight, the call counter and the timeline.                                                |
-| `src/components/Misbehave/`, `Tour/`, `Notices/` | The misbehave panel, the tours and the lab's own notices.                                                                                 |
-| `src/utils/createDevtoolsControls.ts`            | Lets the diagnostics tour press the devtools' own buttons in their shadow root.                                                           |
-| `src/Application.test.tsx`                       | The lab driven through its UI in jsdom.                                                                                                   |
+| File                                             | Role                                                                                                                                              |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/main.tsx`                                   | Creates the lab once, outside React, with `online()` and `crossTab()` from `@priemskiyyy/anchor-browser` and a hint over a Pulse, and renders it. |
+| `../shared/world/createLabWorld.ts`              | The one world: people, organizations, server sessions, what each SDK holds in this browser, the tokens minted, and Harbor's API.                  |
+| `../shared/providers/`                           | One folder per provider: its simulated SDK, and its real adapter built over it.                                                                   |
+| `../shared/harbor/createHarborApp.ts`            | Harbor itself: sign-in, organizations, renames, projects cached under their session key, and sign-out.                                            |
+| `../shared/lab/createSessionLab.ts`              | The lab: the current Anchor, the timeline, the misbehaviors, their notices and the tours. Picking a provider or a reload is a new Anchor.         |
+| `../shared/lab/constants/tours/`                 | The tours as data: each step's words, what it does, and when it is skipped for a provider.                                                        |
+| `src/Application.tsx`                            | Publishes the current Anchor with `AnchorProvider` and lays out the page; the hooks and the devtools follow the Anchor when it changes.           |
+| `src/components/Harbor/`                         | Harbor's screens, one per state of `useSession()`.                                                                                                |
+| `src/components/Inspector/`                      | What Anchor sees: the session card, the work in flight, the call counter and the timeline.                                                        |
+| `src/components/Misbehave/`, `Tour/`, `Notices/` | The misbehave panel, the tours and the lab's own notices.                                                                                         |
+| `src/utils/createDevtoolsControls.ts`            | Lets the diagnostics tour press the devtools' own buttons in their shadow root.                                                                   |
+| `src/Application.test.tsx`                       | The lab driven through its UI in jsdom.                                                                                                           |
 
 Styling is Tailwind with the `class-variance-authority` recipes in `../shared/ui/`, shared with every other example, and icons come from Phosphor.
 

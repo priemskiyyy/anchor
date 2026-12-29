@@ -3,7 +3,7 @@ import type { DevtoolsControls } from "example-shared/lab/types/DevtoolsControls
 import type { LabProvider } from "example-shared/providers/types/LabProvider";
 
 export type SessionLabOptions = {
-  /** Installed by every Anchor the lab starts, such as the browser's `visibility()`. */
+  /** Installed by every Anchor the lab starts, such as the browser's `online()`. */
   hints?: SyncHint[];
   /** The providers the picker offers; the whole catalog by default. */
   catalog?: LabProvider[];

@@ -2,17 +2,16 @@
 import { Anchor } from "@priemskiyyy/anchor";
 import { createMockAdapter } from "@priemskiyyy/anchor/mock";
 import { online } from "src/online";
-import { visibility } from "src/visibility";
 import { expect, test } from "vitest";
 
-test("outside a browser, the page hints install nothing and the Anchor starts", async () => {
+test("outside a browser, `online()` installs nothing and the Anchor starts", async () => {
   const mock = createMockAdapter<{ name: string }>({
     answer: { status: "signed-out" },
   });
 
   const anchor = new Anchor({
     adapter: mock.adapter,
-    hints: [visibility(), online()],
+    hints: [online()],
   });
 
   await anchor.start();

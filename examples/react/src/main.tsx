@@ -1,4 +1,6 @@
-import { crossTab, online, visibility } from "@priemskiyyy/anchor-browser";
+import { crossTab, online } from "@priemskiyyy/anchor-browser";
+import { Pulse } from "@priemskiyyy/pulse";
+import { browser } from "@priemskiyyy/pulse/browser";
 import { createSessionLab } from "example-shared/lab/createSessionLab";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
@@ -13,9 +15,17 @@ if (root === null) {
   throw new Error("The page has no #root element.");
 }
 
+const pulse = new Pulse({ adapter: browser() });
+
+pulse.start();
+
 // Created once, outside React, so Strict Mode cannot start a second Anchor.
 const lab = createSessionLab({
-  hints: [visibility(), online(), crossTab({ name: "session-lab" })],
+  hints: [
+    ({ sync }) => pulse.on("foreground", () => sync()),
+    online(),
+    crossTab({ name: "session-lab" }),
+  ],
   devtools: createDevtoolsControls(document),
 });
 

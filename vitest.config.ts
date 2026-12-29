@@ -198,13 +198,10 @@ const bindingProjects = Object.entries(bindings).flatMap(([name, projects]) => {
   return projects;
 });
 
-// The packages beside the bindings: the browser hints in jsdom, React Native's hint and the server reads in Node.
+// The packages beside the bindings: the browser hints in jsdom and the server reads in Node.
 const hintProjects: TestProjectConfiguration[] = [
   ...(exists("./packages/browser/package.json")
     ? [project("packages", "browser", { environment: "jsdom" })]
-    : []),
-  ...(exists("./packages/react-native/package.json")
-    ? [project("packages", "react-native")]
     : []),
   ...(exists("./packages/server/package.json")
     ? [project("packages", "server")]
