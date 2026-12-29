@@ -127,6 +127,9 @@ test("a silent login Auth0 refuses, after which auth0-spa-js signs itself out, d
     .catch((error: unknown) => error);
 
   await expect.poll(() => document.querySelector("iframe")).not.toBe(null);
+
+  // The client takes its iframe away in a timer it starts at the answer. The test runs that timer itself, or it fires when the page of this file is gone.
+  vi.useFakeTimers({ toFake: ["setTimeout"] });
   window.dispatchEvent(
     new MessageEvent("message", {
       origin: `https://${DOMAIN}`,
@@ -139,6 +142,9 @@ test("a silent login Auth0 refuses, after which auth0-spa-js signs itself out, d
       },
     }),
   );
+  vi.runAllTimers();
+  vi.useRealTimers();
+  expect(document.querySelector("iframe")).toBe(null);
 
   await expect(refused).resolves.toMatchObject({
     code: "INTERACTION_REQUIRED",
