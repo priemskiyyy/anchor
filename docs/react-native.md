@@ -25,12 +25,16 @@ The adapters for auth0-spa-js, MSAL.js, oidc-client-ts, keycloak-js, okta-auth-j
 import { Anchor } from "@priemskiyyy/anchor";
 import { firebase, idToken } from "@priemskiyyy/anchor-firebase-react-native";
 import { Pulse } from "@priemskiyyy/pulse";
+import { browser } from "@priemskiyyy/pulse/browser";
 import { reactNative } from "@priemskiyyy/pulse/react-native";
 import { getAuth } from "@react-native-firebase/auth";
 import { AppState, Platform } from "react-native";
 
 const pulse = new Pulse({
-  adapter: reactNative({ appState: AppState, platform: Platform.OS }),
+  adapter:
+    Platform.OS === "web"
+      ? browser()
+      : reactNative({ appState: AppState, platform: Platform.OS }),
 });
 
 pulse.start();
@@ -69,6 +73,8 @@ export const Root = () => (
 ## Read again in the foreground
 
 [Pulse](https://github.com/priemskiyyy/pulse) reads React Native's `AppState` and says when the app returns. The hint is the one line above, `({ sync }) => pulse.on("foreground", () => sync())`.
+
+The Pulse of a web build needs `browser()`. `reactNative()` reads iOS and Android only: on the web it stays `unknown`, says nothing about it, and the session is not read again. An app without a web build can pass `reactNative()` alone.
 
 ```sh
 pnpm add @priemskiyyy/pulse
