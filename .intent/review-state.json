@@ -9585,16 +9585,14 @@
       ]
     },
     "source:packages/adapters/auth0/src/regressions.test.ts": {
-      "fingerprint": "18d06d95670d51ffef2c36646d3062e88fdf5b8465aaeb21936c6ef8c3e53e59",
+      "fingerprint": "b5e30e96a9614e348b5d600e9c040f233ca8663bb3b2484d3f8128dc9b41c339",
       "snapshot": {
-        "packages/adapters/auth0/src/regressions.test.ts": "4e7d1dee28d6fd1df8a7969d785fa7b20343124a0f01bd9bf6bbf80fc33fd9aa"
+        "packages/adapters/auth0/src/regressions.test.ts": "35e34ebbe5dadf046cae5e673c072db46d21900583a81778e21f8c4176079bd6"
       },
-      "head": "5f1fa2a500419e25e5d4dc2d137714d1926ef457",
-      "outcome": "no-change",
-      "reason": "Sessions that end while an older request runs. The skills say nothing else.",
-      "evidence": [
-        "Changed: packages/adapters/auth0/src/regressions.test.ts at 5f1fa2a500419e25e5d4dc2d137714d1926ef457"
-      ]
+      "head": "d3d1f79f49ef7a0fe536357cd2c9afdda4421f75",
+      "outcome": "updated",
+      "reason": "The test runs the timer of the SDK's iframe itself. Nothing changes for a user.",
+      "evidence": ["packages/adapters/auth0/src/regressions.test.ts"]
     },
     "source:packages/adapters/auth0/src/utils/SessionMints.ts": {
       "fingerprint": "cb2f01a3c796aebba7682d254f15240468fbe82daf9648505d88570d9211a2d5",
