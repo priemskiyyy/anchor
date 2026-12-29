@@ -11,7 +11,7 @@ metadata:
   purpose: "Teach how the Clerk adapter maps a loaded Clerk instance onto Anchor: every change is pushed, a pending session is action-required until its task is done, organization switches replace the session, and ending signs out exactly one session id without Clerk's navigation."
   type: core
   library: "@priemskiyyy/anchor-clerk"
-  library_version: "0.2.0"
+  library_version: "0.3.0"
 sources:
   - src/clerk.ts
   - priemskiyyy/anchor:docs/adapters/clerk.md

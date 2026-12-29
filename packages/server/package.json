@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/anchor-server",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Request-scoped session reads for Anchor: one request in, its session state and the headers the provider wants set out, with an explicit allowlist for hydration.",
   "type": "module",
   "license": "MIT",
@@ -43,7 +43,7 @@
     "test:unit": "vitest run --root ../.. --project server"
   },
   "peerDependencies": {
-    "@priemskiyyy/anchor": ">=0.2.0 <0.3",
+    "@priemskiyyy/anchor": ">=0.3.0 <0.4",
     "vitest": ">=4.0.0 <6"
   },
   "devDependencies": {

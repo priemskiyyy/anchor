@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/anchor-auth0",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Auth0 sessions for Anchor: the cached ID token, access tokens per audience and Auth0's logout page on ending, over the auth0-spa-js client you inject.",
   "type": "module",
   "license": "MIT",
@@ -38,7 +38,7 @@
     "test:unit": "vitest run --root ../../.. --project auth0"
   },
   "peerDependencies": {
-    "@priemskiyyy/anchor": ">=0.2.0 <0.3",
+    "@priemskiyyy/anchor": ">=0.3.0 <0.4",
     "@auth0/auth0-spa-js": ">=2.4.0 <3"
   },
   "peerDependenciesMeta": {

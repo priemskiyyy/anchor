@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/anchor-browser",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Browser lifecycle hints for Anchor: read the session again when the browser comes back online or another tab's session changes.",
   "type": "module",
   "license": "MIT",
@@ -37,7 +37,7 @@
     "test:unit": "vitest run --root ../.. --project browser"
   },
   "peerDependencies": {
-    "@priemskiyyy/anchor": ">=0.2.0 <0.3"
+    "@priemskiyyy/anchor": ">=0.3.0 <0.4"
   },
   "devDependencies": {
     "@priemskiyyy/anchor": "workspace:*"

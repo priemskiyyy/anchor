@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/anchor-firebase-react-native",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Firebase Authentication sessions for Anchor on React Native: the signed-in user observed through onIdTokenChanged and its ID tokens, over the @react-native-firebase/auth Auth instance you inject.",
   "type": "module",
   "license": "MIT",
@@ -37,7 +37,7 @@
     "test:unit": "vitest run --root ../../.. --project firebase-react-native"
   },
   "peerDependencies": {
-    "@priemskiyyy/anchor": ">=0.2.0 <0.3",
+    "@priemskiyyy/anchor": ">=0.3.0 <0.4",
     "@react-native-firebase/auth": ">=26.0.0 <27"
   },
   "peerDependenciesMeta": {

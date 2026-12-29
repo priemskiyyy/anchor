@@ -12,7 +12,7 @@ metadata:
   purpose: "Teach how to observe an Anchor's lifecycle, session key and generation, work in flight and event timeline through anchor.diagnostics and the devtools inspector, which only observe, instead of logging tokens or wrapping the runtime."
   type: core
   library: "@priemskiyyy/anchor-devtools"
-  library_version: "0.2.0"
+  library_version: "0.3.0"
 sources:
   - src/index.ts
   - src/react.tsx

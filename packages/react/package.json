@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/anchor-react",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "React bindings for Anchor: a provider, and hooks that read the Anchor and its session state, with selectors, and never start, read or mint anything.",
   "type": "module",
   "license": "MIT",
@@ -38,7 +38,7 @@
     "test:unit": "vitest run --root ../.. --project react"
   },
   "peerDependencies": {
-    "@priemskiyyy/anchor": ">=0.2.0 <0.3",
+    "@priemskiyyy/anchor": ">=0.3.0 <0.4",
     "react": ">=19.2.0 <20"
   },
   "devDependencies": {

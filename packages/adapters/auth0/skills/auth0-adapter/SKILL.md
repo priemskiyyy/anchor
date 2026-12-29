@@ -12,7 +12,7 @@ metadata:
   purpose: "Teach how the Auth0 adapter maps auth0-spa-js onto Anchor: the SDK emits nothing so every native login is followed by anchor.sync(), tokens are minted per audience for the session that asked, a required login surfaces as INTERACTION_REQUIRED, and the Auth0 session ends only when the browser opens the logout page."
   type: core
   library: "@priemskiyyy/anchor-auth0"
-  library_version: "0.2.0"
+  library_version: "0.3.0"
 sources:
   - src/auth0.ts
   - priemskiyyy/anchor:docs/adapters/auth0.md
