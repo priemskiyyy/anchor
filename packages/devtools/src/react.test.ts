@@ -17,7 +17,7 @@ import {
   SHELL_TIMEOUT,
   chooseShellTheme,
   getShellButton,
-  stubResizeObserver,
+  prepareShell,
   waitForPluginPane,
 } from "src/tanstackShell.fixture";
 import type { AnchorDevtoolsPanelProps } from "src/types/AnchorDevtoolsPanelProps";
@@ -220,7 +220,7 @@ test("the panel mounts one host under Strict Mode, restyles it in place on a new
 });
 
 test("the plugin renders the panel in a TanStack Devtools pane outside any provider, with the shell's theme, and unmounting the shell releases it", async () => {
-  stubResizeObserver();
+  prepareShell();
 
   const { anchor } = createAnchor({ answer: signedIn("ada_lovelace") });
   const spy = spyOnAnchor(anchor);
@@ -256,7 +256,7 @@ test("the plugin renders the panel in a TanStack Devtools pane outside any provi
 }, 30_000);
 
 test("closing the plugin's tab unmounts the panel, and reopening it mounts the panel again with the events it recorded", async () => {
-  stubResizeObserver();
+  prepareShell();
 
   const { anchor } = createAnchor({ answer: signedIn("ada_lovelace") });
   const spy = spyOnAnchor(anchor);
@@ -291,7 +291,7 @@ test("closing the plugin's tab unmounts the panel, and reopening it mounts the p
 }, 30_000);
 
 test("a plugin created again on every render keeps its panel and the events it recorded", async () => {
-  stubResizeObserver();
+  prepareShell();
 
   const { anchor } = createAnchor({ answer: signedIn("ada_lovelace") });
   const spy = spyOnAnchor(anchor);
@@ -340,7 +340,7 @@ test("a plugin created again on every render keeps its panel and the events it r
 }, 30_000);
 
 test("a plugin for another Anchor replaces the panel", async () => {
-  stubResizeObserver();
+  prepareShell();
 
   const { anchor } = createAnchor({ answer: signedIn("ada_lovelace") });
 
