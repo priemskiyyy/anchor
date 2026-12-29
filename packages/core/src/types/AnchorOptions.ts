@@ -15,6 +15,6 @@ export type AnchorOptions<TUser, TNative, TProfile extends string> = {
   adapter: SessionAdapter<TUser, TNative, TProfile>;
   /** Milliseconds one adapter call may take before it fails with `TIMEOUT`; 10000 by default. */
   timeout?: number;
-  /** Reasons to read the provider again, such as `visibility()` from `anchor-browser`: installed by `start()`, removed by `dispose()`. */
+  /** Reasons to read the provider again, such as `online()` from `anchor-browser`: installed by `start()`, removed by `dispose()`. */
   hints?: SyncHint[];
 };

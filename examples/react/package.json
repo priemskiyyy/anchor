@@ -13,6 +13,7 @@
     "@priemskiyyy/anchor-browser": "workspace:*",
     "@priemskiyyy/anchor-devtools": "workspace:*",
     "@priemskiyyy/anchor-react": "workspace:*",
+    "@priemskiyyy/pulse": "0.1.1",
     "@phosphor-icons/react": "2.1.10",
     "@tanstack/react-devtools": "0.10.15",
     "class-variance-authority": "0.7.1",

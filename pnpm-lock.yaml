@@ -53,6 +53,9 @@ importers:
       '@priemskiyyy/anchor':
         specifier: workspace:*
         version: link:packages/core
+      '@priemskiyyy/pulse':
+        specifier: 0.1.1
+        version: 0.1.1
       '@react-native-firebase/app':
         specifier: 26.4.0
         version: 26.4.0(expo@57.0.23)(react-native@0.86.3(@babel/core@7.29.7)(@types/react@19.3.4)(bufferutil@4.1.0)(react@19.3.0)(utf-8-validate@6.0.6))(react@19.3.0)
@@ -278,9 +281,9 @@ importers:
       '@priemskiyyy/anchor-react':
         specifier: workspace:*
         version: link:../../packages/react
-      '@priemskiyyy/anchor-react-native':
-        specifier: workspace:*
-        version: link:../../packages/react-native
+      '@priemskiyyy/pulse':
+        specifier: 0.1.1
+        version: 0.1.1
       example-shared:
         specifier: workspace:*
         version: link:../shared
@@ -317,6 +320,9 @@ importers:
       '@priemskiyyy/anchor-react':
         specifier: workspace:*
         version: link:../../packages/react
+      '@priemskiyyy/pulse':
+        specifier: 0.1.1
+        version: 0.1.1
       '@tanstack/react-devtools':
         specifier: 0.10.15
         version: 0.10.15(@types/react-dom@19.2.7(@types/react@19.3.4))(@types/react@19.3.4)(bufferutil@4.1.0)(csstype@3.2.4)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(utf-8-validate@6.0.6)
@@ -818,12 +824,6 @@ importers:
       react:
         specifier: '>=19.2.0 <20'
         version: 19.3.0
-    devDependencies:
-      '@priemskiyyy/anchor':
-        specifier: workspace:*
-        version: link:../core
-
-  packages/react-native:
     devDependencies:
       '@priemskiyyy/anchor':
         specifier: workspace:*
@@ -3041,6 +3041,9 @@ packages:
     resolution: {integrity: sha512-oxMK4vllB9RK5NQ2l1pq1IfOf2AvnEuj/vYGDj0H2nMtmtZpKtCwt/l00GEO6xjGfpBNAvjovvYdCm50dRQkpQ==}
     engines: {node: '>=20'}
     hasBin: true
+
+  '@priemskiyyy/pulse@0.1.1':
+    resolution: {integrity: sha512-352ABN7oMxeBoQK8DoaRo1xPjiv78+PZDuKwRZF2GHLwCEMe5RHIy0IQRZBFTOjbofBLHzhOCyCER6MypI61tg==}
 
   '@protobufjs/aspromise@1.1.2':
     resolution: {integrity: sha512-j+gKExEuLmKwvz3OgROXtrJ2UG2x8Ch2YZUxahh+s1F2HZ+wAceUNLkvy6zKCPVRkU++ZWQrdxsUeQXmcg4uoQ==}
@@ -11583,6 +11586,8 @@ snapshots:
   '@playwright/test@1.63.0':
     dependencies:
       playwright: 1.63.0
+
+  '@priemskiyyy/pulse@0.1.1': {}
 
   '@protobufjs/aspromise@1.1.2': {}
 

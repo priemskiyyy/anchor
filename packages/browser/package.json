@@ -1,7 +1,7 @@
 {
   "name": "@priemskiyyy/anchor-browser",
   "version": "0.2.0",
-  "description": "Browser lifecycle hints for Anchor: read the session again when the page becomes visible, the browser comes back online, or another tab's session changes.",
+  "description": "Browser lifecycle hints for Anchor: read the session again when the browser comes back online or another tab's session changes.",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -44,7 +44,6 @@
   },
   "keywords": [
     "browser",
-    "visibility",
     "online",
     "broadcast-channel",
     "session",

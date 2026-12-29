@@ -1,3 +1,4 @@
+import type { Pulse } from "@priemskiyyy/pulse";
 import { expectTypeOf } from "vitest";
 
 import { createMockAdapter } from "src/mock/createMockAdapter";
@@ -99,3 +100,14 @@ expectTypeOf<Omit<SyncHintTarget, "onLateEnd">>().toExtend<SyncHintTarget>();
 
 // @ts-expect-error So a hint has to ask whether there are any.
 export const unaskedHint: SyncHint = ({ onLateEnd }) => onLateEnd(() => {});
+
+declare const pulse: Pulse;
+
+// A Pulse is a hint in one line, with no cast and no package of Anchor's between them.
+export const foregroundHint: SyncHint = ({ sync }) =>
+  pulse.on("foreground", () => sync());
+
+// @ts-expect-error A hint answers its removal, which a listener that is not returned does not give.
+export const forgottenRemoval: SyncHint = ({ sync }) => {
+  pulse.on("foreground", () => sync());
+};

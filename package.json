@@ -50,6 +50,7 @@
     "@phosphor-icons/react": "2.1.10",
     "@playwright/test": "1.63.0",
     "@priemskiyyy/anchor": "workspace:*",
+    "@priemskiyyy/pulse": "0.1.1",
     "@react-native-firebase/app": "26.4.0",
     "@react-native-firebase/auth": "26.4.0",
     "@solidjs/testing-library": "0.8.10",
