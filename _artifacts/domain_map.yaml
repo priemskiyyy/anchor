@@ -51,9 +51,9 @@ skills:
       sync, dispose, anchor.native for sign-in and other provider calls, reading
       the five session states (initializing, signed-out, signed-in,
       action-required, unavailable), observing anchor.session with get and
-      subscribe outside components, reading the session again on visibility,
-      online, other tabs or app foregrounding with hints from
-      @priemskiyyy/anchor-browser, or writing a hint of your own. Not for tokens
+      subscribe outside components, reading the session again on
+      online or other tabs with hints from @priemskiyyy/anchor-browser, or on
+      the return to the foreground with a Pulse, or writing a hint of your own. Not for tokens
       (session-tokens), sign-out (end-session) or components (the framework
       skills)."
     packages:
@@ -130,8 +130,8 @@ skills:
       - mistake: Polling `sync()` on a timer
         mechanism:
           "A `setInterval(() => anchor.sync())` adds provider reads without
-          adding evidence: the SDK refreshes its own tokens. Use `visibility()`,
-          `online()`, `crossTab()` or `appState()`, which read only at moments a
+          adding evidence: the SDK refreshes its own tokens. Use `online()`,
+          `crossTab()` or a hint over a Pulse, which read only at moments a
           change could have happened."
         source: docs/browser-lifecycle.md
         priority: MEDIUM
@@ -503,11 +503,10 @@ skills:
       useSession with or without a selector, useAnchor for sync() and native SDK
       calls, branching a screen or route guard on the five session states,
       passing a RegisteredSession to components that mint tokens or sign out,
-      server rendering and hydration, the appState() foreground hint and pull to
+      server rendering and hydration, the foreground hint over a Pulse and pull to
       refresh on React Native, and component tests over the mock adapter."
     packages:
       - "@priemskiyyy/anchor-react"
-      - "@priemskiyyy/anchor-react-native"
     tasks:
       - Publish one Anchor with AnchorProvider and the Register augmentation
       - Read the session or a selection of it reactively
@@ -1031,7 +1030,7 @@ skills:
         mechanism:
           Supabase's React Native setup starts and stops auto refresh with
           `AppState`, so tokens refresh while the app is in the foreground.
-          Anchor's `appState()` hint only reads again; it never calls
+          Anchor's foreground hint only reads again; it never calls
           `startAutoRefresh` or `stopAutoRefresh`, so keep those calls in the
           application.
         source: docs/adapters/supabase.md#behavior
@@ -1295,10 +1294,9 @@ gaps:
     status: open
   - skill: anchor-runtime
     question: Give @priemskiyyy/anchor-browser its own skill if its hints grow
-      beyond the three in anchor-runtime.
-    context: visibility(), online() and crossTab() are taught in anchor-runtime;
-      appState() from @priemskiyyy/anchor-react-native is taught in
-      react-session.
+      beyond the two in anchor-runtime.
+    context: online(), crossTab() and the hint over a Pulse are taught in
+      anchor-runtime; the hint on React Native is taught in react-session.
     status: open
   - skill: vue-session
     question: Check Vue and Svelte single-file component examples through Intent.

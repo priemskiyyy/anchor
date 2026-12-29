@@ -225,7 +225,7 @@ Anchor keeps one authentication session runtime over the provider SDK an applica
 
 ### Batch 1 — 2026-12-13, all packages 0.1.1, source revision 05bc624
 
-- **Scope:** 17 skills. Core has six: the runtime, tokens and session keys, endings, writing an adapter, testing, and migrating to Anchor. Each of the four bindings has one, and so do the server package, devtools and the Firebase, Supabase, Auth0, Clerk and HTTP adapters. The browser hints are taught in anchor-runtime and the React Native `appState()` hint in react-session. The other 15 adapters are planned entries in skill_tree.yaml.
+- **Scope:** 17 skills. Core has six: the runtime, tokens and session keys, endings, writing an adapter, testing, and migrating to Anchor. Each of the four bindings has one, and so do the server package, devtools and the Firebase, Supabase, Auth0, Clerk and HTTP adapters. The browser hints are taught in anchor-runtime and the foreground hint on React Native in react-session. The other 15 adapters are planned entries in skill_tree.yaml.
 - **Sources:** every claim was read against the package sources and docs listed in each skill's `sources`. Behavior that decides a failure mode was confirmed in the source:
   - the runtime's read coalescing, supersession and disposal (`SessionRuntime.ts`, `Anchor.ts`);
   - token sharing by profile and refresh mode (`SessionRecord.ts`);

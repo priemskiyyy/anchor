@@ -250,7 +250,7 @@ export const signIn = async (email: string, password: string) => {
 };
 ```
 
-- The adapter observes nothing. A visibility or online hint only reads at those moments.
+- The adapter observes nothing. A foreground or online hint only reads at those moments.
 
 ### End exactly the named session
 

@@ -2,6 +2,42 @@
 
 Initial preview. APIs may change before 1.0. Real provider and native device verification is separate from the automated release checks; see [the verification matrix](docs/verification.md).
 
+## @priemskiyyy/anchor-browser - Unreleased
+
+- **Breaking:** `visibility()` is removed. [Pulse](https://github.com/priemskiyyy/pulse) tells when the page is shown again, and the hint is one line. Install `@priemskiyyy/pulse`, start one Pulse at the entry of the application and write the hint in place of `visibility()`:
+
+  ```ts
+  const pulse = new Pulse({ adapter: browser() });
+
+  pulse.start();
+
+  const anchor = new Anchor({
+    adapter,
+    hints: [({ sync }) => pulse.on("foreground", () => sync()), online()],
+  });
+  ```
+
+  A page that the browser restores from its back-forward cache reads again too.
+
+## @priemskiyyy/anchor-react-native - Removed
+
+- **Breaking:** the package is removed, and 0.2.0 is its last version. The hint is the same line over a Pulse that reads `AppState`. Remove `@priemskiyyy/anchor-react-native`, install `@priemskiyyy/pulse`, and write the hint in place of `appState({ sdk: AppState })`:
+
+  ```ts
+  const pulse = new Pulse({
+    adapter: reactNative({ appState: AppState, platform: Platform.OS }),
+  });
+
+  pulse.start();
+
+  const anchor = new Anchor({
+    adapter,
+    hints: [({ sync }) => pulse.on("foreground", () => sync())],
+  });
+  ```
+
+- Only a return from the background reads again. `appState()` read each time the app became `active`, so also after a system dialog, the control center or an incoming call on iOS, which take the app to `inactive` and back.
+
 ## @priemskiyyy/anchor 0.2.0 - 2026-12-29
 
 - **The session is `unavailable` as soon as the provider holds somebody else who could not be read**, because your `user` mapper threw or the answer is outside the contract. Before, the last person stayed on the screen. A failure about the same person, and one that names nobody, still keep the last session. This holds as well when the provider names them from inside an `abort` listener of the session that is being replaced.

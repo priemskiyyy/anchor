@@ -24,13 +24,20 @@ The adapters for auth0-spa-js, MSAL.js, oidc-client-ts, keycloak-js, okta-auth-j
 ```ts
 import { Anchor } from "@priemskiyyy/anchor";
 import { firebase, idToken } from "@priemskiyyy/anchor-firebase-react-native";
-import { appState } from "@priemskiyyy/anchor-react-native";
+import { Pulse } from "@priemskiyyy/pulse";
+import { reactNative } from "@priemskiyyy/pulse/react-native";
 import { getAuth } from "@react-native-firebase/auth";
-import { AppState } from "react-native";
+import { AppState, Platform } from "react-native";
+
+const pulse = new Pulse({
+  adapter: reactNative({ appState: AppState, platform: Platform.OS }),
+});
+
+pulse.start();
 
 export const anchor = new Anchor({
   adapter: firebase({ sdk: getAuth(), tokens: { api: idToken() } }),
-  hints: [appState({ sdk: AppState })],
+  hints: [({ sync }) => pulse.on("foreground", () => sync())],
 });
 
 anchor.start().catch((error: unknown) => {
@@ -61,17 +68,23 @@ export const Root = () => (
 
 ## Read again in the foreground
 
-`@priemskiyyy/anchor-react-native` ships one hint, `appState({ sdk: AppState })`. Pass React Native's `AppState`; the hint never imports `react-native` itself.
+[Pulse](https://github.com/priemskiyyy/pulse) reads React Native's `AppState` and says when the app returns. The hint is the one line above, `({ sync }) => pulse.on("foreground", () => sync())`.
 
 ```sh
-pnpm add @priemskiyyy/anchor-react-native
+pnpm add @priemskiyyy/pulse
 ```
 
-- A transition to `active` from `background`, `inactive` or an unknown state reads again. Going to the background or inactive reads nothing, and a repeated `active` report is not a return.
+- A return from the background reads again. Going there reads nothing.
+- On iOS a system dialog, the control center or an incoming call takes the app to `inactive` and back. That is no return, and reads nothing.
 - An app started in the background reads again the first time it comes to the foreground.
+- The Pulse is yours: start it once, at the entry of the application, or it never says anything.
 - A quick background and foreground costs one read and one queued read at most, because reads go through Anchor's own read path.
 
 Foregrounding is a reason to read, never proof that a session is valid, and nothing refreshes in the background: the provider SDK refreshes its own tokens. It works the same on Expo and in bare React Native.
+
+### From `appState()`
+
+`@priemskiyyy/anchor-react-native` had this hint as `appState({ sdk: AppState })`. Its last version is 0.2.0. Remove the package, install `@priemskiyyy/pulse` and write the hint as above. One thing is different: `appState()` read again each time the app became `active`, so also after a system dialog on iOS. For a read at such a moment, call `anchor.sync()`.
 
 ## Pull to refresh
 
@@ -118,7 +131,7 @@ Secure storage and restoring a session after a restart are the SDK's. Each adapt
 - **React Native Firebase** restores its user natively; the first read awaits `authStateReady()`, which settles once the native SDK reported its first auth state.
 - **The Firebase JS SDK** restores from the persistence you configure; the first read awaits `authStateReady()`.
 - **supabase-js** restores its stored session itself; the first state comes from `auth.getSession()`. supabase-js's `startAutoRefresh` and `stopAutoRefresh` around `AppState` changes stay in your application.
-- **Better Auth** with the Expo plugin keeps the session cookie in the storage you pass, such as `expo-secure-store`. Every read is the session atom's own fetch, so a start without a network answers the session the plugin cached, and an ending without a network still clears the session on the device. The plugin refetches when the app returns to the foreground, so `appState()` is optional there.
+- **Better Auth** with the Expo plugin keeps the session cookie in the storage you pass, such as `expo-secure-store`. Every read is the session atom's own fetch, so a start without a network answers the session the plugin cached, and an ending without a network still clears the session on the device. The plugin refetches when the app returns to the foreground, so the hint is optional there.
 - **Clerk Expo** loads its instance headless; Anchor is `initializing` until `<ClerkProvider>` has loaded it.
 - **Amplify** keeps its tokens in AsyncStorage and the first read waits for them. Amplify dispatches `signedOut` without waiting for AsyncStorage to finish removing the tokens, so the adapter pushes `signed-out` on that event instead of reading. With the hosted UI, a user who closes the logout page leaves `session.end()` answering `local: "unknown"`, and the session stays.
 - **react-native-auth0** keeps the login in its credentials manager, and every call waits for its native module to initialize. It emits no events, so call `anchor.sync()` after `saveCredentials()` or `clearCredentials()`.
@@ -136,4 +149,4 @@ Anchor's packages are plain JavaScript and need no config plugin. Your provider 
 
 ## What was verified
 
-No provider's SDK has run on a device or a simulator. The Expo example ran on an iPhone 12 Pro (iOS 18.3) and a Samsung Galaxy A14 (Android 15) with simulated SDKs. The React Native adapters run against fakes typechecked against the real SDKs' declarations, and against the real SDKs' JavaScript in Node where it runs there: react-native-auth0's over a replaced native module that answers with the codes its iOS bridge gives, React Native Firebase's over the module it registers for platforms without the native SDKs, and Better Auth's Expo plugin against a real server with only the native modules replaced. The `appState()` hint's contract is typechecked against React Native 0.86.3's own `AppState`. See the [verification matrix](verification.md).
+No provider's SDK has run on a device or a simulator. The Expo example ran on an iPhone 12 Pro (iOS 18.3) and a Samsung Galaxy A14 (Android 15) with simulated SDKs. The React Native adapters run against fakes typechecked against the real SDKs' declarations, and against the real SDKs' JavaScript in Node where it runs there: react-native-auth0's over a replaced native module that answers with the codes its iOS bridge gives, React Native Firebase's over the module it registers for platforms without the native SDKs, and Better Auth's Expo plugin against a real server with only the native modules replaced. The hint runs against the real Pulse 0.1.1 over a fake `AppState`, and the example typechecks it against React Native 0.86.3's own. The runs on the two phones were with `appState()`, before the Pulse. See the [verification matrix](verification.md).

@@ -1,6 +1,6 @@
 # @priemskiyyy/anchor-browser
 
-Browser lifecycle hints for Anchor: read the session again when the page becomes visible, when the browser comes back online, or when another tab's session changes. A hint is only a reason to read. It never proves that a session is valid, never refreshes a token, and never tells one tab who is signed in in another: the read that follows asks the provider.
+Browser lifecycle hints for Anchor: read the session again when the browser comes back online, or when another tab's session changes. A hint is only a reason to read. It never proves that a session is valid, never refreshes a token, and never tells one tab who is signed in in another: the read that follows asks the provider.
 
 Version 0.2.0 is a preview. APIs may change before 1.0. See the [verification limits](https://github.com/priemskiyyy/anchor/blob/main/docs/verification.md) before adopting an adapter.
 
@@ -14,11 +14,11 @@ pnpm add @priemskiyyy/anchor @priemskiyyy/anchor-browser
 
 ```ts
 import { Anchor } from "@priemskiyyy/anchor";
-import { crossTab, online, visibility } from "@priemskiyyy/anchor-browser";
+import { crossTab, online } from "@priemskiyyy/anchor-browser";
 
 export const anchor = new Anchor({
   adapter,
-  hints: [visibility(), online(), crossTab({ name: "dashboard" })],
+  hints: [online(), crossTab({ name: "dashboard" })],
 });
 ```
 
@@ -26,13 +26,33 @@ export const anchor = new Anchor({
 
 ## The hints
 
-| Hint                 | Reads again when                                        | Installs                                    |
-| -------------------- | ------------------------------------------------------- | ------------------------------------------- |
-| `visibility()`       | the document becomes visible                            | a `visibilitychange` listener on `document` |
-| `online()`           | the browser comes back online                           | an `online` listener on `window`            |
-| `crossTab({ name })` | another tab of the same `name` says its session changed | a `BroadcastChannel` named `anchor:<name>`  |
+| Hint                 | Reads again when                                        | Installs                                   |
+| -------------------- | ------------------------------------------------------- | ------------------------------------------ |
+| `online()`           | the browser comes back online                           | an `online` listener on `window`           |
+| `crossTab({ name })` | another tab of the same `name` says its session changed | a `BroadcastChannel` named `anchor:<name>` |
 
 Every read goes through Anchor's own read path, so a burst of hints costs one read and one queued read at most, and a read that fails is recorded in `anchor.diagnostics` instead of reaching the hint.
+
+## When the page is shown again
+
+[Pulse](https://github.com/priemskiyyy/pulse) tells when a page comes back, and a hint over it is one line:
+
+```ts
+import { Anchor } from "@priemskiyyy/anchor";
+import { Pulse } from "@priemskiyyy/pulse";
+import { browser } from "@priemskiyyy/pulse/browser";
+
+const pulse = new Pulse({ adapter: browser() });
+
+pulse.start();
+
+export const anchor = new Anchor({
+  adapter,
+  hints: [({ sync }) => pulse.on("foreground", () => sync())],
+});
+```
+
+It takes the place of `visibility()`, which this package had up to 0.2.0.
 
 ## Across tabs
 
@@ -50,8 +70,8 @@ Use it for providers that keep tabs apart, such as auth0-spa-js with its memory 
 
 ## Behavior
 
-- Outside a browser, `visibility()` and `online()` install nothing, and `crossTab()` installs nothing where there is no `BroadcastChannel`, so the same Anchor runs on a server and in tests.
-- Hiding the page, going offline and this tab's own messages read nothing.
+- Outside a browser, `online()` installs nothing, and `crossTab()` installs nothing where there is no `BroadcastChannel`, so the same Anchor runs on a server and in tests.
+- Going offline and this tab's own messages read nothing.
 - Removing `crossTab()` unsubscribes from the session and closes its channel.
 
 ## Tests

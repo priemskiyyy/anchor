@@ -64,7 +64,7 @@ export const auth = betterAuth({
 ```
 
 - Every read is the session atom's own fetch, the one the Expo plugin restores its cached session in. So a start without a network answers the session the plugin cached, as `useSession` shows it, instead of `unavailable`; a start with a network waits for the server, which may have ended that session; set `confirmation` to answer the cached session sooner.
-- A sign-in, a sign-out or an update through the client reaches the session at once. The plugin also refetches when the app returns to the foreground, so the `appState()` hint of `@priemskiyyy/anchor-react-native` is optional here.
+- A sign-in, a sign-out or an update through the client reaches the session at once. The plugin also refetches when the app returns to the foreground, so [the foreground hint](https://github.com/priemskiyyy/anchor/blob/main/docs/react-native.md#read-again-in-the-foreground) is optional here.
 - Ending offline still ends the session on the device: the plugin clears the stored cookie and the cached session before it asks the server, so `session.end()` answers `{ local: "completed", remote: "unknown", navigation: null }`. The server's session stays until it expires or is revoked from another device.
 - API calls carry the cookie from `await authClient.getCookie()` in a `cookie` header, as Better Auth's Expo guide shows, or declare a `sessionToken()` profile for a backend that takes a bearer token.
 
