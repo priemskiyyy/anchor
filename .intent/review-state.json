@@ -46,53 +46,52 @@
       ]
     },
     "skill:packages/adapters/http/skills/http-adapter/SKILL.md": {
-      "fingerprint": "084842f76d8b0b60873b062c8d84bdaf5878e26bc4c2307e5b407d236e62d812",
+      "fingerprint": "d7c829b3d33a04d2fd59196c1c85fd7a22303b661122b3a6629fd743b696c93b",
       "snapshot": {
         "docs/adapters/http.md": "a47bc4007d453df90638784f9c23ea229c1ec1f689f485f5b2e1b7bc636641e2",
-        "packages/adapters/http/skills/http-adapter/SKILL.md": "dc180973d2ae09fc0b2a9aa398626534eefb423c7509e3d23ff9648980677d40",
+        "packages/adapters/http/skills/http-adapter/SKILL.md": "22c548cd0df5f2d8c573a97ece7742dd7bb9b5533e5e7d699d1b7bef1b3c19a0",
         "packages/adapters/http/src/http.ts": "cdf47c7b8cfaadc15012656d05e6166d3380d898515b79f0a28e0f3b3078d76e",
         "packages/adapters/http/src/types/HttpSessionAnswer.ts": "bf06a2d087ca6ff61308c87067b5dbc923057eeb394b2518bd4526496d16f38a",
         "packages/adapters/http/src/types/HttpToken.ts": "5802460848f344fd26cac6f8ab6e6dcd30830f92ffa70899ae8c8d8d62318700"
       },
-      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "head": "6b6c232f1712593c81b8aa68936475908b818e55",
       "outcome": "updated",
-      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
-      "evidence": [
-        "Changed: packages/adapters/http/skills/http-adapter/SKILL.md at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
-      ]
+      "reason": "The return to the foreground is a hint over a Pulse, and visibility() and appState() are gone. The skills that name them are updated.",
+      "evidence": ["packages/adapters/http/skills/http-adapter/SKILL.md"]
     },
     "skill:packages/adapters/supabase/skills/supabase-adapter/SKILL.md": {
-      "fingerprint": "0951a0bf7a85525a7753ef2ce81ffc0d2a4876f6721c9da9d59be83fce9c85ef",
+      "fingerprint": "d6809efa0e708c4984fe88ed26eb4a846b0a47d331cc409a0dd2fb06bfb1ca8a",
       "snapshot": {
         "docs/adapters/supabase.md": "d364c8ba0209883b597f1bd5bb097c32cbe46acfe8b3e3e5b01687f0e65962e9",
-        "packages/adapters/supabase/skills/supabase-adapter/SKILL.md": "ad6933205f10034789b18421672cd22459663a51117ac059fd892d11c4327b91",
+        "packages/adapters/supabase/skills/supabase-adapter/SKILL.md": "fc632d58400bc5e5ccb40262eff2ccd34aa74c8d0d80b512412dae4216bcc3a8",
         "packages/adapters/supabase/src/supabase.ts": "db2444fbec6adf4c96d08a574cb829b69d790bd0a89da001500dbe69a7aa3f0c"
       },
-      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "head": "6b6c232f1712593c81b8aa68936475908b818e55",
       "outcome": "updated",
-      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
+      "reason": "The return to the foreground is a hint over a Pulse, and visibility() and appState() are gone. The skills that name them are updated.",
       "evidence": [
-        "Changed: docs/adapters/supabase.md, packages/adapters/supabase/skills/supabase-adapter/SKILL.md, packages/adapters/supabase/src/supabase.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
+        "packages/adapters/supabase/skills/supabase-adapter/SKILL.md"
       ]
     },
     "skill:packages/core/skills/anchor-runtime/SKILL.md": {
-      "fingerprint": "722e7c6933afdb96e6b02f1f9f8a8125ecb3d74f613b9bd7daa89404502d97e4",
+      "fingerprint": "4c8f66b530880f5db2af4ec17ec1a2bd55d217a202cdfd32f16a0c0898bad03b",
       "snapshot": {
-        "docs/browser-lifecycle.md": "c08b1501ae594e7736ad8e70776bf7e6f06a35f99d9058400d52fbba5383d00f",
+        "docs/browser-lifecycle.md": "455ef2949ad0facfd9c5fe956df6a238bc9a05c4f857108dbf6a4117a2585a21",
         "docs/errors.md": "3e5f481d4617c2e6258833cb3019457cdc802d8f38dea54454d70f074ecfc241",
         "docs/getting-started.md": "38056d875caf92583f20fb61b51b068973ca15450ed8030911fbedc81b16fb54",
         "docs/session-state.md": "e187ccf39cf955193dbbfff13c0d2512bd5a075d8c0607f98b2878d616e5f544",
         "packages/browser/src/crossTab.ts": "03c5bbdf48c89a66e048f8239d75555fb9abce92842188da13e4cca682044911",
-        "packages/core/skills/anchor-runtime/SKILL.md": "9ccea1e98f208a5370d97d4a4a0926c48514c7995c014983dfba17a8406dd011",
+        "packages/core/skills/anchor-runtime/SKILL.md": "af28c9cbd4a2df089f124999bc37a39c347890a0c390cd306a7520d3519fb01a",
         "packages/core/src/types/SessionState.ts": "1c6b5e00de709b0a8a8a1ca19f8d19781fd773baa03b975f2d119ba041fb590a",
         "packages/core/src/types/SyncHint.ts": "3d3f352071e5f10636dd7d56145d5ee78109ed38f9266663f8192ee9d5482e9d",
         "packages/core/src/utils/Anchor.ts": "98205ef3813a34ae598cb1cf07475b42f4698f9bab83caf191309aec06e1dcb5"
       },
-      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "head": "6b6c232f1712593c81b8aa68936475908b818e55",
       "outcome": "updated",
-      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
+      "reason": "The return to the foreground is a hint over a Pulse, and visibility() and appState() are gone. The skills that name them are updated.",
       "evidence": [
-        "Changed: docs/browser-lifecycle.md, docs/errors.md, docs/getting-started.md, docs/session-state.md, packages/browser/src/crossTab.ts, packages/core/skills/anchor-runtime/SKILL.md, packages/core/src/types/SessionState.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
+        "docs/browser-lifecycle.md",
+        "packages/core/skills/anchor-runtime/SKILL.md"
       ]
     },
     "skill:packages/core/skills/end-session/SKILL.md": {
@@ -196,12 +195,12 @@
       ]
     },
     "skill:packages/react/skills/react-session/SKILL.md": {
-      "fingerprint": "311e1afa3e17c11b548979108e9ccc812f53caf583fd2b7cfc7824c09f233895",
+      "fingerprint": "f2a7a414ba7e4b6a77a3a4be2d31b1ee53462074d6bc137a6337ba7ed5e3e652",
       "snapshot": {
-        "docs/react-native.md": "9715a0edc28f4bb97b32b7570e81e35a5f06b98164f3aee5afacb9691135b4d4",
+        "docs/react-native.md": "18302d5108b7d6d29c1f850d1a41d7aebd8e6c301920489b677c9ea7c29e770e",
         "docs/react.md": "f97af5a8bbd8dd2620832b108a5d41b7b7b91105cc4fdea640ce800841578c0d",
-        "packages/react/skills/react-session/SKILL.md": "40095472d7f3800543a8b0256020948edd1250a69d8fb3b6a3c9304b3114d188",
-        "packages/react/skills/react-session/references/react-native.md": "472ca5a17358e0dcd366fa070d11f1b284f08f6221da1c22f521119556536d06",
+        "packages/react/skills/react-session/SKILL.md": "7526a6192e45e068089f5fd3975cb8247ac917104a4955756b8fbe79bd0addc0",
+        "packages/react/skills/react-session/references/react-native.md": "3a81c14c20a62e3ec647748c72e4f4f8871e0da8cc9a53f9188566192145cfa0",
         "packages/react/skills/react-session/references/server-rendering.md": "62ac638129966f753f88348ef5966e607cae0490c54ebf1df4db5f53d14cd624",
         "packages/react/skills/react-session/references/testing.md": "71e8335b1fc7bcf1e92a74f4c428d116e24f836bb4e67a4656a364c3e3c6169f",
         "packages/react/src/context/AnchorProvider.tsx": "7a9f292fc388ea79c873df1b1fa9ed5196630e494b99b065e4aae7b52b7fb897",
@@ -209,11 +208,12 @@
         "packages/react/src/hooks/useSession.ts": "8040e0562530aa96a2241179df0f969f1d347bba07738848875716adc96d929f",
         "packages/react/src/index.ts": "15e4a26bc4f9018cfd449e22da2c54cb9da7dc3fa3b4f9569270cb93ae70ce7c"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "6b6c232f1712593c81b8aa68936475908b818e55",
+      "outcome": "updated",
+      "reason": "The return to the foreground is a hint over a Pulse, and visibility() and appState() are gone. The skills that name them are updated.",
       "evidence": [
-        "Changed: packages/react/src/context/AnchorProvider.tsx, packages/react/src/hooks/useAnchor.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "docs/react-native.md",
+        "packages/react/skills/react-session/references/react-native.md"
       ]
     },
     "skill:packages/server/skills/server-sessions/SKILL.md": {
@@ -285,10 +285,10 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "f3542b42daddad58952dff7c4ad0f588b34e89b0108e7134f137734d24c2b2ab",
+      "fingerprint": "c377d5c9b531740b2ca6e5ea745e83ac30efa38bcf99ec9deb42c8b9e64adaa7",
       "snapshot": {
-        "_artifacts/domain_map.yaml": "a4a16ec7d620b55a2ebcbe8141a5149954cf600aef6a1020ed887a8ab53a12fb",
-        "_artifacts/skill_spec.md": "f3ce9618ab9028abf556d1f82dee70c77be8eea195ef9fb7112800f0e6d46257",
+        "_artifacts/domain_map.yaml": "4f52c9114fad4c482f05fbce203dd4e1d1a590309ccb8f91129d23edfa3455f7",
+        "_artifacts/skill_spec.md": "8a34ed20a51af015b571208cb827924bc3c7d5c1c8c4c47ac640928ffbfcef4e",
         "_artifacts/skill_tree.yaml": "019d61db38c2a802f501a731b930aa6e69079296f036d84695859205cf792ba6",
         "docs/adapters.md": "e5ecff1dabcde102c1637b7ec54b56c7e9e18a697fd62b5ee35fcfa2337aacc2",
         "docs/adapters/auth0.md": "2f08a849c90a09657b7eaecc63b7fa6bdb4ec96a482f1e1fc3d9fcab48fcc73c",
@@ -296,14 +296,14 @@
         "docs/adapters/firebase.md": "6fe3327d58add9de4d1dd26ca583f6e7bb84461be5b5ffa45094e4561aa250f5",
         "docs/adapters/http.md": "a47bc4007d453df90638784f9c23ea229c1ec1f689f485f5b2e1b7bc636641e2",
         "docs/adapters/supabase.md": "d364c8ba0209883b597f1bd5bb097c32cbe46acfe8b3e3e5b01687f0e65962e9",
-        "docs/browser-lifecycle.md": "c08b1501ae594e7736ad8e70776bf7e6f06a35f99d9058400d52fbba5383d00f",
+        "docs/browser-lifecycle.md": "455ef2949ad0facfd9c5fe956df6a238bc9a05c4f857108dbf6a4117a2585a21",
         "docs/devtools.md": "2400da5d8920356e23f2bf0fe1455503f8602d7e8a205fd2dc0e0ef5ca6c67d8",
         "docs/ending-a-session.md": "3dee94986bdb8df97e956ba16583b1e0d8f86bb921964ad0705b6a35d0f1b817",
         "docs/errors.md": "3e5f481d4617c2e6258833cb3019457cdc802d8f38dea54454d70f074ecfc241",
         "docs/getting-started.md": "38056d875caf92583f20fb61b51b068973ca15450ed8030911fbedc81b16fb54",
         "docs/index.md": "012f5a6e6ca63e9b045c7df3098eec61fb7945b9d457763fb19441694b0dc215",
         "docs/migrating-between-providers.md": "6b9810590f99a6182ddd29ecb6d8464122e353ecc23b2eb823966689db709dc7",
-        "docs/react-native.md": "9715a0edc28f4bb97b32b7570e81e35a5f06b98164f3aee5afacb9691135b4d4",
+        "docs/react-native.md": "18302d5108b7d6d29c1f850d1a41d7aebd8e6c301920489b677c9ea7c29e770e",
         "docs/react.md": "f97af5a8bbd8dd2620832b108a5d41b7b7b91105cc4fdea640ce800841578c0d",
         "docs/server-rendering.md": "77c62d3cb4afde5dc9c875e6cba97f3a8ce786e6e208abe9fb48cdcbdff574c5",
         "docs/session-identity.md": "bacba8e233bdc129ca580a5fb2fbe77a5b710b56b9e9e2ba6508dc1484a88a0f",
@@ -314,26 +314,26 @@
         "docs/token-profiles.md": "e8b83e4fe8b175ab0ca64d28ea529d1420471548227023114501dcfc808d7c13",
         "docs/vue.md": "1c8ccc3113665cc23d925daec0adb297ecb8d8cb7328c6e6d409f5b06041b812",
         "docs/writing-an-adapter.md": "53ea9c4e525585d909e66e34c18a1dda2fc5ea12970b1ff57293f679859cf937",
-        "packages/adapters/auth0/skills/auth0-adapter/SKILL.md": "82810794df0ab7fdcf5f89cb5b7ce56f728592b53a098953104cdde98faee95f",
+        "packages/adapters/auth0/skills/auth0-adapter/SKILL.md": "6daccd7129fc55bb7e90f95e92ca5f6c45f04fee5449285af0a51bc6cf45884e",
         "packages/adapters/auth0/src/auth0.ts": "58371267075af6bd3840fc81502d0894be53e8d7431667f317b97d9333b8d086",
-        "packages/adapters/clerk/skills/clerk-adapter/SKILL.md": "ef44c5cb300a606bf14161a9846f607ae0925f8ddd590c9167cd1f08589d853e",
+        "packages/adapters/clerk/skills/clerk-adapter/SKILL.md": "9b722f1601cf78c21668f2aa59fd857ce059c681205bfebcf0144da61d9816bd",
         "packages/adapters/clerk/src/clerk.ts": "6c737691d353045daab5053c341b8787d0d3b67ded956369151dec9c91dcb430",
-        "packages/adapters/firebase/skills/firebase-adapter/SKILL.md": "c20f241a19595a5796b19a9e0681f0edff7c217db27d2086eba0e80968131813",
+        "packages/adapters/firebase/skills/firebase-adapter/SKILL.md": "fbe0339944b776e2809545f330af44fafaedb63904bf4feb79b5101f4a9c0808",
         "packages/adapters/firebase/src/firebase.ts": "f3e0271228de3eba3534ed1aead8de9f15518519df6172d96099627a06d7776e",
         "packages/adapters/firebase/src/types/FirebaseSessionUser.ts": "aa96dd81f793d2d6615f26083a15a1d0cffa643749fccf9f60dd6bf0f32b7a2c",
-        "packages/adapters/http/skills/http-adapter/SKILL.md": "dc180973d2ae09fc0b2a9aa398626534eefb423c7509e3d23ff9648980677d40",
+        "packages/adapters/http/skills/http-adapter/SKILL.md": "22c548cd0df5f2d8c573a97ece7742dd7bb9b5533e5e7d699d1b7bef1b3c19a0",
         "packages/adapters/http/src/http.ts": "cdf47c7b8cfaadc15012656d05e6166d3380d898515b79f0a28e0f3b3078d76e",
         "packages/adapters/http/src/types/HttpSessionAnswer.ts": "bf06a2d087ca6ff61308c87067b5dbc923057eeb394b2518bd4526496d16f38a",
         "packages/adapters/http/src/types/HttpToken.ts": "5802460848f344fd26cac6f8ab6e6dcd30830f92ffa70899ae8c8d8d62318700",
-        "packages/adapters/supabase/skills/supabase-adapter/SKILL.md": "ad6933205f10034789b18421672cd22459663a51117ac059fd892d11c4327b91",
+        "packages/adapters/supabase/skills/supabase-adapter/SKILL.md": "fc632d58400bc5e5ccb40262eff2ccd34aa74c8d0d80b512412dae4216bcc3a8",
         "packages/adapters/supabase/src/supabase.ts": "db2444fbec6adf4c96d08a574cb829b69d790bd0a89da001500dbe69a7aa3f0c",
         "packages/browser/src/crossTab.ts": "03c5bbdf48c89a66e048f8239d75555fb9abce92842188da13e4cca682044911",
-        "packages/core/skills/anchor-runtime/SKILL.md": "9ccea1e98f208a5370d97d4a4a0926c48514c7995c014983dfba17a8406dd011",
-        "packages/core/skills/end-session/SKILL.md": "7143d0993ff4839d5e7dc584b920fb2425dc309da48c6566c30ecb4caaa1476f",
-        "packages/core/skills/migrate-to-anchor/SKILL.md": "aa3074c57cb98cefe341c417b3b3f1fdcf254cc119b8ee280f151c352843474e",
-        "packages/core/skills/session-tokens/SKILL.md": "f534bf40338dee20efb86e8e72362c2173ae583a440eedeb120d8563a63d3927",
-        "packages/core/skills/test-sessions/SKILL.md": "cb4f5f1d90b015539c93f041fa3879a2f94dc3ad0b0675806d759af6f746e93e",
-        "packages/core/skills/write-adapter/SKILL.md": "9e8c2a645a43d69fab9c3f3df3a69f843a48643fab85d9aec82774ad2dd01dfe",
+        "packages/core/skills/anchor-runtime/SKILL.md": "af28c9cbd4a2df089f124999bc37a39c347890a0c390cd306a7520d3519fb01a",
+        "packages/core/skills/end-session/SKILL.md": "6fd69d0cbbd82e06b3553dc16134c203e03810f289937ef4f21cc6dc2108a5e7",
+        "packages/core/skills/migrate-to-anchor/SKILL.md": "a6f893b23e756a3f03550f02aee23fcb0e42e927ff27b90b880099d3b569074c",
+        "packages/core/skills/session-tokens/SKILL.md": "22a79dea083888351d1bd24f170ac9aec4c8718c75c0dc2fad5e2887a23d9a15",
+        "packages/core/skills/test-sessions/SKILL.md": "9771886dc34cf975cf815d2a9ea05c9f4aa80677f1031957783eacfa708016de",
+        "packages/core/skills/write-adapter/SKILL.md": "43ffb16b06f1bb9d22aa88e2797df600f507afaf43f9d8e6a09fafa9fb532847",
         "packages/core/skills/write-adapter/references/adapter-errors.md": "49b013020493d6ed243c36536f7492f2bdc74c0b3fcdd87cd5d3f3ffc10e6697",
         "packages/core/skills/write-adapter/references/conformance-suite.md": "fa3ed84a0cdcd24b7f6bbf271f452c6a6c0da6a9db9b46aa9fc12cee17341cc5",
         "packages/core/src/mock/createMockAdapter.ts": "c026231caa31835f12f21c8088389e41fcffde262dd11b957810f6708ed72f89",
@@ -351,45 +351,52 @@
         "packages/core/src/types/SyncHint.ts": "3d3f352071e5f10636dd7d56145d5ee78109ed38f9266663f8192ee9d5482e9d",
         "packages/core/src/types/Token.ts": "fff6632355f890abaa30d884dbe728b8c0f5a2ccffbc14114b626956cac67d17",
         "packages/core/src/utils/Anchor.ts": "98205ef3813a34ae598cb1cf07475b42f4698f9bab83caf191309aec06e1dcb5",
-        "packages/devtools/skills/session-devtools/SKILL.md": "f71356438d7a045162e8616fe6e38f040d4a9a282fac7021fc7e8385c10c7c98",
+        "packages/devtools/skills/session-devtools/SKILL.md": "8e6ffb9d31d7fd400e3909221b842b903c60553ee80da20f774ca6648a31402e",
         "packages/devtools/src/AnchorDevtools.ts": "f346b5b3adb366bd9d599ef6d5ef00272779065c27fbe212c0d24d29d2c5a10a",
         "packages/devtools/src/anchorDevtoolsPlugin.ts": "5a199501b646ae373de8d74a85b26b3d956cc391ab4e7f3e3fdddd61c6ed30fb",
         "packages/devtools/src/index.ts": "ba17ffbd841841df0f6ba4d694631bcbe2a2d6d4199b17cfb05357feb1446404",
         "packages/devtools/src/react.tsx": "149d0a809cc8fe668a37563c81c014ce7df53ce0617d4c03b5d88435e7d6926b",
-        "packages/react/skills/react-session/SKILL.md": "40095472d7f3800543a8b0256020948edd1250a69d8fb3b6a3c9304b3114d188",
-        "packages/react/skills/react-session/references/react-native.md": "472ca5a17358e0dcd366fa070d11f1b284f08f6221da1c22f521119556536d06",
+        "packages/react/skills/react-session/SKILL.md": "7526a6192e45e068089f5fd3975cb8247ac917104a4955756b8fbe79bd0addc0",
+        "packages/react/skills/react-session/references/react-native.md": "3a81c14c20a62e3ec647748c72e4f4f8871e0da8cc9a53f9188566192145cfa0",
         "packages/react/skills/react-session/references/server-rendering.md": "62ac638129966f753f88348ef5966e607cae0490c54ebf1df4db5f53d14cd624",
         "packages/react/skills/react-session/references/testing.md": "71e8335b1fc7bcf1e92a74f4c428d116e24f836bb4e67a4656a364c3e3c6169f",
         "packages/react/src/context/AnchorProvider.tsx": "7a9f292fc388ea79c873df1b1fa9ed5196630e494b99b065e4aae7b52b7fb897",
         "packages/react/src/hooks/useAnchor.ts": "a5fc8372a81fcc8b2002b38cb874c7ca994aa532a1c9de169f8939ddba7221f6",
         "packages/react/src/hooks/useSession.ts": "8040e0562530aa96a2241179df0f969f1d347bba07738848875716adc96d929f",
         "packages/react/src/index.ts": "15e4a26bc4f9018cfd449e22da2c54cb9da7dc3fa3b4f9569270cb93ae70ce7c",
-        "packages/server/skills/server-sessions/SKILL.md": "8ac77eadb99614c9d34c6e85a64593d8dde3791fa396ef3486a57e69ed280c16",
+        "packages/server/skills/server-sessions/SKILL.md": "60e82729c4c57633871f69224071e73a994016066fa60eb0783a33c56a07782f",
         "packages/server/src/getRequestSession.ts": "be786c86f761e08987ba8778b9d2b01313390434d26b4108b9fd1d4713909b31",
         "packages/server/src/getSessionHydration.ts": "3d1f817c2086197ea3791739fb5945bb27bcad2d5ff2154861ddb1cb665511de",
         "packages/server/src/testing/testServerSessionAdapter.ts": "276faf206af91accdd54dafff23c58d1e575b9207bd0b3e623b6fc7032a1df5a",
         "packages/server/src/types/ServerSessionAdapter.ts": "af5dd8d740cb6ae93b21563d2c00271a10e327e09765ff9e05d6ed5af54a645d",
-        "packages/solid/skills/solid-session/SKILL.md": "238dcab99fcdf121dee377a974adcc70f6a1ff14b504d9cc0323494fcae008b9",
+        "packages/solid/skills/solid-session/SKILL.md": "97fbb591f318f7d158c7510a74a87307e10bf06b691c6a4fa4b8c28aeb60d335",
         "packages/solid/src/index.ts": "191cc3f09804114ae8d607363d43a97d711b00929d52de2820668cfb45c85eab",
         "packages/solid/src/primitives/internal/useObservableValue.ts": "3085e759f82e300c3dac508ceb1dd0c7c56fed8fead6d7f0dedf7f50a15a5066",
         "packages/solid/src/primitives/useAnchor.ts": "271e390f56ae11116e70928d9be954db917bdc0afb011e0176eeb7067e72aa8c",
         "packages/solid/src/primitives/useSession.ts": "74948b33b92f851a01869846b1d2abdce680d209e97c283663c6696bd475c522",
-        "packages/svelte/skills/svelte-session/SKILL.md": "6b0a73f473f1cdd3c32adaa66a06a524f31f52262011e0734bd89703a1da45e5",
+        "packages/svelte/skills/svelte-session/SKILL.md": "25693eeb9a3b85340eb32cc5443e5c194c0793f4a0e975517a70652a934650c0",
         "packages/svelte/src/index.ts": "39726b56144f0b8b4be6a8485dc9b7cf8f5fb7d0d932fc642f7272540dfae210",
         "packages/svelte/src/utilities/internal/useObservableValue.svelte.ts": "13c3c1e81a8bb2d7ce37fc818b8b9e1fabe4fef07d7b3dc2c35001a77bcb3b6f",
         "packages/svelte/src/utilities/useAnchor.ts": "101f14d64e802cce67311f3bd909b1a0107982e972471a38611b6448f793cde9",
         "packages/svelte/src/utilities/useSession.ts": "4825bc82b6a1c7aca45dce4b1c7f6069b6c22a5dda7adc38d4627d96dd00ebb8",
-        "packages/vue/skills/vue-session/SKILL.md": "497403541ef08b4c3d02ab5d4c266922330ab2df981de724c4a57e6b9b1089d1",
+        "packages/vue/skills/vue-session/SKILL.md": "44812cf34f351e0c9f47b0f61cf8df42dae38fffde7781634791fee5c2c8e733",
         "packages/vue/src/composables/internal/useObservableValue.ts": "045fd2efcd248077dca5da1683accedf27f19e60d07a5ddb358b6cd28214d419",
         "packages/vue/src/composables/useAnchor.ts": "13df9e4ba158824dfed70402b2129e6f979aadfe820d2c17587589124ff259e2",
         "packages/vue/src/composables/useSession.ts": "95b4499a3732b15d1e3fc3d56b2392c67b9164466127d7a78a7958eb0b5575fa",
         "packages/vue/src/index.ts": "55c2261757f73e2fbb540ad9f602ef419275f2e5d17b78ce1713630d736d33cc"
       },
-      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "head": "6b6c232f1712593c81b8aa68936475908b818e55",
       "outcome": "updated",
-      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
+      "reason": "The return to the foreground is a hint over a Pulse, and visibility() and appState() are gone. The skills that name them are updated.",
       "evidence": [
-        "Changed: docs/adapters/clerk.md, docs/adapters/supabase.md, docs/browser-lifecycle.md, docs/ending-a-session.md, docs/errors.md, docs/getting-started.md, docs/session-identity.md, docs/session-state.md, docs/writing-an-adapter.md, packages/adapters/auth0/skills/auth0-adapter/SKILL.md, packages/adapters/http/skills/http-adapter/SKILL.md, packages/adapters/supabase/skills/supabase-adapter/SKILL.md, packages/adapters/supabase/src/supabase.ts, packages/browser/src/crossTab.ts, packages/core/skills/anchor-runtime/SKILL.md, packages/core/skills/end-session/SKILL.md, packages/core/skills/write-adapter/SKILL.md, packages/core/src/types/SessionAnswer.ts, packages/core/src/types/SessionState.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
+        "_artifacts/domain_map.yaml",
+        "_artifacts/skill_spec.md",
+        "docs/browser-lifecycle.md",
+        "docs/react-native.md",
+        "packages/adapters/http/skills/http-adapter/SKILL.md",
+        "packages/adapters/supabase/skills/supabase-adapter/SKILL.md",
+        "packages/core/skills/anchor-runtime/SKILL.md",
+        "packages/react/skills/react-session/references/react-native.md"
       ]
     },
     "source:docs/security.md": {
@@ -453,16 +460,14 @@
       ]
     },
     "source:scripts/verify-packages.mjs": {
-      "fingerprint": "b45863c0e0c10dac2836762193fa44667fb611da38dc6b42481437894f649bde",
+      "fingerprint": "37764d3aa7bb76a1fef86bf3a4e0df3517a80debef8095740e02d6ab824f672b",
       "snapshot": {
-        "scripts/verify-packages.mjs": "a5f56e13300928960fe7cedceb88e9c54ad11534d295e4b3ad2027319ae6b88b"
+        "scripts/verify-packages.mjs": "fdaa081cbfd3528710d431dfb410d3b562947c5de36c1d8562bb106af53b7015"
       },
-      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
-      "outcome": "no-change",
-      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
-      "evidence": [
-        "Changed: scripts/verify-packages.mjs at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
-      ]
+      "head": "6b6c232f1712593c81b8aa68936475908b818e55",
+      "outcome": "updated",
+      "reason": "The return to the foreground is a hint over a Pulse, and visibility() and appState() are gone. The skills that name them are updated.",
+      "evidence": ["scripts/verify-packages.mjs"]
     },
     "source:CONTRIBUTING.md": {
       "fingerprint": "6b0334b536513a36fe87ca8acb9f7cc2d8ff1e084eb7a29b55fb0e804ab2ddec",
@@ -525,16 +530,14 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "fd606e45223ce97760883754c12cc4e88161ee01ec5527914b7b569958416138",
+      "fingerprint": "7b7f50e79fc879c963b8c00aed4d09e7871e46eab5731f87b43acf5899ad5e17",
       "snapshot": {
-        "CHANGELOG.md": "db13f15be1101422ca2860553cbd5363b549709dce62bfb3742d6fc93e0344ec"
+        "CHANGELOG.md": "82c461462c38e84eed0d56829cae8c4624658b5d6f8a03a48520bbcd2fa90fd7"
       },
-      "head": "44de2362a457c1e42ce519f5b4bacd891933a12c",
-      "outcome": "no-change",
-      "reason": "Two internal repairs in the session runtime and a sentence about a limit of the auth0-react-native adapter. No name, option, type or default changed, and the skills say the same as before.",
-      "evidence": [
-        "Changed: CHANGELOG.md at 44de2362a457c1e42ce519f5b4bacd891933a12c"
-      ]
+      "head": "6b6c232f1712593c81b8aa68936475908b818e55",
+      "outcome": "updated",
+      "reason": "The return to the foreground is a hint over a Pulse, and visibility() and appState() are gone. The skills that name them are updated.",
+      "evidence": ["CHANGELOG.md"]
     },
     "source:scripts/verify-release.mjs": {
       "fingerprint": "586e3b44cd95ac94ce4803900999a7caebbeaee6746414ba9f8e0908687641d6",
@@ -549,16 +552,14 @@
       ]
     },
     "source:packages/adapters/amplify/README.md": {
-      "fingerprint": "bba4ae77f2ebc36d2e5d857d2ace7eaaf76136b8fbe664a86b7928dff1f36d0d",
+      "fingerprint": "6ab04ef6dcd4014ff85b400f4fb0326867fe4d9faf7e9226cfa6d821c3736e5a",
       "snapshot": {
-        "packages/adapters/amplify/README.md": "69f0b6a63d2d6ed8d549b5ed98a18ffdaebf349b5be8ab5f2646958d53f7d35c"
+        "packages/adapters/amplify/README.md": "2fda86ad19f367fe70575a9adc858ef87a1debec22c5e81b46c56feef5dca679"
       },
-      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "head": "6b6c232f1712593c81b8aa68936475908b818e55",
       "outcome": "updated",
-      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
-      "evidence": [
-        "Changed: packages/adapters/amplify/README.md at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
-      ]
+      "reason": "The return to the foreground is a hint over a Pulse, and visibility() and appState() are gone. The skills that name them are updated.",
+      "evidence": ["packages/adapters/amplify/README.md"]
     },
     "source:packages/adapters/auth0-react-native/README.md": {
       "fingerprint": "00935226556554008a9b7d4e1af7c96065c412bf6a705762b81e49a722eb81d7",
@@ -573,16 +574,14 @@
       ]
     },
     "source:packages/adapters/authjs/README.md": {
-      "fingerprint": "9840dfebfcadc0af2003c3b0d933254cbdb0a2f2b3e4e988d525ebf11697791a",
+      "fingerprint": "ca84851e68a561b17874731f4bcd1c02642ce831a00ebf0f8a9cb070bb05c9e6",
       "snapshot": {
-        "packages/adapters/authjs/README.md": "5aef731db1fd3d92fafe857a58202370a9ce40779c39eb50ca0d1aeb97001c6d"
+        "packages/adapters/authjs/README.md": "698283f12e5301fb3d1bb05348b1049ce6300a897102866947d4de9c8ef9c089"
       },
-      "head": "f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea",
-      "outcome": "no-change",
-      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
-      "evidence": [
-        "Changed: packages/adapters/authjs/README.md at f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea"
-      ]
+      "head": "6b6c232f1712593c81b8aa68936475908b818e55",
+      "outcome": "updated",
+      "reason": "The return to the foreground is a hint over a Pulse, and visibility() and appState() are gone. The skills that name them are updated.",
+      "evidence": ["packages/adapters/authjs/README.md"]
     },
     "source:packages/adapters/better-auth-node/README.md": {
       "fingerprint": "a4057a1c9bac7429b6e048b3941314776d2d893439f156d37fe7536e1a7809c2",
@@ -597,16 +596,14 @@
       ]
     },
     "source:packages/adapters/better-auth/README.md": {
-      "fingerprint": "e1e1c0c1232d6a5ad3c6d9063a455b766c10fe13941d81921bfb10e541120112",
+      "fingerprint": "7235eae9d375de512ad38bd8940461eb974dfb0949b7430324040112ceac51d3",
       "snapshot": {
-        "packages/adapters/better-auth/README.md": "b3ed96fc5e7d59398f329676b15772068718f985d003ae7e479fa0f2d0a69366"
+        "packages/adapters/better-auth/README.md": "251e005969e9bacd9dfa1b0c295f546c31557dc40089fae7721204d604eb0f25"
       },
-      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "head": "6b6c232f1712593c81b8aa68936475908b818e55",
       "outcome": "updated",
-      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
-      "evidence": [
-        "Changed: packages/adapters/better-auth/README.md at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
-      ]
+      "reason": "The return to the foreground is a hint over a Pulse, and visibility() and appState() are gone. The skills that name them are updated.",
+      "evidence": ["packages/adapters/better-auth/README.md"]
     },
     "source:packages/adapters/clerk-node/README.md": {
       "fingerprint": "bdfde2f17c5322d7b0334af7a88d415d9b78de6f2aa4a610be059f60f4d75c71",
@@ -765,28 +762,24 @@
       ]
     },
     "source:packages/browser/README.md": {
-      "fingerprint": "73d471004ec8987a91ba8d689e22243b43f3f66fc23b1adda1e8467952f4b372",
+      "fingerprint": "a0cbf3174d558073e634151d6b6a8266a4cb8d52b2f9aaca06f41c8067b10694",
       "snapshot": {
-        "packages/browser/README.md": "c64316cb0e82ef02ea73489449813e16a3ad425212c59ba10cd47dee3c3e5462"
+        "packages/browser/README.md": "b8f207b399f2706bc4c61e8a2acb59733796c5ca4c36ce6a9d41640add0fe6df"
       },
-      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "head": "6b6c232f1712593c81b8aa68936475908b818e55",
       "outcome": "updated",
-      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
-      "evidence": [
-        "Changed: packages/browser/README.md at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
-      ]
+      "reason": "The return to the foreground is a hint over a Pulse, and visibility() and appState() are gone. The skills that name them are updated.",
+      "evidence": ["packages/browser/README.md"]
     },
     "source:packages/core/README.md": {
-      "fingerprint": "ead3a9335fe457f41aebd2565f2ba50c787082a2c2943cbc3555c21a9937255e",
+      "fingerprint": "fdddee8433a672b24b5e3c09d047400b53fa170cc98018b9cc0af4ef6f520d04",
       "snapshot": {
-        "packages/core/README.md": "f125f2e0dce4b480e95ead36b7839f86b2a5396c48bdde86a51e957d6fad3b2c"
+        "packages/core/README.md": "23f31171f3621c68f65b7262636cf9173bafb5b91358b52bf1c1f4fe2a97f630"
       },
-      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "head": "6b6c232f1712593c81b8aa68936475908b818e55",
       "outcome": "updated",
-      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
-      "evidence": [
-        "Changed: packages/core/README.md at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
-      ]
+      "reason": "The return to the foreground is a hint over a Pulse, and visibility() and appState() are gone. The skills that name them are updated.",
+      "evidence": ["packages/core/README.md"]
     },
     "source:packages/devtools/README.md": {
       "fingerprint": "008faaa854f91be3f23ab0179723ccfb01173d6a119d427208f29ba294feac59",
@@ -801,16 +794,14 @@
       ]
     },
     "source:packages/react-native/README.md": {
-      "fingerprint": "164bb8b9c5a6b7c355e4b4923e64d74c13fc9afbfb3d6a04330b57d7106c3cdc",
+      "fingerprint": "c84a4b7dd77c196834e1d81e72f739d9a8469210cfc4e7b114c7f4a7262121ef",
       "snapshot": {
-        "packages/react-native/README.md": "6e7b82eae4fde278f5c4857efa98366b443f6fc699bdbe65c9afcf1c79bc8678"
+        "packages/react-native/README.md": null
       },
-      "head": "f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea",
-      "outcome": "no-change",
-      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
-      "evidence": [
-        "Changed: packages/react-native/README.md at f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea"
-      ]
+      "head": "6b6c232f1712593c81b8aa68936475908b818e55",
+      "outcome": "updated",
+      "reason": "The return to the foreground is a hint over a Pulse, and visibility() and appState() are gone. The skills that name them are updated.",
+      "evidence": ["packages/react-native/README.md"]
     },
     "source:packages/react/README.md": {
       "fingerprint": "794d6b875efcb2643ccbb258c34de06eccb15b2372c8b013656c219703a3637b",
@@ -873,52 +864,44 @@
       ]
     },
     "source:examples/react/src/main.tsx": {
-      "fingerprint": "4040867d733ae7d9989e06ce191a3acc7765cc9f16f61ec06b362f23eefb875a",
+      "fingerprint": "07871eb965185d8c162af6d284758d4001743026d818655913f88ee56e8fbb39",
       "snapshot": {
-        "examples/react/src/main.tsx": "062f86acd30d03693d8dd529f0298042587846e30062976ccf3b49681e1978b6"
+        "examples/react/src/main.tsx": "19cbedfcbaa07cfa19e42d413d279812b486dc970b8554eaa606d46c0a4b0902"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
-      "evidence": [
-        "Changed: examples/react/src/main.tsx at d54edd77f13fc720eccb86fb559869acc0c3bdac"
-      ]
+      "head": "6b6c232f1712593c81b8aa68936475908b818e55",
+      "outcome": "updated",
+      "reason": "The return to the foreground is a hint over a Pulse, and visibility() and appState() are gone. The skills that name them are updated.",
+      "evidence": ["examples/react/src/main.tsx"]
     },
     "source:docs/adapters/better-auth.md": {
-      "fingerprint": "0788bf01dd35fc21f879253503c47a72352915d98091ff83c67ddbd9a2dd33e3",
+      "fingerprint": "ba779cd640fc463506bc9351e537b2c2506ee4a3daf2c2c16c6754724e2aaad2",
       "snapshot": {
-        "docs/adapters/better-auth.md": "e6834ad0373b61230194f38c3f4c6e2dbbd599a708a10c15be942dcad29d6eb9"
+        "docs/adapters/better-auth.md": "56b30e460b3ef88f6493c4bd49a3c9e34e38f3fb7c88e59c17850f1178bd3ff5"
       },
-      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "head": "6b6c232f1712593c81b8aa68936475908b818e55",
       "outcome": "updated",
-      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
-      "evidence": [
-        "Changed: docs/adapters/better-auth.md at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
-      ]
+      "reason": "The return to the foreground is a hint over a Pulse, and visibility() and appState() are gone. The skills that name them are updated.",
+      "evidence": ["docs/adapters/better-auth.md"]
     },
     "source:docs/verification.md": {
-      "fingerprint": "1ef199c7b311cc822acc3f701f3bb23ec9032788038473a741dce71fee537a17",
+      "fingerprint": "a70000228812f1f0c4e0d73475482076bf389ab7be617d0754592d048b27c77a",
       "snapshot": {
-        "docs/verification.md": "ad92cb5d99006f0b046fde8d65216039c3743b9fffdf7b4f962ddc6f7da5b4b0"
+        "docs/verification.md": "065504defdb0dd82dee72f9f302ab3ed63c755af61eeca445830b65682043301"
       },
-      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "head": "6b6c232f1712593c81b8aa68936475908b818e55",
       "outcome": "updated",
-      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
-      "evidence": [
-        "Changed: docs/verification.md at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
-      ]
+      "reason": "The return to the foreground is a hint over a Pulse, and visibility() and appState() are gone. The skills that name them are updated.",
+      "evidence": ["docs/verification.md"]
     },
     "source:examples/react/README.md": {
-      "fingerprint": "1b52edaac8aea219c86140e001baec4a9da7df6876b4e3b7da7750c5b5baefbf",
+      "fingerprint": "8b1c88e32025845e2ebfbe685d1a055fddbac824ef2d7cfe465ecd3c4de3c8e0",
       "snapshot": {
-        "examples/react/README.md": "fb66fa8612bc62ea84327a44a7913fab2f6613fb8f37968ba1f9247b67b6c44d"
+        "examples/react/README.md": "0b9553d1d0e813fcfcc9a2063a79c7cbadfe8ec42e9a80c14c038935d37749d1"
       },
-      "head": "9f1802a07e6fb6461353e57ba7dfedc1d5883018",
-      "outcome": "no-change",
-      "reason": "Only versions of dependencies changed, and no skill names one of them.",
-      "evidence": [
-        "Changed: examples/react/README.md at 9f1802a07e6fb6461353e57ba7dfedc1d5883018"
-      ]
+      "head": "6b6c232f1712593c81b8aa68936475908b818e55",
+      "outcome": "updated",
+      "reason": "The return to the foreground is a hint over a Pulse, and visibility() and appState() are gone. The skills that name them are updated.",
+      "evidence": ["examples/react/README.md"]
     },
     "source:examples/shared/providers/betterAuth/createSimulatedBetterAuthClient.ts": {
       "fingerprint": "6f26acd52413584ab9dfc2f1e6fca7ed8780ff9df9f16fe194d67dfcb9c3becb",
@@ -1449,16 +1432,14 @@
       ]
     },
     "source:packages/react-native/tsconfig.json": {
-      "fingerprint": "508a824a24c4b90b82b60ad8ebb7a1b5e1ac6a28614c0c60fdb74adf2b94e4a5",
+      "fingerprint": "7789a6ef2283226c66be18546d7355cea007adfa55e56f27a77d6c9f21f50595",
       "snapshot": {
-        "packages/react-native/tsconfig.json": "9e7a9dd5ef471725a71aa3b519a8807482dadb41f59c6bff99ad4135b945b2b7"
+        "packages/react-native/tsconfig.json": null
       },
-      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
-      "outcome": "no-change",
-      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
-      "evidence": [
-        "Changed: packages/react-native/tsconfig.json at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
-      ]
+      "head": "6b6c232f1712593c81b8aa68936475908b818e55",
+      "outcome": "updated",
+      "reason": "The return to the foreground is a hint over a Pulse, and visibility() and appState() are gone. The skills that name them are updated.",
+      "evidence": ["packages/react-native/tsconfig.json"]
     },
     "source:packages/react/tsconfig.json": {
       "fingerprint": "56a4df9f342e3c1a0efd5f05167a66725e0e70d3e1dd80419233e1610d49c0e2",
@@ -1629,28 +1610,24 @@
       ]
     },
     "source:vitest.config.ts": {
-      "fingerprint": "0158bb39e083fe740795191ea40fc344ea79c430c501f412fb96abf7319954f5",
+      "fingerprint": "c9117e4f5c2a72f6579fd9a947b6eee3dd2dd5549232f52beb9b340d601bfb51",
       "snapshot": {
-        "vitest.config.ts": "e6be27a075b3ce2e42c9563183ee1a4a62cc73df6ae288aa8d23bb4e0b2a9da9"
+        "vitest.config.ts": "14f47ed52f1de12d50bf5791544a50fa8dc4bcb8c0c958a8091b9ed5ace9d739"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
-      "evidence": [
-        "Changed: vitest.config.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
-      ]
+      "head": "6b6c232f1712593c81b8aa68936475908b818e55",
+      "outcome": "updated",
+      "reason": "The return to the foreground is a hint over a Pulse, and visibility() and appState() are gone. The skills that name them are updated.",
+      "evidence": ["vitest.config.ts"]
     },
     "source:examples/expo/index.tsx": {
-      "fingerprint": "1392178ae693b9db92afc34a3e5b5812093d511b2db826ef2759bc33a176e3a4",
+      "fingerprint": "f5a7aef9abcc226f903f4a4d264dd02b76f4b7b483d6396e183a6626c3016754",
       "snapshot": {
-        "examples/expo/index.tsx": "83d7357ae0a490c841346fc6b61269287d36129307e24924fc1ea201f78662ce"
+        "examples/expo/index.tsx": "d9a3f940db5b29c5e272259bb3b31cde7f2b5b8b7db24b8e7b8c7a1e706ee45e"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
-      "evidence": [
-        "Changed: examples/expo/index.tsx at d54edd77f13fc720eccb86fb559869acc0c3bdac"
-      ]
+      "head": "6b6c232f1712593c81b8aa68936475908b818e55",
+      "outcome": "updated",
+      "reason": "The return to the foreground is a hint over a Pulse, and visibility() and appState() are gone. The skills that name them are updated.",
+      "evidence": ["examples/expo/index.tsx"]
     },
     "source:examples/expo/src/Application.tsx": {
       "fingerprint": "dd243b6fe11a2ccf1c462c29cfa8cd8fd033184e8abe0581c657835d56e25da6",
@@ -2541,16 +2518,14 @@
       ]
     },
     "source:examples/shared/lab/types/SessionLabOptions.ts": {
-      "fingerprint": "dfb132e4abf3842be0ca6e758b354d38184ce61c1ff8d8313d1c160f30d5d05c",
+      "fingerprint": "7ee56d90eade45d98bcea2461689058dcbf5a4afd9a8f23d92b007942b3f5f8c",
       "snapshot": {
-        "examples/shared/lab/types/SessionLabOptions.ts": "6106ace5534860ac7aa94b307388625acca02817b0289125a27eecf1c1a45676"
+        "examples/shared/lab/types/SessionLabOptions.ts": "f876991bca355270274f14ba10ce305dd7e882a3be15ec8fe2bc5bde0642d501"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
-      "evidence": [
-        "Changed: examples/shared/lab/types/SessionLabOptions.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
-      ]
+      "head": "6b6c232f1712593c81b8aa68936475908b818e55",
+      "outcome": "updated",
+      "reason": "The return to the foreground is a hint over a Pulse, and visibility() and appState() are gone. The skills that name them are updated.",
+      "evidence": ["examples/shared/lab/types/SessionLabOptions.ts"]
     },
     "source:examples/shared/lab/types/SessionSummary.ts": {
       "fingerprint": "3bef1765d139bf9abcd84761fe9910c86c37c9837dea20ca3ef6920294cab7ed",
@@ -7425,28 +7400,24 @@
       ]
     },
     "source:packages/browser/src/hints.server.test.ts": {
-      "fingerprint": "4bb5f9f56705c4be1d0e7dbd522e6e095dabae8f4ea702c57ba74dd04682c49c",
+      "fingerprint": "94e088bb767218610606ba28ca6920b42f4bf3d7ca53bdc226673227a1a94670",
       "snapshot": {
-        "packages/browser/src/hints.server.test.ts": "6373992af227c513cc05c2c07d3a511609b9839cc8afc1418476f8b48d8b291f"
+        "packages/browser/src/hints.server.test.ts": "737726edb455276f0f45c89f980b98033793c12b92429547b04988ab3b475f88"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
-      "evidence": [
-        "Changed: packages/browser/src/hints.server.test.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
-      ]
+      "head": "6b6c232f1712593c81b8aa68936475908b818e55",
+      "outcome": "updated",
+      "reason": "The return to the foreground is a hint over a Pulse, and visibility() and appState() are gone. The skills that name them are updated.",
+      "evidence": ["packages/browser/src/hints.server.test.ts"]
     },
     "source:packages/browser/src/index.test.ts": {
-      "fingerprint": "f9ce75118e5972384c2251a334d15787061a2299ea0303e5007ff030302999b9",
+      "fingerprint": "ff8bda6012509adef9e271cf533ae2573ae725314b153bafda24d60e633746fd",
       "snapshot": {
-        "packages/browser/src/index.test.ts": "a787fe475a823fe1014df0a9ce059dc4b986805e0fece7ed59ab35a206a5fed1"
+        "packages/browser/src/index.test.ts": "8ecf5c6a23c6e95dd7014fbff2a6de496ad450668cef1251aa6eb107f772ab6b"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
-      "evidence": [
-        "Changed: packages/browser/src/index.test.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
-      ]
+      "head": "6b6c232f1712593c81b8aa68936475908b818e55",
+      "outcome": "updated",
+      "reason": "The return to the foreground is a hint over a Pulse, and visibility() and appState() are gone. The skills that name them are updated.",
+      "evidence": ["packages/browser/src/index.test.ts"]
     },
     "source:packages/browser/src/online.test.ts": {
       "fingerprint": "02e2dddd52b3f0f46cb407cdccdafb50da9c9f43f1edbb3d281292128369ac01",
@@ -7461,16 +7432,14 @@
       ]
     },
     "source:packages/browser/src/visibility.test.ts": {
-      "fingerprint": "0c0fa23d0b582de093bd203a4c85fcefba47138659ff75fdbb62a2fcc195c1dc",
+      "fingerprint": "78453fa7fa9913b9823af30aac90e33191c0b4a45df4e0fa216435bd3cfd0067",
       "snapshot": {
-        "packages/browser/src/visibility.test.ts": "ed87086915609f5c873b2d9d04284481cef52b9dd7f1b672b430cf25e7f9ab95"
+        "packages/browser/src/visibility.test.ts": null
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
-      "evidence": [
-        "Changed: packages/browser/src/visibility.test.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
-      ]
+      "head": "6b6c232f1712593c81b8aa68936475908b818e55",
+      "outcome": "updated",
+      "reason": "The return to the foreground is a hint over a Pulse, and visibility() and appState() are gone. The skills that name them are updated.",
+      "evidence": ["packages/browser/src/visibility.test.ts"]
     },
     "source:packages/core/src/index.test.ts": {
       "fingerprint": "83242f9c631ffe72b0162f20bdca8a93e9cc5e765d23702c4fb58625da2e93dd",
@@ -8637,40 +8606,34 @@
       ]
     },
     "source:packages/react-native/src/appState.test.ts": {
-      "fingerprint": "203acf55d2c96cdcd0d7356c9a2516d04a53b191d3b6b8f1cf4025566e01f002",
+      "fingerprint": "546a62481f8005a03f93b25b81bfcabdbc6610e6af98d1e396765af89226001a",
       "snapshot": {
-        "packages/react-native/src/appState.test.ts": "57d0abae78ba9e9ebb0615176e9b88831cde913c3685d23e8a18603d53bfb90f"
+        "packages/react-native/src/appState.test.ts": null
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
-      "evidence": [
-        "Changed: packages/react-native/src/appState.test.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
-      ]
+      "head": "6b6c232f1712593c81b8aa68936475908b818e55",
+      "outcome": "updated",
+      "reason": "The return to the foreground is a hint over a Pulse, and visibility() and appState() are gone. The skills that name them are updated.",
+      "evidence": ["packages/react-native/src/appState.test.ts"]
     },
     "source:packages/react-native/src/appState.ts": {
-      "fingerprint": "c1a7f301e50cf3219cda3a80170f66aa40e54ca1dc5cbe5bdeeb17bfe8404671",
+      "fingerprint": "90a09936f95464d25803447bcd7bb746544a8ebbbec82c0fa1744ea2a92a8886",
       "snapshot": {
-        "packages/react-native/src/appState.ts": "fd83b4fa3a23f9702ec1ffc4cc8fc8d5770c0d1d0a873604cd2ecd72da37b5c3"
+        "packages/react-native/src/appState.ts": null
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
-      "evidence": [
-        "Changed: packages/react-native/src/appState.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
-      ]
+      "head": "6b6c232f1712593c81b8aa68936475908b818e55",
+      "outcome": "updated",
+      "reason": "The return to the foreground is a hint over a Pulse, and visibility() and appState() are gone. The skills that name them are updated.",
+      "evidence": ["packages/react-native/src/appState.ts"]
     },
     "source:packages/react-native/src/index.test.ts": {
-      "fingerprint": "bc306e022ccc267fb817550e64353f75c8f020209265df3d103b758f6b242fea",
+      "fingerprint": "f70f45d05addcad8ac9fbbab85d01f39d988e6b57dce997d266a94244fbd467a",
       "snapshot": {
-        "packages/react-native/src/index.test.ts": "5ce9e2b666c484b00ba61c1d011e15c7368b2a72aaec5e97547b22a074d8225a"
+        "packages/react-native/src/index.test.ts": null
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
-      "evidence": [
-        "Changed: packages/react-native/src/index.test.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
-      ]
+      "head": "6b6c232f1712593c81b8aa68936475908b818e55",
+      "outcome": "updated",
+      "reason": "The return to the foreground is a hint over a Pulse, and visibility() and appState() are gone. The skills that name them are updated.",
+      "evidence": ["packages/react-native/src/index.test.ts"]
     },
     "source:packages/react/src/context/AnchorContext.ts": {
       "fingerprint": "1fd245f0317515b4edc0cd36ca84ec35591ff901fce8125343d0454718590a9d",
@@ -9453,16 +9416,14 @@
       ]
     },
     "source:docs/adapters/amplify.md": {
-      "fingerprint": "4d3c81f229f65e539637d71bbe8e1650845b6aba20a723180eba43b9951926ac",
+      "fingerprint": "b4795b189e797d68c79bc10c5ffde2f3665b46895ccf3f38995d4ad8a415f352",
       "snapshot": {
-        "docs/adapters/amplify.md": "055288188047e8b188c424635983b91d363bb445efc07984a7a680482a143d06"
+        "docs/adapters/amplify.md": "29999d6f17a1f682426541b06720ddf3f6f9dd2b02c39937af919f23222a9163"
       },
-      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "head": "6b6c232f1712593c81b8aa68936475908b818e55",
       "outcome": "updated",
-      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
-      "evidence": [
-        "Changed: docs/adapters/amplify.md at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
-      ]
+      "reason": "The return to the foreground is a hint over a Pulse, and visibility() and appState() are gone. The skills that name them are updated.",
+      "evidence": ["docs/adapters/amplify.md"]
     },
     "source:docs/adapters/auth0-react-native.md": {
       "fingerprint": "25063b3ed7f6c8db5778d449da0db9179d75f5ceaddbc5e8ca55ffba36432e6e",
@@ -10665,16 +10626,14 @@
       ]
     },
     "source:packages/core/src/utils/Anchor.contracts.ts": {
-      "fingerprint": "de26a09aedabd232496691105d654dbb3bdd98f3d6563f37eefb7a179aa6f19d",
+      "fingerprint": "9351de095451a5c23e7be81fe4b0d5516a60a7a28244810f244fd4926ee722ec",
       "snapshot": {
-        "packages/core/src/utils/Anchor.contracts.ts": "d1cd10bcc89d11dd1b09aafb53ef8b37774304ada8f463a241db0bed3defdb2c"
+        "packages/core/src/utils/Anchor.contracts.ts": "99e8113ef2b1d6bc428fb6d41a3f58674c387312004db25de2ef811fbe929f72"
       },
-      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "head": "6b6c232f1712593c81b8aa68936475908b818e55",
       "outcome": "updated",
-      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
-      "evidence": [
-        "Changed: packages/core/src/utils/Anchor.contracts.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
-      ]
+      "reason": "The return to the foreground is a hint over a Pulse, and visibility() and appState() are gone. The skills that name them are updated.",
+      "evidence": ["packages/core/src/utils/Anchor.contracts.ts"]
     },
     "source:packages/core/src/utils/answers.fixture.ts": {
       "fingerprint": "511c8e589bdafa1a937cde62cd01efb421d8366c1bb83d169cf8267e28c8893e",
@@ -10735,6 +10694,166 @@
       "evidence": [
         "Changed: packages/core/src/utils/strangers.test.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
       ]
+    },
+    "source:RELEASING.md": {
+      "fingerprint": "2dd82440aa66711aa671d60b23d17ebddd06b162903443b99754afca3a7cd824",
+      "snapshot": {
+        "RELEASING.md": "974951ae84b8e4b5757b2f92cee7a5d4ac1da641a6bd61f2781b0b90eac769da"
+      },
+      "head": "6b6c232f1712593c81b8aa68936475908b818e55",
+      "outcome": "updated",
+      "reason": "The return to the foreground is a hint over a Pulse, and visibility() and appState() are gone. The skills that name them are updated.",
+      "evidence": ["RELEASING.md"]
+    },
+    "source:docs/adapters/authjs.md": {
+      "fingerprint": "ae97cc3105eb38276a6d49462c73e22af5f79a88f1316a003e8db9a5122e9acb",
+      "snapshot": {
+        "docs/adapters/authjs.md": "5c1b605ffa8c22e6e2a121c99d80a1ab618be7455a0134b761a059be32e7473b"
+      },
+      "head": "6b6c232f1712593c81b8aa68936475908b818e55",
+      "outcome": "updated",
+      "reason": "The return to the foreground is a hint over a Pulse, and visibility() and appState() are gone. The skills that name them are updated.",
+      "evidence": ["docs/adapters/authjs.md"]
+    },
+    "source:examples/expo/README.md": {
+      "fingerprint": "39bbf10f450300e8a56f2ccf14fe37b4be251f90113f8533983b455b789713f9",
+      "snapshot": {
+        "examples/expo/README.md": "9fabe6a76401fa5c3b27092b0da6298b15a8c5c7fcb7a59a31e82ead15b7c585"
+      },
+      "head": "6b6c232f1712593c81b8aa68936475908b818e55",
+      "outcome": "updated",
+      "reason": "The return to the foreground is a hint over a Pulse, and visibility() and appState() are gone. The skills that name them are updated.",
+      "evidence": ["examples/expo/README.md"]
+    },
+    "source:examples/expo/src/pulse.ts": {
+      "fingerprint": "ee50d42ece7f6d1eb9014c5ebbc9ef4fe4add12e38a32bdc2ae1046413f2bb21",
+      "snapshot": {
+        "examples/expo/src/pulse.ts": "ce96446fd4e9fc6999269f5eec67fd220d86c26c9963ad271113ba8e3d882118"
+      },
+      "head": "6b6c232f1712593c81b8aa68936475908b818e55",
+      "outcome": "updated",
+      "reason": "The return to the foreground is a hint over a Pulse, and visibility() and appState() are gone. The skills that name them are updated.",
+      "evidence": ["examples/expo/src/pulse.ts"]
+    },
+    "source:packages/browser/src/index.ts": {
+      "fingerprint": "34846f53ec41b62136e1037195e25ea49bede642a3f194287638e0875a67f45f",
+      "snapshot": {
+        "packages/browser/src/index.ts": "606165815d29d315de0d3c204c6ca4523208e8ae560a7a0c2dce4ce9b8c4da0d"
+      },
+      "head": "6b6c232f1712593c81b8aa68936475908b818e55",
+      "outcome": "updated",
+      "reason": "The return to the foreground is a hint over a Pulse, and visibility() and appState() are gone. The skills that name them are updated.",
+      "evidence": ["packages/browser/src/index.ts"]
+    },
+    "source:packages/browser/src/visibility.ts": {
+      "fingerprint": "e678737ed544895d743dde9e41b8f094659665e40f5ac7e0b271f61b5386d168",
+      "snapshot": {
+        "packages/browser/src/visibility.ts": null
+      },
+      "head": "6b6c232f1712593c81b8aa68936475908b818e55",
+      "outcome": "updated",
+      "reason": "The return to the foreground is a hint over a Pulse, and visibility() and appState() are gone. The skills that name them are updated.",
+      "evidence": ["packages/browser/src/visibility.ts"]
+    },
+    "source:packages/core/src/types/AnchorOptions.ts": {
+      "fingerprint": "f696ddbe7504842efeed983096b3316c1e179f4cdbc3136b37b22ad06cc25b1f",
+      "snapshot": {
+        "packages/core/src/types/AnchorOptions.ts": "7e578e111ac3d998a206ea8bcebe9a3c9343857b997777e3055e9379ecfc4510"
+      },
+      "head": "6b6c232f1712593c81b8aa68936475908b818e55",
+      "outcome": "updated",
+      "reason": "The return to the foreground is a hint over a Pulse, and visibility() and appState() are gone. The skills that name them are updated.",
+      "evidence": ["packages/core/src/types/AnchorOptions.ts"]
+    },
+    "source:packages/core/src/utils/pulse.test.ts": {
+      "fingerprint": "227a87f2ce22896f81709e4564f746c600c9e997aa5b6f9ced1562fc0e999833",
+      "snapshot": {
+        "packages/core/src/utils/pulse.test.ts": "7a885a9471ec61c3b4c7e437857a1e7ec558807f557389c185bb2e1805de4391"
+      },
+      "head": "6b6c232f1712593c81b8aa68936475908b818e55",
+      "outcome": "updated",
+      "reason": "The return to the foreground is a hint over a Pulse, and visibility() and appState() are gone. The skills that name them are updated.",
+      "evidence": ["packages/core/src/utils/pulse.test.ts"]
+    },
+    "source:packages/react-native/LICENSE": {
+      "fingerprint": "2a8c062c118408bc1d3fa124175c9fca824e8a8c26940281e9a9f3af8c85c51e",
+      "snapshot": {
+        "packages/react-native/LICENSE": null
+      },
+      "head": "6b6c232f1712593c81b8aa68936475908b818e55",
+      "outcome": "updated",
+      "reason": "The return to the foreground is a hint over a Pulse, and visibility() and appState() are gone. The skills that name them are updated.",
+      "evidence": ["packages/react-native/LICENSE"]
+    },
+    "source:packages/react-native/src/appState.contracts.ts": {
+      "fingerprint": "77f8b2918c982f88ff95e268da6342655ba02a8fa03ed1a517438ae21efc0dc7",
+      "snapshot": {
+        "packages/react-native/src/appState.contracts.ts": null
+      },
+      "head": "6b6c232f1712593c81b8aa68936475908b818e55",
+      "outcome": "updated",
+      "reason": "The return to the foreground is a hint over a Pulse, and visibility() and appState() are gone. The skills that name them are updated.",
+      "evidence": ["packages/react-native/src/appState.contracts.ts"]
+    },
+    "source:packages/react-native/src/fakeAppState.fixture.ts": {
+      "fingerprint": "69efd70858516c1748190d1509b20d7dd965efaf34f8b708ef6cb8b34336812a",
+      "snapshot": {
+        "packages/react-native/src/fakeAppState.fixture.ts": null
+      },
+      "head": "6b6c232f1712593c81b8aa68936475908b818e55",
+      "outcome": "updated",
+      "reason": "The return to the foreground is a hint over a Pulse, and visibility() and appState() are gone. The skills that name them are updated.",
+      "evidence": ["packages/react-native/src/fakeAppState.fixture.ts"]
+    },
+    "source:packages/react-native/src/index.ts": {
+      "fingerprint": "9406fbf446f831e1949038060b90d9166c3b0ade8f5efb29967baf8963f893c7",
+      "snapshot": {
+        "packages/react-native/src/index.ts": null
+      },
+      "head": "6b6c232f1712593c81b8aa68936475908b818e55",
+      "outcome": "updated",
+      "reason": "The return to the foreground is a hint over a Pulse, and visibility() and appState() are gone. The skills that name them are updated.",
+      "evidence": ["packages/react-native/src/index.ts"]
+    },
+    "source:packages/react-native/src/types/AppStateHintOptions.ts": {
+      "fingerprint": "20b3bd052e12a9ac10155da93264682f0fc0ee1fd1e2e7f91f9ea8fe4c0cbf6e",
+      "snapshot": {
+        "packages/react-native/src/types/AppStateHintOptions.ts": null
+      },
+      "head": "6b6c232f1712593c81b8aa68936475908b818e55",
+      "outcome": "updated",
+      "reason": "The return to the foreground is a hint over a Pulse, and visibility() and appState() are gone. The skills that name them are updated.",
+      "evidence": ["packages/react-native/src/types/AppStateHintOptions.ts"]
+    },
+    "source:packages/react-native/src/types/AppStateLike.ts": {
+      "fingerprint": "f97fb01e3d86e4a3ecae00b3ada962b27f1a542b158439073f0df4227ecec4df",
+      "snapshot": {
+        "packages/react-native/src/types/AppStateLike.ts": null
+      },
+      "head": "6b6c232f1712593c81b8aa68936475908b818e55",
+      "outcome": "updated",
+      "reason": "The return to the foreground is a hint over a Pulse, and visibility() and appState() are gone. The skills that name them are updated.",
+      "evidence": ["packages/react-native/src/types/AppStateLike.ts"]
+    },
+    "source:packages/react-native/src/utils/constants/appState.ts": {
+      "fingerprint": "5308a907bbe4193860ed87c463c5f963fda93892a411325cc4be7e0579e20223",
+      "snapshot": {
+        "packages/react-native/src/utils/constants/appState.ts": null
+      },
+      "head": "6b6c232f1712593c81b8aa68936475908b818e55",
+      "outcome": "updated",
+      "reason": "The return to the foreground is a hint over a Pulse, and visibility() and appState() are gone. The skills that name them are updated.",
+      "evidence": ["packages/react-native/src/utils/constants/appState.ts"]
+    },
+    "source:packages/react-native/tsdown.config.ts": {
+      "fingerprint": "30868dc1e0a73bf0cc9d283d94ed48b2d53aab39b92a2901b5b8ddc55619cbfa",
+      "snapshot": {
+        "packages/react-native/tsdown.config.ts": null
+      },
+      "head": "6b6c232f1712593c81b8aa68936475908b818e55",
+      "outcome": "updated",
+      "reason": "The return to the foreground is a hint over a Pulse, and visibility() and appState() are gone. The skills that name them are updated.",
+      "evidence": ["packages/react-native/tsdown.config.ts"]
     }
   }
 }
