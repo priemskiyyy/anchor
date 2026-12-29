@@ -192,12 +192,12 @@
       ]
     },
     "skill:packages/react/skills/react-session/SKILL.md": {
-      "fingerprint": "25fe0979d5d55947a774a06c93d4de0429d7c0e38b0a53ab9c5fdee7f5176611",
+      "fingerprint": "6dbd40ca0acbfd3449ad46902d8a61039b651096a98a2a7392c51541e4c8356c",
       "snapshot": {
-        "docs/react-native.md": "c37dce1660adba3fefafe27896063a7da3af01c3466eff5178fbefbe2cd19982",
+        "docs/react-native.md": "640d44a0ce92ab258efb679ad6ba4334ab0acf5ee8b39c2cf6829d132f6063c6",
         "docs/react.md": "f97af5a8bbd8dd2620832b108a5d41b7b7b91105cc4fdea640ce800841578c0d",
         "packages/react/skills/react-session/SKILL.md": "7ce4740e08aabf65765f8c94d4900c9b1dc0c78932946a2282adf3e80115ecb9",
-        "packages/react/skills/react-session/references/react-native.md": "3a81c14c20a62e3ec647748c72e4f4f8871e0da8cc9a53f9188566192145cfa0",
+        "packages/react/skills/react-session/references/react-native.md": "f805cdb2480c84a16e7253378b92c00e2f0ce3b58705f012aa737bfb4c610239",
         "packages/react/skills/react-session/references/server-rendering.md": "62ac638129966f753f88348ef5966e607cae0490c54ebf1df4db5f53d14cd624",
         "packages/react/skills/react-session/references/testing.md": "71e8335b1fc7bcf1e92a74f4c428d116e24f836bb4e67a4656a364c3e3c6169f",
         "packages/react/src/context/AnchorProvider.tsx": "7a9f292fc388ea79c873df1b1fa9ed5196630e494b99b065e4aae7b52b7fb897",
@@ -205,10 +205,13 @@
         "packages/react/src/hooks/useSession.ts": "8040e0562530aa96a2241179df0f969f1d347bba07738848875716adc96d929f",
         "packages/react/src/index.ts": "15e4a26bc4f9018cfd449e22da2c54cb9da7dc3fa3b4f9569270cb93ae70ce7c"
       },
-      "head": "d92187d693a8848415692815e6c11c164b64daaf",
+      "head": "2f90f6beeab6dc1da56140e7f83ac38ff257ac8d",
       "outcome": "updated",
-      "reason": "The version, the peer range or the changelog of the release. Nothing else changes.",
-      "evidence": ["packages/react/skills/react-session/SKILL.md"]
+      "reason": "Says that the Pulse of a web build needs browser().",
+      "evidence": [
+        "docs/react-native.md",
+        "packages/react/skills/react-session/references/react-native.md"
+      ]
     },
     "skill:packages/server/skills/server-sessions/SKILL.md": {
       "fingerprint": "43b7b499184803b2492729560308e4d27c7f72e90509ff5fb0bbb7101e972c7a",
@@ -279,7 +282,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "acf5baf561c472be02949e06b97b7fb4411c32f04b5947b3a7c7f2f037027f44",
+      "fingerprint": "d035e6ff07b6ce8c6a3c530270db2b36147f6ba853b9ee3bd18ebd23c8cea9ee",
       "snapshot": {
         "_artifacts/domain_map.yaml": "4f52c9114fad4c482f05fbce203dd4e1d1a590309ccb8f91129d23edfa3455f7",
         "_artifacts/skill_spec.md": "8a34ed20a51af015b571208cb827924bc3c7d5c1c8c4c47ac640928ffbfcef4e",
@@ -297,7 +300,7 @@
         "docs/getting-started.md": "38056d875caf92583f20fb61b51b068973ca15450ed8030911fbedc81b16fb54",
         "docs/index.md": "012f5a6e6ca63e9b045c7df3098eec61fb7945b9d457763fb19441694b0dc215",
         "docs/migrating-between-providers.md": "6b9810590f99a6182ddd29ecb6d8464122e353ecc23b2eb823966689db709dc7",
-        "docs/react-native.md": "c37dce1660adba3fefafe27896063a7da3af01c3466eff5178fbefbe2cd19982",
+        "docs/react-native.md": "640d44a0ce92ab258efb679ad6ba4334ab0acf5ee8b39c2cf6829d132f6063c6",
         "docs/react.md": "f97af5a8bbd8dd2620832b108a5d41b7b7b91105cc4fdea640ce800841578c0d",
         "docs/server-rendering.md": "77c62d3cb4afde5dc9c875e6cba97f3a8ce786e6e208abe9fb48cdcbdff574c5",
         "docs/session-identity.md": "bacba8e233bdc129ca580a5fb2fbe77a5b710b56b9e9e2ba6508dc1484a88a0f",
@@ -351,7 +354,7 @@
         "packages/devtools/src/index.ts": "ba17ffbd841841df0f6ba4d694631bcbe2a2d6d4199b17cfb05357feb1446404",
         "packages/devtools/src/react.tsx": "149d0a809cc8fe668a37563c81c014ce7df53ce0617d4c03b5d88435e7d6926b",
         "packages/react/skills/react-session/SKILL.md": "7ce4740e08aabf65765f8c94d4900c9b1dc0c78932946a2282adf3e80115ecb9",
-        "packages/react/skills/react-session/references/react-native.md": "3a81c14c20a62e3ec647748c72e4f4f8871e0da8cc9a53f9188566192145cfa0",
+        "packages/react/skills/react-session/references/react-native.md": "f805cdb2480c84a16e7253378b92c00e2f0ce3b58705f012aa737bfb4c610239",
         "packages/react/skills/react-session/references/server-rendering.md": "62ac638129966f753f88348ef5966e607cae0490c54ebf1df4db5f53d14cd624",
         "packages/react/skills/react-session/references/testing.md": "71e8335b1fc7bcf1e92a74f4c428d116e24f836bb4e67a4656a364c3e3c6169f",
         "packages/react/src/context/AnchorProvider.tsx": "7a9f292fc388ea79c873df1b1fa9ed5196630e494b99b065e4aae7b52b7fb897",
@@ -379,27 +382,12 @@
         "packages/vue/src/composables/useSession.ts": "95b4499a3732b15d1e3fc3d56b2392c67b9164466127d7a78a7958eb0b5575fa",
         "packages/vue/src/index.ts": "55c2261757f73e2fbb540ad9f602ef419275f2e5d17b78ce1713630d736d33cc"
       },
-      "head": "d92187d693a8848415692815e6c11c164b64daaf",
+      "head": "2f90f6beeab6dc1da56140e7f83ac38ff257ac8d",
       "outcome": "no-change",
-      "reason": "The version, the peer range or the changelog of the release. Nothing else changes.",
+      "reason": "It says nothing about what changed in these files.",
       "evidence": [
-        "packages/adapters/auth0/skills/auth0-adapter/SKILL.md",
-        "packages/adapters/clerk/skills/clerk-adapter/SKILL.md",
-        "packages/adapters/firebase/skills/firebase-adapter/SKILL.md",
-        "packages/adapters/http/skills/http-adapter/SKILL.md",
-        "packages/adapters/supabase/skills/supabase-adapter/SKILL.md",
-        "packages/core/skills/anchor-runtime/SKILL.md",
-        "packages/core/skills/end-session/SKILL.md",
-        "packages/core/skills/migrate-to-anchor/SKILL.md",
-        "packages/core/skills/session-tokens/SKILL.md",
-        "packages/core/skills/test-sessions/SKILL.md",
-        "packages/core/skills/write-adapter/SKILL.md",
-        "packages/devtools/skills/session-devtools/SKILL.md",
-        "packages/react/skills/react-session/SKILL.md",
-        "packages/server/skills/server-sessions/SKILL.md",
-        "packages/solid/skills/solid-session/SKILL.md",
-        "packages/svelte/skills/svelte-session/SKILL.md",
-        "packages/vue/skills/vue-session/SKILL.md"
+        "docs/react-native.md",
+        "packages/react/skills/react-session/references/react-native.md"
       ]
     },
     "source:docs/security.md": {
@@ -533,13 +521,13 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "d1aae17327545c0a07550b4c7859241931bbe70be103f6fc05942413b959b948",
+      "fingerprint": "985163084d6a7f705d8e2aa5aaecd4961ebbb9d133025ed5a679af436d9f9140",
       "snapshot": {
-        "CHANGELOG.md": "e44a4e25c84bcad716ebbce3e87fab67dc541914f63e810b61ef1349c6735145"
+        "CHANGELOG.md": "aa66ad446da94dcb592089170dd83fa1526de5aa895b5c237ba0275aba0baa26"
       },
-      "head": "d92187d693a8848415692815e6c11c164b64daaf",
+      "head": "2f90f6beeab6dc1da56140e7f83ac38ff257ac8d",
       "outcome": "updated",
-      "reason": "The version, the peer range or the changelog of the release. Nothing else changes.",
+      "reason": "Says that the Pulse of a web build needs browser().",
       "evidence": ["CHANGELOG.md"]
     },
     "source:scripts/verify-release.mjs": {
