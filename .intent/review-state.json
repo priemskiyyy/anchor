@@ -192,12 +192,12 @@
       ]
     },
     "skill:packages/react/skills/react-session/SKILL.md": {
-      "fingerprint": "6dbd40ca0acbfd3449ad46902d8a61039b651096a98a2a7392c51541e4c8356c",
+      "fingerprint": "147d1e8fcf6dc7bb6d2be2c6d3d8a49111813ead14603e1e45415b54f64ad96f",
       "snapshot": {
         "docs/react-native.md": "640d44a0ce92ab258efb679ad6ba4334ab0acf5ee8b39c2cf6829d132f6063c6",
         "docs/react.md": "f97af5a8bbd8dd2620832b108a5d41b7b7b91105cc4fdea640ce800841578c0d",
         "packages/react/skills/react-session/SKILL.md": "7ce4740e08aabf65765f8c94d4900c9b1dc0c78932946a2282adf3e80115ecb9",
-        "packages/react/skills/react-session/references/react-native.md": "f805cdb2480c84a16e7253378b92c00e2f0ce3b58705f012aa737bfb4c610239",
+        "packages/react/skills/react-session/references/react-native.md": "368a47d6b58980bc3ff564c934b2cdb6f1ffd73c1679c4ee887d8c81a7e7e584",
         "packages/react/skills/react-session/references/server-rendering.md": "62ac638129966f753f88348ef5966e607cae0490c54ebf1df4db5f53d14cd624",
         "packages/react/skills/react-session/references/testing.md": "71e8335b1fc7bcf1e92a74f4c428d116e24f836bb4e67a4656a364c3e3c6169f",
         "packages/react/src/context/AnchorProvider.tsx": "7a9f292fc388ea79c873df1b1fa9ed5196630e494b99b065e4aae7b52b7fb897",
@@ -205,7 +205,7 @@
         "packages/react/src/hooks/useSession.ts": "8040e0562530aa96a2241179df0f969f1d347bba07738848875716adc96d929f",
         "packages/react/src/index.ts": "15e4a26bc4f9018cfd449e22da2c54cb9da7dc3fa3b4f9569270cb93ae70ce7c"
       },
-      "head": "2f90f6beeab6dc1da56140e7f83ac38ff257ac8d",
+      "head": "a257faff8d5ca646b7e9ef7cec06fcc0922fe036",
       "outcome": "updated",
       "reason": "Says that the Pulse of a web build needs browser().",
       "evidence": [
@@ -282,7 +282,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "d035e6ff07b6ce8c6a3c530270db2b36147f6ba853b9ee3bd18ebd23c8cea9ee",
+      "fingerprint": "82c0910d28448e5c757bd7840d7d0d16ffc46ecc12457d6e97d9b4af042e9a46",
       "snapshot": {
         "_artifacts/domain_map.yaml": "4f52c9114fad4c482f05fbce203dd4e1d1a590309ccb8f91129d23edfa3455f7",
         "_artifacts/skill_spec.md": "8a34ed20a51af015b571208cb827924bc3c7d5c1c8c4c47ac640928ffbfcef4e",
@@ -354,7 +354,7 @@
         "packages/devtools/src/index.ts": "ba17ffbd841841df0f6ba4d694631bcbe2a2d6d4199b17cfb05357feb1446404",
         "packages/devtools/src/react.tsx": "149d0a809cc8fe668a37563c81c014ce7df53ce0617d4c03b5d88435e7d6926b",
         "packages/react/skills/react-session/SKILL.md": "7ce4740e08aabf65765f8c94d4900c9b1dc0c78932946a2282adf3e80115ecb9",
-        "packages/react/skills/react-session/references/react-native.md": "f805cdb2480c84a16e7253378b92c00e2f0ce3b58705f012aa737bfb4c610239",
+        "packages/react/skills/react-session/references/react-native.md": "368a47d6b58980bc3ff564c934b2cdb6f1ffd73c1679c4ee887d8c81a7e7e584",
         "packages/react/skills/react-session/references/server-rendering.md": "62ac638129966f753f88348ef5966e607cae0490c54ebf1df4db5f53d14cd624",
         "packages/react/skills/react-session/references/testing.md": "71e8335b1fc7bcf1e92a74f4c428d116e24f836bb4e67a4656a364c3e3c6169f",
         "packages/react/src/context/AnchorProvider.tsx": "7a9f292fc388ea79c873df1b1fa9ed5196630e494b99b065e4aae7b52b7fb897",
@@ -382,7 +382,7 @@
         "packages/vue/src/composables/useSession.ts": "95b4499a3732b15d1e3fc3d56b2392c67b9164466127d7a78a7958eb0b5575fa",
         "packages/vue/src/index.ts": "55c2261757f73e2fbb540ad9f602ef419275f2e5d17b78ce1713630d736d33cc"
       },
-      "head": "2f90f6beeab6dc1da56140e7f83ac38ff257ac8d",
+      "head": "a257faff8d5ca646b7e9ef7cec06fcc0922fe036",
       "outcome": "no-change",
       "reason": "It says nothing about what changed in these files.",
       "evidence": [
