@@ -54,7 +54,7 @@ Amplify v6 runs these same functions on React Native, so this adapter serves it.
 - Tokens persist in AsyncStorage, and the first read waits for Amplify to load them, so a restart is `initializing`, never `signed-out`, until `getCurrentUser()` answers.
 - Amplify dispatches `signedOut` without waiting for AsyncStorage to finish removing the tokens, so the adapter pushes `signed-out` on that event instead of reading.
 - With the hosted UI, `signOut()` opens Cognito's logout page in the in-app browser and clears the tokens only once the visit succeeds. When the user closes the page, `session.end()` answers `local: "unknown"` and the session stays.
-- Amplify refreshes tokens on demand, not on a schedule; to read again when the app returns to the foreground, add `appState()` from `@priemskiyyy/anchor-react-native`.
+- Amplify refreshes tokens on demand, not on a schedule; to read again when the app returns to the foreground, add [the foreground hint](https://github.com/priemskiyyy/anchor/blob/main/docs/react-native.md#read-again-in-the-foreground).
 
 ## Options
 

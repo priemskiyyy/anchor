@@ -4,7 +4,7 @@ All packages share one version line. Each has its own GitHub release tag, and on
 
 The release tag uses the package name without its scope: `<name>-v<version>`, for example `anchor-supabase-v0.1.0` for `@priemskiyyy/anchor-supabase`. The publish workflow resolves the package from the tag, verifies its metadata and changelog entry, runs the test workflows, and publishes the verified tarball from `.artifacts/release/<package>/` with provenance after checking its checksum. It publishes the tarball that was tested, not a rebuild. Prereleases use the `next` dist-tag, and stable releases use `latest`.
 
-Publish `@priemskiyyy/anchor` first, then `@priemskiyyy/anchor-server`, which every `-node` adapter peers on, then the adapters and the hints, `@priemskiyyy/anchor-browser` and `@priemskiyyy/anchor-react-native`, then the bindings, `@priemskiyyy/anchor-react`, `-vue`, `-solid` and `-svelte`, then `@priemskiyyy/anchor-devtools`, which peers on all four. Dependents declare the matching minor as a peer dependency, so a dependent published before the core cannot be installed.
+Publish `@priemskiyyy/anchor` first, then `@priemskiyyy/anchor-server`, which every `-node` adapter peers on, then the adapters and the hints, `@priemskiyyy/anchor-browser`, then the bindings, `@priemskiyyy/anchor-react`, `-vue`, `-solid` and `-svelte`, then `@priemskiyyy/anchor-devtools`, which peers on all four. Dependents declare the matching minor as a peer dependency, so a dependent published before the core cannot be installed.
 
 ## Prepare a release
 

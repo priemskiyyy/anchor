@@ -29,7 +29,7 @@ Read anchor-runtime first. `@priemskiyyy/anchor-supabase` observes the supabase-
 - Never call `anchor.sync()` after an auth event: every change is pushed. See [Sign in through the client](#sign-in-through-the-client).
 - Mint with `session.getToken(profile)` and send `token.scheme`; never read `auth.getSession()` for API calls. See [Mint the session's access token](#mint-the-sessions-access-token).
 - Sign out with `session.end()`, which uses the local scope. Call `signOut({ scope: "global" })` only to sign out every device. See [End this session or every session on purpose](#end-this-session-or-every-session-on-purpose).
-- On React Native, keep supabase-js auto refresh in the app and add the `appState()` hint. See [Setup](#setup).
+- On React Native, keep supabase-js auto refresh in the app and add the foreground hint. See [Setup](#setup).
 
 ## Setup
 
@@ -55,7 +55,7 @@ export const anchor = new Anchor({
 On React Native:
 
 - supabase-js's own `startAutoRefresh()` and `stopAutoRefresh()` around `AppState` changes stay in your application, as Supabase's guide shows. The adapter does not call them.
-- The `appState()` hint from `@priemskiyyy/anchor-react-native` makes the Anchor read again in the foreground.
+- The hint `({ sync }) => pulse.on("foreground", () => sync())` over a Pulse from `@priemskiyyy/pulse` makes the Anchor read again in the foreground (react-session skill).
 
 ### How a session is mapped
 
@@ -218,11 +218,11 @@ The token's `scheme` is the session's `token_type`. Build the header from `token
 
 ### MEDIUM: Expecting the adapter to manage auto refresh on React Native
 
-Supabase's React Native setup starts and stops auto refresh with `AppState`, so tokens refresh while the app is in the foreground. The Anchor's `appState()` hint only reads again. It never calls `startAutoRefresh` or `stopAutoRefresh`, so keep those calls in the application. Source: docs/adapters/supabase.md#behavior.
+Supabase's React Native setup starts and stops auto refresh with `AppState`, so tokens refresh while the app is in the foreground. The Anchor's foreground hint only reads again. It never calls `startAutoRefresh` or `stopAutoRefresh`, so keep those calls in the application. Source: docs/adapters/supabase.md#behavior.
 
 ## Completion
 
 - `grep -rn "createClient" src` finds one supabase-js client, passed as `sdk`, and sign-in flows call `anchor.native.auth`. If it fails, pass that one client to the adapter.
 - `grep -rn "auth.signOut" src` finds only `signOut({ scope: "global" })` behind a "sign out everywhere" action. If it fails, call `session.end()` for an ordinary sign-out.
 - `grep -rnE "getSession|Bearer " src` finds no token read for API calls and no hard-coded scheme. If it fails, mint with `session.getToken(profile)` and build the header from `token.scheme`.
-- On React Native, background the app and return: tokens keep refreshing and the state reads again. If it fails, start and stop supabase-js auto refresh with `AppState` and add the `appState()` hint.
+- On React Native, background the app and return: tokens keep refreshing and the state reads again. If it fails, start and stop supabase-js auto refresh with `AppState` and add the foreground hint.

@@ -191,8 +191,14 @@ Use this when the SDK cannot tell the app about changes made while the tab slept
 ```ts
 import { Anchor } from "@priemskiyyy/anchor";
 import { auth0 } from "@priemskiyyy/anchor-auth0";
-import { crossTab, online, visibility } from "@priemskiyyy/anchor-browser";
+import { crossTab, online } from "@priemskiyyy/anchor-browser";
+import { Pulse } from "@priemskiyyy/pulse";
+import { browser } from "@priemskiyyy/pulse/browser";
 import { createAuth0Client } from "@auth0/auth0-spa-js";
+
+const pulse = new Pulse({ adapter: browser() });
+
+pulse.start();
 
 const client = await createAuth0Client({
   domain: "acme.eu.auth0.com",
@@ -201,20 +207,25 @@ const client = await createAuth0Client({
 
 export const anchor = new Anchor({
   adapter: auth0({ sdk: client }),
-  hints: [visibility(), online(), crossTab({ name: "dashboard" })],
+  hints: [
+    ({ sync }) => pulse.on("foreground", () => sync()),
+    online(),
+    crossTab({ name: "dashboard" }),
+  ],
 });
 ```
 
-| Hint                 | Reads again when                                                                                     | Installs nothing when           |
-| -------------------- | ---------------------------------------------------------------------------------------------------- | ------------------------------- |
-| `visibility()`       | The document becomes visible                                                                         | There is no document and window |
-| `online()`           | The browser comes back online                                                                        | There is no document and window |
-| `crossTab({ name })` | Another tab of the same name opens signed in, changes its session's status or key, or signs out late | There is no `BroadcastChannel`  |
+| Hint                          | Reads again when                                                                                     | Does nothing when               |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------- | ------------------------------- |
+| `pulse.on("foreground", ...)` | The page was hidden and is shown again                                                               | The Pulse was not started       |
+| `online()`                    | The browser comes back online                                                                        | There is no document and window |
+| `crossTab({ name })`          | Another tab of the same name opens signed in, changes its session's status or key, or signs out late | There is no `BroadcastChannel`  |
 
 - A hint is only a reason to read: the read that follows asks the provider. The cross-tab message is the string `invalidate`, carrying no token, key or user.
-- Node has a `BroadcastChannel`, and the other two hints install nothing there, so the same Anchor runs in tests and on a server.
+- Node has a `BroadcastChannel`, and the other two hints do nothing there, so the same Anchor runs in tests and on a server.
 - Use `crossTab()` where the SDK keeps tabs apart: auth0-spa-js's memory cache, or a cookie session behind the HTTP adapter. Firebase, Supabase and Better Auth already tell their own tabs.
-- On React Native, pass `appState({ sdk: AppState })` from `@priemskiyyy/anchor-react-native` (react-session skill).
+- Start the Pulse once, at the entry of the application.
+- On React Native, the hint is the same line over a Pulse with the `reactNative` adapter (react-session skill).
 
 ### Write a hint of your own
 
@@ -445,7 +456,7 @@ In a browser, render at once: the bindings render `initializing` until the first
 
 ### MEDIUM: Polling `sync()` on a timer
 
-A `setInterval(() => anchor.sync())` adds provider reads without adding evidence: the SDK refreshes its own tokens. Use the hints instead, which read only at moments a change could have happened. In a browser these are `visibility()`, `online()` and `crossTab()`. On React Native it is `appState()`. Source: docs/browser-lifecycle.md.
+A `setInterval(() => anchor.sync())` adds provider reads without adding evidence: the SDK refreshes its own tokens. Use the hints instead, which read only at moments a change could have happened. In a browser these are the return to the foreground of a Pulse, `online()` and `crossTab()`. On React Native it is the return to the foreground. Source: docs/browser-lifecycle.md.
 
 ## Completion
 

@@ -1,38 +1,50 @@
 ---
-description: "Read the session again when the page becomes visible, when the browser comes back online, or when another tab's session changes, with hints that carry no token and prove nothing, and write a hint of your own."
+description: "Read the session again when the page is shown again, when the browser comes back online, or when another tab's session changes, with hints that carry no token and prove nothing, and write a hint of your own."
 ---
 
 # Browser lifecycle
 
-A provider SDK tells its adapter about the changes it knows of. Some changes it cannot see: a session ended while the laptop slept, a sign-out in another tab of an SDK that keeps tabs apart, a network that came back. `@priemskiyyy/anchor-browser` ships three hints that read the session again at those moments.
+A provider SDK tells its adapter about the changes it knows of. Some changes it cannot see: a session ended while the laptop slept, a sign-out in another tab of an SDK that keeps tabs apart, a network that came back. Hints read the session again at those moments. `@priemskiyyy/anchor-browser` ships two, and [Pulse](https://github.com/priemskiyyy/pulse) tells when the page is shown again.
 
 ```sh
-pnpm add @priemskiyyy/anchor @priemskiyyy/anchor-browser
+pnpm add @priemskiyyy/anchor @priemskiyyy/anchor-browser @priemskiyyy/pulse
 ```
 
 ```ts
 import { Anchor } from "@priemskiyyy/anchor";
-import { crossTab, online, visibility } from "@priemskiyyy/anchor-browser";
+import { crossTab, online } from "@priemskiyyy/anchor-browser";
+import { Pulse } from "@priemskiyyy/pulse";
+import { browser } from "@priemskiyyy/pulse/browser";
+
+const pulse = new Pulse({ adapter: browser() });
+
+pulse.start();
 
 export const browserAnchor = new Anchor({
   adapter,
-  hints: [visibility(), online(), crossTab({ name: "dashboard" })],
+  hints: [
+    ({ sync }) => pulse.on("foreground", () => sync()),
+    online(),
+    crossTab({ name: "dashboard" }),
+  ],
 });
 ```
 
-`start()` installs the hints before the adapter opens, and `dispose()` removes them. Constructing the Anchor installs nothing.
+`start()` installs the hints before the adapter opens, and `dispose()` removes them. Constructing the Anchor installs nothing. The Pulse is yours: start it once, at the entry of the application, or it never says anything.
 
 ## The hints
 
-| Hint                 | Reads again when                                        | Installs                                    |
-| -------------------- | ------------------------------------------------------- | ------------------------------------------- |
-| `visibility()`       | the document becomes visible                            | a `visibilitychange` listener on `document` |
-| `online()`           | the browser comes back online                           | an `online` listener on `window`            |
-| `crossTab({ name })` | another tab of the same `name` says its session changed | a `BroadcastChannel` named `anchor:<name>`  |
+| Hint                          | Reads again when                                        | Installs                                   |
+| ----------------------------- | ------------------------------------------------------- | ------------------------------------------ |
+| `pulse.on("foreground", ...)` | the page was hidden and is shown again                  | a listener on the Pulse                    |
+| `online()`                    | the browser comes back online                           | an `online` listener on `window`           |
+| `crossTab({ name })`          | another tab of the same `name` says its session changed | a `BroadcastChannel` named `anchor:<name>` |
 
 A hint is only a reason to read. It never proves that a session is valid, never refreshes a token, and never tells one tab who is signed in in another: the read that follows asks the provider. Every read goes through Anchor's own read path, so a burst of hints costs one read and one queued read at most, and a read that fails is recorded in `anchor.diagnostics` instead of reaching the hint.
 
-Hiding the page, going offline and a tab's own messages read nothing. Outside a browser, `visibility()` and `online()` install nothing, and `crossTab()` installs nothing where there is no `BroadcastChannel`, so the same Anchor runs on a server and in tests.
+Hiding the page, going offline and a tab's own messages read nothing. Outside a browser, the Pulse says nothing, `online()` installs nothing, and `crossTab()` installs nothing where there is no `BroadcastChannel`, so the same Anchor runs on a server and in tests.
+
+The hint over a Pulse takes the place of `visibility()`, which `@priemskiyyy/anchor-browser` had up to 0.2.0. A page that the browser restores from its back-forward cache reads again too.
 
 ## Across tabs
 
@@ -51,7 +63,7 @@ A tab tells only what it notices, so two things are not told, and the other tab 
 - **The same person again.** When somebody signs in again in a tab that still shows them, nothing changes there, although another account was signed in elsewhere a moment before.
 - **What a tab could not read.** When its read fails, it does not know that something changed, and tells nobody.
 
-`visibility()` beside it repairs both as soon as somebody looks at the other tab.
+The hint over a Pulse beside it repairs both as soon as somebody looks at the other tab.
 
 Use it for providers that keep tabs apart, such as auth0-spa-js with its memory cache or a cookie session behind the `http` adapter. Firebase, Supabase and Better Auth already tell their own tabs. MSAL with a `localStorage` cache broadcasts an active account change to the other tabs, and next-auth broadcasts its session changes, which the Auth.js adapter hears.
 

@@ -60,7 +60,7 @@ await anchor.native.signIn("credentials", {
 await anchor.sync();
 ```
 
-next-auth tells a session change only to the application's other tabs, through its broadcast in `localStorage`, and the adapter reads again on every such broadcast. A sign-in or a sign-out in the same tab is not broadcast there, so call `anchor.sync()` after it, or end the session with `session.end()`. `SessionProvider` refetches the session when the window regains focus; the `visibility()` hint of `@priemskiyyy/anchor-browser` does the same for Anchor.
+next-auth tells a session change only to the application's other tabs, through its broadcast in `localStorage`, and the adapter reads again on every such broadcast. A sign-in or a sign-out in the same tab is not broadcast there, so call `anchor.sync()` after it, or end the session with `session.end()`. `SessionProvider` refetches the session when the window regains focus; [a hint over a Pulse](https://github.com/priemskiyyy/anchor/blob/main/docs/browser-lifecycle.md) does the same for Anchor when the page is shown again.
 
 ## Options
 

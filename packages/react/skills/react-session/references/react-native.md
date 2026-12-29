@@ -10,18 +10,25 @@ Use this when a React Native app creates its Anchor.
 // src/native/anchor.ts
 import { Anchor } from "@priemskiyyy/anchor";
 import { firebase, idToken } from "@priemskiyyy/anchor-firebase-react-native";
-import { appState } from "@priemskiyyy/anchor-react-native";
+import { Pulse } from "@priemskiyyy/pulse";
+import { reactNative } from "@priemskiyyy/pulse/react-native";
 import { getAuth } from "@react-native-firebase/auth";
-import { AppState } from "react-native";
+import { AppState, Platform } from "react-native";
+
+const pulse = new Pulse({
+  adapter: reactNative({ appState: AppState, platform: Platform.OS }),
+});
+
+pulse.start();
 
 export const anchor = new Anchor({
   adapter: firebase({ sdk: getAuth(), tokens: { api: idToken() } }),
-  hints: [appState({ sdk: AppState })],
+  hints: [({ sync }) => pulse.on("foreground", () => sync())],
 });
 ```
 
-- `appState({ sdk: AppState })` from `@priemskiyyy/anchor-react-native` reads again when the app returns to the foreground.
-- Pass React Native's `AppState`: the hint imports nothing itself.
+- The hint reads again when the app returns from the background. `@priemskiyyy/pulse` reads `AppState`, and a system dialog on iOS is no return.
+- Start the Pulse once, at the entry of the application.
 
 ## Refresh the session with a pull to refresh
 

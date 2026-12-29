@@ -63,7 +63,7 @@ A session carries its `key`, its `principal` (`authority`, `subject`, `tenant`),
 - `start()` opens the adapter and resolves once the first state is known. It is idempotent; a start whose adapter failed to open may be tried again.
 - `sync()` reads the provider again, for changes it does not report, such as a native call on an SDK that emits no events.
 - `dispose()` stops observing, rejects pending work with `DISPOSED` and silences late callbacks. It never ends the session.
-- `hints` are reasons to read again, such as the page becoming visible: `start()` installs them before the adapter opens and `dispose()` removes them. A hint sees only the session's status and key, and one that throws while installing fails the start with `START_FAILED`. `@priemskiyyy/anchor-browser` ships `visibility()`, `online()` and `crossTab({ name })`; `@priemskiyyy/anchor-react-native` ships `appState({ sdk: AppState })`.
+- `hints` are reasons to read again, such as the application returning to the foreground: `start()` installs them before the adapter opens and `dispose()` removes them. A hint sees only the session's status and key, and one that throws while installing fails the start with `START_FAILED`. `@priemskiyyy/anchor-browser` ships `online()` and `crossTab({ name })`, and over a [Pulse](https://github.com/priemskiyyy/pulse) the return to the foreground is one line: `({ sync }) => pulse.on("foreground", () => sync())`.
 
 ## Errors
 
