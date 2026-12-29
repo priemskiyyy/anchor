@@ -195,9 +195,9 @@
       ]
     },
     "skill:packages/react/skills/react-session/SKILL.md": {
-      "fingerprint": "f2a7a414ba7e4b6a77a3a4be2d31b1ee53462074d6bc137a6337ba7ed5e3e652",
+      "fingerprint": "17dc5231a91cd9cdad5e8e18c6b43ade36af6566cf4a0902f13a0d139c595f02",
       "snapshot": {
-        "docs/react-native.md": "18302d5108b7d6d29c1f850d1a41d7aebd8e6c301920489b677c9ea7c29e770e",
+        "docs/react-native.md": "c37dce1660adba3fefafe27896063a7da3af01c3466eff5178fbefbe2cd19982",
         "docs/react.md": "f97af5a8bbd8dd2620832b108a5d41b7b7b91105cc4fdea640ce800841578c0d",
         "packages/react/skills/react-session/SKILL.md": "7526a6192e45e068089f5fd3975cb8247ac917104a4955756b8fbe79bd0addc0",
         "packages/react/skills/react-session/references/react-native.md": "3a81c14c20a62e3ec647748c72e4f4f8871e0da8cc9a53f9188566192145cfa0",
@@ -208,13 +208,10 @@
         "packages/react/src/hooks/useSession.ts": "8040e0562530aa96a2241179df0f969f1d347bba07738848875716adc96d929f",
         "packages/react/src/index.ts": "15e4a26bc4f9018cfd449e22da2c54cb9da7dc3fa3b4f9569270cb93ae70ce7c"
       },
-      "head": "6b6c232f1712593c81b8aa68936475908b818e55",
-      "outcome": "updated",
-      "reason": "The return to the foreground is a hint over a Pulse, and visibility() and appState() are gone. The skills that name them are updated.",
-      "evidence": [
-        "docs/react-native.md",
-        "packages/react/skills/react-session/references/react-native.md"
-      ]
+      "head": "30993c57786cdf5b99a66b6ea878e28cb93d4a56",
+      "outcome": "no-change",
+      "reason": "It says nothing about what changed in these files.",
+      "evidence": ["docs/react-native.md"]
     },
     "skill:packages/server/skills/server-sessions/SKILL.md": {
       "fingerprint": "43b7b499184803b2492729560308e4d27c7f72e90509ff5fb0bbb7101e972c7a",
@@ -285,7 +282,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "c377d5c9b531740b2ca6e5ea745e83ac30efa38bcf99ec9deb42c8b9e64adaa7",
+      "fingerprint": "e19c70b3b528e975f622d6fb6050399efd8a9239b0cd1236d387add8f47903e6",
       "snapshot": {
         "_artifacts/domain_map.yaml": "4f52c9114fad4c482f05fbce203dd4e1d1a590309ccb8f91129d23edfa3455f7",
         "_artifacts/skill_spec.md": "8a34ed20a51af015b571208cb827924bc3c7d5c1c8c4c47ac640928ffbfcef4e",
@@ -303,7 +300,7 @@
         "docs/getting-started.md": "38056d875caf92583f20fb61b51b068973ca15450ed8030911fbedc81b16fb54",
         "docs/index.md": "012f5a6e6ca63e9b045c7df3098eec61fb7945b9d457763fb19441694b0dc215",
         "docs/migrating-between-providers.md": "6b9810590f99a6182ddd29ecb6d8464122e353ecc23b2eb823966689db709dc7",
-        "docs/react-native.md": "18302d5108b7d6d29c1f850d1a41d7aebd8e6c301920489b677c9ea7c29e770e",
+        "docs/react-native.md": "c37dce1660adba3fefafe27896063a7da3af01c3466eff5178fbefbe2cd19982",
         "docs/react.md": "f97af5a8bbd8dd2620832b108a5d41b7b7b91105cc4fdea640ce800841578c0d",
         "docs/server-rendering.md": "77c62d3cb4afde5dc9c875e6cba97f3a8ce786e6e208abe9fb48cdcbdff574c5",
         "docs/session-identity.md": "bacba8e233bdc129ca580a5fb2fbe77a5b710b56b9e9e2ba6508dc1484a88a0f",
@@ -385,19 +382,10 @@
         "packages/vue/src/composables/useSession.ts": "95b4499a3732b15d1e3fc3d56b2392c67b9164466127d7a78a7958eb0b5575fa",
         "packages/vue/src/index.ts": "55c2261757f73e2fbb540ad9f602ef419275f2e5d17b78ce1713630d736d33cc"
       },
-      "head": "6b6c232f1712593c81b8aa68936475908b818e55",
-      "outcome": "updated",
-      "reason": "The return to the foreground is a hint over a Pulse, and visibility() and appState() are gone. The skills that name them are updated.",
-      "evidence": [
-        "_artifacts/domain_map.yaml",
-        "_artifacts/skill_spec.md",
-        "docs/browser-lifecycle.md",
-        "docs/react-native.md",
-        "packages/adapters/http/skills/http-adapter/SKILL.md",
-        "packages/adapters/supabase/skills/supabase-adapter/SKILL.md",
-        "packages/core/skills/anchor-runtime/SKILL.md",
-        "packages/react/skills/react-session/references/react-native.md"
-      ]
+      "head": "30993c57786cdf5b99a66b6ea878e28cb93d4a56",
+      "outcome": "no-change",
+      "reason": "It says nothing about what changed in these files.",
+      "evidence": ["docs/react-native.md"]
     },
     "source:docs/security.md": {
       "fingerprint": "cafb765e0c1db25d4a4e3a86f8f7a7cca3ea615efc7a1656090b3dcfec2b145e",
@@ -884,13 +872,13 @@
       "evidence": ["docs/adapters/better-auth.md"]
     },
     "source:docs/verification.md": {
-      "fingerprint": "a70000228812f1f0c4e0d73475482076bf389ab7be617d0754592d048b27c77a",
+      "fingerprint": "c9667aab43abc70e8334a766c6e4a708e91bc285505ce722d96f5eae09050cd2",
       "snapshot": {
-        "docs/verification.md": "065504defdb0dd82dee72f9f302ab3ed63c755af61eeca445830b65682043301"
+        "docs/verification.md": "0c46b6925d59469c07e502cd59a3f9858950e316cabd594c3bae2b4ab49c5e25"
       },
-      "head": "6b6c232f1712593c81b8aa68936475908b818e55",
+      "head": "30993c57786cdf5b99a66b6ea878e28cb93d4a56",
       "outcome": "updated",
-      "reason": "The return to the foreground is a hint over a Pulse, and visibility() and appState() are gone. The skills that name them are updated.",
+      "reason": "Says what the Expo example did on two phones on 29 December 2026, with a Pulse.",
       "evidence": ["docs/verification.md"]
     },
     "source:examples/react/README.md": {
@@ -10716,13 +10704,13 @@
       "evidence": ["docs/adapters/authjs.md"]
     },
     "source:examples/expo/README.md": {
-      "fingerprint": "39bbf10f450300e8a56f2ccf14fe37b4be251f90113f8533983b455b789713f9",
+      "fingerprint": "7a004abfede39bf96fd5da2923dc4b791ba3b0504bc3d9e382575d82cabff098",
       "snapshot": {
-        "examples/expo/README.md": "9fabe6a76401fa5c3b27092b0da6298b15a8c5c7fcb7a59a31e82ead15b7c585"
+        "examples/expo/README.md": "f98c19cf6dacd23f7da8361257fc0fe98e0de978951924e3b3f37a359d867c3a"
       },
-      "head": "6b6c232f1712593c81b8aa68936475908b818e55",
+      "head": "30993c57786cdf5b99a66b6ea878e28cb93d4a56",
       "outcome": "updated",
-      "reason": "The return to the foreground is a hint over a Pulse, and visibility() and appState() are gone. The skills that name them are updated.",
+      "reason": "Says what the Expo example did on two phones on 29 December 2026, with a Pulse.",
       "evidence": ["examples/expo/README.md"]
     },
     "source:examples/expo/src/pulse.ts": {
