@@ -11,6 +11,7 @@ test.each([
   ["SESSION_EXPIRED", "SESSION_EXPIRED"],
   ["DPOP_KEY_MISSING", "DPOP_KEY_MISSING"],
   ["DPOP_KEY_MISMATCH", "DPOP_KEY_MISMATCH"],
+  ["DPOP_NOT_CONFIGURED", "DPOP_NOT_CONFIGURED"],
 ])(
   "%s, from the native code %s, asks for the user with INTERACTION_REQUIRED and keeps the error as its cause",
   (type, code) => {
