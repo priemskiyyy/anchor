@@ -2,6 +2,119 @@
 
 Initial preview. APIs may change before 1.0. Real provider and native device verification is separate from the automated release checks; see [the verification matrix](docs/verification.md).
 
+## @priemskiyyy/anchor-auth0-react-native 0.3.1 - 2026-12-30
+
+- It takes version 6 of `react-native-auth0` too. That version switches DPoP off by default. Logins that version 5 stored with its own default cannot be read then: the first state is `unavailable` until the user logs in again. Pass `useDPoP: true` to `new Auth0()` and they stay.
+- `getToken()` rejects with `INTERACTION_REQUIRED` for `DPOP_NOT_CONFIGURED`, the error for such a login. It was `TOKEN_FAILED`.
+
+## @priemskiyyy/anchor-workos-node 0.3.1 - 2026-12-30
+
+- It takes versions 11 and 12 of `@workos-inc/node` too. From version 12 on, the dates of a user are `Date` objects, which your own `user` mapper sees. The default user has none of them.
+
+## @priemskiyyy/anchor-firebase 0.3.1 - 2026-12-30
+
+- It takes version 13 of `firebase` too. With versions 10 to 12 nothing changes.
+
+## @priemskiyyy/anchor-firebase-react-native 0.3.1 - 2026-12-30
+
+- It takes version 27 of `@react-native-firebase/auth` too. That one asks for more of the application: Android from API 24, Kotlin 2.4.0 or newer, and Firebase from the Swift Package Manager on iOS. With version 26 nothing changes.
+
+## @priemskiyyy/anchor-browser 0.3.1 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/anchor 0.3.1 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/anchor-server 0.3.1 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/anchor-amplify 0.3.1 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/anchor-auth0 0.3.1 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/anchor-authjs 0.3.1 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/anchor-better-auth 0.3.1 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/anchor-better-auth-node 0.3.1 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/anchor-clerk 0.3.1 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/anchor-clerk-node 0.3.1 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/anchor-firebase-node 0.3.1 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/anchor-http 0.3.1 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/anchor-keycloak 0.3.1 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/anchor-msal 0.3.1 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/anchor-oidc 0.3.1 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/anchor-okta 0.3.1 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/anchor-supabase 0.3.1 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/anchor-supabase-node 0.3.1 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/anchor-workos 0.3.1 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/anchor-react 0.3.1 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/anchor-solid 0.3.1 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/anchor-svelte 0.3.1 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/anchor-vue 0.3.1 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/anchor-devtools 0.3.1 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
 ## @priemskiyyy/anchor-browser 0.3.0 - 2026-12-30
 
 - **Breaking:** `visibility()` is removed. [Pulse](https://github.com/priemskiyyy/pulse) tells when the page is shown again, and the hint is one line. Install `@priemskiyyy/pulse`, start one Pulse at the entry of the application and write the hint in place of `visibility()`:

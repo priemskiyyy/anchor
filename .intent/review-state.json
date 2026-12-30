@@ -3,163 +3,167 @@
   "baseline": "a6551f5788a91224ab45090acd7d1b7e754e0ad6",
   "items": {
     "skill:packages/adapters/auth0/skills/auth0-adapter/SKILL.md": {
-      "fingerprint": "e7f8d4fe0aa5a550bc65756da9035e22a92177e3a56fb77a822e7c1022144e42",
+      "fingerprint": "274523e48dab77d0552f03ced7412d40ec70c63750a1041a200252f14727decb",
       "snapshot": {
         "docs/adapters/auth0.md": "2f08a849c90a09657b7eaecc63b7fa6bdb4ec96a482f1e1fc3d9fcab48fcc73c",
-        "packages/adapters/auth0/skills/auth0-adapter/SKILL.md": "82810794df0ab7fdcf5f89cb5b7ce56f728592b53a098953104cdde98faee95f",
+        "packages/adapters/auth0/skills/auth0-adapter/SKILL.md": "26f8b19e45dd13a3967430dd903e4374f40925703bcdb50fc3ef0dffd7503b44",
         "packages/adapters/auth0/src/auth0.ts": "58371267075af6bd3840fc81502d0894be53e8d7431667f317b97d9333b8d086"
       },
-      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
       "outcome": "updated",
-      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
+      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
       "evidence": [
-        "Changed: packages/adapters/auth0/skills/auth0-adapter/SKILL.md at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
+        "Changed: packages/adapters/auth0/skills/auth0-adapter/SKILL.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
       ]
     },
     "skill:packages/adapters/clerk/skills/clerk-adapter/SKILL.md": {
-      "fingerprint": "60a6a7ed9c237a16f348ca4d84223362799bea93a99d33cc7ad77ebf7fbd2651",
+      "fingerprint": "9434831cab1d4c403161bbf4914ad0a05c8dc9684a0b5129715027ba2716cd9c",
       "snapshot": {
         "docs/adapters/clerk.md": "4209a35c9b71245e95b9b89764cac28bd9546088d5fc2fc6a12abe8b4fb7f0e0",
-        "packages/adapters/clerk/skills/clerk-adapter/SKILL.md": "ef44c5cb300a606bf14161a9846f607ae0925f8ddd590c9167cd1f08589d853e",
+        "packages/adapters/clerk/skills/clerk-adapter/SKILL.md": "0776538a7d1172b9477e225922a18bb3874d42ec6a21a9e3a0cda3cea909052f",
         "packages/adapters/clerk/src/clerk.ts": "6c737691d353045daab5053c341b8787d0d3b67ded956369151dec9c91dcb430"
       },
-      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
       "outcome": "updated",
-      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
+      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
       "evidence": [
-        "Changed: docs/adapters/clerk.md at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
+        "Changed: packages/adapters/clerk/skills/clerk-adapter/SKILL.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
       ]
     },
     "skill:packages/adapters/firebase/skills/firebase-adapter/SKILL.md": {
-      "fingerprint": "2ce05503112430aadd6a618989e306f505ed7bbf21d6eefb1d072606eb04352d",
+      "fingerprint": "810722701d1456bfd3a717cfebb05fa77e75b6fbdea2f3299b2dee26cbafd657",
       "snapshot": {
-        "docs/adapters/firebase.md": "6fe3327d58add9de4d1dd26ca583f6e7bb84461be5b5ffa45094e4561aa250f5",
-        "packages/adapters/firebase/skills/firebase-adapter/SKILL.md": "c20f241a19595a5796b19a9e0681f0edff7c217db27d2086eba0e80968131813",
+        "docs/adapters/firebase.md": "422d4546136bd60fc0fd972306f9238c38bc1676ace233ad5db2145e83711865",
+        "packages/adapters/firebase/skills/firebase-adapter/SKILL.md": "b76c93f7731f23d3ac6dc4f11eafdd9a67bd54e670fed36350875e944005e28a",
         "packages/adapters/firebase/src/firebase.ts": "f3e0271228de3eba3534ed1aead8de9f15518519df6172d96099627a06d7776e",
         "packages/adapters/firebase/src/types/FirebaseSessionUser.ts": "aa96dd81f793d2d6615f26083a15a1d0cffa643749fccf9f60dd6bf0f32b7a2c"
       },
-      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
       "outcome": "updated",
-      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
       "evidence": [
-        "Changed: packages/adapters/firebase/src/firebase.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+        "Changed: docs/adapters/firebase.md, packages/adapters/firebase/skills/firebase-adapter/SKILL.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
       ]
     },
     "skill:packages/adapters/http/skills/http-adapter/SKILL.md": {
-      "fingerprint": "028de8fd808d70bbd01de309218199a9c668c29e068093ab1d2053e19b452be4",
+      "fingerprint": "10690513952170abd977cd0f493c6ebab6387b43dfe7965f897f22dcc1f41a4f",
       "snapshot": {
         "docs/adapters/http.md": "a47bc4007d453df90638784f9c23ea229c1ec1f689f485f5b2e1b7bc636641e2",
-        "packages/adapters/http/skills/http-adapter/SKILL.md": "041783b455a334b2a077d0e83d014481b6f9879cf2f8298a7b1da299cb6b5667",
+        "packages/adapters/http/skills/http-adapter/SKILL.md": "065bbfc83e7a5e3caccab96b997d3597023e276c751df42987d7f4d0da571e14",
         "packages/adapters/http/src/http.ts": "cdf47c7b8cfaadc15012656d05e6166d3380d898515b79f0a28e0f3b3078d76e",
         "packages/adapters/http/src/types/HttpSessionAnswer.ts": "bf06a2d087ca6ff61308c87067b5dbc923057eeb394b2518bd4526496d16f38a",
         "packages/adapters/http/src/types/HttpToken.ts": "5802460848f344fd26cac6f8ab6e6dcd30830f92ffa70899ae8c8d8d62318700"
       },
-      "head": "d92187d693a8848415692815e6c11c164b64daaf",
+      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
       "outcome": "updated",
-      "reason": "The version, the peer range or the changelog of the release. Nothing else changes.",
-      "evidence": ["packages/adapters/http/skills/http-adapter/SKILL.md"]
+      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
+      "evidence": [
+        "Changed: packages/adapters/http/skills/http-adapter/SKILL.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
+      ]
     },
     "skill:packages/adapters/supabase/skills/supabase-adapter/SKILL.md": {
-      "fingerprint": "6e5bc1953af79658e837df5f05c81988468548457cfdf32f2f0312ff76b46a91",
+      "fingerprint": "c448cb88319ae487526a67713475a02e3e1bebb329da76c4215cb3445ccb59ee",
       "snapshot": {
         "docs/adapters/supabase.md": "d364c8ba0209883b597f1bd5bb097c32cbe46acfe8b3e3e5b01687f0e65962e9",
-        "packages/adapters/supabase/skills/supabase-adapter/SKILL.md": "e34a6508bb617e6bf561ec7ad0f7c14c425de5ef6323ecea006f299c868ff172",
+        "packages/adapters/supabase/skills/supabase-adapter/SKILL.md": "2778a924c935d62abdc1bdff1441b45b5d5d2e77ddcb600a9ccf41920cee5440",
         "packages/adapters/supabase/src/supabase.ts": "db2444fbec6adf4c96d08a574cb829b69d790bd0a89da001500dbe69a7aa3f0c"
       },
-      "head": "d92187d693a8848415692815e6c11c164b64daaf",
+      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
       "outcome": "updated",
-      "reason": "The version, the peer range or the changelog of the release. Nothing else changes.",
+      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
       "evidence": [
-        "packages/adapters/supabase/skills/supabase-adapter/SKILL.md"
+        "Changed: packages/adapters/supabase/skills/supabase-adapter/SKILL.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
       ]
     },
     "skill:packages/core/skills/anchor-runtime/SKILL.md": {
-      "fingerprint": "90b1803b4360aa1aff6e26e7636ef069a281b7921b99bdda38b48c86b88ae255",
+      "fingerprint": "39dcd833e9eb3b2310488330d36b2a0a5447209e4abe6e97049c15c986cb7aaa",
       "snapshot": {
         "docs/browser-lifecycle.md": "455ef2949ad0facfd9c5fe956df6a238bc9a05c4f857108dbf6a4117a2585a21",
         "docs/errors.md": "3e5f481d4617c2e6258833cb3019457cdc802d8f38dea54454d70f074ecfc241",
         "docs/getting-started.md": "38056d875caf92583f20fb61b51b068973ca15450ed8030911fbedc81b16fb54",
         "docs/session-state.md": "e187ccf39cf955193dbbfff13c0d2512bd5a075d8c0607f98b2878d616e5f544",
         "packages/browser/src/crossTab.ts": "03c5bbdf48c89a66e048f8239d75555fb9abce92842188da13e4cca682044911",
-        "packages/core/skills/anchor-runtime/SKILL.md": "5448b32f77bcbfb24ddee3bc027ed11ec98d8948e87fe65f9230ac19dcf67d39",
+        "packages/core/skills/anchor-runtime/SKILL.md": "4394d2ae22a8e9cc43e63a91dfe6e3a8dbb383057abc2e175ffd59b7d8d48b34",
         "packages/core/src/types/SessionState.ts": "1c6b5e00de709b0a8a8a1ca19f8d19781fd773baa03b975f2d119ba041fb590a",
         "packages/core/src/types/SyncHint.ts": "3d3f352071e5f10636dd7d56145d5ee78109ed38f9266663f8192ee9d5482e9d",
         "packages/core/src/utils/Anchor.ts": "98205ef3813a34ae598cb1cf07475b42f4698f9bab83caf191309aec06e1dcb5"
       },
-      "head": "d92187d693a8848415692815e6c11c164b64daaf",
+      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
       "outcome": "updated",
-      "reason": "The version, the peer range or the changelog of the release. Nothing else changes.",
-      "evidence": ["packages/core/skills/anchor-runtime/SKILL.md"]
+      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
+      "evidence": [
+        "Changed: packages/core/skills/anchor-runtime/SKILL.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
+      ]
     },
     "skill:packages/core/skills/end-session/SKILL.md": {
-      "fingerprint": "df96057959c7a5d1e96b67fc9e5c8cae31f26b1dceae8f1b41efd45182d26f36",
+      "fingerprint": "e3454dd356daabc7f0c11d905a59149f330186797c952e42e86babcb78eadcda",
       "snapshot": {
         "docs/ending-a-session.md": "3dee94986bdb8df97e956ba16583b1e0d8f86bb921964ad0705b6a35d0f1b817",
-        "packages/core/skills/end-session/SKILL.md": "7143d0993ff4839d5e7dc584b920fb2425dc309da48c6566c30ecb4caaa1476f",
+        "packages/core/skills/end-session/SKILL.md": "bc8b96515feba71dd5f9e00148c68156f5a420ad6461d829fb5676f41a056c38",
         "packages/core/src/types/EndResult.ts": "b57753aa2529fbbc39507295bd3c3a9602a34f2c866b4de326dde9f8212eb0ad",
         "packages/core/src/types/EndStep.ts": "85ad5bb462e7e5bd03100e4f2f73c50bff948620c57d09ac2a28fcebcfb2f710"
       },
-      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
       "outcome": "updated",
-      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
+      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
       "evidence": [
-        "Changed: docs/ending-a-session.md, packages/core/skills/end-session/SKILL.md at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
+        "Changed: packages/core/skills/end-session/SKILL.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
       ]
     },
     "skill:packages/core/skills/migrate-to-anchor/SKILL.md": {
-      "fingerprint": "0579c65bf170dff8afc13e9d2cc0a085e2f83bfe512f98bdabdcf8e3774723b5",
+      "fingerprint": "f9151e207231425b0f0b9aa249b9156797b75c99436c996f0f669acbcca83467",
       "snapshot": {
         "docs/adapters.md": "e5ecff1dabcde102c1637b7ec54b56c7e9e18a697fd62b5ee35fcfa2337aacc2",
         "docs/index.md": "012f5a6e6ca63e9b045c7df3098eec61fb7945b9d457763fb19441694b0dc215",
         "docs/migrating-between-providers.md": "6b9810590f99a6182ddd29ecb6d8464122e353ecc23b2eb823966689db709dc7",
-        "packages/core/skills/migrate-to-anchor/SKILL.md": "aa3074c57cb98cefe341c417b3b3f1fdcf254cc119b8ee280f151c352843474e"
+        "packages/core/skills/migrate-to-anchor/SKILL.md": "9101c24870c81300eb0dfb6747f1e7add18650a0d27e188e425b0c2a4525c057"
       },
-      "head": "e2913b089456a4ee3179fb035026741f11912b35",
-      "outcome": "no-change",
-      "reason": "The hosted demo shows its devtools in TanStack Devtools; no skill guidance changes.",
+      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "outcome": "updated",
+      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
       "evidence": [
-        "Changed: docs/index.md at e2913b089456a4ee3179fb035026741f11912b35"
+        "Changed: packages/core/skills/migrate-to-anchor/SKILL.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
       ]
     },
     "skill:packages/core/skills/session-tokens/SKILL.md": {
-      "fingerprint": "67a008937fab620e72ea62eae9f868abe1bf789abe8e46d1f3012e7aeeaf8169",
+      "fingerprint": "72603efb65182272a33ede70abddb8b1724a9bd6ca4cad3aa90d80f9ce200beb",
       "snapshot": {
         "docs/errors.md": "3e5f481d4617c2e6258833cb3019457cdc802d8f38dea54454d70f074ecfc241",
         "docs/session-identity.md": "bacba8e233bdc129ca580a5fb2fbe77a5b710b56b9e9e2ba6508dc1484a88a0f",
         "docs/token-profiles.md": "e8b83e4fe8b175ab0ca64d28ea529d1420471548227023114501dcfc808d7c13",
-        "packages/core/skills/session-tokens/SKILL.md": "f534bf40338dee20efb86e8e72362c2173ae583a440eedeb120d8563a63d3927",
+        "packages/core/skills/session-tokens/SKILL.md": "bbe79ae2ca0c2780abe59aeb4f01b47cf53f3973bbec24d6ea93dcef998b5bc1",
         "packages/core/src/types/AnchorSession.ts": "363e3959fda465e3694529d6f04a0b64de5cdb9da01a93bd4a98bbeea4955ec9",
         "packages/core/src/types/GetTokenOptions.ts": "70eeb49452d33f9dd2eb67998bfa9cf19ee830deccda534905f8804e4a1aad0b",
         "packages/core/src/types/Token.ts": "fff6632355f890abaa30d884dbe728b8c0f5a2ccffbc14114b626956cac67d17"
       },
-      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
       "outcome": "updated",
-      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
+      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
       "evidence": [
-        "Changed: docs/errors.md, docs/session-identity.md at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
+        "Changed: packages/core/skills/session-tokens/SKILL.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
       ]
     },
     "skill:packages/core/skills/test-sessions/SKILL.md": {
-      "fingerprint": "ea490f47d562bcc659717e912d9d0926859c2e8b1f807c42749cf1872fb47ca0",
+      "fingerprint": "14df9cef1a80cb03a8c3218e27f239f22d35efa2cef974be9fd192347b09d862",
       "snapshot": {
         "docs/testing.md": "3fe5ea59cd0712dec2cef6a642cdd1682e602252e7412e911a4c7be25267964b",
-        "packages/core/skills/test-sessions/SKILL.md": "cb4f5f1d90b015539c93f041fa3879a2f94dc3ad0b0675806d759af6f746e93e",
+        "packages/core/skills/test-sessions/SKILL.md": "bc941ee7e04445d307703ce17d1c9d44dfd93fa5a7c29facc51e51c23d9d1dad",
         "packages/core/src/mock/createMockAdapter.ts": "c026231caa31835f12f21c8088389e41fcffde262dd11b957810f6708ed72f89",
         "packages/core/src/mock/types/MockAdapter.ts": "a1bcf6928a314eeead27c9107680463f21506a30f0656979f666e8cf991a9523",
         "packages/core/src/mock/types/MockAdapterOptions.ts": "8001a9ed53dc0f9626585a0aa26e28983667ba34f2cef5b9c20125f2c80560a3"
       },
-      "head": "79eaa874892b34b17ca0b6c3d7d8d11f390abd3f",
+      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
       "outcome": "updated",
-      "reason": "Second batch: examples aligned with the maintainer's style (TanStack Query, entry subscriptions, zod parsing, handled rejections) and every skill restructured around its defaults, with all facts kept",
+      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
       "evidence": [
-        "Changed: packages/core/skills/test-sessions/SKILL.md at 79eaa874892b34b17ca0b6c3d7d8d11f390abd3f"
+        "Changed: packages/core/skills/test-sessions/SKILL.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
       ]
     },
     "skill:packages/core/skills/write-adapter/SKILL.md": {
-      "fingerprint": "422ea5012b2e74e92760e8abe9497817969669c1ea57ea59fef571923a56ee0d",
+      "fingerprint": "3b590dde3909cdbc15ebaa0af11b1d47fd10c037aebe7495f74f1239221eaa10",
       "snapshot": {
         "docs/writing-an-adapter.md": "53ea9c4e525585d909e66e34c18a1dda2fc5ea12970b1ff57293f679859cf937",
-        "packages/core/skills/write-adapter/SKILL.md": "9e8c2a645a43d69fab9c3f3df3a69f843a48643fab85d9aec82774ad2dd01dfe",
+        "packages/core/skills/write-adapter/SKILL.md": "ac1e8245c27739f26c8ec41b2bc229dbab365609ef75d06dbd66410e9e650e5b",
         "packages/core/skills/write-adapter/references/adapter-errors.md": "49b013020493d6ed243c36536f7492f2bdc74c0b3fcdd87cd5d3f3ffc10e6697",
         "packages/core/skills/write-adapter/references/conformance-suite.md": "fa3ed84a0cdcd24b7f6bbf271f452c6a6c0da6a9db9b46aa9fc12cee17341cc5",
         "packages/core/src/testing/testSessionAdapter.ts": "7ef3497e7968331991c2da13c9c6257b1040d616fc34d764cea424f02ecfe4b3",
@@ -167,36 +171,36 @@
         "packages/core/src/types/SessionAdapter.ts": "662492277b68e2fd1eea361dd8040ed8667e29c320fb2139521751849e1ec0e1",
         "packages/core/src/types/SessionAnswer.ts": "4d8bd8bf585fc8fcc6db3eff1d6f4b2ecf3e3091084fdd1d9aefa92feefcf852"
       },
-      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
       "outcome": "updated",
-      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
+      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
       "evidence": [
-        "Changed: docs/writing-an-adapter.md, packages/core/skills/write-adapter/SKILL.md, packages/core/src/types/SessionAnswer.ts at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
+        "Changed: packages/core/skills/write-adapter/SKILL.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
       ]
     },
     "skill:packages/devtools/skills/session-devtools/SKILL.md": {
-      "fingerprint": "919150f19ff4ce6c50d581a612b09e4ad8beebff55b9fdb54ef337327f366760",
+      "fingerprint": "a08f59076467f2165dd67c3313965ec61d0bd16dfdad18cb8289ab816cf6e25d",
       "snapshot": {
         "docs/devtools.md": "2400da5d8920356e23f2bf0fe1455503f8602d7e8a205fd2dc0e0ef5ca6c67d8",
-        "packages/devtools/skills/session-devtools/SKILL.md": "f71356438d7a045162e8616fe6e38f040d4a9a282fac7021fc7e8385c10c7c98",
+        "packages/devtools/skills/session-devtools/SKILL.md": "736d3de675fc7424f26e8701d5221022f8e6add925c72a8e23489afec2c9bdcb",
         "packages/devtools/src/AnchorDevtools.ts": "f346b5b3adb366bd9d599ef6d5ef00272779065c27fbe212c0d24d29d2c5a10a",
         "packages/devtools/src/anchorDevtoolsPlugin.ts": "5a199501b646ae373de8d74a85b26b3d956cc391ab4e7f3e3fdddd61c6ed30fb",
         "packages/devtools/src/index.ts": "ba17ffbd841841df0f6ba4d694631bcbe2a2d6d4199b17cfb05357feb1446404",
         "packages/devtools/src/react.tsx": "149d0a809cc8fe668a37563c81c014ce7df53ce0617d4c03b5d88435e7d6926b"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "outcome": "updated",
+      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
       "evidence": [
-        "Changed: packages/devtools/src/AnchorDevtools.ts, packages/devtools/src/react.tsx at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/devtools/skills/session-devtools/SKILL.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
       ]
     },
     "skill:packages/react/skills/react-session/SKILL.md": {
-      "fingerprint": "147d1e8fcf6dc7bb6d2be2c6d3d8a49111813ead14603e1e45415b54f64ad96f",
+      "fingerprint": "c8360f770487e1acaa40e20388d8cb733d6cfa88f70229dd80d8e9cbf6b44567",
       "snapshot": {
         "docs/react-native.md": "640d44a0ce92ab258efb679ad6ba4334ab0acf5ee8b39c2cf6829d132f6063c6",
         "docs/react.md": "f97af5a8bbd8dd2620832b108a5d41b7b7b91105cc4fdea640ce800841578c0d",
-        "packages/react/skills/react-session/SKILL.md": "7ce4740e08aabf65765f8c94d4900c9b1dc0c78932946a2282adf3e80115ecb9",
+        "packages/react/skills/react-session/SKILL.md": "cf206906f355a4ce20e807ee69d8f2d41ce517e53f347c579afa5abf94a90f4f",
         "packages/react/skills/react-session/references/react-native.md": "368a47d6b58980bc3ff564c934b2cdb6f1ffd73c1679c4ee887d8c81a7e7e584",
         "packages/react/skills/react-session/references/server-rendering.md": "62ac638129966f753f88348ef5966e607cae0490c54ebf1df4db5f53d14cd624",
         "packages/react/skills/react-session/references/testing.md": "71e8335b1fc7bcf1e92a74f4c428d116e24f836bb4e67a4656a364c3e3c6169f",
@@ -205,84 +209,83 @@
         "packages/react/src/hooks/useSession.ts": "8040e0562530aa96a2241179df0f969f1d347bba07738848875716adc96d929f",
         "packages/react/src/index.ts": "15e4a26bc4f9018cfd449e22da2c54cb9da7dc3fa3b4f9569270cb93ae70ce7c"
       },
-      "head": "a257faff8d5ca646b7e9ef7cec06fcc0922fe036",
+      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
       "outcome": "updated",
-      "reason": "Says that the Pulse of a web build needs browser().",
+      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
       "evidence": [
-        "docs/react-native.md",
-        "packages/react/skills/react-session/references/react-native.md"
+        "Changed: packages/react/skills/react-session/SKILL.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
       ]
     },
     "skill:packages/server/skills/server-sessions/SKILL.md": {
-      "fingerprint": "43b7b499184803b2492729560308e4d27c7f72e90509ff5fb0bbb7101e972c7a",
+      "fingerprint": "9ce82dcdc8cd2b044ab27e83d265532079b144fc18fcf09d41793072bfcf51b2",
       "snapshot": {
         "docs/server-rendering.md": "77c62d3cb4afde5dc9c875e6cba97f3a8ce786e6e208abe9fb48cdcbdff574c5",
-        "packages/server/skills/server-sessions/SKILL.md": "8ac77eadb99614c9d34c6e85a64593d8dde3791fa396ef3486a57e69ed280c16",
+        "packages/server/skills/server-sessions/SKILL.md": "78f01c9b0d3f6976dfb7833b64681be5cf866dfbe462bc74812cfedfa70be68e",
         "packages/server/src/getRequestSession.ts": "be786c86f761e08987ba8778b9d2b01313390434d26b4108b9fd1d4713909b31",
         "packages/server/src/getSessionHydration.ts": "3d1f817c2086197ea3791739fb5945bb27bcad2d5ff2154861ddb1cb665511de",
         "packages/server/src/testing/testServerSessionAdapter.ts": "276faf206af91accdd54dafff23c58d1e575b9207bd0b3e623b6fc7032a1df5a",
         "packages/server/src/types/ServerSessionAdapter.ts": "af5dd8d740cb6ae93b21563d2c00271a10e327e09765ff9e05d6ed5af54a645d"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "outcome": "updated",
+      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
       "evidence": [
-        "Changed: packages/server/src/getRequestSession.ts, packages/server/src/testing/testServerSessionAdapter.ts, packages/server/src/types/ServerSessionAdapter.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/server/skills/server-sessions/SKILL.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
       ]
     },
     "skill:packages/solid/skills/solid-session/SKILL.md": {
-      "fingerprint": "9686824a54620280f0f5ba1508d5081183792e192dc41d3a8fe2bfb0a1f93ea6",
+      "fingerprint": "4379b71db57ac0dcf07afa4732ffe9b666a35d23ddf8e59ae8d1c54dd69b87f0",
       "snapshot": {
         "docs/solid.md": "704f1a4827807b0192ed233f21bd48fe716cf1ce87b7e4297790d6d10648b568",
-        "packages/solid/skills/solid-session/SKILL.md": "238dcab99fcdf121dee377a974adcc70f6a1ff14b504d9cc0323494fcae008b9",
+        "packages/solid/skills/solid-session/SKILL.md": "c397f151578ae400f036e174d341da1f4fcf2f491e85a7b049cacf533f2aa320",
         "packages/solid/src/index.ts": "191cc3f09804114ae8d607363d43a97d711b00929d52de2820668cfb45c85eab",
         "packages/solid/src/primitives/internal/useObservableValue.ts": "3085e759f82e300c3dac508ceb1dd0c7c56fed8fead6d7f0dedf7f50a15a5066",
         "packages/solid/src/primitives/useAnchor.ts": "271e390f56ae11116e70928d9be954db917bdc0afb011e0176eeb7067e72aa8c",
         "packages/solid/src/primitives/useSession.ts": "74948b33b92f851a01869846b1d2abdce680d209e97c283663c6696bd475c522"
       },
-      "head": "7b75d7e59e41ed0137cc527a1933454a7edb5b2e",
+      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
       "outcome": "updated",
-      "reason": "write-adapter warns of a call that resolves although it failed, of what a token refresh leaves behind and of a login that crosses it. The fixes of the Vue and Solid bindings and of the devtools change no sentence of a skill.",
+      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
       "evidence": [
-        "Changed: packages/solid/src/primitives/internal/useObservableValue.ts at 7b75d7e59e41ed0137cc527a1933454a7edb5b2e"
+        "Changed: packages/solid/skills/solid-session/SKILL.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
       ]
     },
     "skill:packages/svelte/skills/svelte-session/SKILL.md": {
-      "fingerprint": "89ebeeeb6528583142fefe85c547e73d9068028997d2c7f975dc923de40682d6",
+      "fingerprint": "a18bda089dcc67692c1a0044aca6a9c44d16f911c220a491beb9c02da214bb26",
       "snapshot": {
         "docs/svelte.md": "5cb7785f9da59efe9db72f4f6ae9a80a0ee52a31edc394faf77de7d55c9757be",
-        "packages/svelte/skills/svelte-session/SKILL.md": "6b0a73f473f1cdd3c32adaa66a06a524f31f52262011e0734bd89703a1da45e5",
+        "packages/svelte/skills/svelte-session/SKILL.md": "3e2fc19278d4662c1b4b8d3977360a24981192e185dff7ef8dbf8e2f1d775abd",
         "packages/svelte/src/index.ts": "39726b56144f0b8b4be6a8485dc9b7cf8f5fb7d0d932fc642f7272540dfae210",
         "packages/svelte/src/utilities/internal/useObservableValue.svelte.ts": "13c3c1e81a8bb2d7ce37fc818b8b9e1fabe4fef07d7b3dc2c35001a77bcb3b6f",
         "packages/svelte/src/utilities/useAnchor.ts": "101f14d64e802cce67311f3bd909b1a0107982e972471a38611b6448f793cde9",
         "packages/svelte/src/utilities/useSession.ts": "4825bc82b6a1c7aca45dce4b1c7f6069b6c22a5dda7adc38d4627d96dd00ebb8"
       },
-      "head": "4f774297637fcf304acb7fb5e423cd3681dfa0bc",
+      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
       "outcome": "updated",
-      "reason": "Every dispatch on a session state, ending step or start screen names each variant and ends with assertNever or a satisfies Record lookup; sign-out handlers also end sessions waiting on an action",
+      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
       "evidence": [
-        "Changed: docs/svelte.md, packages/svelte/skills/svelte-session/SKILL.md at 4f774297637fcf304acb7fb5e423cd3681dfa0bc"
+        "Changed: packages/svelte/skills/svelte-session/SKILL.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
       ]
     },
     "skill:packages/vue/skills/vue-session/SKILL.md": {
-      "fingerprint": "9fdccd4c829b690e32e3b17c9e7eadd8af44497247a9dea8e148785d96242b1f",
+      "fingerprint": "660591ed412b3f8ccf34a7920f8f8e45d6f8a3e250df4dacd0d1e96d023a4630",
       "snapshot": {
         "docs/vue.md": "1c8ccc3113665cc23d925daec0adb297ecb8d8cb7328c6e6d409f5b06041b812",
-        "packages/vue/skills/vue-session/SKILL.md": "497403541ef08b4c3d02ab5d4c266922330ab2df981de724c4a57e6b9b1089d1",
+        "packages/vue/skills/vue-session/SKILL.md": "1027657c25ffed7dea28a05ae8be68c13c74d3b9dfbe24c07512f63e03fa6bd1",
         "packages/vue/src/composables/internal/useObservableValue.ts": "045fd2efcd248077dca5da1683accedf27f19e60d07a5ddb358b6cd28214d419",
         "packages/vue/src/composables/useAnchor.ts": "13df9e4ba158824dfed70402b2129e6f979aadfe820d2c17587589124ff259e2",
         "packages/vue/src/composables/useSession.ts": "95b4499a3732b15d1e3fc3d56b2392c67b9164466127d7a78a7958eb0b5575fa",
         "packages/vue/src/index.ts": "55c2261757f73e2fbb540ad9f602ef419275f2e5d17b78ce1713630d736d33cc"
       },
-      "head": "7b75d7e59e41ed0137cc527a1933454a7edb5b2e",
+      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
       "outcome": "updated",
-      "reason": "write-adapter warns of a call that resolves although it failed, of what a token refresh leaves behind and of a login that crosses it. The fixes of the Vue and Solid bindings and of the devtools change no sentence of a skill.",
+      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
       "evidence": [
-        "Changed: packages/vue/src/composables/internal/useObservableValue.ts at 7b75d7e59e41ed0137cc527a1933454a7edb5b2e"
+        "Changed: packages/vue/skills/vue-session/SKILL.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "82c0910d28448e5c757bd7840d7d0d16ffc46ecc12457d6e97d9b4af042e9a46",
+      "fingerprint": "ba76b6b98fe659736203cae259e49a744ac05039e434dd971b8293b52d4e45a5",
       "snapshot": {
         "_artifacts/domain_map.yaml": "4f52c9114fad4c482f05fbce203dd4e1d1a590309ccb8f91129d23edfa3455f7",
         "_artifacts/skill_spec.md": "8a34ed20a51af015b571208cb827924bc3c7d5c1c8c4c47ac640928ffbfcef4e",
@@ -290,7 +293,7 @@
         "docs/adapters.md": "e5ecff1dabcde102c1637b7ec54b56c7e9e18a697fd62b5ee35fcfa2337aacc2",
         "docs/adapters/auth0.md": "2f08a849c90a09657b7eaecc63b7fa6bdb4ec96a482f1e1fc3d9fcab48fcc73c",
         "docs/adapters/clerk.md": "4209a35c9b71245e95b9b89764cac28bd9546088d5fc2fc6a12abe8b4fb7f0e0",
-        "docs/adapters/firebase.md": "6fe3327d58add9de4d1dd26ca583f6e7bb84461be5b5ffa45094e4561aa250f5",
+        "docs/adapters/firebase.md": "422d4546136bd60fc0fd972306f9238c38bc1676ace233ad5db2145e83711865",
         "docs/adapters/http.md": "a47bc4007d453df90638784f9c23ea229c1ec1f689f485f5b2e1b7bc636641e2",
         "docs/adapters/supabase.md": "d364c8ba0209883b597f1bd5bb097c32cbe46acfe8b3e3e5b01687f0e65962e9",
         "docs/browser-lifecycle.md": "455ef2949ad0facfd9c5fe956df6a238bc9a05c4f857108dbf6a4117a2585a21",
@@ -311,26 +314,26 @@
         "docs/token-profiles.md": "e8b83e4fe8b175ab0ca64d28ea529d1420471548227023114501dcfc808d7c13",
         "docs/vue.md": "1c8ccc3113665cc23d925daec0adb297ecb8d8cb7328c6e6d409f5b06041b812",
         "docs/writing-an-adapter.md": "53ea9c4e525585d909e66e34c18a1dda2fc5ea12970b1ff57293f679859cf937",
-        "packages/adapters/auth0/skills/auth0-adapter/SKILL.md": "409aa9f983e30c3cf4ce23eb47c6205e14cfa7cff7eb7a7fb820b335d6d79328",
+        "packages/adapters/auth0/skills/auth0-adapter/SKILL.md": "26f8b19e45dd13a3967430dd903e4374f40925703bcdb50fc3ef0dffd7503b44",
         "packages/adapters/auth0/src/auth0.ts": "58371267075af6bd3840fc81502d0894be53e8d7431667f317b97d9333b8d086",
-        "packages/adapters/clerk/skills/clerk-adapter/SKILL.md": "c95a4d85f76c308de7a7cfcfc82cbc6d7347aea3df6be9ca579d4da796a8bc5b",
+        "packages/adapters/clerk/skills/clerk-adapter/SKILL.md": "0776538a7d1172b9477e225922a18bb3874d42ec6a21a9e3a0cda3cea909052f",
         "packages/adapters/clerk/src/clerk.ts": "6c737691d353045daab5053c341b8787d0d3b67ded956369151dec9c91dcb430",
-        "packages/adapters/firebase/skills/firebase-adapter/SKILL.md": "c573371c81d630d93b9f6d62a83ee86a99cdc581492dbfbf923928575d799821",
+        "packages/adapters/firebase/skills/firebase-adapter/SKILL.md": "b76c93f7731f23d3ac6dc4f11eafdd9a67bd54e670fed36350875e944005e28a",
         "packages/adapters/firebase/src/firebase.ts": "f3e0271228de3eba3534ed1aead8de9f15518519df6172d96099627a06d7776e",
         "packages/adapters/firebase/src/types/FirebaseSessionUser.ts": "aa96dd81f793d2d6615f26083a15a1d0cffa643749fccf9f60dd6bf0f32b7a2c",
-        "packages/adapters/http/skills/http-adapter/SKILL.md": "041783b455a334b2a077d0e83d014481b6f9879cf2f8298a7b1da299cb6b5667",
+        "packages/adapters/http/skills/http-adapter/SKILL.md": "065bbfc83e7a5e3caccab96b997d3597023e276c751df42987d7f4d0da571e14",
         "packages/adapters/http/src/http.ts": "cdf47c7b8cfaadc15012656d05e6166d3380d898515b79f0a28e0f3b3078d76e",
         "packages/adapters/http/src/types/HttpSessionAnswer.ts": "bf06a2d087ca6ff61308c87067b5dbc923057eeb394b2518bd4526496d16f38a",
         "packages/adapters/http/src/types/HttpToken.ts": "5802460848f344fd26cac6f8ab6e6dcd30830f92ffa70899ae8c8d8d62318700",
-        "packages/adapters/supabase/skills/supabase-adapter/SKILL.md": "e34a6508bb617e6bf561ec7ad0f7c14c425de5ef6323ecea006f299c868ff172",
+        "packages/adapters/supabase/skills/supabase-adapter/SKILL.md": "2778a924c935d62abdc1bdff1441b45b5d5d2e77ddcb600a9ccf41920cee5440",
         "packages/adapters/supabase/src/supabase.ts": "db2444fbec6adf4c96d08a574cb829b69d790bd0a89da001500dbe69a7aa3f0c",
         "packages/browser/src/crossTab.ts": "03c5bbdf48c89a66e048f8239d75555fb9abce92842188da13e4cca682044911",
-        "packages/core/skills/anchor-runtime/SKILL.md": "5448b32f77bcbfb24ddee3bc027ed11ec98d8948e87fe65f9230ac19dcf67d39",
-        "packages/core/skills/end-session/SKILL.md": "b7938b4d60038341c3eed175059472491268f166d16922688b7f6ae8a3373570",
-        "packages/core/skills/migrate-to-anchor/SKILL.md": "caeb2d71cb85416e6167d290305dce53abd5d2f1bf3549d156f587d196ceec9d",
-        "packages/core/skills/session-tokens/SKILL.md": "a7b73df9020c1d41badc3465cbce86bbd95b67805b3f40d9e751600b761a7a7a",
-        "packages/core/skills/test-sessions/SKILL.md": "5dad5139ac95fb9703b36585c62e0661b35f9152a377e4f6808b2df7518d887d",
-        "packages/core/skills/write-adapter/SKILL.md": "ed1563657bdfb156800bf060d1647a008956f9d896990662ac6137e5c57483d0",
+        "packages/core/skills/anchor-runtime/SKILL.md": "4394d2ae22a8e9cc43e63a91dfe6e3a8dbb383057abc2e175ffd59b7d8d48b34",
+        "packages/core/skills/end-session/SKILL.md": "bc8b96515feba71dd5f9e00148c68156f5a420ad6461d829fb5676f41a056c38",
+        "packages/core/skills/migrate-to-anchor/SKILL.md": "9101c24870c81300eb0dfb6747f1e7add18650a0d27e188e425b0c2a4525c057",
+        "packages/core/skills/session-tokens/SKILL.md": "bbe79ae2ca0c2780abe59aeb4f01b47cf53f3973bbec24d6ea93dcef998b5bc1",
+        "packages/core/skills/test-sessions/SKILL.md": "bc941ee7e04445d307703ce17d1c9d44dfd93fa5a7c29facc51e51c23d9d1dad",
+        "packages/core/skills/write-adapter/SKILL.md": "ac1e8245c27739f26c8ec41b2bc229dbab365609ef75d06dbd66410e9e650e5b",
         "packages/core/skills/write-adapter/references/adapter-errors.md": "49b013020493d6ed243c36536f7492f2bdc74c0b3fcdd87cd5d3f3ffc10e6697",
         "packages/core/skills/write-adapter/references/conformance-suite.md": "fa3ed84a0cdcd24b7f6bbf271f452c6a6c0da6a9db9b46aa9fc12cee17341cc5",
         "packages/core/src/mock/createMockAdapter.ts": "c026231caa31835f12f21c8088389e41fcffde262dd11b957810f6708ed72f89",
@@ -348,12 +351,12 @@
         "packages/core/src/types/SyncHint.ts": "3d3f352071e5f10636dd7d56145d5ee78109ed38f9266663f8192ee9d5482e9d",
         "packages/core/src/types/Token.ts": "fff6632355f890abaa30d884dbe728b8c0f5a2ccffbc14114b626956cac67d17",
         "packages/core/src/utils/Anchor.ts": "98205ef3813a34ae598cb1cf07475b42f4698f9bab83caf191309aec06e1dcb5",
-        "packages/devtools/skills/session-devtools/SKILL.md": "a0596af4e4238e5b03287562c41bc303de1c7c81f76af573c6aaadc3208e6d46",
+        "packages/devtools/skills/session-devtools/SKILL.md": "736d3de675fc7424f26e8701d5221022f8e6add925c72a8e23489afec2c9bdcb",
         "packages/devtools/src/AnchorDevtools.ts": "f346b5b3adb366bd9d599ef6d5ef00272779065c27fbe212c0d24d29d2c5a10a",
         "packages/devtools/src/anchorDevtoolsPlugin.ts": "5a199501b646ae373de8d74a85b26b3d956cc391ab4e7f3e3fdddd61c6ed30fb",
         "packages/devtools/src/index.ts": "ba17ffbd841841df0f6ba4d694631bcbe2a2d6d4199b17cfb05357feb1446404",
         "packages/devtools/src/react.tsx": "149d0a809cc8fe668a37563c81c014ce7df53ce0617d4c03b5d88435e7d6926b",
-        "packages/react/skills/react-session/SKILL.md": "7ce4740e08aabf65765f8c94d4900c9b1dc0c78932946a2282adf3e80115ecb9",
+        "packages/react/skills/react-session/SKILL.md": "cf206906f355a4ce20e807ee69d8f2d41ce517e53f347c579afa5abf94a90f4f",
         "packages/react/skills/react-session/references/react-native.md": "368a47d6b58980bc3ff564c934b2cdb6f1ffd73c1679c4ee887d8c81a7e7e584",
         "packages/react/skills/react-session/references/server-rendering.md": "62ac638129966f753f88348ef5966e607cae0490c54ebf1df4db5f53d14cd624",
         "packages/react/skills/react-session/references/testing.md": "71e8335b1fc7bcf1e92a74f4c428d116e24f836bb4e67a4656a364c3e3c6169f",
@@ -361,33 +364,32 @@
         "packages/react/src/hooks/useAnchor.ts": "a5fc8372a81fcc8b2002b38cb874c7ca994aa532a1c9de169f8939ddba7221f6",
         "packages/react/src/hooks/useSession.ts": "8040e0562530aa96a2241179df0f969f1d347bba07738848875716adc96d929f",
         "packages/react/src/index.ts": "15e4a26bc4f9018cfd449e22da2c54cb9da7dc3fa3b4f9569270cb93ae70ce7c",
-        "packages/server/skills/server-sessions/SKILL.md": "e9cc10f7324449d28d0201ff8608298ee1247d02189e5311618cbeae9eb83aa9",
+        "packages/server/skills/server-sessions/SKILL.md": "78f01c9b0d3f6976dfb7833b64681be5cf866dfbe462bc74812cfedfa70be68e",
         "packages/server/src/getRequestSession.ts": "be786c86f761e08987ba8778b9d2b01313390434d26b4108b9fd1d4713909b31",
         "packages/server/src/getSessionHydration.ts": "3d1f817c2086197ea3791739fb5945bb27bcad2d5ff2154861ddb1cb665511de",
         "packages/server/src/testing/testServerSessionAdapter.ts": "276faf206af91accdd54dafff23c58d1e575b9207bd0b3e623b6fc7032a1df5a",
         "packages/server/src/types/ServerSessionAdapter.ts": "af5dd8d740cb6ae93b21563d2c00271a10e327e09765ff9e05d6ed5af54a645d",
-        "packages/solid/skills/solid-session/SKILL.md": "0760d4225951068f5aa00cf41d1a1fefb879b941e6fbaab789bc90736a917921",
+        "packages/solid/skills/solid-session/SKILL.md": "c397f151578ae400f036e174d341da1f4fcf2f491e85a7b049cacf533f2aa320",
         "packages/solid/src/index.ts": "191cc3f09804114ae8d607363d43a97d711b00929d52de2820668cfb45c85eab",
         "packages/solid/src/primitives/internal/useObservableValue.ts": "3085e759f82e300c3dac508ceb1dd0c7c56fed8fead6d7f0dedf7f50a15a5066",
         "packages/solid/src/primitives/useAnchor.ts": "271e390f56ae11116e70928d9be954db917bdc0afb011e0176eeb7067e72aa8c",
         "packages/solid/src/primitives/useSession.ts": "74948b33b92f851a01869846b1d2abdce680d209e97c283663c6696bd475c522",
-        "packages/svelte/skills/svelte-session/SKILL.md": "5c150d377a793a4deacbb0ab7aa23f9aa03834712b9da3a30d854ab84c4254e0",
+        "packages/svelte/skills/svelte-session/SKILL.md": "3e2fc19278d4662c1b4b8d3977360a24981192e185dff7ef8dbf8e2f1d775abd",
         "packages/svelte/src/index.ts": "39726b56144f0b8b4be6a8485dc9b7cf8f5fb7d0d932fc642f7272540dfae210",
         "packages/svelte/src/utilities/internal/useObservableValue.svelte.ts": "13c3c1e81a8bb2d7ce37fc818b8b9e1fabe4fef07d7b3dc2c35001a77bcb3b6f",
         "packages/svelte/src/utilities/useAnchor.ts": "101f14d64e802cce67311f3bd909b1a0107982e972471a38611b6448f793cde9",
         "packages/svelte/src/utilities/useSession.ts": "4825bc82b6a1c7aca45dce4b1c7f6069b6c22a5dda7adc38d4627d96dd00ebb8",
-        "packages/vue/skills/vue-session/SKILL.md": "39f8ebb0b02ef298e898936fd172057711db28f9c07d10d084abcb5d9f90bf99",
+        "packages/vue/skills/vue-session/SKILL.md": "1027657c25ffed7dea28a05ae8be68c13c74d3b9dfbe24c07512f63e03fa6bd1",
         "packages/vue/src/composables/internal/useObservableValue.ts": "045fd2efcd248077dca5da1683accedf27f19e60d07a5ddb358b6cd28214d419",
         "packages/vue/src/composables/useAnchor.ts": "13df9e4ba158824dfed70402b2129e6f979aadfe820d2c17587589124ff259e2",
         "packages/vue/src/composables/useSession.ts": "95b4499a3732b15d1e3fc3d56b2392c67b9164466127d7a78a7958eb0b5575fa",
         "packages/vue/src/index.ts": "55c2261757f73e2fbb540ad9f602ef419275f2e5d17b78ce1713630d736d33cc"
       },
-      "head": "a257faff8d5ca646b7e9ef7cec06fcc0922fe036",
-      "outcome": "no-change",
-      "reason": "It says nothing about what changed in these files.",
+      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "outcome": "updated",
+      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
       "evidence": [
-        "docs/react-native.md",
-        "packages/react/skills/react-session/references/react-native.md"
+        "Changed: docs/adapters/firebase.md, packages/adapters/auth0/skills/auth0-adapter/SKILL.md, packages/adapters/clerk/skills/clerk-adapter/SKILL.md, packages/adapters/firebase/skills/firebase-adapter/SKILL.md, packages/adapters/http/skills/http-adapter/SKILL.md, packages/adapters/supabase/skills/supabase-adapter/SKILL.md, packages/core/skills/anchor-runtime/SKILL.md, packages/core/skills/end-session/SKILL.md, packages/core/skills/migrate-to-anchor/SKILL.md, packages/core/skills/session-tokens/SKILL.md, packages/core/skills/test-sessions/SKILL.md, packages/core/skills/write-adapter/SKILL.md, packages/devtools/skills/session-devtools/SKILL.md, packages/react/skills/react-session/SKILL.md, packages/server/skills/server-sessions/SKILL.md, packages/solid/skills/solid-session/SKILL.md, packages/svelte/skills/svelte-session/SKILL.md, packages/vue/skills/vue-session/SKILL.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
       ]
     },
     "source:docs/security.md": {
@@ -415,39 +417,39 @@
       ]
     },
     "source:packages/adapters/auth0/README.md": {
-      "fingerprint": "9fea23afcf7e441df3f5ffa89ca2ca9850d9219239dfbbececa122f38f4ded40",
+      "fingerprint": "0871c8684cc9b5aa92446849714786651e3d296cc037dfcf477b409fc5657bb9",
       "snapshot": {
-        "packages/adapters/auth0/README.md": "4ba56e5e886a045838b507cb6b4fae5995717ec06fc17dc50206f40cd79c7ab7"
+        "packages/adapters/auth0/README.md": "66b26008fe39dda7b6e1cd525de6a7696e247eefee3962f4d8acb74880e8e5e8"
       },
-      "head": "cfb998e6c21d0fd7a3045a14396aa0b4745f734a",
-      "outcome": "no-change",
-      "reason": "Logins that cross a late token response, and Azure AD B2C. The skills say neither.",
+      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "outcome": "updated",
+      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
       "evidence": [
-        "Changed: packages/adapters/auth0/README.md at cfb998e6c21d0fd7a3045a14396aa0b4745f734a"
+        "Changed: packages/adapters/auth0/README.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
       ]
     },
     "source:packages/adapters/http/README.md": {
-      "fingerprint": "67f258c28051f36a426b9b8532e4a747d14002ff1af6f12f3d3b73cdfefb1615",
+      "fingerprint": "e2302d890de67f57cfad09b7b2fcc3b03c9bbdef83029fb472eea19fb49fbd2e",
       "snapshot": {
-        "packages/adapters/http/README.md": "868040dc24c28e0cfa91fbf3173a823dd5d3c82ab7b829a55d50bc0ba1e26df4"
+        "packages/adapters/http/README.md": "8e064109bea460b2040abeb833f635781ffd04d837a79eee9fb05d395c5d80a6"
       },
-      "head": "f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea",
-      "outcome": "no-change",
-      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "outcome": "updated",
+      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
       "evidence": [
-        "Changed: packages/adapters/http/README.md at f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea"
+        "Changed: packages/adapters/http/README.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
       ]
     },
     "source:packages/server/README.md": {
-      "fingerprint": "6d20a71821d66642dd36022b381753dfc5d95b161e4b6b680c347f6e1d0c8ad3",
+      "fingerprint": "300b57d6607777c5b37d6a359bc6871edbdb83302de4a2e86f0391b6dace659c",
       "snapshot": {
-        "packages/server/README.md": "c38ff338013f21fc9aa93550f5b9a72b98ed5457bfa78242cbcc26bcea6dc544"
+        "packages/server/README.md": "5a0e8b872e09c146261d4aeb01a9fb14aee0cc42a65d313ca6f975fa0fc5966b"
       },
-      "head": "f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea",
-      "outcome": "no-change",
-      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "outcome": "updated",
+      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
       "evidence": [
-        "Changed: packages/server/README.md at f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea"
+        "Changed: packages/server/README.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
       ]
     },
     "source:scripts/verify-packages.mjs": {
@@ -461,15 +463,15 @@
       "evidence": ["scripts/verify-packages.mjs"]
     },
     "source:CONTRIBUTING.md": {
-      "fingerprint": "6b0334b536513a36fe87ca8acb9f7cc2d8ff1e084eb7a29b55fb0e804ab2ddec",
+      "fingerprint": "35a26e131d36eb1091356d0bee3a5c7c84306ca51ad51ef6b34c97537fd38f69",
       "snapshot": {
-        "CONTRIBUTING.md": "1bf7ca57e2bf405d3a2a67c25bca2c6c225ebdf9fb6f33330cccac5e07ed824f"
+        "CONTRIBUTING.md": "ce0ec83ad707f38739653048724d7e174b5dffc4b74b6ef35516985d22dd659d"
       },
-      "head": "7b75d7e59e41ed0137cc527a1933454a7edb5b2e",
+      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
       "outcome": "updated",
-      "reason": "write-adapter warns of a call that resolves although it failed, of what a token refresh leaves behind and of a login that crosses it. The fixes of the Vue and Solid bindings and of the devtools change no sentence of a skill.",
+      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
       "evidence": [
-        "Changed: CONTRIBUTING.md at 7b75d7e59e41ed0137cc527a1933454a7edb5b2e"
+        "Changed: CONTRIBUTING.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
       ]
     },
     "source:pnpm-workspace.yaml": {
@@ -521,14 +523,16 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "985163084d6a7f705d8e2aa5aaecd4961ebbb9d133025ed5a679af436d9f9140",
+      "fingerprint": "ddb33ca8ae7c3942cc196b16f89874bd7111bd74e1178a55eabd1c5e4fb806cd",
       "snapshot": {
-        "CHANGELOG.md": "aa66ad446da94dcb592089170dd83fa1526de5aa895b5c237ba0275aba0baa26"
+        "CHANGELOG.md": "0a171474c4de79d835c2eba191e0723e3c4ad8f3c663751f97e48b7b174eda53"
       },
-      "head": "2f90f6beeab6dc1da56140e7f83ac38ff257ac8d",
+      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
       "outcome": "updated",
-      "reason": "Says that the Pulse of a web build needs browser().",
-      "evidence": ["CHANGELOG.md"]
+      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
+      "evidence": [
+        "Changed: CHANGELOG.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
+      ]
     },
     "source:scripts/verify-release.mjs": {
       "fingerprint": "586e3b44cd95ac94ce4803900999a7caebbeaee6746414ba9f8e0908687641d6",
@@ -543,245 +547,255 @@
       ]
     },
     "source:packages/adapters/amplify/README.md": {
-      "fingerprint": "935468bd3ca951c4511edea0d32d1e37e4a74762bad7eac7a4675dd6cc73cc43",
+      "fingerprint": "d1d7537164ccd07f8235a48c32b0b7af008fa531660f7f0ec77a1147ce91c542",
       "snapshot": {
-        "packages/adapters/amplify/README.md": "0b342f9626d8a73e6080fdb4c52e5059393c66741415aff5500cff824000352f"
+        "packages/adapters/amplify/README.md": "fd3cdef9e859e313634780b8c950fd31bb65f702ac991cd3c3929ab14a7ae1fb"
       },
-      "head": "d92187d693a8848415692815e6c11c164b64daaf",
+      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
       "outcome": "updated",
-      "reason": "The version, the peer range or the changelog of the release. Nothing else changes.",
-      "evidence": ["packages/adapters/amplify/README.md"]
+      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
+      "evidence": [
+        "Changed: packages/adapters/amplify/README.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
+      ]
     },
     "source:packages/adapters/auth0-react-native/README.md": {
-      "fingerprint": "00935226556554008a9b7d4e1af7c96065c412bf6a705762b81e49a722eb81d7",
+      "fingerprint": "e5ce065103e43aae569b674009da042da9dd25698c0646812f2097e770dfc476",
       "snapshot": {
-        "packages/adapters/auth0-react-native/README.md": "2d60e870634119aad7509875b3d902a9c7f4cbd8943ad872f455ae0e48fb2169"
+        "packages/adapters/auth0-react-native/README.md": "8de17901d8c1cebccfddd2e4bd6735fb4461a0b5ef7fa362d8b8de7c73943697"
       },
-      "head": "44de2362a457c1e42ce519f5b4bacd891933a12c",
-      "outcome": "no-change",
-      "reason": "Two internal repairs in the session runtime and a sentence about a limit of the auth0-react-native adapter. No name, option, type or default changed, and the skills say the same as before.",
+      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "outcome": "updated",
+      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
       "evidence": [
-        "Changed: packages/adapters/auth0-react-native/README.md at 44de2362a457c1e42ce519f5b4bacd891933a12c"
+        "Changed: packages/adapters/auth0-react-native/README.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
       ]
     },
     "source:packages/adapters/authjs/README.md": {
-      "fingerprint": "f7af8dbe484a59921932315d1ab7a2c7bcd9e47391975cff15c01000a4eb296e",
+      "fingerprint": "69489516ddc824ecda8adc56b4f009a919561fbc9ce7322c4622d3edf3190394",
       "snapshot": {
-        "packages/adapters/authjs/README.md": "e0e2a6b49e22e7d59b7e9cfc5353e400d51f6b218952b8356ee7b16de240ed58"
+        "packages/adapters/authjs/README.md": "61c15dc4c43301e279768c4d17d48474737f3fa00a14dbdaf64f129334efab3a"
       },
-      "head": "d92187d693a8848415692815e6c11c164b64daaf",
+      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
       "outcome": "updated",
-      "reason": "The version, the peer range or the changelog of the release. Nothing else changes.",
-      "evidence": ["packages/adapters/authjs/README.md"]
+      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
+      "evidence": [
+        "Changed: packages/adapters/authjs/README.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
+      ]
     },
     "source:packages/adapters/better-auth-node/README.md": {
-      "fingerprint": "a4057a1c9bac7429b6e048b3941314776d2d893439f156d37fe7536e1a7809c2",
+      "fingerprint": "ff02e48b94ce6e5de630e3a35448cd616713a574760c39986dbc141f9b9292eb",
       "snapshot": {
-        "packages/adapters/better-auth-node/README.md": "154f1493850c04df83b22fb02e39bb92ff2be26b2d45390fd360fa607536fa2b"
+        "packages/adapters/better-auth-node/README.md": "099ac06f50fd214071407de0782af064a0235efc300eb7558cc7f240982ff22f"
       },
-      "head": "9f1802a07e6fb6461353e57ba7dfedc1d5883018",
-      "outcome": "no-change",
-      "reason": "Only versions of dependencies changed, and no skill names one of them.",
+      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "outcome": "updated",
+      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
       "evidence": [
-        "Changed: packages/adapters/better-auth-node/README.md at 9f1802a07e6fb6461353e57ba7dfedc1d5883018"
+        "Changed: packages/adapters/better-auth-node/README.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
       ]
     },
     "source:packages/adapters/better-auth/README.md": {
-      "fingerprint": "23851774dae4239c773891a0122633ef8c0d3dd82e383ed77f1ae048d35635c9",
+      "fingerprint": "7d29c721d1a4edee35a9d3ebfbd1a2b05baa349358d6a1d9bf52a9b22468f523",
       "snapshot": {
-        "packages/adapters/better-auth/README.md": "267a946050cdbb26110720e4b5a49060cc920dae9c4650ed676fbda83d987d9e"
+        "packages/adapters/better-auth/README.md": "f25eca8555e09fd17012276243a49ae6c67bf8bb60205e51c338ca9759eb133c"
       },
-      "head": "d92187d693a8848415692815e6c11c164b64daaf",
+      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
       "outcome": "updated",
-      "reason": "The version, the peer range or the changelog of the release. Nothing else changes.",
-      "evidence": ["packages/adapters/better-auth/README.md"]
+      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
+      "evidence": [
+        "Changed: packages/adapters/better-auth/README.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
+      ]
     },
     "source:packages/adapters/clerk-node/README.md": {
-      "fingerprint": "bdfde2f17c5322d7b0334af7a88d415d9b78de6f2aa4a610be059f60f4d75c71",
+      "fingerprint": "d5cac0e1d8ca091c53890383982f97baee8ca9b8404c61ae19cf79423b9b7ba4",
       "snapshot": {
-        "packages/adapters/clerk-node/README.md": "a19f21a01fa882bb84bcc70bf653f8a2713afc79ae5dc416b25a399a8b433f1a"
+        "packages/adapters/clerk-node/README.md": "553fe7bf0a59d8c76e1387035b4b821c8ab109c5371ac3fa7ad1ffbb64a329bc"
       },
-      "head": "f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea",
-      "outcome": "no-change",
-      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "outcome": "updated",
+      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
       "evidence": [
-        "Changed: packages/adapters/clerk-node/README.md at f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea"
+        "Changed: packages/adapters/clerk-node/README.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
       ]
     },
     "source:packages/adapters/clerk/README.md": {
-      "fingerprint": "5ef162c05c524c100f843529cabb0a945fb3993cdec207c9d3e49bb7d6a3142b",
+      "fingerprint": "f67e6332760907a38c316bc6122da85a635229301ec73334fde29f8568d8605a",
       "snapshot": {
-        "packages/adapters/clerk/README.md": "0e44cd03f50d81e3344e04f3d033997886b202f5dc8cf2be592aa1ebf1e0a544"
+        "packages/adapters/clerk/README.md": "7685fea0db5e2382331be27a7f6c68314c1b93b02dd81afcbe7beded4f9878af"
       },
-      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
       "outcome": "updated",
-      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
+      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
       "evidence": [
-        "Changed: packages/adapters/clerk/README.md at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
+        "Changed: packages/adapters/clerk/README.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
       ]
     },
     "source:packages/adapters/firebase-node/README.md": {
-      "fingerprint": "350ccd95432af89364ac05ddb41de765ba21c81390c0bfe28d73ba5fa9c37f1a",
+      "fingerprint": "b409bb256af7ea1d59b0864937732ae9d82f45390a141ddd26d72897b4c6d369",
       "snapshot": {
-        "packages/adapters/firebase-node/README.md": "f783e41d5558f63174aa774a890746ad66d1d8ecd590d1b720289e0c98de95b2"
+        "packages/adapters/firebase-node/README.md": "0fdff90968eaea3e4a9dab04e05fdd9f441063d63da4bbe84ce15b914f5c0f17"
       },
-      "head": "f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea",
-      "outcome": "no-change",
-      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "outcome": "updated",
+      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
       "evidence": [
-        "Changed: packages/adapters/firebase-node/README.md at f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea"
+        "Changed: packages/adapters/firebase-node/README.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
       ]
     },
     "source:packages/adapters/firebase-react-native/README.md": {
-      "fingerprint": "c6b4e38f67e9e25b079e97f1d83f34c75c778fea8e3fbd3a5d849a192ec78b53",
+      "fingerprint": "6d5f1b966e1d65b019c0127a79ff7e930755022cdfb55532128356580929b0be",
       "snapshot": {
-        "packages/adapters/firebase-react-native/README.md": "d44ece026ef67d270b7c21fafe4db538a846ab3594a9a183d748eb5f37f7641e"
+        "packages/adapters/firebase-react-native/README.md": "7b636e1347ad99ab85be4d49c379593247618001a2c620a2b98b0ceb60bf8de9"
       },
-      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
       "outcome": "updated",
-      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
+      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
       "evidence": [
-        "Changed: packages/adapters/firebase-react-native/README.md at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
+        "Changed: packages/adapters/firebase-react-native/README.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
       ]
     },
     "source:packages/adapters/firebase/README.md": {
-      "fingerprint": "13ce5384791a590054e2b93c8aee9d04d246be2f556a51a84efe30c4679f0530",
+      "fingerprint": "a64554d63701df7290a57dbe86690933068d73bb768ca720ac837a4a56cf56b1",
       "snapshot": {
-        "packages/adapters/firebase/README.md": "263119ed22cb0ebb5713b511631bcc4607cb4760a6476c2031ae1c9d9d334448"
+        "packages/adapters/firebase/README.md": "0d09c67025dd948846fcbe17e11cd96641e61ca17ec8a40dbcf594856eee8361"
       },
-      "head": "f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea",
-      "outcome": "no-change",
-      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "outcome": "updated",
+      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
       "evidence": [
-        "Changed: packages/adapters/firebase/README.md at f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea"
+        "Changed: packages/adapters/firebase/README.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
       ]
     },
     "source:packages/adapters/keycloak/README.md": {
-      "fingerprint": "520e601c388f7df4c6ed28005013cd2263638eb5ee1b8464efa05ab6819b175e",
+      "fingerprint": "7b8db89e985cc2c16a6b88b434691f3f8dfcaf7169afa9abeb75d2c3ec7a4e39",
       "snapshot": {
-        "packages/adapters/keycloak/README.md": "c4da402e91ae3cdb5d4ccbe5b57acc3755eb6c569e7a3855405e7f41882b9cc6"
+        "packages/adapters/keycloak/README.md": "c9b2a69051203e9a51f2e0139f8ea560c0f05178fb9d6a6ce94ee0e161d3335d"
       },
-      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
       "outcome": "updated",
-      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
+      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
       "evidence": [
-        "Changed: packages/adapters/keycloak/README.md at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
+        "Changed: packages/adapters/keycloak/README.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
       ]
     },
     "source:packages/adapters/msal/README.md": {
-      "fingerprint": "bae975faea819abefbbc60492e3bd7c77c3687c232f811b8a91c01faca9e326e",
+      "fingerprint": "5e8b6a2b41fdb1c79a6a222976927618f7fe93033baf642a425d7e13390d9656",
       "snapshot": {
-        "packages/adapters/msal/README.md": "713a0ecdbdeed970091254c258c145dca6b3d4b06768e6bd3c1b77260f218d41"
+        "packages/adapters/msal/README.md": "16e69d259c1d32b1788e1f8c798092af7e9bb213b706add60e391d80ac1423ca"
       },
-      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
       "outcome": "updated",
-      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
+      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
       "evidence": [
-        "Changed: packages/adapters/msal/README.md at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
+        "Changed: packages/adapters/msal/README.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
       ]
     },
     "source:packages/adapters/oidc/README.md": {
-      "fingerprint": "38a8bc2e8ab21f7cceebb2b3231f95955d1f68297d03dd33d5d04063653fed2f",
+      "fingerprint": "2d3bddc50e7cd2c80020e5c3b56ed570f11fc5d6f022e3668e9d6ebb528b395c",
       "snapshot": {
-        "packages/adapters/oidc/README.md": "3c53f5fa05d3ba32c31ac011cb281fe6eed47599f65a3b9a0d4040f504e6d123"
+        "packages/adapters/oidc/README.md": "0307e4ea45f6513e2e4e237b03c62caf568c08dbb342461542d8ef65f0ee487e"
       },
-      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
       "outcome": "updated",
-      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
+      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
       "evidence": [
-        "Changed: packages/adapters/oidc/README.md at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
+        "Changed: packages/adapters/oidc/README.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
       ]
     },
     "source:packages/adapters/okta/README.md": {
-      "fingerprint": "e69052f2812814bba9a64764b1f0ecd543b33bcd62415d59ebdc1905b3a4a7cf",
+      "fingerprint": "d35f585d17f5e3453b695bcc61ac4ebdaa30f99ac0c672aab4ac1171121d3c59",
       "snapshot": {
-        "packages/adapters/okta/README.md": "88b53b1837dff8dc7a929dc1e15170c2c0abb4dcde8afcb8b512a7d5461b8c94"
+        "packages/adapters/okta/README.md": "dd7c86b0646d79535dfe966ca9192d99ff18dc9a660b9cc893f3494e3a2bb9ca"
       },
-      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
       "outcome": "updated",
-      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
+      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
       "evidence": [
-        "Changed: packages/adapters/okta/README.md at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
+        "Changed: packages/adapters/okta/README.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
       ]
     },
     "source:packages/adapters/supabase-node/README.md": {
-      "fingerprint": "2c6049de167139d35189721eca9f91b2dfe7ead6e3ac6ef2336807e7435f5a8a",
+      "fingerprint": "42bcb5153413af4e1cf1fc0844e4c41ee759da9b5b9d7ecd3b803f0859657aa9",
       "snapshot": {
-        "packages/adapters/supabase-node/README.md": "034d36a6f1f14eb18fd651240021880f5d998371ac2469e6c46cf354c584897f"
+        "packages/adapters/supabase-node/README.md": "904bf1faf750d04af305c359e2589b1b34197219fdf2dc90a4abdb9223b6548e"
       },
-      "head": "f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea",
-      "outcome": "no-change",
-      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "outcome": "updated",
+      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
       "evidence": [
-        "Changed: packages/adapters/supabase-node/README.md at f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea"
+        "Changed: packages/adapters/supabase-node/README.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
       ]
     },
     "source:packages/adapters/supabase/README.md": {
-      "fingerprint": "09060cffb6822ebc5db857ead9a14ca5018eebf6fa33eb57184d98c153e2a990",
+      "fingerprint": "fd8e77b8e877a479bcb3e9eea95c8ec751055d71204e0ef83686802d56d35dcd",
       "snapshot": {
-        "packages/adapters/supabase/README.md": "9aea67ead0e0dfc0564fe92d39d1d207194ce8382692b486d93ff825b4d24718"
+        "packages/adapters/supabase/README.md": "0ffa7539d3170f14701ad2d9b8bb2e1c955c890d2ebdc08d5561d98e9c41f3d2"
       },
-      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
       "outcome": "updated",
-      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
+      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
       "evidence": [
-        "Changed: packages/adapters/supabase/README.md at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
+        "Changed: packages/adapters/supabase/README.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
       ]
     },
     "source:packages/adapters/workos-node/README.md": {
-      "fingerprint": "91ecfa2a509a77a5f5850a577223dba05cb9ef12b19c3d11501768d6179a9926",
+      "fingerprint": "91cf47867924720bf2757a14cf716bf2d043d9eb3bdbcc3b55fb255959883760",
       "snapshot": {
-        "packages/adapters/workos-node/README.md": "d05e96cf3bf6f7a51ac70ef877a363115fcb22cf9e76f73ecf0d4297cefc6278"
+        "packages/adapters/workos-node/README.md": "35ebf4ca9d813a3a64094fe7cd2005500becb793a48508d48d3a857518046468"
       },
-      "head": "f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea",
-      "outcome": "no-change",
-      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "outcome": "updated",
+      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
       "evidence": [
-        "Changed: packages/adapters/workos-node/README.md at f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea"
+        "Changed: packages/adapters/workos-node/README.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
       ]
     },
     "source:packages/adapters/workos/README.md": {
-      "fingerprint": "474d838ec0e3a3a9a58bbbb65524c8df8705eded3e2d1c8a948b961d5bf7ccbf",
+      "fingerprint": "fcd0f3332d92d197cc8673b7416ef43a1a2515bdb99aafb517919b87730443af",
       "snapshot": {
-        "packages/adapters/workos/README.md": "7085181de3047d7bca7c0c1ce81fcd2c143c6738d849f394aa1f4aa1c5bfbceb"
+        "packages/adapters/workos/README.md": "8458d706c24d37230dbe2bb41ee4d9ffcfa7fe095fa7f37a0fdd28777c5d4e03"
       },
-      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
       "outcome": "updated",
-      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
       "evidence": [
-        "Changed: packages/adapters/workos/README.md at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+        "Changed: packages/adapters/workos/README.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
       ]
     },
     "source:packages/browser/README.md": {
-      "fingerprint": "c73bcb2fac20069a56a28e952d0e3e39d31a08003b683b09b9f119ccc0b666ad",
+      "fingerprint": "424972d819b928598ee60216f1a3857bb74ab43c75b16549fa2dae644a7c0e2b",
       "snapshot": {
-        "packages/browser/README.md": "f2abc841bda3598cf25ea0d3ac43b0131ffba0174f4f7a01af6c1d05575b2795"
+        "packages/browser/README.md": "180f681fcf7826708887a1abaf1bc213d3385e8d1b5b137915c0898cb137b65c"
       },
-      "head": "d92187d693a8848415692815e6c11c164b64daaf",
+      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
       "outcome": "updated",
-      "reason": "The version, the peer range or the changelog of the release. Nothing else changes.",
-      "evidence": ["packages/browser/README.md"]
+      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
+      "evidence": [
+        "Changed: packages/browser/README.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
+      ]
     },
     "source:packages/core/README.md": {
-      "fingerprint": "5ef91631e19a1832076407ef3888d47e802cf4b2db9df8e949579e5d9f6e1f8c",
+      "fingerprint": "512f92eaa2c5b76d97725dde6339d235ee7eba661e21638dc934bad02dcaa8e6",
       "snapshot": {
-        "packages/core/README.md": "9f1dd5a4bcc3ae054cf9f814ce561837f59eb844107687889db4d229c3869adc"
+        "packages/core/README.md": "2eb44e7c8358c76cf0a3f5af7848f44ceae0e05f09cb57ebb9856024fa64ea77"
       },
-      "head": "d92187d693a8848415692815e6c11c164b64daaf",
+      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
       "outcome": "updated",
-      "reason": "The version, the peer range or the changelog of the release. Nothing else changes.",
-      "evidence": ["packages/core/README.md"]
+      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
+      "evidence": [
+        "Changed: packages/core/README.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
+      ]
     },
     "source:packages/devtools/README.md": {
-      "fingerprint": "008faaa854f91be3f23ab0179723ccfb01173d6a119d427208f29ba294feac59",
+      "fingerprint": "a623bbf0692addc58a6cf81bf8f960636fa5d1c47d84cc518ba18af0c2dacb19",
       "snapshot": {
-        "packages/devtools/README.md": "9385f5e7150b437950b40677ea44f38a4487c2cd8bf333be20ca17d7e589691b"
+        "packages/devtools/README.md": "9b955a811857a24a3f302025df01d394f941a145b526590eb11e40b4d3a2f0de"
       },
-      "head": "f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea",
-      "outcome": "no-change",
-      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "outcome": "updated",
+      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
       "evidence": [
-        "Changed: packages/devtools/README.md at f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea"
+        "Changed: packages/devtools/README.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
       ]
     },
     "source:packages/react-native/README.md": {
@@ -795,51 +809,51 @@
       "evidence": ["packages/react-native/README.md"]
     },
     "source:packages/react/README.md": {
-      "fingerprint": "794d6b875efcb2643ccbb258c34de06eccb15b2372c8b013656c219703a3637b",
+      "fingerprint": "cf5f9ae0cff14e9316ea6efbe267108d553f0d3abf5b9421db63ba41933ef74c",
       "snapshot": {
-        "packages/react/README.md": "82280ae5e10e69ca69308ebc3f86b9c15f1f290f3a7da7e816424a4de6e0b579"
+        "packages/react/README.md": "7c3a175e4dd9e4277412cb8dd708a3952f2d53d08867fc97492e2a193d73e5ab"
       },
-      "head": "f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea",
-      "outcome": "no-change",
-      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "outcome": "updated",
+      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
       "evidence": [
-        "Changed: packages/react/README.md at f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea"
+        "Changed: packages/react/README.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
       ]
     },
     "source:packages/solid/README.md": {
-      "fingerprint": "f104a55f06a3bcb4bb19ed97b59839bb580b44850caa25b9465c6cdfba18ae9e",
+      "fingerprint": "6f041b8f8c8b3f603f14bd3e9f889e5345284972ec25473499ef583ef6f0b21f",
       "snapshot": {
-        "packages/solid/README.md": "2007b2844fdf336c5d755341beb7c6fcf3791f732abe883e7f62f955b28277a4"
+        "packages/solid/README.md": "d1f63c1c0f637b495e36910d789f3fce468495a5b28a65da8a711b84e8a6ca78"
       },
-      "head": "f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea",
-      "outcome": "no-change",
-      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "outcome": "updated",
+      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
       "evidence": [
-        "Changed: packages/solid/README.md at f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea"
+        "Changed: packages/solid/README.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
       ]
     },
     "source:packages/svelte/README.md": {
-      "fingerprint": "e53cde08c5a01fd9f6314aa52056a308aad465ffc7e060ea0bd01ecd67bf9ccb",
+      "fingerprint": "a1c830804e680b18d29f4495fc22ac2ca3d6f0e7186731682a2773d5e1bd199b",
       "snapshot": {
-        "packages/svelte/README.md": "8f1a12c85171a6492e1df4a768ad13a26e177df681548536fa5d2b4c766515e6"
+        "packages/svelte/README.md": "1a260639c0e970f116c130c5f4382167d16d6c5e6a1570b5450dab706178f6c7"
       },
-      "head": "f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea",
-      "outcome": "no-change",
-      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "outcome": "updated",
+      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
       "evidence": [
-        "Changed: packages/svelte/README.md at f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea"
+        "Changed: packages/svelte/README.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
       ]
     },
     "source:packages/vue/README.md": {
-      "fingerprint": "6eb07aa30025d796991a5205722c14de9bc2d791b9a8bb5b8e246ae97bf24aaf",
+      "fingerprint": "598cf56186e0d7759a6f7af01761a9336f7e407a9d2865f6910e119157ecdf80",
       "snapshot": {
-        "packages/vue/README.md": "92be057ab58787a020396bd820653255a080bfe8738207bbfa465abaa3cd133b"
+        "packages/vue/README.md": "a82d20ef4ee274795b3925d0dc02705eec5e85404e882202a3f637ba346f2b6c"
       },
-      "head": "f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea",
-      "outcome": "no-change",
-      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "outcome": "updated",
+      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
       "evidence": [
-        "Changed: packages/vue/README.md at f58edc231f18d1ca4f24b1f9cd6a5212b22b34ea"
+        "Changed: packages/vue/README.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
       ]
     },
     "source:examples/react/src/components/Common/TanStackDevtoolsShell.tsx": {
@@ -875,14 +889,16 @@
       "evidence": ["docs/adapters/better-auth.md"]
     },
     "source:docs/verification.md": {
-      "fingerprint": "c9667aab43abc70e8334a766c6e4a708e91bc285505ce722d96f5eae09050cd2",
+      "fingerprint": "eb149faac10593dc7dc6baf70e262a6d1660ac1e96caf0d61fc379b8f89f5508",
       "snapshot": {
-        "docs/verification.md": "0c46b6925d59469c07e502cd59a3f9858950e316cabd594c3bae2b4ab49c5e25"
+        "docs/verification.md": "e36cd6c0307462f2053b6d11b425adafd4a3c375b78c3f57c24c5c4a6757e89d"
       },
-      "head": "30993c57786cdf5b99a66b6ea878e28cb93d4a56",
+      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
       "outcome": "updated",
-      "reason": "Says what the Expo example did on two phones on 29 December 2026, with a Pulse.",
-      "evidence": ["docs/verification.md"]
+      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
+      "evidence": [
+        "Changed: docs/verification.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
+      ]
     },
     "source:examples/react/README.md": {
       "fingerprint": "8b1c88e32025845e2ebfbe685d1a055fddbac824ef2d7cfe465ecd3c4de3c8e0",
@@ -3443,15 +3459,15 @@
       ]
     },
     "source:packages/adapters/auth0-react-native/src/auth0.sdk.test.ts": {
-      "fingerprint": "331280d14b15bb9a7f523830bbb2d1e89378698fe994e5665e6b49006000bd72",
+      "fingerprint": "5c8b79930f878a59ab26433b5c6987531f001c2f360a8c74a993f26a0b866511",
       "snapshot": {
-        "packages/adapters/auth0-react-native/src/auth0.sdk.test.ts": "1fae4cd82717f5b7332448f5392950013f81f0bde3779b9cef44fdcd877c9d84"
+        "packages/adapters/auth0-react-native/src/auth0.sdk.test.ts": "063408e9d7385bbdcb50896545b711d4268cb0440a1515b7012034d2fca4cfe8"
       },
-      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
       "outcome": "updated",
-      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
       "evidence": [
-        "Changed: packages/adapters/auth0-react-native/src/auth0.sdk.test.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+        "Changed: packages/adapters/auth0-react-native/src/auth0.sdk.test.ts at de8ca7449886457ebf3b39a5589e18baf7977ef9"
       ]
     },
     "source:packages/adapters/auth0-react-native/src/auth0.test.ts": {
@@ -3527,15 +3543,15 @@
       ]
     },
     "source:packages/adapters/auth0-react-native/src/utils/getCredentialsError.test.ts": {
-      "fingerprint": "7cd8e009d8514fc24d1a2e472201666f356d46ba6664841530a55b201549f57a",
+      "fingerprint": "0871211cf484478a4bd64b435a7c646ca21d78d0422497df5b264716a33514ba",
       "snapshot": {
-        "packages/adapters/auth0-react-native/src/utils/getCredentialsError.test.ts": "1d146030f405186772a7cc263e16cb614fb2e0e39d38c5fe9708c9200368c4b4"
+        "packages/adapters/auth0-react-native/src/utils/getCredentialsError.test.ts": "32839c5e04dd75c8f578b042fb37bc1090e2acbab81261e42ceb3d9539265fac"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "outcome": "updated",
+      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
       "evidence": [
-        "Changed: packages/adapters/auth0-react-native/src/utils/getCredentialsError.test.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/auth0-react-native/src/utils/getCredentialsError.test.ts at de8ca7449886457ebf3b39a5589e18baf7977ef9"
       ]
     },
     "source:packages/adapters/auth0-react-native/src/utils/getCredentialsError.ts": {
@@ -7949,15 +7965,15 @@
       ]
     },
     "source:packages/devtools/src/anchorDevtoolsPlugin.test.ts": {
-      "fingerprint": "8ee58ede1d838899d88a7fa183c05885f847e4db0a76857571abcdf96ab0b344",
+      "fingerprint": "39310f1711553429fc25efe338b3be6d955067cd2019c9c94a3146bcb24b0858",
       "snapshot": {
-        "packages/devtools/src/anchorDevtoolsPlugin.test.ts": "27d8e6af583ee4358e8f3cfaa88d3c971a39fcfa8862d2e1051c1847f9e109cf"
+        "packages/devtools/src/anchorDevtoolsPlugin.test.ts": "a98d0f98877476153caba16d6d502892bc87fcfe12180f58dc6baac8b76dbe2b"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "outcome": "updated",
+      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
       "evidence": [
-        "Changed: packages/devtools/src/anchorDevtoolsPlugin.test.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/devtools/src/anchorDevtoolsPlugin.test.ts at de8ca7449886457ebf3b39a5589e18baf7977ef9"
       ]
     },
     "source:packages/devtools/src/components/Devtools.tsx": {
@@ -8285,15 +8301,15 @@
       ]
     },
     "source:packages/devtools/src/react.test.ts": {
-      "fingerprint": "537097078cead73ab594498ee0c5e4c94da2a6fd8ef383025e62602316446456",
+      "fingerprint": "0a49dffe98b9665026bbcd26ff72a4fbb13c33f9a3bbd40fdd54043e48aa22d6",
       "snapshot": {
-        "packages/devtools/src/react.test.ts": "97474cef9285109247cee15c1c5efcec23a564eafb85cafed5b8ce952e9b39f7"
+        "packages/devtools/src/react.test.ts": "26aa60751c1278afa4fa13db0ab88e9c61e1fdfddfba2ad90ee6c3276124598f"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "outcome": "updated",
+      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
       "evidence": [
-        "Changed: packages/devtools/src/react.test.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/devtools/src/react.test.ts at de8ca7449886457ebf3b39a5589e18baf7977ef9"
       ]
     },
     "source:packages/devtools/src/solid.server.test.ts": {
@@ -8381,15 +8397,15 @@
       ]
     },
     "source:packages/devtools/src/tanstackShell.fixture.ts": {
-      "fingerprint": "269cc7f141943364d5c003696b946797773787c7a9dc9cf1e876bd454ef16611",
+      "fingerprint": "95e94700fc67bfb7e2dc8c026503874b05684bffd3c642ea11d723a0e6d45e2c",
       "snapshot": {
-        "packages/devtools/src/tanstackShell.fixture.ts": "18a0b33b818b651f52fe783307f64dd258d40901358d70aac8ca8ed9d95d94f9"
+        "packages/devtools/src/tanstackShell.fixture.ts": "f1dc9f2cb9bc6d67b03c198078a39c98113f50fe9b8df5b842df5ba53599db26"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "outcome": "updated",
+      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
       "evidence": [
-        "Changed: packages/devtools/src/tanstackShell.fixture.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/devtools/src/tanstackShell.fixture.ts at de8ca7449886457ebf3b39a5589e18baf7977ef9"
       ]
     },
     "source:packages/devtools/src/types/internal/InspectorProps.ts": {
@@ -9417,15 +9433,15 @@
       "evidence": ["docs/adapters/amplify.md"]
     },
     "source:docs/adapters/auth0-react-native.md": {
-      "fingerprint": "25063b3ed7f6c8db5778d449da0db9179d75f5ceaddbc5e8ca55ffba36432e6e",
+      "fingerprint": "0a794e08dd8538cdd7f0b9cad7fc48757ddfefd822b007d2d32dab14726419c8",
       "snapshot": {
-        "docs/adapters/auth0-react-native.md": "4f9f03c78f188aa0133aaefc0a8142ca892977a3525146c74cb7ce4f9d9b0183"
+        "docs/adapters/auth0-react-native.md": "4be2a6ca50aec2ffa94880219b37a020b2ab41aed5924aed067416f604a7d498"
       },
-      "head": "44de2362a457c1e42ce519f5b4bacd891933a12c",
-      "outcome": "no-change",
-      "reason": "Two internal repairs in the session runtime and a sentence about a limit of the auth0-react-native adapter. No name, option, type or default changed, and the skills say the same as before.",
+      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "outcome": "updated",
+      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
       "evidence": [
-        "Changed: docs/adapters/auth0-react-native.md at 44de2362a457c1e42ce519f5b4bacd891933a12c"
+        "Changed: docs/adapters/auth0-react-native.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
       ]
     },
     "source:docs/adapters/keycloak.md": {
@@ -9549,15 +9565,15 @@
       ]
     },
     "source:packages/adapters/auth0-react-native/src/regressions.test.ts": {
-      "fingerprint": "5122a886bfa85f829f17c4c43f0573a968caed9b5f78e14743b3a48e77c7c426",
+      "fingerprint": "b71cfe2645e4dd63267dede5c3cb4a0e49ae5f5b0052e9e12f98613f883f2e24",
       "snapshot": {
-        "packages/adapters/auth0-react-native/src/regressions.test.ts": "51a1ad557bc67ef4d535185e06598739b746fdb50dbc23bbbf71777ff85716df"
+        "packages/adapters/auth0-react-native/src/regressions.test.ts": "bdbd4245eae56e984a9d11c4f797bc09e5cd613f69ed1a3375877e64b769d0b8"
       },
-      "head": "68adb26e81ab31dec261ae442d36e6f6d8ecea07",
+      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
       "outcome": "updated",
-      "reason": "The auth0-adapter skill names act in the context and says that a refused login signs out; end-session names the unknown answer of react-native-auth0. The other adapter fixes change no sentence of a skill.",
+      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
       "evidence": [
-        "Changed: packages/adapters/auth0-react-native/src/regressions.test.ts at 68adb26e81ab31dec261ae442d36e6f6d8ecea07"
+        "Changed: packages/adapters/auth0-react-native/src/regressions.test.ts at de8ca7449886457ebf3b39a5589e18baf7977ef9"
       ]
     },
     "source:packages/adapters/auth0-react-native/src/utils/constants/answers.ts": {
@@ -10375,15 +10391,15 @@
       ]
     },
     "source:docs/adapters/firebase-react-native.md": {
-      "fingerprint": "df491ce3f04c4686b6e7d8e8da7e5f8a38ba5837729433f3378a25b35ccf4ebd",
+      "fingerprint": "cc424445e2b092ad0d9bb5f15e0574f71850624f0ab7abe70610a7a5d83c268d",
       "snapshot": {
-        "docs/adapters/firebase-react-native.md": "ef5794f955720a8ab5f3a8bc2d12309691a2366b5f81602b7a08edfe36b278dd"
+        "docs/adapters/firebase-react-native.md": "3b890ce7b4ec9652b54dd0463fd3595f6fa66dea2dd8ae2bfdd957d1d821c774"
       },
-      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
       "outcome": "updated",
-      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
+      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
       "evidence": [
-        "Changed: docs/adapters/firebase-react-native.md at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
+        "Changed: docs/adapters/firebase-react-native.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
       ]
     },
     "source:docs/internals/architecture.md": {
@@ -10843,6 +10859,54 @@
       "outcome": "updated",
       "reason": "The return to the foreground is a hint over a Pulse, and visibility() and appState() are gone. The skills that name them are updated.",
       "evidence": ["packages/react-native/tsdown.config.ts"]
+    },
+    "source:README.md": {
+      "fingerprint": "cf2364cf2a68b220b8b23027b7b1359546e4f735bee96d2249f1074e89332417",
+      "snapshot": {
+        "README.md": "50a46a7e0b2565324755ce696bb9d6d2bf13d13f3f15d93ff952a00197fa3c89"
+      },
+      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "outcome": "updated",
+      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
+      "evidence": [
+        "Changed: README.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
+      ]
+    },
+    "source:docs/adapters/workos-node.md": {
+      "fingerprint": "997c442faa3dd59ce1fe326884a9bb9414873b90f3225d4481af176330cf6fa1",
+      "snapshot": {
+        "docs/adapters/workos-node.md": "997bfe7f2f47d17939b37a3f052ab7ff07b585e09ae9d98e68d68a4d7a2b3e9e"
+      },
+      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "outcome": "updated",
+      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
+      "evidence": [
+        "Changed: docs/adapters/workos-node.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
+      ]
+    },
+    "source:packages/adapters/auth0-react-native/src/utils/constants/auth0.ts": {
+      "fingerprint": "3fcc89e9a94b707724305c45e898e01217c723395549b7041be9abc0781c8968",
+      "snapshot": {
+        "packages/adapters/auth0-react-native/src/utils/constants/auth0.ts": "db17f70f40647ff8766b1f8799aa795dc29ec2d605e7c5da7394e9fc7df011fb"
+      },
+      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "outcome": "updated",
+      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
+      "evidence": [
+        "Changed: packages/adapters/auth0-react-native/src/utils/constants/auth0.ts at de8ca7449886457ebf3b39a5589e18baf7977ef9"
+      ]
+    },
+    "source:packages/adapters/workos-node/src/fakeWorkosApi.fixture.ts": {
+      "fingerprint": "dea8b5e073882d81c53d06eaf54e1faed7193826b03f973ebb2fd5b6eb6cc244",
+      "snapshot": {
+        "packages/adapters/workos-node/src/fakeWorkosApi.fixture.ts": "ff39279b66c6d12febe3f82dd9aed52c4dee52b254b14e0133e3d8b319da64ea"
+      },
+      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "outcome": "updated",
+      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
+      "evidence": [
+        "Changed: packages/adapters/workos-node/src/fakeWorkosApi.fixture.ts at de8ca7449886457ebf3b39a5589e18baf7977ef9"
+      ]
     }
   }
 }

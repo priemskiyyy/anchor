@@ -11,7 +11,7 @@ metadata:
   purpose: "Teach how the Supabase adapter maps one supabase-js client onto Anchor: sign-in stays with the client through anchor.native, every auth event is pushed, tokens come from the session that asked, and sign-out ends only this session instead of the global default."
   type: core
   library: "@priemskiyyy/anchor-supabase"
-  library_version: "0.3.0"
+  library_version: "0.3.1"
 sources:
   - src/supabase.ts
   - priemskiyyy/anchor:docs/adapters/supabase.md
