@@ -1,14 +1,14 @@
 import { AnchorError } from "@priemskiyyy/anchor";
 import {
+  LOGIN_REQUIRED_CODES,
   NO_CURRENT_USER,
-  USER_TOKEN_EXPIRED,
 } from "src/utils/constants/firebase";
 import { getFirebaseErrorCode } from "src/utils/getFirebaseErrorCode";
 
 export const getIdTokenError = (error: unknown) => {
   const code = getFirebaseErrorCode(error);
 
-  if (code === USER_TOKEN_EXPIRED) {
+  if (code !== null && Object.hasOwn(LOGIN_REQUIRED_CODES, code)) {
     return new AnchorError({
       code: "INTERACTION_REQUIRED",
       message: "Firebase needs the user to sign in again.",

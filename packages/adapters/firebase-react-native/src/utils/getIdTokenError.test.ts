@@ -1,15 +1,23 @@
 import { getIdTokenError } from "src/utils/getIdTokenError";
 import { expect, test } from "vitest";
 
-test("an expired user credential becomes INTERACTION_REQUIRED with the Firebase error as its cause", () => {
-  const expired = { code: "auth/user-token-expired" };
+test.each([
+  "auth/user-token-expired",
+  "auth/invalid-user-token",
+  "auth/user-disabled",
+  "auth/user-not-found",
+])(
+  "a credential refused with %s becomes INTERACTION_REQUIRED with the Firebase error as its cause",
+  (code) => {
+    const refused = { code };
 
-  expect(getIdTokenError(expired)).toMatchObject({
-    name: "AnchorError",
-    code: "INTERACTION_REQUIRED",
-    cause: expired,
-  });
-});
+    expect(getIdTokenError(refused)).toMatchObject({
+      name: "AnchorError",
+      code: "INTERACTION_REQUIRED",
+      cause: refused,
+    });
+  },
+);
 
 test("a native SDK that holds no user becomes SESSION_CHANGED with the Firebase error as its cause", () => {
   const missing = { code: "auth/no-current-user" };
