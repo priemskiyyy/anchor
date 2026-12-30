@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/anchor-auth0-react-native",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Auth0 sessions for Anchor on React Native: the credentials manager's session and its access tokens, over the react-native-auth0 client you inject.",
   "type": "module",
   "license": "MIT",
@@ -38,7 +38,7 @@
   },
   "peerDependencies": {
     "@priemskiyyy/anchor": ">=0.3.0 <0.4",
-    "react-native-auth0": ">=5.8.0 <6"
+    "react-native-auth0": ">=5.8.0 <7"
   },
   "peerDependenciesMeta": {
     "react-native-auth0": {

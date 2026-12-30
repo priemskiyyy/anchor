@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/anchor-firebase",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Firebase Auth sessions for Anchor: the signed-in user observed through onIdTokenChanged and its ID tokens, over the modular Auth instance you inject.",
   "type": "module",
   "license": "MIT",
@@ -39,7 +39,7 @@
   },
   "peerDependencies": {
     "@priemskiyyy/anchor": ">=0.3.0 <0.4",
-    "firebase": ">=10.3.0 <13"
+    "firebase": ">=10.3.0 <14"
   },
   "peerDependenciesMeta": {
     "firebase": {

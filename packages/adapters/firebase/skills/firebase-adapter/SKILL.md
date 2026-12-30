@@ -12,7 +12,7 @@ metadata:
   purpose: "Teach how the Firebase adapter maps one Firebase Auth instance onto Anchor: sign-in stays with the SDK through anchor.native, onIdTokenChanged reports most changes but not profile edits, the ID token is minted per session, and signing out has no remote step."
   type: core
   library: "@priemskiyyy/anchor-firebase"
-  library_version: "0.3.0"
+  library_version: "0.3.1"
 sources:
   - src/firebase.ts
   - src/types/FirebaseSessionUser.ts
@@ -23,7 +23,7 @@ requires:
 
 # Firebase
 
-Read anchor-runtime first. `@priemskiyyy/anchor-firebase` observes the modular `Auth` instance your application initialized. It supports `firebase` 10.3 or newer, below 13.
+Read anchor-runtime first. `@priemskiyyy/anchor-firebase` observes the modular `Auth` instance your application initialized. It supports `firebase` 10.3 or newer, below 14.
 
 ## Rules
 

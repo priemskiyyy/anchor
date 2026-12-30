@@ -12,7 +12,7 @@ description: "Firebase Auth sessions for Anchor over the modular Auth you initia
 pnpm add @priemskiyyy/anchor @priemskiyyy/anchor-firebase firebase
 ```
 
-The adapter supports `firebase` 10.3 or newer, below 13.
+The adapter supports `firebase` 10.3 or newer, below 14.
 
 ## Create an Anchor
 
@@ -98,4 +98,4 @@ Linking an anonymous user to an account keeps its `uid` but ends its guest sessi
 
 Sign-in methods, account linking, multi-factor enrollment and challenges, email verification, custom claims, persistence settings, and ID token results (`getIdTokenResult`) stay with the Firebase SDK. Read them through `anchor.native`.
 
-The adapter runs against a fake modelled on firebase 12.19.0 and the real SDK in Node; see the [verification matrix](../verification.md). Requests on a server are read by [Firebase on the server](firebase-node.md), and React Native Firebase has [its own adapter](firebase-react-native.md). The [package README](https://github.com/priemskiyyy/anchor/tree/main/packages/adapters/firebase#readme) is the reference.
+The adapter runs against a fake modelled on firebase 12.19.0 and the real SDK, 13.5.1, in Node; see the [verification matrix](../verification.md). Requests on a server are read by [Firebase on the server](firebase-node.md), and React Native Firebase has [its own adapter](firebase-react-native.md). The [package README](https://github.com/priemskiyyy/anchor/tree/main/packages/adapters/firebase#readme) is the reference.

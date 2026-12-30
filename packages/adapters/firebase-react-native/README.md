@@ -2,7 +2,7 @@
 
 Firebase Authentication sessions for Anchor on React Native, over the `Auth` instance of `@react-native-firebase/auth` your application uses. The adapter observes `onIdTokenChanged`, answers the signed-in user as a session of your project's issuer, mints the user's ID token for each token profile only when the native SDK minted it for the session's user, and ends the session with `signOut()`. It never initializes Firebase and never signs anyone in: that stays with `anchor.native`, which is your `Auth`. In a browser, or with the Firebase JS SDK on React Native, use `@priemskiyyy/anchor-firebase` instead.
 
-Version 0.3.0 is a preview. APIs may change before 1.0. See the [verification limits](https://github.com/priemskiyyy/anchor/blob/main/docs/verification.md) before adopting an adapter.
+Version 0.3.1 is a preview. APIs may change before 1.0. See the [verification limits](https://github.com/priemskiyyy/anchor/blob/main/docs/verification.md) before adopting an adapter.
 
 ## Installation
 
@@ -90,9 +90,9 @@ Sign-in methods and the native provider SDKs, phone auth and `verifyPhoneNumber`
 
 ## Tests
 
-- Unit tests run over an in-process fake modelled on `@react-native-firebase/auth` 26.4.0, including the conformance suite: its JavaScript mirror of the native user, `authStateReady`, the microtask call of a new listener, React Native's `EventEmitter` loop, `getIdTokenResult` minting for whichever user the native SDK holds, and the `auth/no-current-user` refusals of `getIdTokenResult` and `signOut`.
-- The contracts file typechecks the real `Auth`, `User` and `getAuth` of 26.4.0 and pins the fake's members to theirs.
-- The real JavaScript of `@react-native-firebase/app` and `@react-native-firebase/auth` 26.4.0 runs in Node over the module React Native Firebase registers for platforms without the native SDKs, which drives the Firebase JS SDK 12.17.1 it depends on, against in-process Identity Toolkit and Secure Token endpoints; only React Native's own modules, which are Flow source, are replaced. There: a first read waits for the user that module restores and never answers `signed-out`, an anonymous sign-in through the modular API is pushed and mints its ID token and a forced one through the refresh grant, a token the native side mints after it switched users, before the JavaScript heard of it, is refused with `SESSION_CHANGED`, an ending after the native side signed out on its own is `not-applicable`, and `dispose()` removes the listener.
+- Unit tests run over an in-process fake modelled on `@react-native-firebase/auth` 26.4.0, its members pinned to those of 27.2.0, including the conformance suite: its JavaScript mirror of the native user, `authStateReady`, the microtask call of a new listener, React Native's `EventEmitter` loop, `getIdTokenResult` minting for whichever user the native SDK holds, and the `auth/no-current-user` refusals of `getIdTokenResult` and `signOut`.
+- The contracts file typechecks the real `Auth`, `User` and `getAuth` of 27.2.0 and pins the fake's members to theirs.
+- The real JavaScript of `@react-native-firebase/app` and `@react-native-firebase/auth` 27.2.0 runs in Node over the module React Native Firebase registers for platforms without the native SDKs, which drives the Firebase JS SDK 13.3.0 it depends on, against in-process Identity Toolkit and Secure Token endpoints; only React Native's own modules, which are Flow source, are replaced. There: a first read waits for the user that module restores and never answers `signed-out`, an anonymous sign-in through the modular API is pushed and mints its ID token and a forced one through the refresh grant, a token the native side mints after it switched users, before the JavaScript heard of it, is refused with `SESSION_CHANGED`, an ending after the native side signed out on its own is `not-applicable`, and `dispose()` removes the listener.
 - Not run: the iOS and Android TurboModules, the native Firebase SDKs and their restoration from the keychain and shared preferences, the order in which a device delivers native events, native provider sign-in, and a real Firebase project.
 
 ## License
