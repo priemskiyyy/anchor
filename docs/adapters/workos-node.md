@@ -12,7 +12,7 @@ description: "WorkOS sessions for Anchor's server reads: each request's sealed s
 pnpm add @priemskiyyy/anchor @priemskiyyy/anchor-server @priemskiyyy/anchor-workos-node @workos-inc/node
 ```
 
-The adapter supports `@workos-inc/node` 10.
+The adapter supports `@workos-inc/node` 10.8 or newer, below 13. The `Date`s of a user, such as `createdAt`, are `Date` objects from version 12 on and were texts before, which your own `user` mapper sees.
 
 ## Read a request
 
@@ -81,4 +81,4 @@ A request's session mints nothing and ends nothing. The browser's Anchor, over [
 
 Signing in, AuthKit's code exchange, sealing the session into its cookie, signing out through WorkOS's logout URL, organizations, roles and permissions, and every other WorkOS API stay with `@workos-inc/node` and your server. The adapter only opens, verifies and refreshes the session a request's cookie carries.
 
-The adapter passes the server conformance suite over a fake modelled on `@workos-inc/node` 10.13.0 and over the real `WorkOS` client against an in-process fake of WorkOS's API, and a parity test runs both real SDKs in-process, in jsdom, and checks that it and the client adapter answer the same principal, user and flags; WorkOS's own API was not run. See the [verification matrix](../verification.md). The [package README](https://github.com/priemskiyyy/anchor/tree/main/packages/adapters/workos-node#readme) is the reference.
+The adapter passes the server conformance suite over a fake modelled on `@workos-inc/node` 10.13.0 and over the real `WorkOS` client, 12.6.0, against an in-process fake of WorkOS's API, and a parity test runs both real SDKs in-process, in jsdom, and checks that it and the client adapter answer the same principal, user and flags; WorkOS's own API was not run. See the [verification matrix](../verification.md). The [package README](https://github.com/priemskiyyy/anchor/tree/main/packages/adapters/workos-node#readme) is the reference.

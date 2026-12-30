@@ -12,7 +12,7 @@ description: "React Native Firebase sessions for Anchor: onIdTokenChanged pushes
 pnpm add @priemskiyyy/anchor @priemskiyyy/anchor-firebase-react-native @react-native-firebase/app @react-native-firebase/auth
 ```
 
-React Native Firebase needs its native modules: a development build or a bare app, never Expo Go. The adapter supports `@react-native-firebase/auth` 26.
+React Native Firebase needs its native modules: a development build or a bare app, never Expo Go. The adapter supports `@react-native-firebase/auth` 26 and 27.
 
 ## Create an Anchor
 
@@ -91,4 +91,4 @@ This is the mapping of `@priemskiyyy/anchor-firebase`, so one user is the same p
 
 Sign-in methods and the native provider SDKs, phone auth and `verifyPhoneNumber`, account linking, multi-factor enrollment and challenges, email verification, custom claims, the iOS keychain access group (`useUserAccessGroup`), the emulator, and ID token results beyond the token stay with React Native Firebase. Read them through `anchor.native`.
 
-The adapter runs against a fake modelled on `@react-native-firebase/auth` 26.4.0 and against that package's own JavaScript in Node, never on a device; see the [verification matrix](../verification.md) and [React Native and Expo](../react-native.md). The [package README](https://github.com/priemskiyyy/anchor/tree/main/packages/adapters/firebase-react-native#readme) is the reference.
+The adapter runs against a fake modelled on `@react-native-firebase/auth` 26.4.0 and against that package's own JavaScript, 27.2.0, in Node, never on a device; see the [verification matrix](../verification.md) and [React Native and Expo](../react-native.md). The [package README](https://github.com/priemskiyyy/anchor/tree/main/packages/adapters/firebase-react-native#readme) is the reference.
