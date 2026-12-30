@@ -64,3 +64,17 @@ test("a refresh supabase-js answers with an error is thrown as it is", async () 
     getSessionAccessToken(fake.sdk, request("ada", true)),
   ).rejects.toBe(failure);
 });
+
+test("a refresh that Supabase Auth refuses because the session ended asks for a login", async () => {
+  const fake = createFakeSupabase();
+
+  fake.signIn("ada");
+  fake.failures.refresh = {
+    name: "AuthApiError",
+    code: "refresh_token_not_found",
+  };
+
+  await expect(
+    getSessionAccessToken(fake.sdk, request("ada", true)),
+  ).rejects.toMatchObject({ code: "INTERACTION_REQUIRED" });
+});
