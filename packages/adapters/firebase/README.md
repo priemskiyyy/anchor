@@ -2,7 +2,7 @@
 
 Firebase Auth sessions for Anchor, over the modular `Auth` instance your application initialized. The adapter observes `onIdTokenChanged`, answers the signed-in user as a session of your project's issuer, mints the user's ID token for each token profile, and ends the session with `signOut()`. It never initializes Firebase and never signs anyone in: that stays with `anchor.native`, which is your `Auth`.
 
-Version 0.3.1 is a preview. APIs may change before 1.0. See the [verification limits](https://github.com/priemskiyyy/anchor/blob/main/docs/verification.md) before adopting an adapter.
+Version 0.3.2 is a preview. APIs may change before 1.0. See the [verification limits](https://github.com/priemskiyyy/anchor/blob/main/docs/verification.md) before adopting an adapter.
 
 ## Installation
 
@@ -62,7 +62,7 @@ Linking an anonymous user to an account keeps its `uid` but ends its guest sessi
 
 ## Tokens
 
-`session.getToken(profile)` checks that `auth.currentUser` is still the session's user, then calls `getIdToken(forceRefresh)`. The token's `kind` is `id-token` and its `scheme` is `Bearer`. An expired credential (`auth/user-token-expired`) rejects with `INTERACTION_REQUIRED`; any other failure rejects with `TOKEN_FAILED` and the Firebase error as its `cause`.
+`session.getToken(profile)` checks that `auth.currentUser` is still the session's user, then calls `getIdToken(forceRefresh)`. The token's `kind` is `id-token` and its `scheme` is `Bearer`. A refresh token Firebase refuses (`auth/invalid-refresh-token`) rejects with `INTERACTION_REQUIRED`. For an expired or revoked credential (`auth/user-token-expired`) and a disabled account (`auth/user-disabled`) the Firebase SDK signs the user out before it answers, so the state is `signed-out` and the token rejects with `SESSION_CHANGED`. Any other failure rejects with `TOKEN_FAILED`, and the Firebase error is always the `cause`.
 
 ## Ending the session
 
@@ -82,7 +82,7 @@ Sign-in methods, account linking, multi-factor enrollment and challenges, email 
 
 ## Tests
 
-Unit tests run over an in-process fake modelled on firebase 12.19.0, including the conformance suite. The contracts file typechecks the real `Auth` and `User` types. The real SDK, 13.5.1, runs in Node with in-memory persistence and no user. Sign-in against Firebase's servers or an emulator was not run.
+Unit tests run over an in-process fake modelled on firebase 12.19.0, including the conformance suite. The contracts file typechecks the real `Auth` and `User` types. The real SDK, 13.5.1, runs in Node with in-memory persistence and no user. The integration suite signs in against the Firebase Auth emulator in Chromium: a reload, a guest who signs up, two tabs, a deleted and a disabled user. Firebase's own servers were not run.
 
 ## License
 

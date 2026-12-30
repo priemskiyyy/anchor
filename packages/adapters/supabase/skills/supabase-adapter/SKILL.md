@@ -11,7 +11,7 @@ metadata:
   purpose: "Teach how the Supabase adapter maps one supabase-js client onto Anchor: sign-in stays with the client through anchor.native, every auth event is pushed, tokens come from the session that asked, and sign-out ends only this session instead of the global default."
   type: core
   library: "@priemskiyyy/anchor-supabase"
-  library_version: "0.3.1"
+  library_version: "0.3.2"
 sources:
   - src/supabase.ts
   - priemskiyyy/anchor:docs/adapters/supabase.md
@@ -112,7 +112,8 @@ export const callEdgeFunction = async <TUser>(
 - `getToken` reads `auth.getSession()` and checks that it still belongs to the session's user.
 - A forced request checks first and only then calls `auth.refreshSession()`, so it never refreshes another user's session.
 - The token's `kind` is `access-token` and its `scheme` is the session's `token_type`.
-- A supabase-js error rejects with `TOKEN_FAILED` and that error as `cause`.
+- A refresh refused because the session is over rejects with `INTERACTION_REQUIRED`: sign the user in again. The state can stay `signed-in` until the access token expires.
+- Any other supabase-js error rejects with `TOKEN_FAILED` and that error as `cause`.
 
 ### End this session or every session on purpose
 

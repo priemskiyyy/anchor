@@ -13,7 +13,7 @@ metadata:
   type: framework
   framework: vue
   library: "@priemskiyyy/anchor-vue"
-  library_version: "0.3.1"
+  library_version: "0.3.2"
 sources:
   - src/index.ts
   - src/composables/useSession.ts

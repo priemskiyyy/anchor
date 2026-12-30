@@ -13,7 +13,7 @@ metadata:
   type: framework
   framework: svelte
   library: "@priemskiyyy/anchor-svelte"
-  library_version: "0.3.1"
+  library_version: "0.3.2"
 sources:
   - src/index.ts
   - src/utilities/useSession.ts

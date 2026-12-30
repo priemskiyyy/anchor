@@ -13,7 +13,7 @@ metadata:
   type: framework
   framework: solid
   library: "@priemskiyyy/anchor-solid"
-  library_version: "0.3.1"
+  library_version: "0.3.2"
 sources:
   - src/index.ts
   - src/primitives/useSession.ts

@@ -140,4 +140,4 @@ The page returns to the `redirectUri` you gave `init()`, or to the current page.
 
 `init()` and its options, the login and registration redirects, the check-login iframe, the silent check-SSO page, account management, `loadUserProfile()` and `loadUserInfo()`, realm and client roles (`hasRealmRole`, `hasResourceRole`), required actions (`onActionUpdate`) and expiry notices (`onTokenExpired`) stay with keycloak-js. Read them through `anchor.native`.
 
-The adapter runs against a fake modelled on keycloak-js 26.2.4 and against keycloak-js itself in jsdom, over an in-process token endpoint; see the [verification matrix](../verification.md). The [package README](https://github.com/priemskiyyy/anchor/tree/main/packages/adapters/keycloak#readme) is the reference.
+The adapter runs against a fake modelled on keycloak-js 26.2.4 and against keycloak-js itself in jsdom, over an in-process token endpoint, and in Chromium against a real Keycloak server; see the [verification matrix](../verification.md). The [package README](https://github.com/priemskiyyy/anchor/tree/main/packages/adapters/keycloak#readme) is the reference.

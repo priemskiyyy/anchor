@@ -108,4 +108,4 @@ A provider that publishes no `end_session_endpoint` answers `{ local: "completed
 
 Sign-in redirects and popups and their callbacks, silent renewal scheduling (`automaticSilentRenew`), the session monitor and its check-session iframe, token revocation, DPoP proofs, the user info endpoint and claim merging stay with oidc-client-ts. Read them through `anchor.native`.
 
-The adapter runs against a fake modelled on oidc-client-ts 3.5.0 and against the real `UserManager` in Node, over an in-process token endpoint; see the [verification matrix](../verification.md). The [package README](https://github.com/priemskiyyy/anchor/tree/main/packages/adapters/oidc#readme) is the reference.
+The adapter runs against a fake modelled on oidc-client-ts 3.5.0 and against the real `UserManager` in Node, over an in-process token endpoint, and in Chromium against a real Keycloak server; see the [verification matrix](../verification.md). The [package README](https://github.com/priemskiyyy/anchor/tree/main/packages/adapters/oidc#readme) is the reference.

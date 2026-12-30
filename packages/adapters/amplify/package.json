@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/anchor-amplify",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Amazon Cognito sessions for Anchor: Hub events observed, tokens from fetchAuthSession and a sign-out of this device only, over the Amplify Auth you inject.",
   "type": "module",
   "license": "MIT",

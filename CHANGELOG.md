@@ -2,6 +2,118 @@
 
 Initial preview. APIs may change before 1.0. Real provider and native device verification is separate from the automated release checks; see [the verification matrix](docs/verification.md).
 
+## @priemskiyyy/anchor-supabase 0.3.2 - 2026-12-30
+
+- `getToken()` rejects with `INTERACTION_REQUIRED` when Supabase Auth refuses the refresh because the session is over: a refresh token it does not know or that is spent, an expired session, a deleted or a banned user. It was `TOKEN_FAILED`, as for a request that failed on the way.
+
+## @priemskiyyy/anchor-firebase 0.3.2 - 2026-12-30
+
+- `getToken()` rejects with `INTERACTION_REQUIRED` for a refresh token that Firebase refuses. It was `TOKEN_FAILED`.
+
+## @priemskiyyy/anchor-firebase-react-native 0.3.2 - 2026-12-30
+
+- `getToken()` rejects with `INTERACTION_REQUIRED` for an account that is disabled or deleted and for a credential that is not valid any more. It was `TOKEN_FAILED`.
+
+## @priemskiyyy/anchor-auth0-react-native 0.3.2 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/anchor-workos-node 0.3.2 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/anchor-browser 0.3.2 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/anchor 0.3.2 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/anchor-server 0.3.2 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/anchor-amplify 0.3.2 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/anchor-auth0 0.3.2 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/anchor-authjs 0.3.2 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/anchor-better-auth 0.3.2 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/anchor-better-auth-node 0.3.2 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/anchor-clerk 0.3.2 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/anchor-clerk-node 0.3.2 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/anchor-firebase-node 0.3.2 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/anchor-http 0.3.2 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/anchor-keycloak 0.3.2 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/anchor-msal 0.3.2 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/anchor-oidc 0.3.2 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/anchor-okta 0.3.2 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/anchor-supabase-node 0.3.2 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/anchor-workos 0.3.2 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/anchor-react 0.3.2 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/anchor-solid 0.3.2 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/anchor-svelte 0.3.2 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/anchor-vue 0.3.2 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/anchor-devtools 0.3.2 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
 ## @priemskiyyy/anchor-auth0-react-native 0.3.1 - 2026-12-30
 
 - It takes version 6 of `react-native-auth0` too. That version switches DPoP off by default. Logins that version 5 stored with its own default cannot be read then: the first state is `unavailable` until the user logs in again. Pass `useDPoP: true` to `new Auth0()` and they stay.
