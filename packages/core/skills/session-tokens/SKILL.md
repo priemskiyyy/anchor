@@ -11,7 +11,7 @@ metadata:
   purpose: "Teach that tokens are asked of the session object they belong to, at the moment a request needs one, so work started for one user can never complete with another user's token, and that per-session caches are keyed by session.key while durable per-user data is keyed by the principal."
   type: core
   library: "@priemskiyyy/anchor"
-  library_version: "0.3.1"
+  library_version: "0.3.2"
 sources:
   - src/types/AnchorSession.ts
   - src/types/GetTokenOptions.ts

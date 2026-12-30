@@ -11,7 +11,7 @@ metadata:
   purpose: "Teach request-scoped session reads on the server: one read per request with its own response headers, unavailable kept apart from signed-out, an explicit allowlist for what reaches the page, and never a browser Anchor shared across requests."
   type: core
   library: "@priemskiyyy/anchor-server"
-  library_version: "0.3.1"
+  library_version: "0.3.2"
 sources:
   - src/getRequestSession.ts
   - src/getSessionHydration.ts

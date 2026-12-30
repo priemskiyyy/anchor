@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/anchor-auth0",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Auth0 sessions for Anchor: the cached ID token, access tokens per audience and Auth0's logout page on ending, over the auth0-spa-js client you inject.",
   "type": "module",
   "license": "MIT",

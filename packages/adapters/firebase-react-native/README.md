@@ -2,7 +2,7 @@
 
 Firebase Authentication sessions for Anchor on React Native, over the `Auth` instance of `@react-native-firebase/auth` your application uses. The adapter observes `onIdTokenChanged`, answers the signed-in user as a session of your project's issuer, mints the user's ID token for each token profile only when the native SDK minted it for the session's user, and ends the session with `signOut()`. It never initializes Firebase and never signs anyone in: that stays with `anchor.native`, which is your `Auth`. In a browser, or with the Firebase JS SDK on React Native, use `@priemskiyyy/anchor-firebase` instead.
 
-Version 0.3.1 is a preview. APIs may change before 1.0. See the [verification limits](https://github.com/priemskiyyy/anchor/blob/main/docs/verification.md) before adopting an adapter.
+Version 0.3.2 is a preview. APIs may change before 1.0. See the [verification limits](https://github.com/priemskiyyy/anchor/blob/main/docs/verification.md) before adopting an adapter.
 
 ## Installation
 
@@ -68,7 +68,7 @@ This is the mapping of `@priemskiyyy/anchor-firebase`, so one user is the same p
 
 ## Tokens
 
-`session.getToken(profile)` checks that `auth.currentUser` is still the session's user, then calls `user.getIdTokenResult(forceRefresh)` and answers its `token`. React Native Firebase asks the native SDK for the token of whichever user it holds when the call runs, not of the user the JavaScript `User` stood for, so the adapter answers the token only when the claims the native SDK decoded from it name the session's `uid`. A token minted for someone else rejects with `SESSION_CHANGED`, and so does a native SDK that already holds no user (`auth/no-current-user`). The token's `kind` is `id-token` and its `scheme` is `Bearer`. An expired credential (`auth/user-token-expired`) rejects with `INTERACTION_REQUIRED`; any other failure rejects with `TOKEN_FAILED` and the React Native Firebase error as its `cause`.
+`session.getToken(profile)` checks that `auth.currentUser` is still the session's user, then calls `user.getIdTokenResult(forceRefresh)` and answers its `token`. React Native Firebase asks the native SDK for the token of whichever user it holds when the call runs, not of the user the JavaScript `User` stood for, so the adapter answers the token only when the claims the native SDK decoded from it name the session's `uid`. A token minted for someone else rejects with `SESSION_CHANGED`, and so does a native SDK that already holds no user (`auth/no-current-user`). The token's `kind` is `id-token` and its `scheme` is `Bearer`. A credential that expired or is not valid any more (`auth/user-token-expired`, `auth/invalid-user-token`) and an account that is disabled or deleted (`auth/user-disabled`, `auth/user-not-found`) reject with `INTERACTION_REQUIRED`; any other failure rejects with `TOKEN_FAILED` and the React Native Firebase error as its `cause`.
 
 ## Ending the session
 

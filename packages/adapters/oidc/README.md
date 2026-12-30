@@ -2,7 +2,7 @@
 
 OpenID Connect sessions for Anchor, over the oidc-client-ts `UserManager` your application configured, for Okta, Keycloak, Zitadel, Authentik, Cognito's hosted UI, Entra or any other OpenID Connect provider. The adapter answers the stored user as a session of its ID token's issuer and subject, hears every sign-in, renewal and removal through the `UserManager`'s events, mints the user's access token for each token profile, and ends the session by removing the user and handing back the provider's end-session page. Signing in, handling the callback and every redirect stay with `anchor.native`, which is your `UserManager`.
 
-Version 0.3.1 is a preview. APIs may change before 1.0. See the [verification limits](https://github.com/priemskiyyy/anchor/blob/main/docs/verification.md) before adopting an adapter.
+Version 0.3.2 is a preview. APIs may change before 1.0. See the [verification limits](https://github.com/priemskiyyy/anchor/blob/main/docs/verification.md) before adopting an adapter.
 
 ## Installation
 
@@ -106,7 +106,7 @@ Sign-in redirects and popups and their callbacks, silent renewal scheduling (`au
 
 ## Tests
 
-Unit tests run over an in-process fake modelled on oidc-client-ts 3.5.0, including the conformance suite. The contracts file typechecks the real `UserManager` and `IdTokenClaims` types. The real `UserManager` runs in Node against an in-process token endpoint: a password grant signs a user in through `userLoaded`, a forced token renews through the refresh token grant, `invalid_grant` becomes `INTERACTION_REQUIRED`, the end-session page equals the one its own `signoutRedirect()` opens, and its events stop reaching the adapter once `dispose()` removed its callbacks. Redirect and popup sign-in, the silent iframe, the session monitor and a real provider were not run.
+Unit tests run over an in-process fake modelled on oidc-client-ts 3.5.0, including the conformance suite. The contracts file typechecks the real `UserManager` and `IdTokenClaims` types. The real `UserManager` runs in Node against an in-process token endpoint: a password grant signs a user in through `userLoaded`, a forced token renews through the refresh token grant, `invalid_grant` becomes `INTERACTION_REQUIRED`, the end-session page equals the one its own `signoutRedirect()` opens, and its events stop reaching the adapter once `dispose()` removed its callbacks. The integration suite signs in against a real Keycloak 26.8.3 in Chromium: by redirect and in a popup, a forced renewal through the refresh token and through the silent iframe, the end-session page, a login an administrator ended, and a logout in another tab that the session monitor notices. No other provider was run.
 
 ## License
 

@@ -12,7 +12,7 @@ metadata:
   purpose: "Teach how the Firebase adapter maps one Firebase Auth instance onto Anchor: sign-in stays with the SDK through anchor.native, onIdTokenChanged reports most changes but not profile edits, the ID token is minted per session, and signing out has no remote step."
   type: core
   library: "@priemskiyyy/anchor-firebase"
-  library_version: "0.3.1"
+  library_version: "0.3.2"
 sources:
   - src/firebase.ts
   - src/types/FirebaseSessionUser.ts
@@ -151,7 +151,8 @@ export const getProjects = async <TUser>(
 
 - `session.getToken(profile)` checks that `auth.currentUser` is still the session's user, then calls `getIdToken(forceRefresh)`.
 - The token is `{ kind: "id-token", scheme: "Bearer" }`.
-- An expired credential (`auth/user-token-expired`) rejects with `INTERACTION_REQUIRED`: sign the user in again.
+- A refused refresh token (`auth/invalid-refresh-token`) rejects with `INTERACTION_REQUIRED`: sign the user in again.
+- For an expired credential or a disabled account Firebase signs the user out itself: the state is `signed-out` and the token rejects with `SESSION_CHANGED`.
 - Any other failure rejects with `TOKEN_FAILED` and the Firebase error as `cause`.
 
 ### Sign out on this device

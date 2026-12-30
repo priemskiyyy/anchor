@@ -12,7 +12,7 @@ metadata:
   purpose: "Teach how to translate one provider SDK onto Anchor's session contract and nothing more: a cold factory over the SDK the application created, answers built only from what the provider proves, and tokens and endings that refuse to act for any session other than the one they name, verified by the conformance suite."
   type: core
   library: "@priemskiyyy/anchor"
-  library_version: "0.3.1"
+  library_version: "0.3.2"
 sources:
   - src/types/SessionAdapter.ts
   - src/types/AdapterSession.ts

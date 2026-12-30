@@ -11,7 +11,7 @@ metadata:
   purpose: "Teach how to test session-dependent code deterministically with the core's mock adapter, by holding provider calls and settling them in the order a race needs, instead of mocking SDK modules, sleeping or faking timers."
   type: core
   library: "@priemskiyyy/anchor"
-  library_version: "0.3.1"
+  library_version: "0.3.2"
 sources:
   - src/mock/createMockAdapter.ts
   - src/mock/types/MockAdapterOptions.ts

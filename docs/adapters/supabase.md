@@ -66,7 +66,7 @@ Supabase exposes neither the project URL nor the session id outside the access t
 
 ## Tokens
 
-`session.getToken(profile)` reads `auth.getSession()` and checks that it still belongs to the session's user. A forced request checks first and only then calls `auth.refreshSession()`, so it never refreshes another user's session. The token's `kind` is `access-token` and its `scheme` is the session's `token_type`. An error supabase-js answers with rejects with `TOKEN_FAILED` and that error as its `cause`.
+`session.getToken(profile)` reads `auth.getSession()` and checks that it still belongs to the session's user. A forced request checks first and only then calls `auth.refreshSession()`, so it never refreshes another user's session. The token's `kind` is `access-token` and its `scheme` is the session's `token_type`. A refresh that Supabase Auth refuses because the session is over rejects with `INTERACTION_REQUIRED`: the refresh token is unknown or spent, the session expired, or the user was deleted or banned. Any other error of supabase-js, such as a failed request, rejects with `TOKEN_FAILED`. Both carry that error as their `cause`. supabase-js keeps a refused session for as long as its access token is valid, so the state stays `signed-in` until then.
 
 ## Ending the session
 
@@ -89,4 +89,4 @@ To sign the user out on every device, call `anchor.native.auth.signOut({ scope: 
 
 Sign-in methods, one-time passwords, OAuth redirects, MFA enrollment and assurance levels, password recovery screens, identity linking and user metadata updates stay with supabase-js. Read them through `anchor.native`.
 
-The adapter runs against a fake modelled on supabase-js 2.117.1 and the real client in Node; see the [verification matrix](../verification.md). Requests on a server are read by [Supabase on the server](supabase-node.md). The [package README](https://github.com/priemskiyyy/anchor/tree/main/packages/adapters/supabase#readme) is the reference.
+The adapter runs against a fake modelled on supabase-js 2.117.1 and the real client, in Node and in Chromium against a real Supabase Auth server; see the [verification matrix](../verification.md). Requests on a server are read by [Supabase on the server](supabase-node.md). The [package README](https://github.com/priemskiyyy/anchor/tree/main/packages/adapters/supabase#readme) is the reference.

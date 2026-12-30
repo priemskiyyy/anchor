@@ -80,7 +80,7 @@ Linking an anonymous user to an account keeps its `uid` but ends its guest sessi
 
 ## Tokens
 
-`session.getToken(profile)` checks that `auth.currentUser` is still the session's user, then calls `getIdToken(forceRefresh)`. The token's `kind` is `id-token` and its `scheme` is `Bearer`. An expired credential (`auth/user-token-expired`) rejects with `INTERACTION_REQUIRED`; any other failure rejects with `TOKEN_FAILED` and the Firebase error as its `cause`.
+`session.getToken(profile)` checks that `auth.currentUser` is still the session's user, then calls `getIdToken(forceRefresh)`. The token's `kind` is `id-token` and its `scheme` is `Bearer`. A refresh token Firebase refuses (`auth/invalid-refresh-token`) rejects with `INTERACTION_REQUIRED`. For an expired or revoked credential (`auth/user-token-expired`) and a disabled account (`auth/user-disabled`) the Firebase SDK signs the user out before it answers, so the state is `signed-out` and the token rejects with `SESSION_CHANGED`. Any other failure rejects with `TOKEN_FAILED`, and the Firebase error is always the `cause`.
 
 ## Ending the session
 
@@ -98,4 +98,4 @@ Linking an anonymous user to an account keeps its `uid` but ends its guest sessi
 
 Sign-in methods, account linking, multi-factor enrollment and challenges, email verification, custom claims, persistence settings, and ID token results (`getIdTokenResult`) stay with the Firebase SDK. Read them through `anchor.native`.
 
-The adapter runs against a fake modelled on firebase 12.19.0 and the real SDK, 13.5.1, in Node; see the [verification matrix](../verification.md). Requests on a server are read by [Firebase on the server](firebase-node.md), and React Native Firebase has [its own adapter](firebase-react-native.md). The [package README](https://github.com/priemskiyyy/anchor/tree/main/packages/adapters/firebase#readme) is the reference.
+The adapter runs against a fake modelled on firebase 12.19.0 and the real SDK, 13.5.1, in Node and in Chromium against the Firebase Auth emulator; see the [verification matrix](../verification.md). Requests on a server are read by [Firebase on the server](firebase-node.md), and React Native Firebase has [its own adapter](firebase-react-native.md). The [package README](https://github.com/priemskiyyy/anchor/tree/main/packages/adapters/firebase#readme) is the reference.

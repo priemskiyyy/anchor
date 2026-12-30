@@ -2,7 +2,7 @@
 
 Supabase Auth sessions for Anchor, over the supabase-js client your application created. The adapter observes `auth.onAuthStateChange`, answers the Supabase session as an Anchor session of its user, mints the session's access token for each token profile, and ends only the current session with the `local` sign-out scope, never Supabase's `global` default. It never creates the client and never signs anyone in: that stays with `anchor.native`, which is your client.
 
-Version 0.3.1 is a preview. APIs may change before 1.0. See the [verification limits](https://github.com/priemskiyyy/anchor/blob/main/docs/verification.md) before adopting an adapter.
+Version 0.3.2 is a preview. APIs may change before 1.0. See the [verification limits](https://github.com/priemskiyyy/anchor/blob/main/docs/verification.md) before adopting an adapter.
 
 ## Installation
 
@@ -61,7 +61,7 @@ Supabase exposes neither the project URL nor the session id outside the access t
 
 ## Tokens
 
-`session.getToken(profile)` reads `auth.getSession()` and checks that it still belongs to the session's user. A forced request checks first and only then calls `auth.refreshSession()`, so it never refreshes another user's session. The token's `kind` is `access-token` and its `scheme` is the session's `token_type`. An error supabase-js answers with rejects with `TOKEN_FAILED` and that error as its `cause`.
+`session.getToken(profile)` reads `auth.getSession()` and checks that it still belongs to the session's user. A forced request checks first and only then calls `auth.refreshSession()`, so it never refreshes another user's session. The token's `kind` is `access-token` and its `scheme` is the session's `token_type`. A refresh that Supabase Auth refuses because the session is over rejects with `INTERACTION_REQUIRED`: the refresh token is unknown or spent, the session expired, or the user was deleted or banned. Any other error of supabase-js, such as a failed request, rejects with `TOKEN_FAILED`. Both carry that error as their `cause`. supabase-js keeps a refused session for as long as its access token is valid, so the state stays `signed-in` until then.
 
 ## Ending the session
 
@@ -86,7 +86,7 @@ Sign-in methods, one-time passwords, OAuth redirects, MFA enrollment and assuran
 
 ## Tests
 
-Unit tests run over an in-process fake modelled on supabase-js 2.117.1, including the conformance suite. The contracts file typechecks the real `SupabaseClient` and `User` types. The real client runs in Node with no stored session. Sign-in against a Supabase project was not run.
+Unit tests run over an in-process fake modelled on supabase-js 2.117.1, including the conformance suite. The contracts file typechecks the real `SupabaseClient` and `User` types. The real client runs in Node with no stored session. The integration suite signs in against a real Supabase Auth 2.200.0 in Chromium: a reload, a forced refresh, an anonymous user, two tabs, two devices, and a deleted and a banned user. A hosted Supabase project was not run.
 
 ## License
 

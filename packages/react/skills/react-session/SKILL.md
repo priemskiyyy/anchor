@@ -13,7 +13,7 @@ metadata:
   type: framework
   framework: react
   library: "@priemskiyyy/anchor-react"
-  library_version: "0.3.1"
+  library_version: "0.3.2"
 sources:
   - src/index.ts
   - src/hooks/useSession.ts

@@ -2,7 +2,7 @@
 
 Keycloak sessions for Anchor, over the keycloak-js instance your application created. The adapter answers the access token keycloak-js holds as a session of its realm's issuer and subject, chains the callbacks you assigned so it hears every login, refresh and logout without replacing them, mints the access token through `updateToken()` for each token profile, and ends the session by clearing keycloak-js's tokens and handing back Keycloak's logout page. It never calls `logout()`, which navigates by itself. `init()`, `login()`, `register()` and every other flow stay with `anchor.native`, which is your instance.
 
-Version 0.3.1 is a preview. APIs may change before 1.0. See the [verification limits](https://github.com/priemskiyyy/anchor/blob/main/docs/verification.md) before adopting an adapter.
+Version 0.3.2 is a preview. APIs may change before 1.0. See the [verification limits](https://github.com/priemskiyyy/anchor/blob/main/docs/verification.md) before adopting an adapter.
 
 ## Installation
 
@@ -132,7 +132,7 @@ The page returns to the `redirectUri` you gave `init()`, or to the current page.
 
 ## Tests
 
-Unit tests run over an in-process fake modelled on keycloak-js 26.2.4, including the conformance suite. The contracts file typechecks the real `Keycloak` and `KeycloakTokenParsed` types. The real keycloak-js runs in jsdom against an in-process token endpoint: Anchor started before `init()` stays `initializing` until `init()` finishes, tokens refresh through `updateToken`, a 400 from the token endpoint becomes `INTERACTION_REQUIRED` after keycloak-js cleared its tokens, ending builds the real logout page without calling `logout()`, and `dispose()` restores the application's callbacks. The login redirect, the check-login iframe, the silent check-SSO page and a real Keycloak server were not run.
+Unit tests run over an in-process fake modelled on keycloak-js 26.2.4, including the conformance suite. The contracts file typechecks the real `Keycloak` and `KeycloakTokenParsed` types. The real keycloak-js runs in jsdom against an in-process token endpoint: Anchor started before `init()` stays `initializing` until `init()` finishes, tokens refresh through `updateToken`, a 400 from the token endpoint becomes `INTERACTION_REQUIRED` after keycloak-js cleared its tokens, ending builds the real logout page without calling `logout()`, and `dispose()` restores the application's callbacks. The integration suite signs in against a real Keycloak 26.8.3 in Chromium: the login redirect, the silent check-SSO page after a reload, a forced refresh, the logout page, a login an administrator ended, and a logout in another tab that the check-login iframe notices.
 
 ## License
 

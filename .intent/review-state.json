@@ -3,167 +3,167 @@
   "baseline": "a6551f5788a91224ab45090acd7d1b7e754e0ad6",
   "items": {
     "skill:packages/adapters/auth0/skills/auth0-adapter/SKILL.md": {
-      "fingerprint": "274523e48dab77d0552f03ced7412d40ec70c63750a1041a200252f14727decb",
+      "fingerprint": "2a12e74deae4e52da86c3eb637b6f0273fc73c9ec42d5413549eba34a6b09eef",
       "snapshot": {
         "docs/adapters/auth0.md": "2f08a849c90a09657b7eaecc63b7fa6bdb4ec96a482f1e1fc3d9fcab48fcc73c",
-        "packages/adapters/auth0/skills/auth0-adapter/SKILL.md": "26f8b19e45dd13a3967430dd903e4374f40925703bcdb50fc3ef0dffd7503b44",
+        "packages/adapters/auth0/skills/auth0-adapter/SKILL.md": "65fcd76ff92fd3c86c9f4718c9778df0177413b516ee5a43d0a3dd85dbe43491",
         "packages/adapters/auth0/src/auth0.ts": "58371267075af6bd3840fc81502d0894be53e8d7431667f317b97d9333b8d086"
       },
-      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
       "outcome": "updated",
-      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
       "evidence": [
-        "Changed: packages/adapters/auth0/skills/auth0-adapter/SKILL.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
+        "Changed: packages/adapters/auth0/skills/auth0-adapter/SKILL.md at e1e757675ff74379776c464e8982fafe446f0c23"
       ]
     },
     "skill:packages/adapters/clerk/skills/clerk-adapter/SKILL.md": {
-      "fingerprint": "9434831cab1d4c403161bbf4914ad0a05c8dc9684a0b5129715027ba2716cd9c",
+      "fingerprint": "feb681dbc8b56a9d9beb39e10476c5d2aec4009bc6ae1c071a94ac6259443701",
       "snapshot": {
         "docs/adapters/clerk.md": "4209a35c9b71245e95b9b89764cac28bd9546088d5fc2fc6a12abe8b4fb7f0e0",
-        "packages/adapters/clerk/skills/clerk-adapter/SKILL.md": "0776538a7d1172b9477e225922a18bb3874d42ec6a21a9e3a0cda3cea909052f",
+        "packages/adapters/clerk/skills/clerk-adapter/SKILL.md": "de1b08b1d4756bd9ec81c0da19a6e09d82e492387fbc6781d3d8569a65d69a6a",
         "packages/adapters/clerk/src/clerk.ts": "6c737691d353045daab5053c341b8787d0d3b67ded956369151dec9c91dcb430"
       },
-      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
       "outcome": "updated",
-      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
       "evidence": [
-        "Changed: packages/adapters/clerk/skills/clerk-adapter/SKILL.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
+        "Changed: packages/adapters/clerk/skills/clerk-adapter/SKILL.md at e1e757675ff74379776c464e8982fafe446f0c23"
       ]
     },
     "skill:packages/adapters/firebase/skills/firebase-adapter/SKILL.md": {
-      "fingerprint": "810722701d1456bfd3a717cfebb05fa77e75b6fbdea2f3299b2dee26cbafd657",
+      "fingerprint": "d637197ddc628efdf0ecbbf60ab1e4d19f2bfc43ef93487afd79d3403090e534",
       "snapshot": {
-        "docs/adapters/firebase.md": "422d4546136bd60fc0fd972306f9238c38bc1676ace233ad5db2145e83711865",
-        "packages/adapters/firebase/skills/firebase-adapter/SKILL.md": "b76c93f7731f23d3ac6dc4f11eafdd9a67bd54e670fed36350875e944005e28a",
+        "docs/adapters/firebase.md": "9756c24ed34656d38f92da892394e24a2363d9404b765b446307ee7f6e3bce70",
+        "packages/adapters/firebase/skills/firebase-adapter/SKILL.md": "6e74cec0ae34b0e65542972cf52b5a3377d3de9b49a54403992881dca36bb355",
         "packages/adapters/firebase/src/firebase.ts": "f3e0271228de3eba3534ed1aead8de9f15518519df6172d96099627a06d7776e",
         "packages/adapters/firebase/src/types/FirebaseSessionUser.ts": "aa96dd81f793d2d6615f26083a15a1d0cffa643749fccf9f60dd6bf0f32b7a2c"
       },
-      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
       "outcome": "updated",
-      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
       "evidence": [
-        "Changed: docs/adapters/firebase.md, packages/adapters/firebase/skills/firebase-adapter/SKILL.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
+        "Changed: docs/adapters/firebase.md, packages/adapters/firebase/skills/firebase-adapter/SKILL.md at e1e757675ff74379776c464e8982fafe446f0c23"
       ]
     },
     "skill:packages/adapters/http/skills/http-adapter/SKILL.md": {
-      "fingerprint": "10690513952170abd977cd0f493c6ebab6387b43dfe7965f897f22dcc1f41a4f",
+      "fingerprint": "f76f0699cd3d2197bc69017efb11eee4da761b08a534aeb594f3acd7826e32e1",
       "snapshot": {
         "docs/adapters/http.md": "a47bc4007d453df90638784f9c23ea229c1ec1f689f485f5b2e1b7bc636641e2",
-        "packages/adapters/http/skills/http-adapter/SKILL.md": "065bbfc83e7a5e3caccab96b997d3597023e276c751df42987d7f4d0da571e14",
+        "packages/adapters/http/skills/http-adapter/SKILL.md": "796daba478edb0a40b516f3ac2fec7f1d953aecb67aece13631b4d737d93a334",
         "packages/adapters/http/src/http.ts": "cdf47c7b8cfaadc15012656d05e6166d3380d898515b79f0a28e0f3b3078d76e",
         "packages/adapters/http/src/types/HttpSessionAnswer.ts": "bf06a2d087ca6ff61308c87067b5dbc923057eeb394b2518bd4526496d16f38a",
         "packages/adapters/http/src/types/HttpToken.ts": "5802460848f344fd26cac6f8ab6e6dcd30830f92ffa70899ae8c8d8d62318700"
       },
-      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
       "outcome": "updated",
-      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
       "evidence": [
-        "Changed: packages/adapters/http/skills/http-adapter/SKILL.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
+        "Changed: packages/adapters/http/skills/http-adapter/SKILL.md at e1e757675ff74379776c464e8982fafe446f0c23"
       ]
     },
     "skill:packages/adapters/supabase/skills/supabase-adapter/SKILL.md": {
-      "fingerprint": "c448cb88319ae487526a67713475a02e3e1bebb329da76c4215cb3445ccb59ee",
+      "fingerprint": "71394ed892a6036257cfd89e3a37319a829832062fbbc6fc5399e7119cfabeea",
       "snapshot": {
-        "docs/adapters/supabase.md": "d364c8ba0209883b597f1bd5bb097c32cbe46acfe8b3e3e5b01687f0e65962e9",
-        "packages/adapters/supabase/skills/supabase-adapter/SKILL.md": "2778a924c935d62abdc1bdff1441b45b5d5d2e77ddcb600a9ccf41920cee5440",
+        "docs/adapters/supabase.md": "ac960e82750e4875366d7877dd454f16577cc521b06a840c0f959e40902f20f5",
+        "packages/adapters/supabase/skills/supabase-adapter/SKILL.md": "de5e726204e194fd3e8025852850c0ddf8da003f02d770f17f5cebe00f634c2c",
         "packages/adapters/supabase/src/supabase.ts": "db2444fbec6adf4c96d08a574cb829b69d790bd0a89da001500dbe69a7aa3f0c"
       },
-      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
       "outcome": "updated",
-      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
       "evidence": [
-        "Changed: packages/adapters/supabase/skills/supabase-adapter/SKILL.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
+        "Changed: docs/adapters/supabase.md, packages/adapters/supabase/skills/supabase-adapter/SKILL.md at e1e757675ff74379776c464e8982fafe446f0c23"
       ]
     },
     "skill:packages/core/skills/anchor-runtime/SKILL.md": {
-      "fingerprint": "39dcd833e9eb3b2310488330d36b2a0a5447209e4abe6e97049c15c986cb7aaa",
+      "fingerprint": "f5e2cbad5c2453c3ad093c89e248c6073205066549187263f40c6e30f17cd4a6",
       "snapshot": {
         "docs/browser-lifecycle.md": "455ef2949ad0facfd9c5fe956df6a238bc9a05c4f857108dbf6a4117a2585a21",
         "docs/errors.md": "3e5f481d4617c2e6258833cb3019457cdc802d8f38dea54454d70f074ecfc241",
         "docs/getting-started.md": "38056d875caf92583f20fb61b51b068973ca15450ed8030911fbedc81b16fb54",
         "docs/session-state.md": "e187ccf39cf955193dbbfff13c0d2512bd5a075d8c0607f98b2878d616e5f544",
         "packages/browser/src/crossTab.ts": "03c5bbdf48c89a66e048f8239d75555fb9abce92842188da13e4cca682044911",
-        "packages/core/skills/anchor-runtime/SKILL.md": "4394d2ae22a8e9cc43e63a91dfe6e3a8dbb383057abc2e175ffd59b7d8d48b34",
+        "packages/core/skills/anchor-runtime/SKILL.md": "c87308ea930de9070fcb4e670c555eaf18842fd54f47e54ba7e9c661f10302ca",
         "packages/core/src/types/SessionState.ts": "1c6b5e00de709b0a8a8a1ca19f8d19781fd773baa03b975f2d119ba041fb590a",
         "packages/core/src/types/SyncHint.ts": "3d3f352071e5f10636dd7d56145d5ee78109ed38f9266663f8192ee9d5482e9d",
         "packages/core/src/utils/Anchor.ts": "98205ef3813a34ae598cb1cf07475b42f4698f9bab83caf191309aec06e1dcb5"
       },
-      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
       "outcome": "updated",
-      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
       "evidence": [
-        "Changed: packages/core/skills/anchor-runtime/SKILL.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
+        "Changed: packages/core/skills/anchor-runtime/SKILL.md at e1e757675ff74379776c464e8982fafe446f0c23"
       ]
     },
     "skill:packages/core/skills/end-session/SKILL.md": {
-      "fingerprint": "e3454dd356daabc7f0c11d905a59149f330186797c952e42e86babcb78eadcda",
+      "fingerprint": "0837d365742f70b4601dc585013d20dfa2bd226a10af7a7db86b994e2cc7e20f",
       "snapshot": {
         "docs/ending-a-session.md": "3dee94986bdb8df97e956ba16583b1e0d8f86bb921964ad0705b6a35d0f1b817",
-        "packages/core/skills/end-session/SKILL.md": "bc8b96515feba71dd5f9e00148c68156f5a420ad6461d829fb5676f41a056c38",
+        "packages/core/skills/end-session/SKILL.md": "64d5d0b7a0787e762156a8e5481ed1f7be5ad9e067fbea9794ec9924d5bc0ecc",
         "packages/core/src/types/EndResult.ts": "b57753aa2529fbbc39507295bd3c3a9602a34f2c866b4de326dde9f8212eb0ad",
         "packages/core/src/types/EndStep.ts": "85ad5bb462e7e5bd03100e4f2f73c50bff948620c57d09ac2a28fcebcfb2f710"
       },
-      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
       "outcome": "updated",
-      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
       "evidence": [
-        "Changed: packages/core/skills/end-session/SKILL.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
+        "Changed: packages/core/skills/end-session/SKILL.md at e1e757675ff74379776c464e8982fafe446f0c23"
       ]
     },
     "skill:packages/core/skills/migrate-to-anchor/SKILL.md": {
-      "fingerprint": "f9151e207231425b0f0b9aa249b9156797b75c99436c996f0f669acbcca83467",
+      "fingerprint": "34a245eb06f6b2e43f8bced6916e16b7b52b61c54bdeeb2c97929efc394dd8b5",
       "snapshot": {
         "docs/adapters.md": "e5ecff1dabcde102c1637b7ec54b56c7e9e18a697fd62b5ee35fcfa2337aacc2",
         "docs/index.md": "012f5a6e6ca63e9b045c7df3098eec61fb7945b9d457763fb19441694b0dc215",
         "docs/migrating-between-providers.md": "6b9810590f99a6182ddd29ecb6d8464122e353ecc23b2eb823966689db709dc7",
-        "packages/core/skills/migrate-to-anchor/SKILL.md": "9101c24870c81300eb0dfb6747f1e7add18650a0d27e188e425b0c2a4525c057"
+        "packages/core/skills/migrate-to-anchor/SKILL.md": "a7c6331b45276d48172dabfb3a5699c25b9f1209b01ac583f8d933f4ba84ec79"
       },
-      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
       "outcome": "updated",
-      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
       "evidence": [
-        "Changed: packages/core/skills/migrate-to-anchor/SKILL.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
+        "Changed: packages/core/skills/migrate-to-anchor/SKILL.md at e1e757675ff74379776c464e8982fafe446f0c23"
       ]
     },
     "skill:packages/core/skills/session-tokens/SKILL.md": {
-      "fingerprint": "72603efb65182272a33ede70abddb8b1724a9bd6ca4cad3aa90d80f9ce200beb",
+      "fingerprint": "0fb9552c9dc720f3c7a7f116f40d617454bf3a7c97aa21c92fc4ed7643394086",
       "snapshot": {
         "docs/errors.md": "3e5f481d4617c2e6258833cb3019457cdc802d8f38dea54454d70f074ecfc241",
         "docs/session-identity.md": "bacba8e233bdc129ca580a5fb2fbe77a5b710b56b9e9e2ba6508dc1484a88a0f",
         "docs/token-profiles.md": "e8b83e4fe8b175ab0ca64d28ea529d1420471548227023114501dcfc808d7c13",
-        "packages/core/skills/session-tokens/SKILL.md": "bbe79ae2ca0c2780abe59aeb4f01b47cf53f3973bbec24d6ea93dcef998b5bc1",
+        "packages/core/skills/session-tokens/SKILL.md": "7f4bb1b0232e79626a4b806d6e811ff788acccb071a03b28eddffb3e38174957",
         "packages/core/src/types/AnchorSession.ts": "363e3959fda465e3694529d6f04a0b64de5cdb9da01a93bd4a98bbeea4955ec9",
         "packages/core/src/types/GetTokenOptions.ts": "70eeb49452d33f9dd2eb67998bfa9cf19ee830deccda534905f8804e4a1aad0b",
         "packages/core/src/types/Token.ts": "fff6632355f890abaa30d884dbe728b8c0f5a2ccffbc14114b626956cac67d17"
       },
-      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
       "outcome": "updated",
-      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
       "evidence": [
-        "Changed: packages/core/skills/session-tokens/SKILL.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
+        "Changed: packages/core/skills/session-tokens/SKILL.md at e1e757675ff74379776c464e8982fafe446f0c23"
       ]
     },
     "skill:packages/core/skills/test-sessions/SKILL.md": {
-      "fingerprint": "14df9cef1a80cb03a8c3218e27f239f22d35efa2cef974be9fd192347b09d862",
+      "fingerprint": "ee58ca668701f851137c03d6892d0e0086f6b43a6f102d3900459c99a792b331",
       "snapshot": {
         "docs/testing.md": "3fe5ea59cd0712dec2cef6a642cdd1682e602252e7412e911a4c7be25267964b",
-        "packages/core/skills/test-sessions/SKILL.md": "bc941ee7e04445d307703ce17d1c9d44dfd93fa5a7c29facc51e51c23d9d1dad",
+        "packages/core/skills/test-sessions/SKILL.md": "825d9a290c0b9a2bc9328db3a69e1ec3d651c1f9695b1ee5b79664bd74f2eb3e",
         "packages/core/src/mock/createMockAdapter.ts": "c026231caa31835f12f21c8088389e41fcffde262dd11b957810f6708ed72f89",
         "packages/core/src/mock/types/MockAdapter.ts": "a1bcf6928a314eeead27c9107680463f21506a30f0656979f666e8cf991a9523",
         "packages/core/src/mock/types/MockAdapterOptions.ts": "8001a9ed53dc0f9626585a0aa26e28983667ba34f2cef5b9c20125f2c80560a3"
       },
-      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
       "outcome": "updated",
-      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
       "evidence": [
-        "Changed: packages/core/skills/test-sessions/SKILL.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
+        "Changed: packages/core/skills/test-sessions/SKILL.md at e1e757675ff74379776c464e8982fafe446f0c23"
       ]
     },
     "skill:packages/core/skills/write-adapter/SKILL.md": {
-      "fingerprint": "3b590dde3909cdbc15ebaa0af11b1d47fd10c037aebe7495f74f1239221eaa10",
+      "fingerprint": "d19cc9b416e37bb8c2026fb005d2d8a1a4d1ab5acb24afa921fb2beec0c7d801",
       "snapshot": {
         "docs/writing-an-adapter.md": "53ea9c4e525585d909e66e34c18a1dda2fc5ea12970b1ff57293f679859cf937",
-        "packages/core/skills/write-adapter/SKILL.md": "ac1e8245c27739f26c8ec41b2bc229dbab365609ef75d06dbd66410e9e650e5b",
+        "packages/core/skills/write-adapter/SKILL.md": "6d980dd2e40ff1c8f62d439984f26b40a329b2470dc0da1f57fc301b79e1cbbc",
         "packages/core/skills/write-adapter/references/adapter-errors.md": "49b013020493d6ed243c36536f7492f2bdc74c0b3fcdd87cd5d3f3ffc10e6697",
         "packages/core/skills/write-adapter/references/conformance-suite.md": "fa3ed84a0cdcd24b7f6bbf271f452c6a6c0da6a9db9b46aa9fc12cee17341cc5",
         "packages/core/src/testing/testSessionAdapter.ts": "7ef3497e7968331991c2da13c9c6257b1040d616fc34d764cea424f02ecfe4b3",
@@ -171,36 +171,36 @@
         "packages/core/src/types/SessionAdapter.ts": "662492277b68e2fd1eea361dd8040ed8667e29c320fb2139521751849e1ec0e1",
         "packages/core/src/types/SessionAnswer.ts": "4d8bd8bf585fc8fcc6db3eff1d6f4b2ecf3e3091084fdd1d9aefa92feefcf852"
       },
-      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
       "outcome": "updated",
-      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
       "evidence": [
-        "Changed: packages/core/skills/write-adapter/SKILL.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
+        "Changed: packages/core/skills/write-adapter/SKILL.md at e1e757675ff74379776c464e8982fafe446f0c23"
       ]
     },
     "skill:packages/devtools/skills/session-devtools/SKILL.md": {
-      "fingerprint": "a08f59076467f2165dd67c3313965ec61d0bd16dfdad18cb8289ab816cf6e25d",
+      "fingerprint": "8a74566d52d71b929bb3f681577e05dd22bff9c4d0281d308e9c559ee8920867",
       "snapshot": {
         "docs/devtools.md": "2400da5d8920356e23f2bf0fe1455503f8602d7e8a205fd2dc0e0ef5ca6c67d8",
-        "packages/devtools/skills/session-devtools/SKILL.md": "736d3de675fc7424f26e8701d5221022f8e6add925c72a8e23489afec2c9bdcb",
+        "packages/devtools/skills/session-devtools/SKILL.md": "47de04e172369651bbb999661c5a2c50b3c436918a2f0fab50bc0f99d8fc05e5",
         "packages/devtools/src/AnchorDevtools.ts": "f346b5b3adb366bd9d599ef6d5ef00272779065c27fbe212c0d24d29d2c5a10a",
         "packages/devtools/src/anchorDevtoolsPlugin.ts": "5a199501b646ae373de8d74a85b26b3d956cc391ab4e7f3e3fdddd61c6ed30fb",
         "packages/devtools/src/index.ts": "ba17ffbd841841df0f6ba4d694631bcbe2a2d6d4199b17cfb05357feb1446404",
         "packages/devtools/src/react.tsx": "149d0a809cc8fe668a37563c81c014ce7df53ce0617d4c03b5d88435e7d6926b"
       },
-      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
       "outcome": "updated",
-      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
       "evidence": [
-        "Changed: packages/devtools/skills/session-devtools/SKILL.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
+        "Changed: packages/devtools/skills/session-devtools/SKILL.md at e1e757675ff74379776c464e8982fafe446f0c23"
       ]
     },
     "skill:packages/react/skills/react-session/SKILL.md": {
-      "fingerprint": "c8360f770487e1acaa40e20388d8cb733d6cfa88f70229dd80d8e9cbf6b44567",
+      "fingerprint": "b60253be3788038eb9a9dafac65ad73c920bd6545eee01d0e590bf8b38ed7ef8",
       "snapshot": {
         "docs/react-native.md": "640d44a0ce92ab258efb679ad6ba4334ab0acf5ee8b39c2cf6829d132f6063c6",
         "docs/react.md": "f97af5a8bbd8dd2620832b108a5d41b7b7b91105cc4fdea640ce800841578c0d",
-        "packages/react/skills/react-session/SKILL.md": "cf206906f355a4ce20e807ee69d8f2d41ce517e53f347c579afa5abf94a90f4f",
+        "packages/react/skills/react-session/SKILL.md": "02fbdde79e036bb56c08e0152ca239843a20e0dae98d9137693dd7d4cbb332d8",
         "packages/react/skills/react-session/references/react-native.md": "368a47d6b58980bc3ff564c934b2cdb6f1ffd73c1679c4ee887d8c81a7e7e584",
         "packages/react/skills/react-session/references/server-rendering.md": "62ac638129966f753f88348ef5966e607cae0490c54ebf1df4db5f53d14cd624",
         "packages/react/skills/react-session/references/testing.md": "71e8335b1fc7bcf1e92a74f4c428d116e24f836bb4e67a4656a364c3e3c6169f",
@@ -209,83 +209,83 @@
         "packages/react/src/hooks/useSession.ts": "8040e0562530aa96a2241179df0f969f1d347bba07738848875716adc96d929f",
         "packages/react/src/index.ts": "15e4a26bc4f9018cfd449e22da2c54cb9da7dc3fa3b4f9569270cb93ae70ce7c"
       },
-      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
       "outcome": "updated",
-      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
       "evidence": [
-        "Changed: packages/react/skills/react-session/SKILL.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
+        "Changed: packages/react/skills/react-session/SKILL.md at e1e757675ff74379776c464e8982fafe446f0c23"
       ]
     },
     "skill:packages/server/skills/server-sessions/SKILL.md": {
-      "fingerprint": "9ce82dcdc8cd2b044ab27e83d265532079b144fc18fcf09d41793072bfcf51b2",
+      "fingerprint": "05baf4f3a30bc7ff7b3c0e3bbaef5612af0df82c2133a1a6567690dfb50a2945",
       "snapshot": {
         "docs/server-rendering.md": "77c62d3cb4afde5dc9c875e6cba97f3a8ce786e6e208abe9fb48cdcbdff574c5",
-        "packages/server/skills/server-sessions/SKILL.md": "78f01c9b0d3f6976dfb7833b64681be5cf866dfbe462bc74812cfedfa70be68e",
+        "packages/server/skills/server-sessions/SKILL.md": "89861d9d915ea712217a573e2529efaf111c19f1c3480212c8971c937ef9c1a4",
         "packages/server/src/getRequestSession.ts": "be786c86f761e08987ba8778b9d2b01313390434d26b4108b9fd1d4713909b31",
         "packages/server/src/getSessionHydration.ts": "3d1f817c2086197ea3791739fb5945bb27bcad2d5ff2154861ddb1cb665511de",
         "packages/server/src/testing/testServerSessionAdapter.ts": "276faf206af91accdd54dafff23c58d1e575b9207bd0b3e623b6fc7032a1df5a",
         "packages/server/src/types/ServerSessionAdapter.ts": "af5dd8d740cb6ae93b21563d2c00271a10e327e09765ff9e05d6ed5af54a645d"
       },
-      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
       "outcome": "updated",
-      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
       "evidence": [
-        "Changed: packages/server/skills/server-sessions/SKILL.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
+        "Changed: packages/server/skills/server-sessions/SKILL.md at e1e757675ff74379776c464e8982fafe446f0c23"
       ]
     },
     "skill:packages/solid/skills/solid-session/SKILL.md": {
-      "fingerprint": "4379b71db57ac0dcf07afa4732ffe9b666a35d23ddf8e59ae8d1c54dd69b87f0",
+      "fingerprint": "690c06fccc3a826afea5a553aa85f4623ef13716b9c857575fc32681bade8ba6",
       "snapshot": {
         "docs/solid.md": "704f1a4827807b0192ed233f21bd48fe716cf1ce87b7e4297790d6d10648b568",
-        "packages/solid/skills/solid-session/SKILL.md": "c397f151578ae400f036e174d341da1f4fcf2f491e85a7b049cacf533f2aa320",
+        "packages/solid/skills/solid-session/SKILL.md": "a509afcc65e76a0dd8229ff68d8e4e041c3ccfa9cae3bb17840374ef6db1cd5b",
         "packages/solid/src/index.ts": "191cc3f09804114ae8d607363d43a97d711b00929d52de2820668cfb45c85eab",
         "packages/solid/src/primitives/internal/useObservableValue.ts": "3085e759f82e300c3dac508ceb1dd0c7c56fed8fead6d7f0dedf7f50a15a5066",
         "packages/solid/src/primitives/useAnchor.ts": "271e390f56ae11116e70928d9be954db917bdc0afb011e0176eeb7067e72aa8c",
         "packages/solid/src/primitives/useSession.ts": "74948b33b92f851a01869846b1d2abdce680d209e97c283663c6696bd475c522"
       },
-      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
       "outcome": "updated",
-      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
       "evidence": [
-        "Changed: packages/solid/skills/solid-session/SKILL.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
+        "Changed: packages/solid/skills/solid-session/SKILL.md at e1e757675ff74379776c464e8982fafe446f0c23"
       ]
     },
     "skill:packages/svelte/skills/svelte-session/SKILL.md": {
-      "fingerprint": "a18bda089dcc67692c1a0044aca6a9c44d16f911c220a491beb9c02da214bb26",
+      "fingerprint": "0ba253a9ddcb91bc6b6e07e5631bb3d1923db856636d4c9f64a5b9c9d020e824",
       "snapshot": {
         "docs/svelte.md": "5cb7785f9da59efe9db72f4f6ae9a80a0ee52a31edc394faf77de7d55c9757be",
-        "packages/svelte/skills/svelte-session/SKILL.md": "3e2fc19278d4662c1b4b8d3977360a24981192e185dff7ef8dbf8e2f1d775abd",
+        "packages/svelte/skills/svelte-session/SKILL.md": "c00055817a10041082afcaa0b6410a159c47c3adc1ba1f8a47f741d33fb6b85c",
         "packages/svelte/src/index.ts": "39726b56144f0b8b4be6a8485dc9b7cf8f5fb7d0d932fc642f7272540dfae210",
         "packages/svelte/src/utilities/internal/useObservableValue.svelte.ts": "13c3c1e81a8bb2d7ce37fc818b8b9e1fabe4fef07d7b3dc2c35001a77bcb3b6f",
         "packages/svelte/src/utilities/useAnchor.ts": "101f14d64e802cce67311f3bd909b1a0107982e972471a38611b6448f793cde9",
         "packages/svelte/src/utilities/useSession.ts": "4825bc82b6a1c7aca45dce4b1c7f6069b6c22a5dda7adc38d4627d96dd00ebb8"
       },
-      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
       "outcome": "updated",
-      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
       "evidence": [
-        "Changed: packages/svelte/skills/svelte-session/SKILL.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
+        "Changed: packages/svelte/skills/svelte-session/SKILL.md at e1e757675ff74379776c464e8982fafe446f0c23"
       ]
     },
     "skill:packages/vue/skills/vue-session/SKILL.md": {
-      "fingerprint": "660591ed412b3f8ccf34a7920f8f8e45d6f8a3e250df4dacd0d1e96d023a4630",
+      "fingerprint": "08a9b80ffff6ddb43123efb43024d2ec2723e91a34138347d3a7bf114004be19",
       "snapshot": {
         "docs/vue.md": "1c8ccc3113665cc23d925daec0adb297ecb8d8cb7328c6e6d409f5b06041b812",
-        "packages/vue/skills/vue-session/SKILL.md": "1027657c25ffed7dea28a05ae8be68c13c74d3b9dfbe24c07512f63e03fa6bd1",
+        "packages/vue/skills/vue-session/SKILL.md": "f1377f578871ac44c1b47cf3ebdbfc5db32fe0dfdabc81737c67a8b963126832",
         "packages/vue/src/composables/internal/useObservableValue.ts": "045fd2efcd248077dca5da1683accedf27f19e60d07a5ddb358b6cd28214d419",
         "packages/vue/src/composables/useAnchor.ts": "13df9e4ba158824dfed70402b2129e6f979aadfe820d2c17587589124ff259e2",
         "packages/vue/src/composables/useSession.ts": "95b4499a3732b15d1e3fc3d56b2392c67b9164466127d7a78a7958eb0b5575fa",
         "packages/vue/src/index.ts": "55c2261757f73e2fbb540ad9f602ef419275f2e5d17b78ce1713630d736d33cc"
       },
-      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
       "outcome": "updated",
-      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
       "evidence": [
-        "Changed: packages/vue/skills/vue-session/SKILL.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
+        "Changed: packages/vue/skills/vue-session/SKILL.md at e1e757675ff74379776c464e8982fafe446f0c23"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "ba76b6b98fe659736203cae259e49a744ac05039e434dd971b8293b52d4e45a5",
+      "fingerprint": "ecda3087e42de6602d6a8e2dfef6e3cf62211348e381ef44a50276dfafcc7fa6",
       "snapshot": {
         "_artifacts/domain_map.yaml": "4f52c9114fad4c482f05fbce203dd4e1d1a590309ccb8f91129d23edfa3455f7",
         "_artifacts/skill_spec.md": "8a34ed20a51af015b571208cb827924bc3c7d5c1c8c4c47ac640928ffbfcef4e",
@@ -293,9 +293,9 @@
         "docs/adapters.md": "e5ecff1dabcde102c1637b7ec54b56c7e9e18a697fd62b5ee35fcfa2337aacc2",
         "docs/adapters/auth0.md": "2f08a849c90a09657b7eaecc63b7fa6bdb4ec96a482f1e1fc3d9fcab48fcc73c",
         "docs/adapters/clerk.md": "4209a35c9b71245e95b9b89764cac28bd9546088d5fc2fc6a12abe8b4fb7f0e0",
-        "docs/adapters/firebase.md": "422d4546136bd60fc0fd972306f9238c38bc1676ace233ad5db2145e83711865",
+        "docs/adapters/firebase.md": "9756c24ed34656d38f92da892394e24a2363d9404b765b446307ee7f6e3bce70",
         "docs/adapters/http.md": "a47bc4007d453df90638784f9c23ea229c1ec1f689f485f5b2e1b7bc636641e2",
-        "docs/adapters/supabase.md": "d364c8ba0209883b597f1bd5bb097c32cbe46acfe8b3e3e5b01687f0e65962e9",
+        "docs/adapters/supabase.md": "ac960e82750e4875366d7877dd454f16577cc521b06a840c0f959e40902f20f5",
         "docs/browser-lifecycle.md": "455ef2949ad0facfd9c5fe956df6a238bc9a05c4f857108dbf6a4117a2585a21",
         "docs/devtools.md": "2400da5d8920356e23f2bf0fe1455503f8602d7e8a205fd2dc0e0ef5ca6c67d8",
         "docs/ending-a-session.md": "3dee94986bdb8df97e956ba16583b1e0d8f86bb921964ad0705b6a35d0f1b817",
@@ -314,26 +314,26 @@
         "docs/token-profiles.md": "e8b83e4fe8b175ab0ca64d28ea529d1420471548227023114501dcfc808d7c13",
         "docs/vue.md": "1c8ccc3113665cc23d925daec0adb297ecb8d8cb7328c6e6d409f5b06041b812",
         "docs/writing-an-adapter.md": "53ea9c4e525585d909e66e34c18a1dda2fc5ea12970b1ff57293f679859cf937",
-        "packages/adapters/auth0/skills/auth0-adapter/SKILL.md": "26f8b19e45dd13a3967430dd903e4374f40925703bcdb50fc3ef0dffd7503b44",
+        "packages/adapters/auth0/skills/auth0-adapter/SKILL.md": "65fcd76ff92fd3c86c9f4718c9778df0177413b516ee5a43d0a3dd85dbe43491",
         "packages/adapters/auth0/src/auth0.ts": "58371267075af6bd3840fc81502d0894be53e8d7431667f317b97d9333b8d086",
-        "packages/adapters/clerk/skills/clerk-adapter/SKILL.md": "0776538a7d1172b9477e225922a18bb3874d42ec6a21a9e3a0cda3cea909052f",
+        "packages/adapters/clerk/skills/clerk-adapter/SKILL.md": "de1b08b1d4756bd9ec81c0da19a6e09d82e492387fbc6781d3d8569a65d69a6a",
         "packages/adapters/clerk/src/clerk.ts": "6c737691d353045daab5053c341b8787d0d3b67ded956369151dec9c91dcb430",
-        "packages/adapters/firebase/skills/firebase-adapter/SKILL.md": "b76c93f7731f23d3ac6dc4f11eafdd9a67bd54e670fed36350875e944005e28a",
+        "packages/adapters/firebase/skills/firebase-adapter/SKILL.md": "6e74cec0ae34b0e65542972cf52b5a3377d3de9b49a54403992881dca36bb355",
         "packages/adapters/firebase/src/firebase.ts": "f3e0271228de3eba3534ed1aead8de9f15518519df6172d96099627a06d7776e",
         "packages/adapters/firebase/src/types/FirebaseSessionUser.ts": "aa96dd81f793d2d6615f26083a15a1d0cffa643749fccf9f60dd6bf0f32b7a2c",
-        "packages/adapters/http/skills/http-adapter/SKILL.md": "065bbfc83e7a5e3caccab96b997d3597023e276c751df42987d7f4d0da571e14",
+        "packages/adapters/http/skills/http-adapter/SKILL.md": "796daba478edb0a40b516f3ac2fec7f1d953aecb67aece13631b4d737d93a334",
         "packages/adapters/http/src/http.ts": "cdf47c7b8cfaadc15012656d05e6166d3380d898515b79f0a28e0f3b3078d76e",
         "packages/adapters/http/src/types/HttpSessionAnswer.ts": "bf06a2d087ca6ff61308c87067b5dbc923057eeb394b2518bd4526496d16f38a",
         "packages/adapters/http/src/types/HttpToken.ts": "5802460848f344fd26cac6f8ab6e6dcd30830f92ffa70899ae8c8d8d62318700",
-        "packages/adapters/supabase/skills/supabase-adapter/SKILL.md": "2778a924c935d62abdc1bdff1441b45b5d5d2e77ddcb600a9ccf41920cee5440",
+        "packages/adapters/supabase/skills/supabase-adapter/SKILL.md": "de5e726204e194fd3e8025852850c0ddf8da003f02d770f17f5cebe00f634c2c",
         "packages/adapters/supabase/src/supabase.ts": "db2444fbec6adf4c96d08a574cb829b69d790bd0a89da001500dbe69a7aa3f0c",
         "packages/browser/src/crossTab.ts": "03c5bbdf48c89a66e048f8239d75555fb9abce92842188da13e4cca682044911",
-        "packages/core/skills/anchor-runtime/SKILL.md": "4394d2ae22a8e9cc43e63a91dfe6e3a8dbb383057abc2e175ffd59b7d8d48b34",
-        "packages/core/skills/end-session/SKILL.md": "bc8b96515feba71dd5f9e00148c68156f5a420ad6461d829fb5676f41a056c38",
-        "packages/core/skills/migrate-to-anchor/SKILL.md": "9101c24870c81300eb0dfb6747f1e7add18650a0d27e188e425b0c2a4525c057",
-        "packages/core/skills/session-tokens/SKILL.md": "bbe79ae2ca0c2780abe59aeb4f01b47cf53f3973bbec24d6ea93dcef998b5bc1",
-        "packages/core/skills/test-sessions/SKILL.md": "bc941ee7e04445d307703ce17d1c9d44dfd93fa5a7c29facc51e51c23d9d1dad",
-        "packages/core/skills/write-adapter/SKILL.md": "ac1e8245c27739f26c8ec41b2bc229dbab365609ef75d06dbd66410e9e650e5b",
+        "packages/core/skills/anchor-runtime/SKILL.md": "c87308ea930de9070fcb4e670c555eaf18842fd54f47e54ba7e9c661f10302ca",
+        "packages/core/skills/end-session/SKILL.md": "64d5d0b7a0787e762156a8e5481ed1f7be5ad9e067fbea9794ec9924d5bc0ecc",
+        "packages/core/skills/migrate-to-anchor/SKILL.md": "a7c6331b45276d48172dabfb3a5699c25b9f1209b01ac583f8d933f4ba84ec79",
+        "packages/core/skills/session-tokens/SKILL.md": "7f4bb1b0232e79626a4b806d6e811ff788acccb071a03b28eddffb3e38174957",
+        "packages/core/skills/test-sessions/SKILL.md": "825d9a290c0b9a2bc9328db3a69e1ec3d651c1f9695b1ee5b79664bd74f2eb3e",
+        "packages/core/skills/write-adapter/SKILL.md": "6d980dd2e40ff1c8f62d439984f26b40a329b2470dc0da1f57fc301b79e1cbbc",
         "packages/core/skills/write-adapter/references/adapter-errors.md": "49b013020493d6ed243c36536f7492f2bdc74c0b3fcdd87cd5d3f3ffc10e6697",
         "packages/core/skills/write-adapter/references/conformance-suite.md": "fa3ed84a0cdcd24b7f6bbf271f452c6a6c0da6a9db9b46aa9fc12cee17341cc5",
         "packages/core/src/mock/createMockAdapter.ts": "c026231caa31835f12f21c8088389e41fcffde262dd11b957810f6708ed72f89",
@@ -351,12 +351,12 @@
         "packages/core/src/types/SyncHint.ts": "3d3f352071e5f10636dd7d56145d5ee78109ed38f9266663f8192ee9d5482e9d",
         "packages/core/src/types/Token.ts": "fff6632355f890abaa30d884dbe728b8c0f5a2ccffbc14114b626956cac67d17",
         "packages/core/src/utils/Anchor.ts": "98205ef3813a34ae598cb1cf07475b42f4698f9bab83caf191309aec06e1dcb5",
-        "packages/devtools/skills/session-devtools/SKILL.md": "736d3de675fc7424f26e8701d5221022f8e6add925c72a8e23489afec2c9bdcb",
+        "packages/devtools/skills/session-devtools/SKILL.md": "47de04e172369651bbb999661c5a2c50b3c436918a2f0fab50bc0f99d8fc05e5",
         "packages/devtools/src/AnchorDevtools.ts": "f346b5b3adb366bd9d599ef6d5ef00272779065c27fbe212c0d24d29d2c5a10a",
         "packages/devtools/src/anchorDevtoolsPlugin.ts": "5a199501b646ae373de8d74a85b26b3d956cc391ab4e7f3e3fdddd61c6ed30fb",
         "packages/devtools/src/index.ts": "ba17ffbd841841df0f6ba4d694631bcbe2a2d6d4199b17cfb05357feb1446404",
         "packages/devtools/src/react.tsx": "149d0a809cc8fe668a37563c81c014ce7df53ce0617d4c03b5d88435e7d6926b",
-        "packages/react/skills/react-session/SKILL.md": "cf206906f355a4ce20e807ee69d8f2d41ce517e53f347c579afa5abf94a90f4f",
+        "packages/react/skills/react-session/SKILL.md": "02fbdde79e036bb56c08e0152ca239843a20e0dae98d9137693dd7d4cbb332d8",
         "packages/react/skills/react-session/references/react-native.md": "368a47d6b58980bc3ff564c934b2cdb6f1ffd73c1679c4ee887d8c81a7e7e584",
         "packages/react/skills/react-session/references/server-rendering.md": "62ac638129966f753f88348ef5966e607cae0490c54ebf1df4db5f53d14cd624",
         "packages/react/skills/react-session/references/testing.md": "71e8335b1fc7bcf1e92a74f4c428d116e24f836bb4e67a4656a364c3e3c6169f",
@@ -364,32 +364,32 @@
         "packages/react/src/hooks/useAnchor.ts": "a5fc8372a81fcc8b2002b38cb874c7ca994aa532a1c9de169f8939ddba7221f6",
         "packages/react/src/hooks/useSession.ts": "8040e0562530aa96a2241179df0f969f1d347bba07738848875716adc96d929f",
         "packages/react/src/index.ts": "15e4a26bc4f9018cfd449e22da2c54cb9da7dc3fa3b4f9569270cb93ae70ce7c",
-        "packages/server/skills/server-sessions/SKILL.md": "78f01c9b0d3f6976dfb7833b64681be5cf866dfbe462bc74812cfedfa70be68e",
+        "packages/server/skills/server-sessions/SKILL.md": "89861d9d915ea712217a573e2529efaf111c19f1c3480212c8971c937ef9c1a4",
         "packages/server/src/getRequestSession.ts": "be786c86f761e08987ba8778b9d2b01313390434d26b4108b9fd1d4713909b31",
         "packages/server/src/getSessionHydration.ts": "3d1f817c2086197ea3791739fb5945bb27bcad2d5ff2154861ddb1cb665511de",
         "packages/server/src/testing/testServerSessionAdapter.ts": "276faf206af91accdd54dafff23c58d1e575b9207bd0b3e623b6fc7032a1df5a",
         "packages/server/src/types/ServerSessionAdapter.ts": "af5dd8d740cb6ae93b21563d2c00271a10e327e09765ff9e05d6ed5af54a645d",
-        "packages/solid/skills/solid-session/SKILL.md": "c397f151578ae400f036e174d341da1f4fcf2f491e85a7b049cacf533f2aa320",
+        "packages/solid/skills/solid-session/SKILL.md": "a509afcc65e76a0dd8229ff68d8e4e041c3ccfa9cae3bb17840374ef6db1cd5b",
         "packages/solid/src/index.ts": "191cc3f09804114ae8d607363d43a97d711b00929d52de2820668cfb45c85eab",
         "packages/solid/src/primitives/internal/useObservableValue.ts": "3085e759f82e300c3dac508ceb1dd0c7c56fed8fead6d7f0dedf7f50a15a5066",
         "packages/solid/src/primitives/useAnchor.ts": "271e390f56ae11116e70928d9be954db917bdc0afb011e0176eeb7067e72aa8c",
         "packages/solid/src/primitives/useSession.ts": "74948b33b92f851a01869846b1d2abdce680d209e97c283663c6696bd475c522",
-        "packages/svelte/skills/svelte-session/SKILL.md": "3e2fc19278d4662c1b4b8d3977360a24981192e185dff7ef8dbf8e2f1d775abd",
+        "packages/svelte/skills/svelte-session/SKILL.md": "c00055817a10041082afcaa0b6410a159c47c3adc1ba1f8a47f741d33fb6b85c",
         "packages/svelte/src/index.ts": "39726b56144f0b8b4be6a8485dc9b7cf8f5fb7d0d932fc642f7272540dfae210",
         "packages/svelte/src/utilities/internal/useObservableValue.svelte.ts": "13c3c1e81a8bb2d7ce37fc818b8b9e1fabe4fef07d7b3dc2c35001a77bcb3b6f",
         "packages/svelte/src/utilities/useAnchor.ts": "101f14d64e802cce67311f3bd909b1a0107982e972471a38611b6448f793cde9",
         "packages/svelte/src/utilities/useSession.ts": "4825bc82b6a1c7aca45dce4b1c7f6069b6c22a5dda7adc38d4627d96dd00ebb8",
-        "packages/vue/skills/vue-session/SKILL.md": "1027657c25ffed7dea28a05ae8be68c13c74d3b9dfbe24c07512f63e03fa6bd1",
+        "packages/vue/skills/vue-session/SKILL.md": "f1377f578871ac44c1b47cf3ebdbfc5db32fe0dfdabc81737c67a8b963126832",
         "packages/vue/src/composables/internal/useObservableValue.ts": "045fd2efcd248077dca5da1683accedf27f19e60d07a5ddb358b6cd28214d419",
         "packages/vue/src/composables/useAnchor.ts": "13df9e4ba158824dfed70402b2129e6f979aadfe820d2c17587589124ff259e2",
         "packages/vue/src/composables/useSession.ts": "95b4499a3732b15d1e3fc3d56b2392c67b9164466127d7a78a7958eb0b5575fa",
         "packages/vue/src/index.ts": "55c2261757f73e2fbb540ad9f602ef419275f2e5d17b78ce1713630d736d33cc"
       },
-      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
       "outcome": "updated",
-      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
       "evidence": [
-        "Changed: docs/adapters/firebase.md, packages/adapters/auth0/skills/auth0-adapter/SKILL.md, packages/adapters/clerk/skills/clerk-adapter/SKILL.md, packages/adapters/firebase/skills/firebase-adapter/SKILL.md, packages/adapters/http/skills/http-adapter/SKILL.md, packages/adapters/supabase/skills/supabase-adapter/SKILL.md, packages/core/skills/anchor-runtime/SKILL.md, packages/core/skills/end-session/SKILL.md, packages/core/skills/migrate-to-anchor/SKILL.md, packages/core/skills/session-tokens/SKILL.md, packages/core/skills/test-sessions/SKILL.md, packages/core/skills/write-adapter/SKILL.md, packages/devtools/skills/session-devtools/SKILL.md, packages/react/skills/react-session/SKILL.md, packages/server/skills/server-sessions/SKILL.md, packages/solid/skills/solid-session/SKILL.md, packages/svelte/skills/svelte-session/SKILL.md, packages/vue/skills/vue-session/SKILL.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
+        "Changed: docs/adapters/firebase.md, docs/adapters/supabase.md, packages/adapters/auth0/skills/auth0-adapter/SKILL.md, packages/adapters/clerk/skills/clerk-adapter/SKILL.md, packages/adapters/firebase/skills/firebase-adapter/SKILL.md, packages/adapters/http/skills/http-adapter/SKILL.md, packages/adapters/supabase/skills/supabase-adapter/SKILL.md, packages/core/skills/anchor-runtime/SKILL.md, packages/core/skills/end-session/SKILL.md, packages/core/skills/migrate-to-anchor/SKILL.md, packages/core/skills/session-tokens/SKILL.md, packages/core/skills/test-sessions/SKILL.md, packages/core/skills/write-adapter/SKILL.md, packages/devtools/skills/session-devtools/SKILL.md, packages/react/skills/react-session/SKILL.md, packages/server/skills/server-sessions/SKILL.md, packages/solid/skills/solid-session/SKILL.md, packages/svelte/skills/svelte-session/SKILL.md, packages/vue/skills/vue-session/SKILL.md at e1e757675ff74379776c464e8982fafe446f0c23"
       ]
     },
     "source:docs/security.md": {
@@ -417,39 +417,39 @@
       ]
     },
     "source:packages/adapters/auth0/README.md": {
-      "fingerprint": "0871c8684cc9b5aa92446849714786651e3d296cc037dfcf477b409fc5657bb9",
+      "fingerprint": "9bd929f4842129eb26adc5bda1a8c0793c24a4da300699073ebbf17f4d06740c",
       "snapshot": {
-        "packages/adapters/auth0/README.md": "66b26008fe39dda7b6e1cd525de6a7696e247eefee3962f4d8acb74880e8e5e8"
+        "packages/adapters/auth0/README.md": "7a2175f0a7615ef3bfc8a1e0cf2ee8785230fe6baa7cb657cee084802698740c"
       },
-      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
       "outcome": "updated",
-      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
       "evidence": [
-        "Changed: packages/adapters/auth0/README.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
+        "Changed: packages/adapters/auth0/README.md at e1e757675ff74379776c464e8982fafe446f0c23"
       ]
     },
     "source:packages/adapters/http/README.md": {
-      "fingerprint": "e2302d890de67f57cfad09b7b2fcc3b03c9bbdef83029fb472eea19fb49fbd2e",
+      "fingerprint": "de947fb6035e35a0d2fc69e3c5b286fca27e341ad1cd4f89947627ddb6ae84a7",
       "snapshot": {
-        "packages/adapters/http/README.md": "8e064109bea460b2040abeb833f635781ffd04d837a79eee9fb05d395c5d80a6"
+        "packages/adapters/http/README.md": "0b70263cc955588cf9280cb2b36b371434be217ff65d6c5c50fe5d3425f4c0ad"
       },
-      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
       "outcome": "updated",
-      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
       "evidence": [
-        "Changed: packages/adapters/http/README.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
+        "Changed: packages/adapters/http/README.md at e1e757675ff74379776c464e8982fafe446f0c23"
       ]
     },
     "source:packages/server/README.md": {
-      "fingerprint": "300b57d6607777c5b37d6a359bc6871edbdb83302de4a2e86f0391b6dace659c",
+      "fingerprint": "31a5a773a9e08b5c6c206a3571865637971b8e3c1efc6a8a3faa664ee62f94c1",
       "snapshot": {
-        "packages/server/README.md": "5a0e8b872e09c146261d4aeb01a9fb14aee0cc42a65d313ca6f975fa0fc5966b"
+        "packages/server/README.md": "d934546778cfcb3d2c12406433c2dffc6c9021bfa833be5dedd803f4b5bd482b"
       },
-      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
       "outcome": "updated",
-      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
       "evidence": [
-        "Changed: packages/server/README.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
+        "Changed: packages/server/README.md at e1e757675ff74379776c464e8982fafe446f0c23"
       ]
     },
     "source:scripts/verify-packages.mjs": {
@@ -463,27 +463,27 @@
       "evidence": ["scripts/verify-packages.mjs"]
     },
     "source:CONTRIBUTING.md": {
-      "fingerprint": "35a26e131d36eb1091356d0bee3a5c7c84306ca51ad51ef6b34c97537fd38f69",
+      "fingerprint": "73efbc434fe817137e5a20131a806de3e205d0b23d50a3ebe14e35f5141422aa",
       "snapshot": {
-        "CONTRIBUTING.md": "ce0ec83ad707f38739653048724d7e174b5dffc4b74b6ef35516985d22dd659d"
+        "CONTRIBUTING.md": "3c962b1a318d7236bc4c3ffcb7a2716a552275e75fe4207022811f78963ac1e3"
       },
-      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
       "outcome": "updated",
-      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
       "evidence": [
-        "Changed: CONTRIBUTING.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
+        "Changed: CONTRIBUTING.md at e1e757675ff74379776c464e8982fafe446f0c23"
       ]
     },
     "source:pnpm-workspace.yaml": {
-      "fingerprint": "db7f4eeafac9e2b7645f4a8568f6691f74cae1b1a582da49b53642c17b943e71",
+      "fingerprint": "af0e82ac30bb79322fe39ce6b90100bf50ac2801514dacb6f3d0f0b023bf509f",
       "snapshot": {
-        "pnpm-workspace.yaml": "a9a240cacfbdf5011815a8f5857c2ebfa64ecd6dd24986e31257ef6eb965e7e4"
+        "pnpm-workspace.yaml": "c068bc2d52173670c562ebe2f6249ee218ebbe85bcfaaa8c0eb3e5c6946c0932"
       },
-      "head": "4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49",
-      "outcome": "no-change",
-      "reason": "Tooling only: the exports, types and behavior that the skills describe are the same, and the vitest peer range grew to include 5.",
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
+      "outcome": "updated",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
       "evidence": [
-        "Changed: pnpm-workspace.yaml at 4852d9b3c3fe2056c54bcda1bcd7985a4cf9da49"
+        "Changed: pnpm-workspace.yaml at e1e757675ff74379776c464e8982fafe446f0c23"
       ]
     },
     "source:scripts/snippets.modules.d.ts": {
@@ -523,15 +523,15 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "ddb33ca8ae7c3942cc196b16f89874bd7111bd74e1178a55eabd1c5e4fb806cd",
+      "fingerprint": "30cc627b7f97a0a4c937a92d8fbaae97147c927e615c1462d9c25625bae699d6",
       "snapshot": {
-        "CHANGELOG.md": "0a171474c4de79d835c2eba191e0723e3c4ad8f3c663751f97e48b7b174eda53"
+        "CHANGELOG.md": "1156c1fad6c44398b08dc93b8145deb07f5b0624b32022ee4d8b96c20ae587cc"
       },
-      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
       "outcome": "updated",
-      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
       "evidence": [
-        "Changed: CHANGELOG.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
+        "Changed: CHANGELOG.md at e1e757675ff74379776c464e8982fafe446f0c23"
       ]
     },
     "source:scripts/verify-release.mjs": {
@@ -547,255 +547,255 @@
       ]
     },
     "source:packages/adapters/amplify/README.md": {
-      "fingerprint": "d1d7537164ccd07f8235a48c32b0b7af008fa531660f7f0ec77a1147ce91c542",
+      "fingerprint": "c2284ed105b90c11b3cb7d4ff6f0ab2210d48f46000f59df7e5af90e78530f1a",
       "snapshot": {
-        "packages/adapters/amplify/README.md": "fd3cdef9e859e313634780b8c950fd31bb65f702ac991cd3c3929ab14a7ae1fb"
+        "packages/adapters/amplify/README.md": "026f5e123055a07876245f4c81b0ffb92a2b75aca5ab54b007f5d2c43ffccdbf"
       },
-      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
       "outcome": "updated",
-      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
       "evidence": [
-        "Changed: packages/adapters/amplify/README.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
+        "Changed: packages/adapters/amplify/README.md at e1e757675ff74379776c464e8982fafe446f0c23"
       ]
     },
     "source:packages/adapters/auth0-react-native/README.md": {
-      "fingerprint": "e5ce065103e43aae569b674009da042da9dd25698c0646812f2097e770dfc476",
+      "fingerprint": "65f576e1f5560aeaab6d17c2f514d29f0cb8793de8d90a81e5d083142945f35f",
       "snapshot": {
-        "packages/adapters/auth0-react-native/README.md": "8de17901d8c1cebccfddd2e4bd6735fb4461a0b5ef7fa362d8b8de7c73943697"
+        "packages/adapters/auth0-react-native/README.md": "78234fecb6b9629470da74654138f80e2531b64e4c97b5931866df8d05820720"
       },
-      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
       "outcome": "updated",
-      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
       "evidence": [
-        "Changed: packages/adapters/auth0-react-native/README.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
+        "Changed: packages/adapters/auth0-react-native/README.md at e1e757675ff74379776c464e8982fafe446f0c23"
       ]
     },
     "source:packages/adapters/authjs/README.md": {
-      "fingerprint": "69489516ddc824ecda8adc56b4f009a919561fbc9ce7322c4622d3edf3190394",
+      "fingerprint": "de72066a09f19759f8dd3bcdc8580f569d0279e4b154536a51d011955e42babb",
       "snapshot": {
-        "packages/adapters/authjs/README.md": "61c15dc4c43301e279768c4d17d48474737f3fa00a14dbdaf64f129334efab3a"
+        "packages/adapters/authjs/README.md": "61cabf7d75a91d3b3812dd5fc9300a0fa7b26a17811a906043275940895834c5"
       },
-      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
       "outcome": "updated",
-      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
       "evidence": [
-        "Changed: packages/adapters/authjs/README.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
+        "Changed: packages/adapters/authjs/README.md at e1e757675ff74379776c464e8982fafe446f0c23"
       ]
     },
     "source:packages/adapters/better-auth-node/README.md": {
-      "fingerprint": "ff02e48b94ce6e5de630e3a35448cd616713a574760c39986dbc141f9b9292eb",
+      "fingerprint": "289aec7bb34f78c932cb75b300d5470191974ba3b65e0784bf232c96e5c53fe0",
       "snapshot": {
-        "packages/adapters/better-auth-node/README.md": "099ac06f50fd214071407de0782af064a0235efc300eb7558cc7f240982ff22f"
+        "packages/adapters/better-auth-node/README.md": "bcd98504486f0c3e0544789822a4cc2bc9cd51e339f0920ea1a5c5b95b59e25d"
       },
-      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
       "outcome": "updated",
-      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
       "evidence": [
-        "Changed: packages/adapters/better-auth-node/README.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
+        "Changed: packages/adapters/better-auth-node/README.md at e1e757675ff74379776c464e8982fafe446f0c23"
       ]
     },
     "source:packages/adapters/better-auth/README.md": {
-      "fingerprint": "7d29c721d1a4edee35a9d3ebfbd1a2b05baa349358d6a1d9bf52a9b22468f523",
+      "fingerprint": "fb27fbc051b7b6a794cef22da799756a69c3267199fefc4c447ef0911bb55bde",
       "snapshot": {
-        "packages/adapters/better-auth/README.md": "f25eca8555e09fd17012276243a49ae6c67bf8bb60205e51c338ca9759eb133c"
+        "packages/adapters/better-auth/README.md": "a509d34e0c28696b6351df468bdc4a19aa2fe79f28539d0282bdc6300fabcb0d"
       },
-      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
       "outcome": "updated",
-      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
       "evidence": [
-        "Changed: packages/adapters/better-auth/README.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
+        "Changed: packages/adapters/better-auth/README.md at e1e757675ff74379776c464e8982fafe446f0c23"
       ]
     },
     "source:packages/adapters/clerk-node/README.md": {
-      "fingerprint": "d5cac0e1d8ca091c53890383982f97baee8ca9b8404c61ae19cf79423b9b7ba4",
+      "fingerprint": "e7d1c4ef8be9bc38e8e6c28b4a299860af0cccf717997bb4f70ca9cf7bd950b0",
       "snapshot": {
-        "packages/adapters/clerk-node/README.md": "553fe7bf0a59d8c76e1387035b4b821c8ab109c5371ac3fa7ad1ffbb64a329bc"
+        "packages/adapters/clerk-node/README.md": "bae2348383951bf7dfb3d763c6acd71ddf6a35ab0a56bc43e34be7331d9e5399"
       },
-      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
       "outcome": "updated",
-      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
       "evidence": [
-        "Changed: packages/adapters/clerk-node/README.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
+        "Changed: packages/adapters/clerk-node/README.md at e1e757675ff74379776c464e8982fafe446f0c23"
       ]
     },
     "source:packages/adapters/clerk/README.md": {
-      "fingerprint": "f67e6332760907a38c316bc6122da85a635229301ec73334fde29f8568d8605a",
+      "fingerprint": "cf19b21c0e218e9c5780ded03e9bd20b672e1d7fae905ea002be9d1cf3bcda3d",
       "snapshot": {
-        "packages/adapters/clerk/README.md": "7685fea0db5e2382331be27a7f6c68314c1b93b02dd81afcbe7beded4f9878af"
+        "packages/adapters/clerk/README.md": "f9008d696f12d38e97002ab212995122cfe6d1843368014acfb18bd7698c70db"
       },
-      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
       "outcome": "updated",
-      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
       "evidence": [
-        "Changed: packages/adapters/clerk/README.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
+        "Changed: packages/adapters/clerk/README.md at e1e757675ff74379776c464e8982fafe446f0c23"
       ]
     },
     "source:packages/adapters/firebase-node/README.md": {
-      "fingerprint": "b409bb256af7ea1d59b0864937732ae9d82f45390a141ddd26d72897b4c6d369",
+      "fingerprint": "30402ae996c8dada6a7506260b1afa32f0dfa035a677b9b756f8a362098a717f",
       "snapshot": {
-        "packages/adapters/firebase-node/README.md": "0fdff90968eaea3e4a9dab04e05fdd9f441063d63da4bbe84ce15b914f5c0f17"
+        "packages/adapters/firebase-node/README.md": "37679db04fd46c1ff12dedcbb509d4d348f3a00b1cc9b1a27cc4c5b8b7a37f39"
       },
-      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
       "outcome": "updated",
-      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
       "evidence": [
-        "Changed: packages/adapters/firebase-node/README.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
+        "Changed: packages/adapters/firebase-node/README.md at e1e757675ff74379776c464e8982fafe446f0c23"
       ]
     },
     "source:packages/adapters/firebase-react-native/README.md": {
-      "fingerprint": "6d5f1b966e1d65b019c0127a79ff7e930755022cdfb55532128356580929b0be",
+      "fingerprint": "9deb3cd8237ce519a1649d9268ea2d2893064328184de0aac34ef80b40ea75d4",
       "snapshot": {
-        "packages/adapters/firebase-react-native/README.md": "7b636e1347ad99ab85be4d49c379593247618001a2c620a2b98b0ceb60bf8de9"
+        "packages/adapters/firebase-react-native/README.md": "a1efa0115fb8a4ea4435746ab576aa30c8dde3241ae38ce23da9afc5d39e0f45"
       },
-      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
       "outcome": "updated",
-      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
       "evidence": [
-        "Changed: packages/adapters/firebase-react-native/README.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
+        "Changed: packages/adapters/firebase-react-native/README.md at e1e757675ff74379776c464e8982fafe446f0c23"
       ]
     },
     "source:packages/adapters/firebase/README.md": {
-      "fingerprint": "a64554d63701df7290a57dbe86690933068d73bb768ca720ac837a4a56cf56b1",
+      "fingerprint": "ad82e53d342e5d9544bce0a4f52ee9c1247f1a5635506aa1a95e0b1bcfdab8e1",
       "snapshot": {
-        "packages/adapters/firebase/README.md": "0d09c67025dd948846fcbe17e11cd96641e61ca17ec8a40dbcf594856eee8361"
+        "packages/adapters/firebase/README.md": "533e0c6c35afd96649fa8d857e39586d3ccabfc8438b5642ca7179b7fecaad0a"
       },
-      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
       "outcome": "updated",
-      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
       "evidence": [
-        "Changed: packages/adapters/firebase/README.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
+        "Changed: packages/adapters/firebase/README.md at e1e757675ff74379776c464e8982fafe446f0c23"
       ]
     },
     "source:packages/adapters/keycloak/README.md": {
-      "fingerprint": "7b8db89e985cc2c16a6b88b434691f3f8dfcaf7169afa9abeb75d2c3ec7a4e39",
+      "fingerprint": "da6fb44b8805951f3eb7fc032c6301047faa38d1db89ee6f68dff0a7b999123f",
       "snapshot": {
-        "packages/adapters/keycloak/README.md": "c9b2a69051203e9a51f2e0139f8ea560c0f05178fb9d6a6ce94ee0e161d3335d"
+        "packages/adapters/keycloak/README.md": "d4ae4ae1889520793af595e7f4c71dab0e7841c7f023f5500f4a1e90bc48cccd"
       },
-      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
       "outcome": "updated",
-      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
       "evidence": [
-        "Changed: packages/adapters/keycloak/README.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
+        "Changed: packages/adapters/keycloak/README.md at e1e757675ff74379776c464e8982fafe446f0c23"
       ]
     },
     "source:packages/adapters/msal/README.md": {
-      "fingerprint": "5e8b6a2b41fdb1c79a6a222976927618f7fe93033baf642a425d7e13390d9656",
+      "fingerprint": "e1df3e44de52599cd5cf7504ce027d2eb9e28c375d085e28d102ad6d890e943f",
       "snapshot": {
-        "packages/adapters/msal/README.md": "16e69d259c1d32b1788e1f8c798092af7e9bb213b706add60e391d80ac1423ca"
+        "packages/adapters/msal/README.md": "acf2f845efd611bd55107c10015ff6a6e01259591449cd0726afe6802b1f5082"
       },
-      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
       "outcome": "updated",
-      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
       "evidence": [
-        "Changed: packages/adapters/msal/README.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
+        "Changed: packages/adapters/msal/README.md at e1e757675ff74379776c464e8982fafe446f0c23"
       ]
     },
     "source:packages/adapters/oidc/README.md": {
-      "fingerprint": "2d3bddc50e7cd2c80020e5c3b56ed570f11fc5d6f022e3668e9d6ebb528b395c",
+      "fingerprint": "bf27fb83066d232592e791608ee0c839ac618b2937623c6bf1618a39132a0513",
       "snapshot": {
-        "packages/adapters/oidc/README.md": "0307e4ea45f6513e2e4e237b03c62caf568c08dbb342461542d8ef65f0ee487e"
+        "packages/adapters/oidc/README.md": "8156824ef31c5d3f4ca72980835286ba8a2c2d3567c9fe61ee7f9c2afcfbcbb7"
       },
-      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
       "outcome": "updated",
-      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
       "evidence": [
-        "Changed: packages/adapters/oidc/README.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
+        "Changed: packages/adapters/oidc/README.md at e1e757675ff74379776c464e8982fafe446f0c23"
       ]
     },
     "source:packages/adapters/okta/README.md": {
-      "fingerprint": "d35f585d17f5e3453b695bcc61ac4ebdaa30f99ac0c672aab4ac1171121d3c59",
+      "fingerprint": "6c3989ac980e238487f6698e509547b195b2932bb8eb59a40954150ced242127",
       "snapshot": {
-        "packages/adapters/okta/README.md": "dd7c86b0646d79535dfe966ca9192d99ff18dc9a660b9cc893f3494e3a2bb9ca"
+        "packages/adapters/okta/README.md": "863c52615be0d69dccca6a47ffb58e0cb2e98cfde104937ddbd601f71d2edd2c"
       },
-      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
       "outcome": "updated",
-      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
       "evidence": [
-        "Changed: packages/adapters/okta/README.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
+        "Changed: packages/adapters/okta/README.md at e1e757675ff74379776c464e8982fafe446f0c23"
       ]
     },
     "source:packages/adapters/supabase-node/README.md": {
-      "fingerprint": "42bcb5153413af4e1cf1fc0844e4c41ee759da9b5b9d7ecd3b803f0859657aa9",
+      "fingerprint": "727ca759bc1e349c61236cc846df34a78930c97e7198fe77a3bfaa2aa291b883",
       "snapshot": {
-        "packages/adapters/supabase-node/README.md": "904bf1faf750d04af305c359e2589b1b34197219fdf2dc90a4abdb9223b6548e"
+        "packages/adapters/supabase-node/README.md": "1bed7ed59f2d515caaaf483b6632537ca2cf3c8c46702906b8c9d9e5ac19f263"
       },
-      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
       "outcome": "updated",
-      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
       "evidence": [
-        "Changed: packages/adapters/supabase-node/README.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
+        "Changed: packages/adapters/supabase-node/README.md at e1e757675ff74379776c464e8982fafe446f0c23"
       ]
     },
     "source:packages/adapters/supabase/README.md": {
-      "fingerprint": "fd8e77b8e877a479bcb3e9eea95c8ec751055d71204e0ef83686802d56d35dcd",
+      "fingerprint": "f0ceacfa823bb80146fa7952070bda84a3e7589b502fde855aa85e38ff0e5749",
       "snapshot": {
-        "packages/adapters/supabase/README.md": "0ffa7539d3170f14701ad2d9b8bb2e1c955c890d2ebdc08d5561d98e9c41f3d2"
+        "packages/adapters/supabase/README.md": "092749356694f525f56865c143e84fc821931988066e368b3e17df7114604f51"
       },
-      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
       "outcome": "updated",
-      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
       "evidence": [
-        "Changed: packages/adapters/supabase/README.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
+        "Changed: packages/adapters/supabase/README.md at e1e757675ff74379776c464e8982fafe446f0c23"
       ]
     },
     "source:packages/adapters/workos-node/README.md": {
-      "fingerprint": "91cf47867924720bf2757a14cf716bf2d043d9eb3bdbcc3b55fb255959883760",
+      "fingerprint": "1c0a0c30baab343d5ce4b9c4730333f2140a7cef1ed620827eb10fa4ceb536a9",
       "snapshot": {
-        "packages/adapters/workos-node/README.md": "35ebf4ca9d813a3a64094fe7cd2005500becb793a48508d48d3a857518046468"
+        "packages/adapters/workos-node/README.md": "96f3a0c5e30e3fcf535a9332270f6ffa8d766937d87ff12a0b0484fd843dde43"
       },
-      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
       "outcome": "updated",
-      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
       "evidence": [
-        "Changed: packages/adapters/workos-node/README.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
+        "Changed: packages/adapters/workos-node/README.md at e1e757675ff74379776c464e8982fafe446f0c23"
       ]
     },
     "source:packages/adapters/workos/README.md": {
-      "fingerprint": "fcd0f3332d92d197cc8673b7416ef43a1a2515bdb99aafb517919b87730443af",
+      "fingerprint": "07bf052b333ab5ea5bc73203f6d1a0ad719c8a141bbefddd5f83e68b4d65c026",
       "snapshot": {
-        "packages/adapters/workos/README.md": "8458d706c24d37230dbe2bb41ee4d9ffcfa7fe095fa7f37a0fdd28777c5d4e03"
+        "packages/adapters/workos/README.md": "bda27f1cbec9044b570eb5a73cd3069b2f55107b2eee1ecf9b499db236469e68"
       },
-      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
       "outcome": "updated",
-      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
       "evidence": [
-        "Changed: packages/adapters/workos/README.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
+        "Changed: packages/adapters/workos/README.md at e1e757675ff74379776c464e8982fafe446f0c23"
       ]
     },
     "source:packages/browser/README.md": {
-      "fingerprint": "424972d819b928598ee60216f1a3857bb74ab43c75b16549fa2dae644a7c0e2b",
+      "fingerprint": "a182d51f22be7a1999d65081dc7fbce6e99744656b847cca5050f8effe943828",
       "snapshot": {
-        "packages/browser/README.md": "180f681fcf7826708887a1abaf1bc213d3385e8d1b5b137915c0898cb137b65c"
+        "packages/browser/README.md": "b3c6ddfff32d9c8e801e1011512b89ee414d033d416f3022f1c7eac9e579b6a3"
       },
-      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
       "outcome": "updated",
-      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
       "evidence": [
-        "Changed: packages/browser/README.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
+        "Changed: packages/browser/README.md at e1e757675ff74379776c464e8982fafe446f0c23"
       ]
     },
     "source:packages/core/README.md": {
-      "fingerprint": "512f92eaa2c5b76d97725dde6339d235ee7eba661e21638dc934bad02dcaa8e6",
+      "fingerprint": "fdd3cce47cb7c9f8c2ab34478b378fdb6368c0b6c330eb483660d3a98dd3919a",
       "snapshot": {
-        "packages/core/README.md": "2eb44e7c8358c76cf0a3f5af7848f44ceae0e05f09cb57ebb9856024fa64ea77"
+        "packages/core/README.md": "7b39700062d8a0f6a39839ed077342328fba0333c447a617fb6aadd9191750f2"
       },
-      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
       "outcome": "updated",
-      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
       "evidence": [
-        "Changed: packages/core/README.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
+        "Changed: packages/core/README.md at e1e757675ff74379776c464e8982fafe446f0c23"
       ]
     },
     "source:packages/devtools/README.md": {
-      "fingerprint": "a623bbf0692addc58a6cf81bf8f960636fa5d1c47d84cc518ba18af0c2dacb19",
+      "fingerprint": "50fe8b9be7204511f458418cda012d092a0e047bdc21bb0bb5f9440f83095e04",
       "snapshot": {
-        "packages/devtools/README.md": "9b955a811857a24a3f302025df01d394f941a145b526590eb11e40b4d3a2f0de"
+        "packages/devtools/README.md": "c6fc6f4d37dca7116a74d79f9136a457fab17d232ce52f8ea7600c27e8b77ff3"
       },
-      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
       "outcome": "updated",
-      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
       "evidence": [
-        "Changed: packages/devtools/README.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
+        "Changed: packages/devtools/README.md at e1e757675ff74379776c464e8982fafe446f0c23"
       ]
     },
     "source:packages/react-native/README.md": {
@@ -809,51 +809,51 @@
       "evidence": ["packages/react-native/README.md"]
     },
     "source:packages/react/README.md": {
-      "fingerprint": "cf5f9ae0cff14e9316ea6efbe267108d553f0d3abf5b9421db63ba41933ef74c",
+      "fingerprint": "7802d671834cda57f13d7cfdf2a2c8d94f7d0ce999fe3124457c0676ba119403",
       "snapshot": {
-        "packages/react/README.md": "7c3a175e4dd9e4277412cb8dd708a3952f2d53d08867fc97492e2a193d73e5ab"
+        "packages/react/README.md": "5943794aa75aa54a944e6190bbd417ce31b3355663a24a7223aa6ec6b900de4f"
       },
-      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
       "outcome": "updated",
-      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
       "evidence": [
-        "Changed: packages/react/README.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
+        "Changed: packages/react/README.md at e1e757675ff74379776c464e8982fafe446f0c23"
       ]
     },
     "source:packages/solid/README.md": {
-      "fingerprint": "6f041b8f8c8b3f603f14bd3e9f889e5345284972ec25473499ef583ef6f0b21f",
+      "fingerprint": "5a0ee5bccda4c260f62dd4dcde5be9b827d2d4b0481d632d890b7d7d353ff446",
       "snapshot": {
-        "packages/solid/README.md": "d1f63c1c0f637b495e36910d789f3fce468495a5b28a65da8a711b84e8a6ca78"
+        "packages/solid/README.md": "50ec65defc0cc067f87ffd32b503cdf759f94265dfc617841997f827d66a77f5"
       },
-      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
       "outcome": "updated",
-      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
       "evidence": [
-        "Changed: packages/solid/README.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
+        "Changed: packages/solid/README.md at e1e757675ff74379776c464e8982fafe446f0c23"
       ]
     },
     "source:packages/svelte/README.md": {
-      "fingerprint": "a1c830804e680b18d29f4495fc22ac2ca3d6f0e7186731682a2773d5e1bd199b",
+      "fingerprint": "2e9c77bd47956817830ebd0005ea3e5cd2d65dfdbb97710d79919639400ccf43",
       "snapshot": {
-        "packages/svelte/README.md": "1a260639c0e970f116c130c5f4382167d16d6c5e6a1570b5450dab706178f6c7"
+        "packages/svelte/README.md": "f5474a977b33c5b62cf225c60ce326d56802e0de8404c626291194b681d1adb4"
       },
-      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
       "outcome": "updated",
-      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
       "evidence": [
-        "Changed: packages/svelte/README.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
+        "Changed: packages/svelte/README.md at e1e757675ff74379776c464e8982fafe446f0c23"
       ]
     },
     "source:packages/vue/README.md": {
-      "fingerprint": "598cf56186e0d7759a6f7af01761a9336f7e407a9d2865f6910e119157ecdf80",
+      "fingerprint": "fe2f838008ff4c10324cd42084e8dd9b8e8452e536821067ab94681c8f192ac6",
       "snapshot": {
-        "packages/vue/README.md": "a82d20ef4ee274795b3925d0dc02705eec5e85404e882202a3f637ba346f2b6c"
+        "packages/vue/README.md": "d72014fe089391bd67d6b9eefc47602d2821287e2c63fe4f7ec455d1b9ebf115"
       },
-      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
       "outcome": "updated",
-      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
       "evidence": [
-        "Changed: packages/vue/README.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
+        "Changed: packages/vue/README.md at e1e757675ff74379776c464e8982fafe446f0c23"
       ]
     },
     "source:examples/react/src/components/Common/TanStackDevtoolsShell.tsx": {
@@ -889,15 +889,15 @@
       "evidence": ["docs/adapters/better-auth.md"]
     },
     "source:docs/verification.md": {
-      "fingerprint": "eb149faac10593dc7dc6baf70e262a6d1660ac1e96caf0d61fc379b8f89f5508",
+      "fingerprint": "c070d6a5e657b6808c8c20bf040c94722ea80cc40213a9095278d26f6df9dc8a",
       "snapshot": {
-        "docs/verification.md": "e36cd6c0307462f2053b6d11b425adafd4a3c375b78c3f57c24c5c4a6757e89d"
+        "docs/verification.md": "a493ae1221cbd7e09c3382d55d43a70c27b49abe15922e358019abb3c57fef67"
       },
-      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
       "outcome": "updated",
-      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
       "evidence": [
-        "Changed: docs/verification.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
+        "Changed: docs/verification.md at e1e757675ff74379776c464e8982fafe446f0c23"
       ]
     },
     "source:examples/react/README.md": {
@@ -1557,15 +1557,15 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "e97971904e6bc34f8fac857668e2413e0dfc99fbe5450cc6c28d3f9d785483f5",
+      "fingerprint": "5d6728c5bee78a07ef500e66a732c484c4486ae742f0180bef1db8526b2fe5d9",
       "snapshot": {
-        "scripts/mutants.mjs": "32c806513540e2108e738e8023c96d4b11d0c49a3a7b0ecb9f0588aadee3dc73"
+        "scripts/mutants.mjs": "ee39ef0e2fafa7dab9ff55b08cde15a55cfea42f64a4bfdef21d1852e8c7a153"
       },
-      "head": "44de2362a457c1e42ce519f5b4bacd891933a12c",
-      "outcome": "no-change",
-      "reason": "Two internal repairs in the session runtime and a sentence about a limit of the auth0-react-native adapter. No name, option, type or default changed, and the skills say the same as before.",
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
+      "outcome": "updated",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
       "evidence": [
-        "Changed: scripts/mutants.mjs at 44de2362a457c1e42ce519f5b4bacd891933a12c"
+        "Changed: scripts/mutants.mjs at e1e757675ff74379776c464e8982fafe446f0c23"
       ]
     },
     "source:scripts/mutate.config.mjs": {
@@ -5259,27 +5259,27 @@
       ]
     },
     "source:packages/adapters/firebase-react-native/src/utils/getIdTokenError.test.ts": {
-      "fingerprint": "4545b615e0752d92ffa3de60ec5bfcfd7e500c5eb052b8b446eaab0da4d944f3",
+      "fingerprint": "6bb2794918308cce8bcabc99c3c5c20bcaa8cfb364af2d8f0ed47a3a6150a223",
       "snapshot": {
-        "packages/adapters/firebase-react-native/src/utils/getIdTokenError.test.ts": "f28507d5a4d3ad99cd4dae7b127d85e3a86bfe0b347b8c4a96134563315aa1f1"
+        "packages/adapters/firebase-react-native/src/utils/getIdTokenError.test.ts": "7a59c09afe03f6ec8ef9d56f622330d99f2a5299678541d1da0c991f9280c8fe"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
+      "outcome": "updated",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
       "evidence": [
-        "Changed: packages/adapters/firebase-react-native/src/utils/getIdTokenError.test.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/firebase-react-native/src/utils/getIdTokenError.test.ts at e1e757675ff74379776c464e8982fafe446f0c23"
       ]
     },
     "source:packages/adapters/firebase-react-native/src/utils/getIdTokenError.ts": {
-      "fingerprint": "64eadc9190ca3c546eda3b8dff805beb544906a82cb01a0920883a8a4755ca90",
+      "fingerprint": "90a4b01cf662243e78b41787bef4154653910042791ee81eac980bc672f42bbb",
       "snapshot": {
-        "packages/adapters/firebase-react-native/src/utils/getIdTokenError.ts": "d188de84b5db7f4110c6966dd3788aeb96c0bfddb65a770b388648485dd2ea79"
+        "packages/adapters/firebase-react-native/src/utils/getIdTokenError.ts": "5c158d853825723ea2e451d73531ea352ae1698dbdc33e75cbe299ebe3d59737"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
+      "outcome": "updated",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
       "evidence": [
-        "Changed: packages/adapters/firebase-react-native/src/utils/getIdTokenError.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/firebase-react-native/src/utils/getIdTokenError.ts at e1e757675ff74379776c464e8982fafe446f0c23"
       ]
     },
     "source:packages/adapters/firebase-react-native/src/utils/getNativeSubject.test.ts": {
@@ -5487,27 +5487,27 @@
       ]
     },
     "source:packages/adapters/firebase/src/utils/getIdTokenError.test.ts": {
-      "fingerprint": "614fa07ab017f7b72f0d0eb36dc446e97b445aa7338aed64d6d5b8590247ae96",
+      "fingerprint": "24f76ce321c6ed53f1d3c7d3b3efb9dab8f8705f372b3f4d68af8ec08feead05",
       "snapshot": {
-        "packages/adapters/firebase/src/utils/getIdTokenError.test.ts": "5e4eb17df402f09c8199c85b10dd3ce3804123bc76d58d9a8566f60ea7236b5f"
+        "packages/adapters/firebase/src/utils/getIdTokenError.test.ts": "901b63bed3d9d40b078b16c4251b520b561700afcc3672c100cb91c568a76d27"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
+      "outcome": "updated",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
       "evidence": [
-        "Changed: packages/adapters/firebase/src/utils/getIdTokenError.test.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/firebase/src/utils/getIdTokenError.test.ts at e1e757675ff74379776c464e8982fafe446f0c23"
       ]
     },
     "source:packages/adapters/firebase/src/utils/getIdTokenError.ts": {
-      "fingerprint": "c073408d5a9ab087ade57f448c8741e68aaa67c658db0576a7f7ffa6b6d39cef",
+      "fingerprint": "58e43bfd53135ddba550c6dfdf5a8d177247da05fbdd7ca98bf75cd999b693f2",
       "snapshot": {
-        "packages/adapters/firebase/src/utils/getIdTokenError.ts": "52525122fe519e70629f4c8bc655be6ecc178efdc1d2136ae4a96bc752afdb89"
+        "packages/adapters/firebase/src/utils/getIdTokenError.ts": "f3dbb7361b59a306643b644cd233ee19d5015132b4a489cdbf4845ed1a13755e"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
+      "outcome": "updated",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
       "evidence": [
-        "Changed: packages/adapters/firebase/src/utils/getIdTokenError.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/firebase/src/utils/getIdTokenError.ts at e1e757675ff74379776c464e8982fafe446f0c23"
       ]
     },
     "source:packages/adapters/firebase/src/utils/getSessionAnswer.test.ts": {
@@ -6903,27 +6903,27 @@
       ]
     },
     "source:packages/adapters/supabase/src/utils/getSessionAccessToken.test.ts": {
-      "fingerprint": "cdff0b480b0bc507d157c20c59df315fbafb660a986fdd420c657d148a92dc2e",
+      "fingerprint": "55b0378c43a50e836f7dce02ecbcfa3f01a95fff814f8c5ffabbe1ec03ee2389",
       "snapshot": {
-        "packages/adapters/supabase/src/utils/getSessionAccessToken.test.ts": "65e8fdf4a731009689bf0736e9cbb84f23048447303fef6d637d49e31d52f461"
+        "packages/adapters/supabase/src/utils/getSessionAccessToken.test.ts": "225e0dff62f0a12e193505e757c78141c18ed7ed4ec7bde0995ce54ce6615b88"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
+      "outcome": "updated",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
       "evidence": [
-        "Changed: packages/adapters/supabase/src/utils/getSessionAccessToken.test.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/supabase/src/utils/getSessionAccessToken.test.ts at e1e757675ff74379776c464e8982fafe446f0c23"
       ]
     },
     "source:packages/adapters/supabase/src/utils/getSessionAccessToken.ts": {
-      "fingerprint": "4b0d8f391a672b84ca367b22f9c980cdae6abbddac050a506fc9227aaaf6a763",
+      "fingerprint": "e2a30611b581769754c3334377c09435f4071f086435e04f4b84231233e349ee",
       "snapshot": {
-        "packages/adapters/supabase/src/utils/getSessionAccessToken.ts": "bbc8a142e1453cb2b7a086924c35eee5a3340d7441963965fb1114e976446c5d"
+        "packages/adapters/supabase/src/utils/getSessionAccessToken.ts": "bd375e5e7b95157ef53d6543b1eeb0f6f64ae2677138e1233d194b29e52ea86c"
       },
-      "head": "d54edd77f13fc720eccb86fb559869acc0c3bdac",
-      "outcome": "no-change",
-      "reason": "Order of imports and notation of arrays only: exports, types and behavior are the same.",
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
+      "outcome": "updated",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
       "evidence": [
-        "Changed: packages/adapters/supabase/src/utils/getSessionAccessToken.ts at d54edd77f13fc720eccb86fb559869acc0c3bdac"
+        "Changed: packages/adapters/supabase/src/utils/getSessionAccessToken.ts at e1e757675ff74379776c464e8982fafe446f0c23"
       ]
     },
     "source:packages/adapters/supabase/src/utils/getSessionAnswer.test.ts": {
@@ -9445,15 +9445,15 @@
       ]
     },
     "source:docs/adapters/keycloak.md": {
-      "fingerprint": "25a34a2e991555a5d9a397a6280f21f46c229b87fbe0c16c517c9f76bb80696a",
+      "fingerprint": "98b55141edb695845adb8bf70965d2a4175af3307fbd087e48720c5f405c267d",
       "snapshot": {
-        "docs/adapters/keycloak.md": "179827a41420ee8e60da7e8c858249e1fa5df7ceb484ead3ab19669d30b6c048"
+        "docs/adapters/keycloak.md": "55846d175a3b3bfe82db8c657cb673708b36ad5fa604f74f0b9fe48acf363ca3"
       },
-      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
       "outcome": "updated",
-      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
       "evidence": [
-        "Changed: docs/adapters/keycloak.md at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
+        "Changed: docs/adapters/keycloak.md at e1e757675ff74379776c464e8982fafe446f0c23"
       ]
     },
     "source:docs/adapters/msal.md": {
@@ -9469,15 +9469,15 @@
       ]
     },
     "source:docs/adapters/oidc.md": {
-      "fingerprint": "f85bae45c56e25e2159d2dc91f46f52c00914938d7cab9b6c3db9b2fb84eb393",
+      "fingerprint": "282f747fdcb5c7709a76ed04a7b733bd16c9c2c3a9200ce5c8b85779a607f164",
       "snapshot": {
-        "docs/adapters/oidc.md": "9c22498da2742cb5ca2208268379a54cb54f012379a3368b97ed71719b790dbd"
+        "docs/adapters/oidc.md": "6a03ee8093c177764b481eb291e76b1d23d1d1aaa14737d23e811a4bd02a3f60"
       },
-      "head": "09869d6687dbacd6c5fd49dd2893b33e33ee6cd9",
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
       "outcome": "updated",
-      "reason": "write-adapter says to map the user in a getter and to push an answer that comes after the timeout. anchor-runtime says when a session becomes unavailable, what crossTab() tells the other tabs and what onLateEnd hears. end-session and supabase-adapter say that a sign-out offline answers an unknown server, and auth0-adapter and http-adapter that a tab which opens signed in tells the others. The other skills say nothing that changed.",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
       "evidence": [
-        "Changed: docs/adapters/oidc.md at 09869d6687dbacd6c5fd49dd2893b33e33ee6cd9"
+        "Changed: docs/adapters/oidc.md at e1e757675ff74379776c464e8982fafe446f0c23"
       ]
     },
     "source:docs/adapters/okta.md": {
@@ -10391,15 +10391,15 @@
       ]
     },
     "source:docs/adapters/firebase-react-native.md": {
-      "fingerprint": "cc424445e2b092ad0d9bb5f15e0574f71850624f0ab7abe70610a7a5d83c268d",
+      "fingerprint": "016e8a3ae832eadf48e17c3f653749580515e2a9b68e05943c98b645cde034b5",
       "snapshot": {
-        "docs/adapters/firebase-react-native.md": "3b890ce7b4ec9652b54dd0463fd3595f6fa66dea2dd8ae2bfdd957d1d821c774"
+        "docs/adapters/firebase-react-native.md": "6f187497c427bcc267be62089000335680e06cc3b5c18698ec648be6036e4f47"
       },
-      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
       "outcome": "updated",
-      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
       "evidence": [
-        "Changed: docs/adapters/firebase-react-native.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
+        "Changed: docs/adapters/firebase-react-native.md at e1e757675ff74379776c464e8982fafe446f0c23"
       ]
     },
     "source:docs/internals/architecture.md": {
@@ -10861,15 +10861,15 @@
       "evidence": ["packages/react-native/tsdown.config.ts"]
     },
     "source:README.md": {
-      "fingerprint": "cf2364cf2a68b220b8b23027b7b1359546e4f735bee96d2249f1074e89332417",
+      "fingerprint": "c7f0db140c42f14656c1f0660563aa882ca72d27784f95c83badae8cd52ec90a",
       "snapshot": {
-        "README.md": "50a46a7e0b2565324755ce696bb9d6d2bf13d13f3f15d93ff952a00197fa3c89"
+        "README.md": "e855b78d1faffeb9065a9905c8b8993be97c0b0854518a5d7047af0df6e242a6"
       },
-      "head": "de8ca7449886457ebf3b39a5589e18baf7977ef9",
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
       "outcome": "updated",
-      "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
       "evidence": [
-        "Changed: README.md at de8ca7449886457ebf3b39a5589e18baf7977ef9"
+        "Changed: README.md at e1e757675ff74379776c464e8982fafe446f0c23"
       ]
     },
     "source:docs/adapters/workos-node.md": {
@@ -10906,6 +10906,474 @@
       "reason": "0.3.1 widens four SDK ranges; the Firebase skill names the new end of its range, the other skills keep their calls and examples",
       "evidence": [
         "Changed: packages/adapters/workos-node/src/fakeWorkosApi.fixture.ts at de8ca7449886457ebf3b39a5589e18baf7977ef9"
+      ]
+    },
+    "source:.github/workflows/integration.yml": {
+      "fingerprint": "7d4bdb6f5e15344d3f0c9ebdc416379e0446fe457816303afe6b2333d168dbf0",
+      "snapshot": {
+        ".github/workflows/integration.yml": "5c8be1b3facb1de1a7ad8cda6c19a2542b7309d430c2b61324bfc03703ed9c23"
+      },
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
+      "outcome": "updated",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
+      "evidence": [
+        "Changed: .github/workflows/integration.yml at e1e757675ff74379776c464e8982fafe446f0c23"
+      ]
+    },
+    "source:docs/adapters/firebase-node.md": {
+      "fingerprint": "2dd55e84dc5b3d729123aabc06d2bd35255117a48bec96435f1a0cadccc5b485",
+      "snapshot": {
+        "docs/adapters/firebase-node.md": "3cbf87be76e94681c2939f94123321c0fa31e61e8cebc56fcc01d9c3ea0749e0"
+      },
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
+      "outcome": "updated",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
+      "evidence": [
+        "Changed: docs/adapters/firebase-node.md at e1e757675ff74379776c464e8982fafe446f0c23"
+      ]
+    },
+    "source:docs/adapters/supabase-node.md": {
+      "fingerprint": "4613ba3b606a7f077e5b38a3c233cfcb277b06a53f0c9d88f038e120512eb483",
+      "snapshot": {
+        "docs/adapters/supabase-node.md": "2930883751f55c35290be7e31c5608a0d63751207cd4334d3c76316ab3224bad"
+      },
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
+      "outcome": "updated",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
+      "evidence": [
+        "Changed: docs/adapters/supabase-node.md at e1e757675ff74379776c464e8982fafe446f0c23"
+      ]
+    },
+    "source:integration/README.md": {
+      "fingerprint": "731e41da55cc5583512afad56bae2aa5173ca71954da38f0418b74405ebdb2bb",
+      "snapshot": {
+        "integration/README.md": "a970ef3430199263bac99276797a6fea419c7da987e8afb01c879cdc8e3874cc"
+      },
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
+      "outcome": "updated",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
+      "evidence": [
+        "Changed: integration/README.md at e1e757675ff74379776c464e8982fafe446f0c23"
+      ]
+    },
+    "source:integration/compose.yaml": {
+      "fingerprint": "d68666409827a800afdbd02e51b5e7935b61f0594bb2aaeb24500ecd1c3c7d1b",
+      "snapshot": {
+        "integration/compose.yaml": "87c3c08d5ed35e42789f5b725f42c3c93fbfb9592f3f747aa9e75ace86061180"
+      },
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
+      "outcome": "updated",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
+      "evidence": [
+        "Changed: integration/compose.yaml at e1e757675ff74379776c464e8982fafe446f0c23"
+      ]
+    },
+    "source:integration/page/createLab.ts": {
+      "fingerprint": "7eab5f85e18cd8b13cfe7ad166a5f132f215faa3c4b2382fcf672a2aeee8d5e0",
+      "snapshot": {
+        "integration/page/createLab.ts": "9c85e45421c80c272085a5425c4a9dbf7080bfdce6248532064ef9a2676dd973"
+      },
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
+      "outcome": "updated",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
+      "evidence": [
+        "Changed: integration/page/createLab.ts at e1e757675ff74379776c464e8982fafe446f0c23"
+      ]
+    },
+    "source:integration/page/firebase/index.html": {
+      "fingerprint": "9f0b57ae50f5acc7d17a0e5f85f4ca2c18957967c6f156e965159f0ad1f46eea",
+      "snapshot": {
+        "integration/page/firebase/index.html": "a30abd6d669cbdf11b496973780a47993729589211c5376ddc9d751ab73c6df4"
+      },
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
+      "outcome": "updated",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
+      "evidence": [
+        "Changed: integration/page/firebase/index.html at e1e757675ff74379776c464e8982fafe446f0c23"
+      ]
+    },
+    "source:integration/page/firebase/main.ts": {
+      "fingerprint": "d9537b7de3534b4b6334719c330a507f2aea38fcc6ba9d1dc885c8022873fb29",
+      "snapshot": {
+        "integration/page/firebase/main.ts": "2717b6bb170e173584d940def6ae84ad60042c02cc23b010e78f5cd0ab2510c7"
+      },
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
+      "outcome": "updated",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
+      "evidence": [
+        "Changed: integration/page/firebase/main.ts at e1e757675ff74379776c464e8982fafe446f0c23"
+      ]
+    },
+    "source:integration/page/keycloak/index.html": {
+      "fingerprint": "0e2b928c68deb53fd58631cb059bdaeee98f87d869b86fe82faf0d329cf07556",
+      "snapshot": {
+        "integration/page/keycloak/index.html": "fa43f0ea4c601cc16ad3d88330733f257d768b326699da8f284b1e1c60db3aac"
+      },
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
+      "outcome": "updated",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
+      "evidence": [
+        "Changed: integration/page/keycloak/index.html at e1e757675ff74379776c464e8982fafe446f0c23"
+      ]
+    },
+    "source:integration/page/keycloak/main.ts": {
+      "fingerprint": "01aff4b902ebfc2b0dae3e670b98bfa7842a6b337e05d1abfd76f5580395dcfd",
+      "snapshot": {
+        "integration/page/keycloak/main.ts": "376d5725ef8850af55ac33c12a55fa6606665e79f04ec880506cdc24420cd3b1"
+      },
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
+      "outcome": "updated",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
+      "evidence": [
+        "Changed: integration/page/keycloak/main.ts at e1e757675ff74379776c464e8982fafe446f0c23"
+      ]
+    },
+    "source:integration/page/oidc/createUserManager.ts": {
+      "fingerprint": "1bd9ef82a099f9310d71a0c3e9c0822723ccccae1fa6e244ed89300dafb5559c",
+      "snapshot": {
+        "integration/page/oidc/createUserManager.ts": "72d62818664653feb9e3a10ba0624abb76a2d7c5c249f66b8f0153d64c799fb5"
+      },
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
+      "outcome": "updated",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
+      "evidence": [
+        "Changed: integration/page/oidc/createUserManager.ts at e1e757675ff74379776c464e8982fafe446f0c23"
+      ]
+    },
+    "source:integration/page/oidc/index.html": {
+      "fingerprint": "680880e103ec924fff2f61e0d951c99c3e7d1d8337a3b1be53033e1c3693f00c",
+      "snapshot": {
+        "integration/page/oidc/index.html": "717d9fc0beae01c0be80a350b0aa73779e402d320a94b6f470d99f75e3272553"
+      },
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
+      "outcome": "updated",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
+      "evidence": [
+        "Changed: integration/page/oidc/index.html at e1e757675ff74379776c464e8982fafe446f0c23"
+      ]
+    },
+    "source:integration/page/oidc/main.ts": {
+      "fingerprint": "b90fb26496253ff25e7491e95d88727e9b4dd76a659f02445abe2e234353781f",
+      "snapshot": {
+        "integration/page/oidc/main.ts": "6b6b4072cd779c9820320a1348bf15913e84b59e353667d24766704d8ffb0e0f"
+      },
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
+      "outcome": "updated",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
+      "evidence": [
+        "Changed: integration/page/oidc/main.ts at e1e757675ff74379776c464e8982fafe446f0c23"
+      ]
+    },
+    "source:integration/page/oidc/popup/index.html": {
+      "fingerprint": "1512ce26ba13e00d3954482fa1e1f7469c13938a22ae22966f0780afc9753623",
+      "snapshot": {
+        "integration/page/oidc/popup/index.html": "fa53576f63390b3f11e5b4f2d8190f32f6feb42a6133da7468806791225d36bc"
+      },
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
+      "outcome": "updated",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
+      "evidence": [
+        "Changed: integration/page/oidc/popup/index.html at e1e757675ff74379776c464e8982fafe446f0c23"
+      ]
+    },
+    "source:integration/page/oidc/popup/main.ts": {
+      "fingerprint": "a019c0a998da6f04b7d0d756208c76e8dd4ae29d87a3d209750d1c2355e8498f",
+      "snapshot": {
+        "integration/page/oidc/popup/main.ts": "6978c32690037eca14a2da8d8ce95ccd94c1fe97bb13c9ab9837333115215a0e"
+      },
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
+      "outcome": "updated",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
+      "evidence": [
+        "Changed: integration/page/oidc/popup/main.ts at e1e757675ff74379776c464e8982fafe446f0c23"
+      ]
+    },
+    "source:integration/page/oidc/silent/index.html": {
+      "fingerprint": "7eff1656fd938aee164c4163af1605653a78add36ddbeb309ae10c653faeb0a7",
+      "snapshot": {
+        "integration/page/oidc/silent/index.html": "85d6bd051813d008e8f816f4785e86329d556ccc130ec3baf4ef35ef00f7d8a6"
+      },
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
+      "outcome": "updated",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
+      "evidence": [
+        "Changed: integration/page/oidc/silent/index.html at e1e757675ff74379776c464e8982fafe446f0c23"
+      ]
+    },
+    "source:integration/page/oidc/silent/main.ts": {
+      "fingerprint": "295b5ee9bc97661399c848d6e1855b9512e663f1d31e923d2d4bb579446d29ab",
+      "snapshot": {
+        "integration/page/oidc/silent/main.ts": "832556205e405a9e9e4bc12e9eb713a2802189327b8496fce630913244b83135"
+      },
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
+      "outcome": "updated",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
+      "evidence": [
+        "Changed: integration/page/oidc/silent/main.ts at e1e757675ff74379776c464e8982fafe446f0c23"
+      ]
+    },
+    "source:integration/page/public/silent-check-sso.html": {
+      "fingerprint": "4003ba897e36c3d59f5d45c7001f5e156f8c7d18fb69e7dbeba5b15adbe6838a",
+      "snapshot": {
+        "integration/page/public/silent-check-sso.html": "4472a1ecabc1ebb9786cfe007f113c32e982243507c8130e9b3b5d081add3564"
+      },
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
+      "outcome": "updated",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
+      "evidence": [
+        "Changed: integration/page/public/silent-check-sso.html at e1e757675ff74379776c464e8982fafe446f0c23"
+      ]
+    },
+    "source:integration/page/supabase/index.html": {
+      "fingerprint": "8cc767b7be97fb9868af40d5b16e1349de48afee2bbed404c45fb8e7a7d36266",
+      "snapshot": {
+        "integration/page/supabase/index.html": "7e9ec756e84827e6e6e0621060f0971872d634e52079c34b1ac3197f249ed20a"
+      },
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
+      "outcome": "updated",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
+      "evidence": [
+        "Changed: integration/page/supabase/index.html at e1e757675ff74379776c464e8982fafe446f0c23"
+      ]
+    },
+    "source:integration/page/supabase/main.ts": {
+      "fingerprint": "c25c4e5fe796e6ddfbb439c2d76a86580b3bf990c6b7503c3aa4b2e8a30f32f2",
+      "snapshot": {
+        "integration/page/supabase/main.ts": "1b6e2cf3fd714a60b8c679b34159fe9a38c78984936578c07043a1a86cee0832"
+      },
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
+      "outcome": "updated",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
+      "evidence": [
+        "Changed: integration/page/supabase/main.ts at e1e757675ff74379776c464e8982fafe446f0c23"
+      ]
+    },
+    "source:integration/playwright.config.ts": {
+      "fingerprint": "8ee9bbdc9aa40633d4421fc9179973bb56929083ffcc3a4f1bc86c7b5f15bfa4",
+      "snapshot": {
+        "integration/playwright.config.ts": "574da423b8193c298e34816f6fd97435aca61bbadc691a4aa96f39fad383d5c8"
+      },
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
+      "outcome": "updated",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
+      "evidence": [
+        "Changed: integration/playwright.config.ts at e1e757675ff74379776c464e8982fafe446f0c23"
+      ]
+    },
+    "source:integration/servers/firebase.json": {
+      "fingerprint": "94c1eb8865eb10c287a01fe7dff94013c6c7b87dc678051bf5f45944cffa88fd",
+      "snapshot": {
+        "integration/servers/firebase.json": "0492c00fc9086064068cf12b6478a8ce8efc2e84917a9bc2c949a7880c8d4fa6"
+      },
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
+      "outcome": "updated",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
+      "evidence": [
+        "Changed: integration/servers/firebase.json at e1e757675ff74379776c464e8982fafe446f0c23"
+      ]
+    },
+    "source:integration/servers/realm.json": {
+      "fingerprint": "cee26097f73875cda24feef51b133c91616c2b50a6a8b10c558860d9313cd845",
+      "snapshot": {
+        "integration/servers/realm.json": "6b22fdcad55fba4b64245007f85ba675c0df8e0eff0c309e7ba0d258da4fd364"
+      },
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
+      "outcome": "updated",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
+      "evidence": [
+        "Changed: integration/servers/realm.json at e1e757675ff74379776c464e8982fafe446f0c23"
+      ]
+    },
+    "source:integration/servers/supabase.sql": {
+      "fingerprint": "21ba5f578aa25f0c4fec135389abfd1ad320a5c3d15b5593ceee4c5570bbb791",
+      "snapshot": {
+        "integration/servers/supabase.sql": "bd5ebe322f8ab0ab0b12a450c16d9dc72baf7c7eb9b9bc0cf1c02f90d7ff9353"
+      },
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
+      "outcome": "updated",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
+      "evidence": [
+        "Changed: integration/servers/supabase.sql at e1e757675ff74379776c464e8982fafe446f0c23"
+      ]
+    },
+    "source:integration/shared/endpoints.ts": {
+      "fingerprint": "5f3590e5722bc1e09c7ab8dd047523725619954629d65ae128d4934049f4e95a",
+      "snapshot": {
+        "integration/shared/endpoints.ts": "5d6e1c0c6d7ad788d9143946b923db269cebf68075d09202456553c2325889d8"
+      },
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
+      "outcome": "updated",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
+      "evidence": [
+        "Changed: integration/shared/endpoints.ts at e1e757675ff74379776c464e8982fafe446f0c23"
+      ]
+    },
+    "source:integration/specs/firebase.spec.ts": {
+      "fingerprint": "cf1af09fb6eccd2935a237c2dd9b91f72143cfd58523e3bb84cb22eb24591954",
+      "snapshot": {
+        "integration/specs/firebase.spec.ts": "e9f1181d82c9a21bbeff54e688cd1c58603eb9eddfa8c95ded258c48190617b8"
+      },
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
+      "outcome": "updated",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
+      "evidence": [
+        "Changed: integration/specs/firebase.spec.ts at e1e757675ff74379776c464e8982fafe446f0c23"
+      ]
+    },
+    "source:integration/specs/keycloak.spec.ts": {
+      "fingerprint": "d974ec8f8f2751e21560f1ac98166398fe43ea38122f0375eef1c70cdc45d398",
+      "snapshot": {
+        "integration/specs/keycloak.spec.ts": "4ffa93867c239c5cdb480f498e040a358865aac6bc4d8311127a632e10bd003a"
+      },
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
+      "outcome": "updated",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
+      "evidence": [
+        "Changed: integration/specs/keycloak.spec.ts at e1e757675ff74379776c464e8982fafe446f0c23"
+      ]
+    },
+    "source:integration/specs/keycloakServer.ts": {
+      "fingerprint": "b34ee245b0e4287591ef7edbe6da123b9d2fd082fd7f7679828f58120cc7c0b9",
+      "snapshot": {
+        "integration/specs/keycloakServer.ts": "af9d6c1dfb59a66c0f3d96c6576238ab23d982e393e0d09280c63b29eeed6e74"
+      },
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
+      "outcome": "updated",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
+      "evidence": [
+        "Changed: integration/specs/keycloakServer.ts at e1e757675ff74379776c464e8982fafe446f0c23"
+      ]
+    },
+    "source:integration/specs/oidc.spec.ts": {
+      "fingerprint": "1e639baf9d33633e1e025daa09babc8858a045a706dca9bf49a73a7de219e6f2",
+      "snapshot": {
+        "integration/specs/oidc.spec.ts": "6cad925188fbfde2d8c3574b2fa3ef1cce335c0a99c227c2778c5f525810b1e7"
+      },
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
+      "outcome": "updated",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
+      "evidence": [
+        "Changed: integration/specs/oidc.spec.ts at e1e757675ff74379776c464e8982fafe446f0c23"
+      ]
+    },
+    "source:integration/specs/supabase.spec.ts": {
+      "fingerprint": "fed5249414cc7af229d208925254c4ded9928ede34e90047380eed0a019cb266",
+      "snapshot": {
+        "integration/specs/supabase.spec.ts": "966cfde0f506f233f737e049dc250d1123862731c6233f4d00f203e1cc2130db"
+      },
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
+      "outcome": "updated",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
+      "evidence": [
+        "Changed: integration/specs/supabase.spec.ts at e1e757675ff74379776c464e8982fafe446f0c23"
+      ]
+    },
+    "source:integration/specs/supabaseServer.ts": {
+      "fingerprint": "71fa951bdbbf0d8801021a94e80a75668dc10ac773946f6354b38a2bc93372cd",
+      "snapshot": {
+        "integration/specs/supabaseServer.ts": "42bf39d68bdfa6b017ddab4bfa122248821943dc404cc9745a688d22f2793210"
+      },
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
+      "outcome": "updated",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
+      "evidence": [
+        "Changed: integration/specs/supabaseServer.ts at e1e757675ff74379776c464e8982fafe446f0c23"
+      ]
+    },
+    "source:integration/tsconfig.json": {
+      "fingerprint": "d4ac4f25ea4c960b3753b51abce5f3cdafa1234fd733a72cb3f0d0930a10b645",
+      "snapshot": {
+        "integration/tsconfig.json": "405dbba6fe5649a1d7ccd4bb9c2bc5e921724d7e60ee24da1690e162ab6488f6"
+      },
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
+      "outcome": "updated",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
+      "evidence": [
+        "Changed: integration/tsconfig.json at e1e757675ff74379776c464e8982fafe446f0c23"
+      ]
+    },
+    "source:integration/vite.config.ts": {
+      "fingerprint": "6525e76635f752f41f42fce42239fb4b26e1ab6045aa482163e7603eef7f32fe",
+      "snapshot": {
+        "integration/vite.config.ts": "bbbeeb48167f74ee848ead7167fcde7141b41f32497efee326cfbdd93a3c2642"
+      },
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
+      "outcome": "updated",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
+      "evidence": [
+        "Changed: integration/vite.config.ts at e1e757675ff74379776c464e8982fafe446f0c23"
+      ]
+    },
+    "source:packages/adapters/firebase-react-native/src/utils/constants/firebase.ts": {
+      "fingerprint": "f35f0a35710ebc7714578fec6044e1ed79622f6c860ae9fde1b466f4ddfef614",
+      "snapshot": {
+        "packages/adapters/firebase-react-native/src/utils/constants/firebase.ts": "fd805cb70e2681b392f36daf012ecc628c198c45ec7dd34d409d98b10dcee47a"
+      },
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
+      "outcome": "updated",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
+      "evidence": [
+        "Changed: packages/adapters/firebase-react-native/src/utils/constants/firebase.ts at e1e757675ff74379776c464e8982fafe446f0c23"
+      ]
+    },
+    "source:packages/adapters/firebase/src/utils/constants/firebase.ts": {
+      "fingerprint": "00e6d347b4b18cf2d4f8bfd7aea2f20a6776b82b2430ffe90278128912f2856d",
+      "snapshot": {
+        "packages/adapters/firebase/src/utils/constants/firebase.ts": "1b65077c17327e53356f01208a63d2a17084b697b7c9ea5bd115a122bb1dccc2"
+      },
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
+      "outcome": "updated",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
+      "evidence": [
+        "Changed: packages/adapters/firebase/src/utils/constants/firebase.ts at e1e757675ff74379776c464e8982fafe446f0c23"
+      ]
+    },
+    "source:packages/adapters/supabase/src/utils/constants/supabase.ts": {
+      "fingerprint": "acfdc14c12aa2f01aa9a24d5b7fb0d7f0dc79765d14eddef64be9766e391e580",
+      "snapshot": {
+        "packages/adapters/supabase/src/utils/constants/supabase.ts": "236ba61148be3ef58ce99456201eae91f1ca6f3408c9baf6b76f0b5876262d6b"
+      },
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
+      "outcome": "updated",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
+      "evidence": [
+        "Changed: packages/adapters/supabase/src/utils/constants/supabase.ts at e1e757675ff74379776c464e8982fafe446f0c23"
+      ]
+    },
+    "source:packages/adapters/supabase/src/utils/getRefreshError.test.ts": {
+      "fingerprint": "73d50d94decd5b45fe527a41cedfcaa89251ee310d6a9a2e6351eab7715c4354",
+      "snapshot": {
+        "packages/adapters/supabase/src/utils/getRefreshError.test.ts": "8313f66b3879f882847591daf42e140eaf7bfb84252c214ffe3ba5a35d73d9c7"
+      },
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
+      "outcome": "updated",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
+      "evidence": [
+        "Changed: packages/adapters/supabase/src/utils/getRefreshError.test.ts at e1e757675ff74379776c464e8982fafe446f0c23"
+      ]
+    },
+    "source:packages/adapters/supabase/src/utils/getRefreshError.ts": {
+      "fingerprint": "c93ff54f0b40dbb74ce17bacd31c0f3553527e549008a94262a74fdaecefa844",
+      "snapshot": {
+        "packages/adapters/supabase/src/utils/getRefreshError.ts": "96b6c2b6bd2fb5feebdaa6a6899e08fc5b95452fc661ee3796d6ad63db412b75"
+      },
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
+      "outcome": "updated",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
+      "evidence": [
+        "Changed: packages/adapters/supabase/src/utils/getRefreshError.ts at e1e757675ff74379776c464e8982fafe446f0c23"
+      ]
+    },
+    "source:scripts/test-integration.mjs": {
+      "fingerprint": "87b476b4db4c81ff9886a0e610c99577efbb3c2ae4d2c94585ca66816ec63c78",
+      "snapshot": {
+        "scripts/test-integration.mjs": "fd5347b75628bd81bdc9d2988129129ed8922af00f3e9b531d3709be6ad3a160"
+      },
+      "head": "e1e757675ff74379776c464e8982fafe446f0c23",
+      "outcome": "updated",
+      "reason": "The Supabase and Firebase skills say when a forced token asks for a login. The rest is the version and the integration suite, which no skill names.",
+      "evidence": [
+        "Changed: scripts/test-integration.mjs at e1e757675ff74379776c464e8982fafe446f0c23"
       ]
     }
   }
