@@ -3,13 +3,14 @@ import type { Token, TokenRequest } from "@priemskiyyy/anchor";
 import type { SupabaseClientLike } from "src/types/SupabaseClientLike";
 import type { SupabaseSessionLike } from "src/types/SupabaseSessionLike";
 import { getCurrentSession } from "src/utils/getCurrentSession";
+import { getRefreshError } from "src/utils/getRefreshError";
 import { isSessionUser } from "src/utils/isSessionUser";
 
 const getRefreshedSession = async (sdk: SupabaseClientLike) => {
   const { data, error } = await sdk.auth.refreshSession();
 
   if (error !== null) {
-    throw error;
+    throw getRefreshError(error);
   }
 
   return data.session;

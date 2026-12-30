@@ -85,6 +85,13 @@ export const mutants = [
     describes: "a sign-out ending the user's sessions on every device",
   },
   {
+    file: "packages/adapters/supabase/src/utils/getSessionAccessToken.ts",
+    find: "throw getRefreshError(error);",
+    replace: "throw error;",
+    describes:
+      "a session Supabase Auth has ended reported like a request that failed",
+  },
+  {
     file: "packages/adapters/supabase/src/utils/signOutSession.ts",
     find: "if (await holdsSession(sdk, session)) {",
     replace: "if (true) {",
