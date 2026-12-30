@@ -12,7 +12,7 @@ metadata:
   purpose: "Teach the lifecycle of one Anchor: who creates, starts and disposes it, how code outside components observes anchor.session through subscriptions instead of copied values, what each session state proves, and when the provider must be read again."
   type: core
   library: "@priemskiyyy/anchor"
-  library_version: "0.3.0"
+  library_version: "0.3.1"
 sources:
   - src/utils/Anchor.ts
   - src/types/SessionState.ts

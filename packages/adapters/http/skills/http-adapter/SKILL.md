@@ -12,7 +12,7 @@ metadata:
   purpose: "Teach how to wire a backend's own session endpoints into Anchor through functions of your client: read proves or throws, every token names who it was minted for so it can be refused for another session, end names the session to end, and nothing is observed without anchor.sync()."
   type: core
   library: "@priemskiyyy/anchor-http"
-  library_version: "0.3.0"
+  library_version: "0.3.1"
 sources:
   - src/http.ts
   - src/types/HttpSessionAnswer.ts
