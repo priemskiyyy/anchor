@@ -1,0 +1,66 @@
+name: anchor-integration
+
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.3@sha256:d4b6ba7b426d96b94d4b47d631d6eaa435c86a4857785491522aec92c51bc222
+    command: ["start-dev", "--import-realm", "--health-enabled=true"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+    ports: ["127.0.0.1:4480:8080"]
+    volumes: ["./servers/realm.json:/opt/keycloak/data/import/realm.json:ro"]
+    # The image has neither curl nor wget.
+    healthcheck:
+      test: >-
+        exec 3<>/dev/tcp/127.0.0.1/9000 && printf 'GET /health/ready HTTP/1.0\r\n\r\n' >&3 && grep -q '"status":.*"UP"' <&3
+      interval: 2s
+      retries: 60
+
+  postgres:
+    image: postgres:18.4@sha256:a02db8cac496f15b094798a38254f14d6e00741f709360e5e00bb6668ea31636
+    environment:
+      POSTGRES_PASSWORD: anchor
+    volumes:
+      ["./servers/supabase.sql:/docker-entrypoint-initdb.d/supabase.sql:ro"]
+    healthcheck:
+      # Over TCP, which only the final server listens on.
+      test: pg_isready -h 127.0.0.1 -U postgres
+      interval: 1s
+      retries: 30
+
+  # Supabase Auth itself. The page's own server passes /auth/v1 on to it, as Supabase's gateway does.
+  supabase:
+    image: supabase/gotrue:v2.200.0@sha256:d802683e59043f37d2e08be01cdbdc496f0003d971b0baff6963060180cc601e
+    depends_on:
+      postgres: { condition: service_healthy }
+    environment:
+      API_EXTERNAL_URL: http://127.0.0.1:4400/auth/v1
+      GOTRUE_API_HOST: 0.0.0.0
+      GOTRUE_API_PORT: "9999"
+      GOTRUE_DB_DRIVER: postgres
+      GOTRUE_DB_DATABASE_URL: postgres://postgres:anchor@postgres:5432/postgres?search_path=auth
+      GOTRUE_SITE_URL: http://127.0.0.1:4400
+      GOTRUE_JWT_SECRET: anchor-integration-secret-that-signs-nothing-else
+      GOTRUE_JWT_EXP: "3600"
+      GOTRUE_JWT_AUD: authenticated
+      GOTRUE_JWT_DEFAULT_GROUP_NAME: authenticated
+      GOTRUE_JWT_ADMIN_ROLES: service_role
+      GOTRUE_MAILER_AUTOCONFIRM: "true"
+      GOTRUE_EXTERNAL_ANONYMOUS_USERS_ENABLED: "true"
+    ports: ["127.0.0.1:4481:9999"]
+    healthcheck:
+      test: wget -q -O /dev/null http://127.0.0.1:9999/health
+      interval: 1s
+      retries: 30
+
+  # Firebase publishes no image of its emulator. A project whose name begins with "demo-" needs no account.
+  firebase:
+    image: node:24-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202
+    command: npx --yes firebase-tools@16.0.1 emulators:start --only auth --project demo-anchor --config /srv/firebase.json
+    ports: ["127.0.0.1:4482:4482"]
+    volumes: ["./servers/firebase.json:/srv/firebase.json:ro"]
+    healthcheck:
+      test: >-
+        node -e "fetch('http://127.0.0.1:4482/').then(({ ok }) => process.exit(ok ? 0 : 1), () => process.exit(1))"
+      interval: 2s
+      retries: 90

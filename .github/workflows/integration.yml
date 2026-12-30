@@ -1,0 +1,59 @@
+name: integration-test
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "integration/**"
+      - "scripts/test-integration.mjs"
+      - "packages/core/src/**"
+      - "packages/server/src/**"
+      - "packages/adapters/{keycloak,oidc,supabase,supabase-node,firebase,firebase-node}/**"
+      - "pnpm-lock.yaml"
+  push:
+    branches:
+      - "main"
+    paths-ignore:
+      - "**.md"
+      - "docs/**"
+
+permissions:
+  contents: read
+
+env:
+  TZ: UTC
+
+concurrency:
+  group: integration-test-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup workspace
+        uses: ./.github/actions/setup
+
+      - name: Install Chromium
+        run: pnpm exec playwright install --with-deps chromium
+
+      # Starts Keycloak, Supabase Auth and the Firebase Auth emulator in Docker
+      # by digest, and always removes them.
+      - name: Integration tests
+        run: pnpm test:integration
+
+      - name: Upload traces
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: integration-results
+          path: .artifacts/integration-results/
+          # The folder begins with a dot.
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 14

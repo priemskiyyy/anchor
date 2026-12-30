@@ -22,6 +22,7 @@
     "test:unit": "vitest run",
     "test:unit:watch": "vitest",
     "test:examples": "pnpm build && playwright test -c examples/playwright.config.ts",
+    "test:integration": "pnpm build && node scripts/test-integration.mjs",
     "test:package": "node scripts/verify-packages.mjs",
     "test:orders": "vitest run --project core packages/core/src/laws/orders",
     "test:inside": "vitest run --project core packages/core/src/laws/reentry",
