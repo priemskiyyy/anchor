@@ -41,6 +41,8 @@ const mintAccessToken = (session: FakeSession, lifetime: number) => {
         ? {}
         : { org_id: session.user.organizationId, role: "member" }),
       iat: now,
+      // When the user signed in. Version 12 takes a token without it for no session.
+      auth_time: now,
       exp: now + lifetime,
     }),
   ].join(".");
