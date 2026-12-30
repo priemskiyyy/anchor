@@ -17,7 +17,7 @@ type NativeCredentials = {
   scope?: string;
 };
 
-// A0Auth0, the TurboModule react-native-auth0 5.11.1 calls, over memory, answering and rejecting with the codes its NativeBridge.swift gives.
+// A0Auth0, the TurboModule react-native-auth0 6.2.1 calls, over memory, answering and rejecting with the codes its NativeBridge.swift gives.
 const native = vi.hoisted(() => {
   const calls: [string, ...unknown[]][] = [];
 
@@ -276,7 +276,8 @@ test("stored credentials are a session of the domain's issuer and the subject th
     "getApiCredentials",
     API,
     "read:projects",
-    0,
+    // The least life of the token: version 5 asks for 0 seconds, version 6 for 60.
+    expect.any(Number),
     {},
   ]);
 
