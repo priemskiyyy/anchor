@@ -3,6 +3,7 @@ packages:
   - packages/adapters/*
   - tools/*
   - examples/*
+  - integration
 
 allowBuilds:
   # The provider SDKs are here for their types and tests only. None of their

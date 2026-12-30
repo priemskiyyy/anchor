@@ -550,6 +550,55 @@ importers:
         specifier: 3.4.4
         version: 3.4.4(typescript@6.0.3)
 
+  integration:
+    dependencies:
+      '@priemskiyyy/anchor':
+        specifier: workspace:*
+        version: link:../packages/core
+      '@priemskiyyy/anchor-firebase':
+        specifier: workspace:*
+        version: link:../packages/adapters/firebase
+      '@priemskiyyy/anchor-firebase-node':
+        specifier: workspace:*
+        version: link:../packages/adapters/firebase-node
+      '@priemskiyyy/anchor-keycloak':
+        specifier: workspace:*
+        version: link:../packages/adapters/keycloak
+      '@priemskiyyy/anchor-oidc':
+        specifier: workspace:*
+        version: link:../packages/adapters/oidc
+      '@priemskiyyy/anchor-server':
+        specifier: workspace:*
+        version: link:../packages/server
+      '@priemskiyyy/anchor-supabase':
+        specifier: workspace:*
+        version: link:../packages/adapters/supabase
+      '@priemskiyyy/anchor-supabase-node':
+        specifier: workspace:*
+        version: link:../packages/adapters/supabase-node
+      '@supabase/ssr':
+        specifier: 0.12.7
+        version: 0.12.7(@supabase/supabase-js@2.117.1(@opentelemetry/api@1.10.0))
+      '@supabase/supabase-js':
+        specifier: 2.117.1
+        version: 2.117.1(@opentelemetry/api@1.10.0)
+      firebase:
+        specifier: 13.5.1
+        version: 13.5.1(@types/react@19.3.4)(next@16.5.3(@babel/core@7.29.7)(@opentelemetry/api@1.10.0)(@playwright/test@1.63.0)(@types/node@22.20.2)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0)
+      firebase-admin:
+        specifier: 14.4.0
+        version: 14.4.0(@firebase/app-compat@0.5.24)(@firebase/app@0.16.8)
+      keycloak-js:
+        specifier: 26.2.4
+        version: 26.2.4
+      oidc-client-ts:
+        specifier: 3.5.0
+        version: 3.5.0
+    devDependencies:
+      vite:
+        specifier: ~8.3.8
+        version: 8.3.8(@types/node@22.20.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)
+
   packages/adapters/amplify:
     dependencies:
       aws-amplify:
