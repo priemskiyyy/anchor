@@ -54,6 +54,33 @@ export const anchor = new Anchor({
 
 Anchor is `initializing` until `<ClerkProvider>` has loaded the instance. On a device Clerk Expo loads it headless, with no cookies, which is how the real-SDK tests below load clerk-js.
 
+### Starting without a network
+
+By default Clerk keeps the sign-in on the device, but not who it belongs to. An app that starts without a network is `unavailable`, and stays so: Clerk does not load again by itself when the network returns, and `anchor.sync()` does not make it.
+
+Clerk Expo has an experimental cache for this:
+
+```tsx
+import { ClerkProvider } from "@clerk/expo";
+import { resourceCache } from "@clerk/expo/resource-cache";
+import { tokenCache } from "@clerk/expo/token-cache";
+import type { ReactNode } from "react";
+
+export const Providers = ({ children }: { children: ReactNode }) => (
+  <ClerkProvider
+    publishableKey={publishableKey}
+    tokenCache={tokenCache}
+    __experimental_resourceCache={resourceCache}
+  >
+    {children}
+  </ClerkProvider>
+);
+```
+
+With it the app starts `signed-in` without a network. `getToken()` answers from the cache as long as the token is valid, then fails with `TIMEOUT`, and gets a new one once the network is back.
+
+**The first start with an empty cache is not safe.** Without a network, Clerk then says that it has loaded and that nobody is signed in, and Anchor can only pass that on as `signed-out`. It stays so when the network returns, until the app starts again. This also happens to people who were signed in before the update that switched the cache on. So do not delete somebody's data on the device because the first state is `signed-out`.
+
 ## Options
 
 | Option   | Type                                | Default                          | What it does                                                          |
@@ -119,6 +146,8 @@ Sign-in and sign-up flows, `setActive()`, the session tasks' screens, organizati
 ## Tests
 
 Unit tests run over an in-process fake modelled on clerk-js 6.32.1, including the conformance suite. The contracts file typechecks the real `Clerk` class and its `UserResource`. The real clerk-js 6.32.1 runs in jsdom, loaded headless as Clerk Expo loads it, against an in-process Frontend API: Anchor started first stays `initializing` until `load()` finishes, a session with an organization and an actor, an organization switch through `setActive()` as a new session, a pending session as its task, the cached, forced and template tokens through the token endpoints, ending the only session and one of two, an offline ending clerk-js answers anyway, and `dispose()` removing the listener. Clerk Expo is not installed here: its instance is clerk-js's `Clerk`, and the interfaces `@clerk/shared` types such an instance with, `HeadlessBrowserClerk` and `BrowserClerk`, extend its `Clerk` interface, which declares every member the adapter uses exactly as the `Clerk` class does; that was read in the declarations, not typechecked. By hand, not in CI: clerk-js 6.50.6 in Chromium against a development instance of Clerk on 2026-12-31, with its standard load. Two users signed in one after the other with a ticket, a forced refresh brought a new token, and `session.end()` ended the session there, after which the old session's `getToken()` failed with `SESSION_CHANGED`. Clerk's components were not run.
+
+By hand, not in CI: Clerk Expo 4.18.11 in an Expo SDK 58 app, as Release builds on an iPhone 12 Pro and a Samsung Galaxy A14, against a development instance on 2026-12-31. A sign-in, a cached and a forced token, `end()`, a second user, a restart that kept them signed in, and a restart after `end()` that did not, on both phones. The starts without a network ran on the Galaxy.
 
 ## License
 

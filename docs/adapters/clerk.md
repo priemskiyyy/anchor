@@ -58,6 +58,33 @@ export const anchor = new Anchor({
 
 Anchor is `initializing` until `<ClerkProvider>` has loaded the instance. On a device Clerk Expo loads it headless, with no cookies.
 
+### Starting without a network
+
+By default Clerk keeps the sign-in on the device, but not who it belongs to. An app that starts without a network is `unavailable`, and stays so: Clerk does not load again by itself when the network returns, and `anchor.sync()` does not make it.
+
+Clerk Expo has an experimental cache for this:
+
+```tsx
+import { ClerkProvider } from "@clerk/expo";
+import { resourceCache } from "@clerk/expo/resource-cache";
+import { tokenCache } from "@clerk/expo/token-cache";
+import type { ReactNode } from "react";
+
+export const Providers = ({ children }: { children: ReactNode }) => (
+  <ClerkProvider
+    publishableKey={publishableKey}
+    tokenCache={tokenCache}
+    __experimental_resourceCache={resourceCache}
+  >
+    {children}
+  </ClerkProvider>
+);
+```
+
+With it the app starts `signed-in` without a network. `getToken()` answers from the cache as long as the token is valid, then fails with `TIMEOUT`, and gets a new one once the network is back.
+
+**The first start with an empty cache is not safe.** Without a network, Clerk then says that it has loaded and that nobody is signed in, and Anchor can only pass that on as `signed-out`. It stays so when the network returns, until the app starts again. This also happens to people who were signed in before the update that switched the cache on. So do not delete somebody's data on the device because the first state is `signed-out`.
+
 ## Options
 
 | Option   | Type                                | Default                          | What it does                                                          |
