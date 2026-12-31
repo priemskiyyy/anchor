@@ -5,11 +5,27 @@
 // what the documentation uses.
 declare module "@clerk/expo" {
   import type { Clerk } from "@clerk/clerk-js";
+  import type { FunctionComponent, ReactNode } from "react";
 
   // Clerk Expo's instance is clerk-js's own Clerk, loaded headless.
   export const getClerkInstance: (options?: {
     publishableKey?: string;
   }) => Clerk;
+
+  export const ClerkProvider: FunctionComponent<{
+    children: ReactNode;
+    publishableKey: string;
+    tokenCache?: unknown;
+    __experimental_resourceCache?: unknown;
+  }>;
+}
+
+declare module "@clerk/expo/token-cache" {
+  export const tokenCache: unknown;
+}
+
+declare module "@clerk/expo/resource-cache" {
+  export const resourceCache: unknown;
 }
 
 // The adapter docs/writing-an-adapter.md builds, for the test that imports it.
